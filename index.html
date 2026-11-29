@@ -347,7 +347,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <div class="wrap">
 <div class="stage rv"><span class="sn">4</span><span class="eyebrow">Stage 4 of 5 · The department's approved templates</span></div>
 <h2 class="rv">Generators</h2>
-<p class="intro rv">Each generator opens with your course, fills in the data from the course specification, and gives you a ready Word file. Generate the four files, then go to the last stage.</p>
+<p class="intro rv">Each generator opens in a new tab with your course, fills in the data from the course specification, and gives you a ready Word file. This page stays open, so you can come back to it at any time. Generate the four files, then go to the last stage.</p>
 <div class="forcourse rv" id="forCourse"></div>
 <div class="tools">
 <div class="tool rv" style="--d:0s" data-gen="fdm.html"><span class="badge live">Available now</span><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification.</p><a class="btn"></a></div>
@@ -489,8 +489,8 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
       var a=sb.querySelector('a');a.href=link(c);a.innerHTML='Submit files for '+DQUesc(c.code)+' '+ARROW;
     }
     [].forEach.call(document.querySelectorAll('.tool[data-gen]'),function(t){var b=t.querySelector('.btn');
-      if(c){b.className='btn btn-teal';b.removeAttribute('aria-disabled');b.href=t.dataset.gen+'?pp='+encodeURIComponent(c.pp)+'&g='+encodeURIComponent(c.g)+'&c='+encodeURIComponent(c.code);b.innerHTML='Open for '+DQUesc(c.code)+' '+ARROW;}
-      else {b.className='btn btn-line';b.removeAttribute('aria-disabled');b.href='#course';b.textContent='Choose your course first';}});
+      if(c){b.className='btn btn-teal';b.removeAttribute('aria-disabled');b.target='_blank';b.rel='noopener';b.title='Opens in a new tab';b.href=t.dataset.gen+'?pp='+encodeURIComponent(c.pp)+'&g='+encodeURIComponent(c.g)+'&c='+encodeURIComponent(c.code);b.innerHTML='Open for '+DQUesc(c.code)+' '+ARROW;}
+      else {b.className='btn btn-line';b.removeAttribute('aria-disabled');b.removeAttribute('target');b.removeAttribute('title');b.href='#course';b.textContent='Choose your course first';}});
   }
   function DQUesc(x){return String(x).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
   sPP.addEventListener('change',function(){fillGroups();show();});
