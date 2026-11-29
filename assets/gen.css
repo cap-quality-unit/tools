@@ -153,3 +153,10 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:28px
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 
 #form{min-width:0}
+.ro.locked{background:var(--teal-tint);border-color:var(--teal-border);font-weight:700;color:var(--navy)}
+.specbox{margin-top:10px;background:#FAFBFD;border:1px solid var(--line);border-left:4px solid var(--teal);padding:14px 18px}
+.specbox p{margin:0 0 8px;font-size:15px;line-height:1.65;text-align:justify}
+.specbox p:last-child{margin-bottom:0}
+.specbox p.rh{font-weight:800;color:var(--clay);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.subhead{display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin:4px 0 12px}
+.subhead .lock{text-transform:none;letter-spacing:0}

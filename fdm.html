@@ -19,8 +19,8 @@
 <a href="index.html" aria-label="Course Files home"><img class="logo" src="assets/lockup.png" alt="Architecture Department – Qassim University, College of Architecture and Planning"></a>
 <nav class="menu" aria-label="Main menu">
 <a href="index.html#steps">How it works</a>
+<a href="index.html#files">What you will submit</a>
 <a href="index.html#tools">Generators</a>
-<a href="index.html#files">Prepare your files</a>
 <img class="capicon" src="assets/cap-icon.png" alt="CAP Quality Unit">
 </nav>
 </div>
@@ -54,29 +54,34 @@
 
 <section class="card rv" id="s1" data-title="Course and instructor">
 <header><span class="sn">1</span><h2>Course and instructor</h2></header>
-<p class="help">These details fill the cover table and the running header of every page.</p>
+<p class="help">These details fill the cover table and the running header of every page. The fixed part comes from the course data and the approved specification; you only add your own details.</p>
+<div class="subhead">From the course data <span class="lock">🔒 fixed</span></div>
 <div class="grid3">
 <div class="f"><label>Course</label><div class="ro" id="roCourse"></div></div>
 <div class="f"><label>Program and plan</label><div class="ro" id="roProgram"></div></div>
 <div class="f"><label>Template</label><div class="ro" id="roTemplate"></div></div>
-<div class="f"><label for="sem">Semester <span class="req">*</span></label><select id="sem"></select><div class="hint" id="semHint"></div></div>
+<div class="f"><label>Semester</label><div class="ro locked" id="roSem"></div><div class="hint" id="semHint"></div></div>
+<div class="f"><label for="level">Level <span class="req" id="lvReq">*</span></label><div class="ro locked" id="roLevel" hidden></div><select id="level"><option value="">Choose…</option></select><div class="hint" id="lvHint"></div></div>
+<div class="f"><label for="credit">Credit hours <span class="req" id="crReq">*</span></label><div class="ro locked" id="roCredit" hidden></div><input type="text" id="credit" inputmode="numeric" placeholder="e.g. 3"></div>
+</div>
+<div class="subhead" style="margin-top:26px">Your details <span class="hint" style="text-transform:none;letter-spacing:0;font-weight:500;margin:0">kept in this browser for your other courses</span></div>
+<div class="grid3">
 <div class="f"><label for="section">Section <span class="req">*</span></label><select id="section"></select></div>
-<div class="f"><label for="level">Level <span class="req">*</span></label><select id="level"><option value="">Choose…</option></select></div>
-<div class="f"><label for="credit">Credit hours <span class="req">*</span></label><input type="text" id="credit" inputmode="numeric" placeholder="e.g. 3"></div>
 <div class="f"><label for="instructor">Course instructor <span class="req">*</span></label><input type="text" id="instructor" placeholder="e.g. Dr. Name Surname"></div>
-<div class="f"><label for="coord">Course coordinator <span class="opt">(optional)</span></label><input type="text" id="coord"></div>
 <div class="f"><label for="email">Instructor email <span class="req">*</span></label><input type="email" id="email" placeholder="name@qu.edu.sa"></div>
+<div class="f"><label for="hours">Office hours <span class="req">*</span></label><input type="text" id="hours" placeholder="e.g. Sun &amp; Tue 10:00–12:00"></div>
+<div class="f"><label for="coord">Course coordinator <span class="opt">(optional)</span></label><input type="text" id="coord"></div>
 <div class="f"><label for="phone">Instructor phone <span class="opt">(optional)</span></label><input type="tel" id="phone"></div>
 <div class="f"><label for="office">Office number <span class="opt">(optional)</span></label><input type="text" id="office"></div>
-<div class="f"><label for="hours">Office hours <span class="req">*</span></label><input type="text" id="hours" placeholder="e.g. Sun & Tue 10:00–12:00"></div>
 <div class="f"><label for="days">Instructor day(s) <span class="opt">(optional)</span></label><input type="text" id="days" placeholder="e.g. Sunday, Tuesday"></div>
 </div>
 </section>
 
 <section class="card rv" id="s2" data-title="Course description">
 <header><span class="sn">2</span><h2>Course description</h2></header>
-<p class="help">Section A of the FDM. Each line you type becomes one paragraph.</p>
-<div class="f"><label for="desc">Course description <span class="req">*</span></label><textarea id="desc" rows="6"></textarea></div>
+<p class="help" id="descHelp">Section A of the FDM. Each line you type becomes one paragraph.</p>
+<div id="roDesc" hidden></div>
+<div class="f" id="descField"><label for="desc">Course description <span class="req">*</span></label><textarea id="desc" rows="6"></textarea></div>
 </section>
 
 <section class="card rv" id="s3" data-title="Learning outcomes">
@@ -97,8 +102,9 @@
 
 <section class="card rv" id="s5" data-title="References">
 <header><span class="sn">5</span><h2>References (textbook)</h2></header>
-<p class="help">Section D. One reference per line.</p>
-<div class="f"><label for="refs">References <span class="req">*</span></label><textarea id="refs" rows="5"></textarea></div>
+<p class="help" id="refsHelp">Section D. One reference per line.</p>
+<div id="roRefs" hidden></div>
+<div class="f"><label for="refs" id="refsLabel">References <span class="req">*</span></label><textarea id="refs" rows="5"></textarea></div>
 </section>
 
 <section class="card rv" id="s6" data-title="Timetable">
@@ -181,21 +187,25 @@ function init(){
   st=saved||{tasks:C.plan.map(function(p){return {t:p.w||'',wk:String(p.wk||''),w:String(p.pct==null?'':p.pct),c:[],ai:'',dec:''};}),clos:[]};
   if(!C.locked&&!st.clos.length) st.clos=[{g:'K',t:''},{g:'S',t:''},{g:'V',t:''}];
   if(saved) setTimeout(function(){toast('Your saved entries for '+C.code+' were restored.');},600);
+  // personal details are shared by all your courses: typed once, offered again for the next course
+  var ME=['instructor','email','phone','office','hours','days'], me={};
+  try{me=JSON.parse(localStorage.getItem('dqu_me')||'{}');}catch(e){}
+  ME.forEach(function(k){if(!st[k]&&me[k])st[k]=me[k];});
   // semester
-  var now=DQU.semesterNow(), nx=DQU.nextSemester(now);
-  [now,nx].forEach(function(s,i){var o=document.createElement('option');o.value=s;o.textContent=s+(i?' (next semester)':' (current semester)');$('sem').appendChild(o);});
-  if(!st.sem||[now,nx].indexOf(st.sem)<0) st.sem=now;
+  st.sem=DQU.semesterNow();
+  $('roSem').textContent=st.sem;
   // section
   (planC?[['','Choose…'],['Male','Male (M)'],['Female','Female (F)']]:[[interior?'Female':'Male',interior?'Female (F)':'Male (M)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];$('section').appendChild(e);});
   if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
   for(var i=1;i<=10;i++){var o=document.createElement('option');o.value='Level '+i;o.textContent='Level '+i;$('level').appendChild(o);}
-  ['sem','section','level','credit','instructor','coord','email','phone','office','hours','days','desc','refs','schedText','projText'].forEach(function(id){
+  specFields();
+  ['section','level','credit','instructor','coord','email','phone','office','hours','days','desc','refs','schedText','projText'].forEach(function(id){
     var el=$(id); if(!el) return;
     if(st[id]!=null) el.value=st[id];
-    el.addEventListener('input',function(){st[id]=el.value;el.classList.remove('invalid');saveSoon();if(id==='sem')semHint();checks();});
+    el.addEventListener('input',function(){st[id]=el.value;el.classList.remove('invalid');saveSoon();if(['instructor','email','phone','office','hours','days'].indexOf(id)>=0){try{var m=JSON.parse(localStorage.getItem('dqu_me')||'{}');m[id]=el.value;localStorage.setItem('dqu_me',JSON.stringify(m));}catch(e){}}checks();});
     el.addEventListener('change',function(){st[id]=el.value;saveSoon();checks();});
   });
-  st.sem=$('sem').value; semHint();
+  semHint();
   renderClos(); renderTasks(); setupImages('Sched','sched'); if(studio) setupImages('Proj','proj');
   buildRail(); motion(); checks();
   $('addTask').addEventListener('click',function(){st.tasks.push({t:'',wk:'',w:'',c:[],ai:'',dec:''});renderTasks();save();var l=$('tasks').lastElementChild;if(l)l.querySelector('input').focus();});
@@ -203,7 +213,27 @@ function init(){
   document.querySelector('.rail .gen').addEventListener('click',function(){$('sGen').scrollIntoView();});
   $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+'? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){} location.reload();}});
 }
-function semHint(){$('semHint').textContent='Academic year '+DQU.academicYear($('sem').value);}
+function semHint(){$('semHint').textContent='Set from today\'s date, as in the submission system · academic year '+DQU.academicYear(st.sem);}
+var LOCK='<span class="lock">🔒 From the course specification · fixed</span>';
+function lockBox(el,html){el.hidden=false;el.innerHTML=html;}
+function specFields(){
+  if(C.lv){ $('level').hidden=true; $('lvReq').hidden=true; lockBox($('roLevel'),DQU.esc(C.lv)); st.level=C.lv; }
+  else if(C.lvNote){ $('lvHint').textContent='The specification says: '+C.lvNote+'. Please choose the level.'; }
+  if(C.cr){ $('credit').hidden=true; $('crReq').hidden=true; lockBox($('roCredit'),DQU.esc(C.cr)); st.credit=C.cr; }
+  if(C.desc&&C.desc.length){ $('descField').hidden=true; $('descHelp').textContent='Section A of the FDM, copied from the approved course specification.';
+    lockBox($('roDesc'),LOCK+'<div class="specbox">'+C.desc.map(function(p){return '<p>'+DQU.esc(p)+'</p>';}).join('')+'</div>'); st.desc=C.desc.join('\n'); }
+  if(C.refs&&(C.refs.ess.length||C.refs.sup.length)){
+    $('refsHelp').textContent='Section D of the FDM, copied from the approved course specification. You may add other references below.';
+    var h=LOCK+'<div class="specbox">';
+    if(C.refs.ess.length)h+='<p class="rh">Essential references</p>'+C.refs.ess.map(function(p){return '<p>'+DQU.esc(p)+'</p>';}).join('');
+    if(C.refs.sup.length)h+='<p class="rh">Supportive references</p>'+C.refs.sup.map(function(p){return '<p>'+DQU.esc(p)+'</p>';}).join('');
+    lockBox($('roRefs'),h+'</div>');
+    $('refsLabel').innerHTML='Additional references <span class="opt">(optional, one per line)</span>';
+  }
+}
+function specRefs(){ if(!(C.refs&&(C.refs.ess.length||C.refs.sup.length))) return null;
+  var L=[]; if(C.refs.ess.length){L.push('Essential references:');L=L.concat(C.refs.ess);} if(C.refs.sup.length){L.push('Supportive references:');L=L.concat(C.refs.sup);}
+  var extra=String(st.refs||'').trim(); if(extra){L.push('Additional references:');L=L.concat(extra.split('\n'));} return L.join('\n'); }
 
 /* ---------------- CLOs ---------------- */
 function cloList(){ // [{g,code,t,p}]
@@ -308,10 +338,10 @@ function problems(){
   var P=[], W=[];
   function need(id,label,sec){var el=$(id);if(el&&!String(el.value||'').trim())P.push([label,sec,id]);}
   if(planC) need('section','Choose the section (Male or Female).','s1');
-  need('level','Choose the level.','s1'); need('credit','Enter the credit hours.','s1'); need('instructor','Enter the course instructor.','s1');
+  if(!C.lv)need('level','Choose the level.','s1'); if(!C.cr)need('credit','Enter the credit hours.','s1'); need('instructor','Enter the course instructor.','s1');
   var em=($('email').value||'').trim(); if(!em)P.push(['Enter the instructor email.','s1','email']); else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))P.push(['The instructor email does not look complete.','s1','email']);
   need('hours','Enter the office hours.','s1');
-  need('desc','Write the course description.','s2');
+  if(!(C.desc&&C.desc.length))need('desc','Write the course description.','s2');
   if(!C.locked){ if(!cloList().length)P.push(['Enter at least one CLO.','s3',null]); }
   if(!st.tasks.length)P.push(['Add the assessment tasks.','s4',null]);
   st.tasks.forEach(function(t,i){var m=[];
@@ -329,7 +359,7 @@ function problems(){
   if(C.type==='Theoretical'&&st.tasks.length){var all=st.tasks.map(function(t){return t.t.toLowerCase();}).join(' | ');
     if(all.indexOf('mid')<0)W.push(['No midterm task found. Midterm and final exams are required in theoretical courses.','s4',null]);
     if(all.indexOf('final')<0)W.push(['No final exam task found. Midterm and final exams are required in theoretical courses.','s4',null]);}
-  need('refs','Enter at least one reference.','s5');
+  if(!specRefs())need('refs','Enter at least one reference.','s5');
   if(!imgs.sched.length&&!String($('schedText').value).trim())P.push(['Add the timetable (images or a note).','s6',null]);
   if(studio&&!imgs.proj.length&&!String($('projText').value).trim())P.push(['Add the project program (images or text).','s7',null]);
   return {P:P,W:W};
@@ -373,14 +403,14 @@ function generate(){
   if(r.P.length){$('sGen').scrollIntoView();toast('Please complete the items marked in red first.');return;}
   var btn=$('genBtn'); btn.disabled=true; btn.textContent='Making the file…';
   var tplUrl='assets/templates/'+(studio?'fdm_studio.docx':'fdm_theoretical.docx');
-  var sec=st.section, sem=st.sem, prog=C.pp.replace(' / ',' – '), L=cloList();
+  var sec=st.section, sem=DQU.semesterNow(), prog=C.pp.replace(' / ',' – '), L=cloList();
   fetch(tplUrl).then(function(res){if(!res.ok)throw new Error('The template could not be downloaded.');return res.arrayBuffer();})
   .then(function(buf){return JSZip.loadAsync(buf);})
   .then(function(zip){
     var pkg=new DQU.Package(zip);
     return Promise.all([zip.file('word/document.xml').async('string'),pkg.open()]).then(function(r){
       var doc=DQU.parse(r[0]), root=doc.documentElement;
-      var v={TITLE:C.title,CODE:C.code,PROGRAM:prog,LEVEL:st.level,SECTION:sec,SEMESTER:sem,YEAR:DQU.academicYear(sem),CREDIT:st.credit,
+      var v={TITLE:C.title,CODE:C.code,PROGRAM:prog,LEVEL:C.lv||st.level,SECTION:sec,SEMESTER:sem,YEAR:DQU.academicYear(sem),CREDIT:C.cr||st.credit,
         INSTRUCTOR:st.instructor,COORD:st.coord||'',EMAIL:st.email,PHONE:st.phone||'',OFFICE:st.office||'',HOURS:st.hours,DAYS:st.days||''};
       Object.keys(v).forEach(function(k){if(!DQU.setToken(root,'{{'+k+'}}',(v[k]||'').trim()))throw new Error('Template field missing: '+k);});
       // Table 1 – CLOs
@@ -392,8 +422,8 @@ function generate(){
         DQU.setToken(row,'{{AN}}',String(i+1));DQU.setToken(row,'{{AT}}',t.t.trim());DQU.setToken(row,'{{AK}}',t.wk.trim());
         DQU.setToken(row,'{{AW}}',num(t.w)+'%');DQU.setToken(row,'{{AC}}',t.c.join(', '));DQU.setToken(row,'{{AL}}',t.ai);DQU.setToken(row,'{{AD}}',t.dec);});
       // text sections
-      DQU.replacePar(root,'{{P:DESC}}',DQU.textParagraphs(root,'{{P:DESC}}',st.desc));
-      DQU.replacePar(root,'{{P:REFS}}',DQU.textParagraphs(root,'{{P:REFS}}',st.refs));
+      DQU.replacePar(root,'{{P:DESC}}',DQU.textParagraphs(root,'{{P:DESC}}',(C.desc&&C.desc.length)?C.desc.join('\n'):st.desc));
+      DQU.replacePar(root,'{{P:REFS}}',DQU.textParagraphs(root,'{{P:REFS}}',specRefs()||st.refs));
       // matrix
       var hdr=['CLO'].concat(st.tasks.map(function(t,i){return String(i+1);}));
       var rows=[hdr].concat(L.map(function(c){return [c.code].concat(st.tasks.map(function(t){return t.c.indexOf(c.code)>=0?'✓':'';}));}));
