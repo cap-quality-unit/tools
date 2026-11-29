@@ -33,6 +33,12 @@
 .slot .th div{position:relative;width:78px;height:62px;border:1px solid var(--line)}
 .slot .th img{width:100%;height:100%;object-fit:cover;display:block}
 .slot .th button{position:absolute;top:2px;right:2px;width:20px;height:20px;border:0;background:rgba(27,46,75,.85);color:#fff;font-size:11px;cursor:pointer;padding:0}
+.fdmload{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1px solid var(--line);background:var(--tint-navy,#E9EEF5);padding:14px 16px;margin:0 0 18px}
+.fdmload b{display:block;color:var(--navy);font-size:15px}
+.fdmload span{display:block;color:var(--text-2);font-size:13.5px;margin-top:3px;max-width:640px}
+.fdmmsg{padding:12px 14px;margin:-6px 0 18px;font-size:14px;border:1px solid}
+.fdmmsg.ok{background:var(--teal-tint);border-color:var(--teal-border,#BFE0DD);color:#0B5E5D}
+.fdmmsg.bad{background:#FDECEA;border-color:#E7B4AE;color:#8E1F14}
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:760px){.workcard .wb{grid-template-columns:1fr}.wplan .task .row1{grid-template-columns:1fr}}
 </style>
@@ -93,6 +99,12 @@
 <section class="card rv wplan" id="s2" data-title="Assessment plan">
 <header><span class="sn">2</span><h2>Assessment plan</h2></header>
 <p class="help" id="planHelp"></p>
+<div class="fdmload" id="fdmLoad">
+<div><b>Made your FDM on another computer?</b><span id="fdmSrc">Load the plan from the FDM file you downloaded at the start of the semester. Only the FDM of this course and program is accepted.</span></div>
+<button class="btn btn-navy btn-sm" type="button" id="fdmBtn">Load the plan from my FDM file</button>
+<input type="file" id="fdmPick" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+</div>
+<div class="fdmmsg" id="fdmMsg" hidden></div>
 <div class="tasks" id="works"></div>
 <button class="btn btn-line btn-sm" type="button" id="addWork">+ Add a work</button>
 <div class="total" style="margin-top:18px"><b id="totalNo">0%</b><div class="meter" id="meter"><i></i></div><span id="totalMsg" class="hint" style="margin:0"></span></div>
@@ -177,6 +189,7 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
 
 function cloCodes(){
   if(C.locked) return C.clos.map(function(c){return String(c.c);});
+  if(st&&st.fdmClos&&st.fdmClos.length) return st.fdmClos.slice();
   // course without a specification: the CLOs the instructor entered in the FDM generator, if any
   try{var f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');
     if(f&&f.clos){var out=[];[['K','1'],['S','2'],['V','3']].forEach(function(G){var n=0;f.clos.forEach(function(c){if(c.g===G[0]&&String(c.t||'').trim()){n++;out.push(G[1]+'.'+n);}});});return out;}}catch(e){}
@@ -215,11 +228,70 @@ function init(){
   if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
   $('section').value=st.section||'';
   $('section').addEventListener('change',function(){st.section=$('section').value;$('section').classList.remove('invalid');save();checks();});
+  $('fdmBtn').addEventListener('click',function(){$('fdmPick').click();});
+  $('fdmPick').addEventListener('change',function(){var f=$('fdmPick').files[0];$('fdmPick').value='';if(f)readFdm(f);});
+  if(st.from==='fdmfile'&&st.fdmFile) $('fdmSrc').textContent='Plan loaded from '+st.fdmFile+'. You can load it again at any time.';
   $('addWork').addEventListener('click',function(){st.works.push({id:uid(),t:'',type:'',wk:'',w:'',c:[],mode:''});renderWorks();save();var l=$('works').lastElementChild;if(l)l.querySelector('input').focus();});
   $('genBtn').addEventListener('click',generate);
   document.querySelector('.rail .gen').addEventListener('click',function(){$('sGen').scrollIntoView();});
   $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+', images included? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){} DQU.IDB.clearPrefix(IKEY).then(function(){location.reload();});}});
   loadImages().then(function(){ renderWorks(); slot($('gradesSlot'),'grades','Total grades (screenshot or grade sheet)'); buildRail(); motion(); checks(); });
+}
+
+/* ---------- load the plan from an FDM file (any computer) ---------- */
+function msg(kind,text){var m=$('fdmMsg');m.hidden=false;m.className='fdmmsg '+kind;m.textContent=text;}
+function cellText(tc){return DQU.els(tc,'p').map(function(p){return DQU.els(p,'t').map(function(t){return t.textContent;}).join('');}).join(' ').replace(/\s+/g,' ').trim();}
+function kids(n,local){return [].filter.call(n.childNodes,function(x){return x.localName===local;});}
+function tables(root){return DQU.els(root,'tbl').map(function(t){return kids(t,'tr').map(function(tr){return kids(tr,'tc').map(cellText);});});}
+function readFdm(file){
+  $('fdmMsg').hidden=true;
+  if(!/\.docx$/i.test(file.name)){msg('bad','Please choose the FDM Word file (.docx) that the generator made for '+C.code+'.');return;}
+  JSZip.loadAsync(file).then(function(zip){
+    var core=zip.file('docProps/core.xml'), docx=zip.file('word/document.xml');
+    if(!core||!docx) throw new Error('This file was not made by the FDM generator, so its plan cannot be read. Choose the file you downloaded from the FDM generator (named like '+C.code+'_FDM.docx).');
+    return Promise.all([core.async('string'),docx.async('string')]);
+  }).then(function(r){
+    var title=(DQU.parse(r[0]).getElementsByTagNameNS('http://purl.org/dc/elements/1.1/','title')[0]||{}).textContent||'';
+    var p=title.split('|').map(function(s){return s.trim();});
+    if(p[0]!==DQU.STAMP||p[1]!=='FDM') throw new Error('This file was not made by the FDM generator, so its plan cannot be read. Choose the file you downloaded from the FDM generator (named like '+C.code+'_FDM.docx).');
+    if(p[2]!==C.code) throw new Error('This FDM is for '+p[2]+', not '+C.code+'. Nothing was changed.');
+    var T=tables(DQU.parse(r[1]).documentElement), cover={};
+    var tc=T.filter(function(t){return t[0]&&t[0][0]==='Course Title';})[0];
+    if(!tc) throw new Error('The course table of this FDM could not be found. Nothing was changed.');
+    tc.forEach(function(row){for(var i=0;i+1<row.length;i+=2)cover[row[i]]=row[i+1];});
+    var wantProg=C.pp.replace(' / ',' – ');
+    if(cover['Course Code']!==C.code) throw new Error('This FDM is for '+cover['Course Code']+', not '+C.code+'. Nothing was changed.');
+    if(cover['Program']!==wantProg) throw new Error('This FDM belongs to '+(cover['Program']||'another program')+', but this page is for '+wantProg+'. The same course code exists in more than one program, so nothing was changed.');
+    var tp=T.filter(function(t){return t[0]&&t[0][0]==='No.'&&t[0][1]==='Assessment task'&&t[0][2]==='Week'&&/^Weight/.test(t[0][3]||'');})[0];
+    if(!tp) throw new Error('The assessment table of this FDM could not be found. Nothing was changed.');
+    var tasks=tp.slice(1).filter(function(row){return /^\d+$/.test(row[0]);}).map(function(row){
+      return {t:cleanName(row[1]),wk:cleanWeek(row[2]),w:String(row[3]||'').replace(/%/g,'').trim(),c:String(row[4]||'').split(/[,;\s]+/).filter(function(x){return /^[123]\.\d{1,2}$/.test(x);})};});
+    if(!tasks.length) throw new Error('The assessment table of this FDM is empty. Nothing was changed.');
+    var tclo=T.filter(function(t){return t[0]&&/^Course Learning Outcomes/.test(t[0][0]);})[0], fc=[];
+    if(tclo) tclo.forEach(function(row){if(/^[123]\.\d{1,2}$/.test(row[0])&&String(row[1]||'').trim())fc.push(row[0]);});
+    // confirmations
+    var sem=cover['Semester'], now=DQU.semesterNow();
+    if(sem&&sem!==now&&!confirm('This FDM was made for semester '+sem+', and the current semester is '+now+'. Use its plan anyway?')) return;
+    var sec=cover['Section'];
+    if(planC&&st.section&&sec&&sec!==st.section&&!confirm('This FDM is for the '+sec+' section, and you chose '+st.section+'. Use its plan and switch the section to '+sec+'?')) return;
+    var hasImg=st.works.some(function(w){return slotsOf(w).some(function(s){return (imgs[s[0]]||[]).length;});});
+    if(st.works.length&&(hasImg||st.from!=='spec')&&!confirm('Replace the current plan ('+st.works.length+' works) with the '+tasks.length+' works of this FDM? Images already added to a work with the same name are kept.')) return;
+    // apply
+    var codes=C.locked?C.clos.map(function(c){return String(c.c);}):fc, dropped=[];
+    var old=st.works.slice(), keep={};
+    st.works=tasks.map(function(t){
+      var ty=guessType(t.t), prev=old.filter(function(o){return cleanName(o.t)===t.t&&!keep[o.id];})[0];
+      if(prev) keep[prev.id]=1;
+      var c=t.c.filter(function(x){var ok=!codes.length||codes.indexOf(x)>=0;if(!ok)dropped.push(x);return ok;});
+      return {id:prev?prev.id:uid(),t:t.t,type:prev&&prev.type?prev.type:ty,wk:t.wk,w:t.w,c:c,mode:prev&&prev.mode?prev.mode:(ty?(paperType(ty)?'paper':'form'):'')};});
+    old.forEach(function(o){if(!keep[o.id])slotsOf(o).forEach(function(s){delete imgs[s[0]];DQU.IDB.set(IKEY+s[0],[]);});});
+    if(!C.locked) st.fdmClos=fc;
+    if(planC&&sec){st.section=sec;$('section').value=sec;}
+    st.from='fdmfile'; st.fdmFile=file.name; save(); renderWorks(); checks();
+    $('fdmSrc').textContent='Plan loaded from '+file.name+'. You can load it again at any time.';
+    msg('ok','The plan was loaded from '+file.name+' ('+C.code+', '+wantProg+(sec?', '+sec:'')+', semester '+(sem||'?')+'): '+tasks.length+' works. Check the type and how each work is marked, then add the images.'+(dropped.length?' Not in the specification and left out: CLO '+dropped.filter(function(x,i,a){return a.indexOf(x)===i;}).join(', ')+'.':''));
+    $('s2').scrollIntoView();
+  }).catch(function(e){msg('bad',e.message||'The file could not be read.');});
 }
 /* ---------- images ---------- */
 function loadImages(){
