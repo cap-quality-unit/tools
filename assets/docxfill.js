@@ -209,10 +209,47 @@
   function nextSemester(s) { return s.slice(2) === '1' ? s.slice(0, 2) + '2' : String(+s.slice(0, 2) + 1) + '1'; }
   function academicYear(s) { var h = 1400 + (+s.slice(0, 2)); return h + ' AH (' + (h + 578) + '–' + (h + 579) + ')'; }
 
+  /* ---------- images kept in this browser (IndexedDB), so the work can be done over several sessions ---------- */
+  var IDB = {
+    db: null,
+    open: function () {
+      var self = this;
+      if (self.db) return Promise.resolve(self.db);
+      return new Promise(function (res, rej) {
+        if (!('indexedDB' in window)) { rej(new Error('no IndexedDB')); return; }
+        var r = indexedDB.open('dqu-generators', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('images'); };
+        r.onsuccess = function () { self.db = r.result; res(self.db); };
+        r.onerror = function () { rej(r.error); };
+      });
+    },
+    get: function (key) {
+      return this.open().then(function (db) { return new Promise(function (res) {
+        var t = db.transaction('images', 'readonly').objectStore('images').get(key);
+        t.onsuccess = function () { res(t.result || null); }; t.onerror = function () { res(null); };
+      }); }).catch(function () { return null; });
+    },
+    set: function (key, val) {
+      return this.open().then(function (db) { return new Promise(function (res) {
+        var tx = db.transaction('images', 'readwrite'); tx.objectStore('images').put(val, key);
+        tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); };
+      }); }).catch(function () { return false; });
+    },
+    clearPrefix: function (prefix) {
+      return this.open().then(function (db) { return new Promise(function (res) {
+        var tx = db.transaction('images', 'readwrite'), st = tx.objectStore('images'), c = st.openCursor();
+        c.onsuccess = function () { var cur = c.result; if (cur) { if (String(cur.key).indexOf(prefix) === 0) cur.delete(); cur.continue(); } };
+        tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); };
+      }); }).catch(function () { return false; });
+    }
+  };
+  function weekText(w) { w = String(w || '').trim(); return /^week/i.test(w) ? 'Week' + w.slice(4) : 'Week ' + w; }
+
   global.DQU = {
     W: W, STAMP: STAMP, parse: parse, serialize: serialize, els: els, text: text, closest: closest, esc: esc,
     tokenT: tokenT, setToken: setToken, replacePar: replacePar, textParagraphs: textParagraphs, cloneRows: cloneRows,
     Package: Package, table: table, noteBox: noteBox, rowFill: rowFill, coreXml: coreXml, readImage: readImage, download: download,
+    IDB: IDB, weekText: weekText,
     semesterNow: semesterNow, nextSemester: nextSemester, academicYear: academicYear
   };
 })(window);

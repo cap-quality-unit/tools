@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#233A5E">
+<title>Assessment files generator · Course Files · Development and Quality Unit</title>
+<link rel="icon" href="assets/cap-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/gen.css">
+<style>
+.wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
+.mode{display:inline-flex;border:1px solid #B8C2D1}
+.workcard{border:1px solid var(--line);background:#FAFBFD;margin-bottom:18px}
+.workcard>.wh{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.workcard>.wh .tn{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+.workcard>.wh b{color:var(--navy);font-size:16px}
+.workcard>.wh small{color:var(--text-2);display:block;font-size:13px;margin-top:2px}
+.workcard .wb{padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.filecol h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--clay)}
+.slot{background:#fff;border:1px solid var(--line);padding:10px 12px;margin-bottom:10px}
+.slot.need{border-color:#E7B4AE;box-shadow:inset 4px 0 0 var(--red)}
+.slot.ok{box-shadow:inset 4px 0 0 var(--teal)}
+.slot .sl{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.slot .sl span{font-weight:700;color:var(--navy);font-size:14px}
+.slot .sl button{font:inherit;font-size:13px;font-weight:700;border:1px dashed #9AA7BA;background:#fff;color:var(--navy);padding:6px 10px;cursor:pointer}
+.slot .sl button:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-tint)}
+.slot.drag{background:var(--teal-tint)}
+.slot .th{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.slot .th div{position:relative;width:78px;height:62px;border:1px solid var(--line)}
+.slot .th img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .th button{position:absolute;top:2px;right:2px;width:20px;height:20px;border:0;background:rgba(27,46,75,.85);color:#fff;font-size:11px;cursor:pointer;padding:0}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+@media (max-width:760px){.workcard .wb{grid-template-columns:1fr}.wplan .task .row1{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header id="top">
+<div class="wrap bar">
+<a href="index.html" aria-label="Course Files home"><img class="logo" src="assets/lockup.png" alt="Architecture Department – Qassim University, College of Architecture and Planning"></a>
+<nav class="menu" aria-label="Main menu">
+<a href="index.html#steps">How it works</a>
+<a href="index.html#files">What you will submit</a>
+<a href="index.html#tools">Generators</a>
+<img class="capicon" src="assets/cap-icon.png" alt="CAP Quality Unit">
+</nav>
+</div>
+<div class="stripe" aria-hidden="true"><i style="background:#C6C6C6"></i><i style="background:#9D9D9C"></i><i style="background:#069297"></i><i style="background:#C56917"></i><i style="background:#212B59"></i><i style="background:#9B2524"></i><i style="background:#5B6B8C"></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="ghero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="index.html#tools">Generators</a><span>›</span><span>Assessment Record · Student Work Samples</span></nav>
+<h1 style="margin-top:14px">Assessment Record <span style="color:var(--teal)">·</span> Student Work Samples</h1>
+<div class="goldrule" aria-hidden="true"></div>
+<p class="lead">One page makes both files. Enter the assessment plan once, then add the images for every work: the Assessment Record takes the evaluation forms or model answers, and Student Work Samples takes the students' work. Everything stays in your browser, images included, so you can come back and continue at any time.</p>
+<div class="coursebar" id="coursebar" hidden>
+<span class="ct" id="cbTitle"></span>
+<span class="meta" id="cbMeta"></span>
+<a href="index.html#course">Change course</a>
+</div>
+<div class="note" id="nocourse" hidden style="margin-top:24px">No course is chosen yet. Please <a href="index.html#course"><b>choose your course</b></a> first; this page then opens with it.</div>
+</div>
+</section>
+
+<div class="wrap layout" id="app" hidden>
+<aside class="rail" aria-label="Sections">
+<ol id="rail"></ol>
+<button class="btn btn-gold gen" type="button">Generate the two files</button>
+</aside>
+
+<div id="form">
+
+<section class="card rv" id="s1" data-title="Course and section">
+<header><span class="sn">1</span><h2>Course and section</h2></header>
+<p class="help">These details fill the cover and the running header of both files.</p>
+<div class="subhead">From the course data <span class="lock">🔒 fixed</span></div>
+<div class="grid3">
+<div class="f"><label>Course</label><div class="ro" id="roCourse"></div></div>
+<div class="f"><label>Program and plan</label><div class="ro" id="roProgram"></div></div>
+<div class="f"><label>Assessment type</label><div class="ro" id="roKind"></div></div>
+<div class="f"><label>Semester</label><div class="ro locked" id="roSem"></div><div class="hint" id="semHint"></div></div>
+<div class="f"><label for="section">Section <span class="req">*</span></label><select id="section"></select></div>
+</div>
+</section>
+
+<section class="card rv wplan" id="s2" data-title="Assessment plan">
+<header><span class="sn">2</span><h2>Assessment plan</h2></header>
+<p class="help" id="planHelp"></p>
+<div class="tasks" id="works"></div>
+<button class="btn btn-line btn-sm" type="button" id="addWork">+ Add a work</button>
+<div class="total" style="margin-top:18px"><b id="totalNo">0%</b><div class="meter" id="meter"><i></i></div><span id="totalMsg" class="hint" style="margin:0"></span></div>
+<p class="legend" id="typeLegend"></p>
+</section>
+
+<section class="card rv" id="s3" data-title="Total grades">
+<header><span class="sn">3</span><h2>Total grades of all students</h2></header>
+<p class="help">Assessment Record, section B (Figure 1). A screenshot of the grade centre or the final grade sheet of your section.</p>
+<div id="gradesSlot"></div>
+</section>
+
+<section class="card rv" id="s4" data-title="Works and evidence">
+<header><span class="sn">4</span><h2>Works and evidence</h2></header>
+<p class="help">For every work: with an evaluation form, add the blank form and the form completed for three students (Assessment Record), and the work of the same three students (Student Work Samples). Marked on the paper (exams, quizzes): add the questions with the model answer (Assessment Record) and the three marked answer papers (Student Work Samples). Several images are allowed in each box; they appear in the order you add them.</p>
+<div id="workCards"></div>
+</section>
+
+<section class="card rv" id="sGen" data-title="Generate">
+<header><span class="sn" style="background:var(--gold);color:var(--navy-deep)">✓</span><h2>Check and generate</h2></header>
+<p class="help">Everything below must be green before the files are made. Click an item to go to it.</p>
+<ul class="checks" id="checks"></ul>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center">
+<button class="btn btn-gold" type="button" id="genBtn">Generate the two files</button>
+<button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this course</button>
+</div>
+<div class="done" id="done"></div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer>
+<div style="font-weight:700;font-size:15px">Development and Quality Unit · College of Architecture and Planning · Qassim University</div>
+<div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="picker" accept="image/*" multiple hidden>
+
+<script src="assets/vendor/jszip.min.js"></script>
+<script src="assets/docxfill.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var C=null, KEY='', IKEY='', st=null, imgs={}, planC=false, interior=false, kind='theo';
+var LEVELS=[['h','High pass'],['m','Mid pass'],['l','Low pass']];
+var TYPES={
+  theo:{list:['Midterm exam','Final exam','Quiz','Assignment','Report / Research','Presentation','Other'],must:['Midterm exam','Final exam'],
+        label:'Theoretical course: the midterm and the final exam are required; quizzes, assignments and other works as your course needs.'},
+  studio:{list:['Stage submission','Pre-final submission','Final project submission','Report / Research','Presentation','Other'],must:['Stage submission','Pre-final submission','Final project submission'],
+        label:'Studio / working-drawing course: stage submissions, the pre-final submission and the final project submission are required; no midterm or final exam.'},
+  fe:{list:['Training stage','Final report','Presentation','Other'],must:['Training stage','Final report'],
+        label:'Training course: the training stages and the final report are required; no midterm or final exam.'}
+};
+function paperType(t){return /exam|quiz/i.test(t);}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},2800);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var saveSoon=(function(){var h;return function(){clearTimeout(h);h=setTimeout(save,400);};})();
+function cleanName(s){return String(s||'').replace(/\s+/g,' ').trim().replace(/[.;,:]+$/,'').trim();}
+function cleanWeek(s){s=String(s==null?'':s).trim().replace(/^weeks?\s*/i,'');return s.replace(/\s*[-–—]\s*/g,'–').replace(/\s*,\s*/g,', ');}
+function uid(){return 'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function num(v){var n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n;}
+function esc(s){return DQU.esc(s==null?'':s);}
+
+/* ---------- course ---------- */
+function pick(d){
+  var q=new URLSearchParams(location.search), want=null;
+  if(q.get('c')) want=[q.get('pp'),q.get('g'),q.get('c')];
+  else { try{ var s=(localStorage.getItem('dqu_course')||'').split('|'); if(s.length===3) want=s; }catch(e){} }
+  if(!want) return null;
+  return d.courses.filter(function(c){return (!want[0]||c.pp===want[0])&&(!want[1]||c.g===want[1])&&c.code===want[2];})[0]||null;
+}
+fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+  C=pick(d); if(!C){$('nocourse').hidden=false;return;}
+  planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp);
+  kind=C.fe?'fe':(C.type==='Theoretical'?'theo':'studio');
+  KEY='dqu_assess|'+C.pp+'|'+C.code; IKEY='dqu_img|'+C.pp+'|'+C.code+'|';
+  init();
+}).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
+
+function cloCodes(){
+  if(C.locked) return C.clos.map(function(c){return String(c.c);});
+  // course without a specification: the CLOs the instructor entered in the FDM generator, if any
+  try{var f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');
+    if(f&&f.clos){var out=[];[['K','1'],['S','2'],['V','3']].forEach(function(G){var n=0;f.clos.forEach(function(c){if(c.g===G[0]&&String(c.t||'').trim()){n++;out.push(G[1]+'.'+n);}});});return out;}}catch(e){}
+  return [];
+}
+function guessType(name){
+  var n=String(name||'').toLowerCase();
+  if(kind==='theo'){ if(/mid/.test(n))return 'Midterm exam'; if(/final/.test(n)&&/exam/.test(n))return 'Final exam'; if(/quiz/.test(n))return 'Quiz';
+    if(/assignment|exercise|\bex\s*\d|homework/.test(n))return 'Assignment'; if(/report|research/.test(n))return 'Report / Research'; if(/presentation/.test(n))return 'Presentation'; return ''; }
+  if(kind==='studio'){ if(/pre-?\s*final/.test(n))return 'Pre-final submission'; if(/assignment\s*\(?\d|stage|exercise|\bex\s*\d/.test(n))return 'Stage submission';
+    if(/final/.test(n))return 'Final project submission'; if(/project|jury|submission/.test(n))return 'Stage submission'; if(/report|research/.test(n))return 'Report / Research'; if(/presentation/.test(n))return 'Presentation'; return ''; }
+  if(/final/.test(n)&&/report/.test(n))return 'Final report'; return '';
+}
+function init(){
+  $('coursebar').hidden=false; $('app').hidden=false;
+  $('cbTitle').textContent=C.code+' · '+C.title;
+  [C.pp,C.g,kind==='theo'?'Theoretical':(kind==='fe'?'Training':'Studio / Working')].forEach(function(t,i){var s=document.createElement('span');s.className='chip'+(i===2?' gold':'');s.textContent=t;$('cbMeta').appendChild(s);});
+  $('roCourse').textContent=C.code+' '+C.title; $('roProgram').textContent=C.pp.replace(' / ',' – ');
+  $('roKind').textContent=kind==='theo'?'Theoretical (midterm and final exam)':(kind==='fe'?'Training (stages and final report)':'Studio / working drawings (stages)');
+  $('roSem').textContent=DQU.semesterNow(); $('semHint').textContent='Set from today\'s date, as in the submission system · academic year '+DQU.academicYear(DQU.semesterNow());
+  $('planHelp').textContent='Table 1 of the Assessment Record; every work keeps its number in both files. Choose the type of each work and how it is marked.';
+  $('typeLegend').textContent=TYPES[kind].label;
+  var saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  if(saved){ st=saved; setTimeout(function(){toast('Your saved entries for '+C.code+' were restored.');},600); }
+  else {
+    st={section:'',works:[]};
+    // RULE: the plan is entered once – take it from your FDM entries for this course, otherwise from the specification
+    var f=null; try{f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
+    if(f&&f.tasks&&f.tasks.length){ st.works=f.tasks.map(function(t){var ty=guessType(t.t);return {id:uid(),t:cleanName(t.t),type:ty,wk:cleanWeek(t.wk),w:t.w||'',c:(t.c||[]).slice(),mode:ty?(paperType(ty)?'paper':'form'):''};}); st.from='fdm'; }
+    else { st.works=C.plan.map(function(p){var ty=guessType(p.w);return {id:uid(),t:cleanName(p.w),type:ty,wk:cleanWeek(p.wk),w:String(p.pct==null?'':p.pct),c:[],mode:ty?(paperType(ty)?'paper':'form'):''};}); st.from=C.plan.length?'spec':''; }
+    if(f&&f.section) st.section=f.section;
+  }
+  if(st.from==='fdm') setTimeout(function(){toast('The plan was taken from your FDM entries for '+C.code+'.');},1400);
+  // section
+  (planC?[['','Choose…'],['Male','Male (M)'],['Female','Female (F)']]:[[interior?'Female':'Male',interior?'Female (F)':'Male (M)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];$('section').appendChild(e);});
+  if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
+  $('section').value=st.section||'';
+  $('section').addEventListener('change',function(){st.section=$('section').value;$('section').classList.remove('invalid');save();checks();});
+  $('addWork').addEventListener('click',function(){st.works.push({id:uid(),t:'',type:'',wk:'',w:'',c:[],mode:''});renderWorks();save();var l=$('works').lastElementChild;if(l)l.querySelector('input').focus();});
+  $('genBtn').addEventListener('click',generate);
+  document.querySelector('.rail .gen').addEventListener('click',function(){$('sGen').scrollIntoView();});
+  $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+', images included? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){} DQU.IDB.clearPrefix(IKEY).then(function(){location.reload();});}});
+  loadImages().then(function(){ renderWorks(); slot($('gradesSlot'),'grades','Total grades (screenshot or grade sheet)'); buildRail(); motion(); checks(); });
+}
+/* ---------- images ---------- */
+function loadImages(){
+  var keys=['grades']; st.works.forEach(function(w){slotsOf(w).forEach(function(s){keys.push(s[0]);});});
+  return Promise.all(keys.map(function(k){return DQU.IDB.get(IKEY+k).then(function(v){if(v)imgs[k]=v;});}));
+}
+function slotsOf(w){ // [key, label, file]
+  var out=[];
+  if(w.mode==='paper'){ out.push([w.id+':qa','Questions and model answer','Assessment Record']);
+    LEVELS.forEach(function(L){out.push([w.id+':p'+L[0],'Marked answer paper – '+L[1],'Student Work Samples']);}); }
+  else if(w.mode==='form'){ out.push([w.id+':blank','Blank evaluation form','Assessment Record']);
+    LEVELS.forEach(function(L){out.push([w.id+':f'+L[0],'Completed form – '+L[1],'Assessment Record']);});
+    LEVELS.forEach(function(L){out.push([w.id+':s'+L[0],'Student work – '+L[1],'Student Work Samples']);}); }
+  return out;
+}
+var picking=null;
+$('picker').addEventListener('change',function(){var f=$('picker').files; if(picking&&f.length) addImages(picking.key,f,picking.box); $('picker').value='';});
+function addImages(key,files,box){
+  var list=[].filter.call(files,function(f){return /^image\//.test(f.type);});
+  if(!list.length){toast('Please choose image files (JPG or PNG).');return;}
+  Promise.all(list.map(function(f){return DQU.readImage(f,1600).catch(function(e){toast(e.message);return null;});})).then(function(r){
+    imgs[key]=(imgs[key]||[]).concat(r.filter(Boolean)); DQU.IDB.set(IKEY+key,imgs[key]); drawSlot(box,key); checks();});
+}
+function slot(container,key,label){
+  var d=document.createElement('div');d.className='slot';d.dataset.key=key;
+  d.innerHTML='<div class="sl"><span></span><button type="button">+ Add images</button></div><div class="th"></div>';
+  d.querySelector('span').textContent=label;
+  d.querySelector('button').addEventListener('click',function(){picking={key:key,box:d};$('picker').click();});
+  ['dragenter','dragover'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.add('drag');});});
+  ['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.remove('drag');});});
+  d.addEventListener('drop',function(e){addImages(key,e.dataTransfer.files,d);});
+  container.appendChild(d); drawSlot(d,key); return d;
+}
+function drawSlot(d,key){
+  var th=d.querySelector('.th'); th.innerHTML=''; var L=imgs[key]||[];
+  L.forEach(function(im,i){var x=document.createElement('div');x.innerHTML='<img alt=""><button type="button" aria-label="Remove image">✕</button>';x.querySelector('img').src=im.preview;x.title=im.name;
+    x.querySelector('button').addEventListener('click',function(){L.splice(i,1);imgs[key]=L;DQU.IDB.set(IKEY+key,L);drawSlot(d,key);checks();});th.appendChild(x);});
+  d.classList.toggle('ok',L.length>0); d.classList.toggle('need',L.length===0);
+}
+
+/* ---------- plan ---------- */
+function renderWorks(){
+  var box=$('works'); box.innerHTML=''; var codes=cloCodes();
+  st.works.forEach(function(w,i){
+    if(codes.length) w.c=w.c.filter(function(c){return codes.indexOf(c)>=0;});
+    var d=document.createElement('div');d.className='task';d.dataset.i=i;
+    var opts='<option value="">Choose…</option>'+TYPES[kind].list.map(function(t){return '<option'+(w.type===t?' selected':'')+'>'+esc(t)+'</option>';}).join('');
+    if(w.type&&TYPES[kind].list.indexOf(w.type)<0) opts+='<option selected>'+esc(w.type)+'</option>';
+    d.innerHTML='<div class="tn">'+(i+1)+'</div><div>'+
+      '<div class="row1"><div><div class="mini">Assessment work</div><input type="text" data-k="t" placeholder="e.g. Midterm exam"></div><div><div class="mini">Type</div><select data-k="type">'+opts+'</select></div><div><div class="mini">Week</div><input type="text" data-k="wk" placeholder="e.g. 7"></div><div><div class="mini">Weight (%)</div><input type="text" inputmode="decimal" data-k="w" placeholder="e.g. 20"></div></div>'+
+      '<div class="row2"><div><div class="mini">CLOs measured</div><div class="chips" data-chips></div></div>'+
+      '<div><div class="mini">How it is marked</div><div class="seg" role="radiogroup" aria-label="How it is marked"><label><input type="radio" name="mode'+i+'" value="form"'+(w.mode==='form'?' checked':'')+'><span>Evaluation form</span></label><label><input type="radio" name="mode'+i+'" value="paper"'+(w.mode==='paper'?' checked':'')+'><span>On the paper</span></label></div></div></div></div>'+
+      '<div class="tools"><button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib del" data-a="del" aria-label="Remove this work">✕</button></div>';
+    [].forEach.call(d.querySelectorAll('[data-k]'),function(inp){var k=inp.dataset.k;if(inp.tagName!=='SELECT')inp.value=w[k]||'';
+      inp.addEventListener(inp.tagName==='SELECT'?'change':'input',function(){w[k]=inp.value;inp.classList.remove('invalid');
+        if(k==='type'&&w.type&&!w.mode){w.mode=paperType(w.type)?'paper':'form';var r=d.querySelector('input[value="'+w.mode+'"]');if(r)r.checked=true;cards();}
+        saveSoon();totals();if(k!=='c')cardsTitles();checks();});});
+    d.querySelector('.seg').addEventListener('change',function(e){w.mode=e.target.value;save();cards();checks();});
+    var cb=d.querySelector('[data-chips]');
+    if(!codes.length){ // no specification and no FDM entries: the instructor types the CLO codes
+      var ti=document.createElement('input');ti.type='text';ti.placeholder='CLO codes, e.g. 1.1, 2.1, 3.1';ti.value=w.c.join(', ');
+      ti.addEventListener('input',function(){w.c=ti.value.split(/[,;\s]+/).map(function(x){return x.trim();}).filter(function(x){return /^[123]\.\d{1,2}$/.test(x);});saveSoon();checks();});
+      cb.appendChild(ti); var hh=document.createElement('div');hh.className='hint';hh.textContent='This course has no specification in our files, so type the CLO codes (K = 1.x, S = 2.x, V = 3.x). If you make the FDM here first, its CLOs appear as boxes to tick.';cb.appendChild(hh);}
+    codes.forEach(function(c){var l=document.createElement('label');l.innerHTML='<input type="checkbox"><span></span>';l.children[1].textContent=c;var x=l.children[0];x.checked=w.c.indexOf(c)>=0;
+      x.addEventListener('change',function(){if(x.checked){if(w.c.indexOf(c)<0)w.c.push(c);}else w.c=w.c.filter(function(y){return y!==c;});w.c.sort(function(a,b){return parseFloat(a)-parseFloat(b);});save();checks();});cb.appendChild(l);});
+    d.querySelector('.tools').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
+      if(a==='del'){if(!confirm('Remove work '+(i+1)+' and its images?'))return; slotsOf(w).forEach(function(s){delete imgs[s[0]];DQU.IDB.set(IKEY+s[0],[]);}); st.works.splice(i,1);}
+      if(a==='up'&&i>0)st.works.splice(i-1,0,st.works.splice(i,1)[0]);
+      if(a==='down'&&i<st.works.length-1)st.works.splice(i+1,0,st.works.splice(i,1)[0]);
+      renderWorks();save();checks();});
+    box.appendChild(d);
+  });
+  totals(); cards();
+}
+function totals(){var t=Math.round(st.works.reduce(function(a,b){return a+num(b.w);},0)*100)/100;
+  $('totalNo').textContent=t+'%';var m=$('meter');m.querySelector('i').style.width=Math.min(t,100)+'%';m.className='meter'+(t===100?' ok':(t>100?' over':''));
+  $('totalMsg').textContent=t===100?'The weights total 100%.':(t>100?'The weights are '+(Math.round((t-100)*100)/100)+'% over 100%.':'Add '+(Math.round((100-t)*100)/100)+'% to reach 100%.');}
+function wkText(w){var c=cleanWeek(w);return (/[–,]/.test(c)?'Weeks ':'Week ')+c;}
+function workTitle(w,i){return 'Work '+(i+1)+' – '+(cleanName(w.t)||'(name)')+' ('+wkText(w.wk)+', '+num(w.w)+'%)';}
+function cards(){
+  var box=$('workCards'); box.innerHTML='';
+  st.works.forEach(function(w,i){
+    var c=document.createElement('div');c.className='workcard';c.dataset.id=w.id;
+    c.innerHTML='<div class="wh"><span class="tn">'+(i+1)+'</span><div><b></b><small></small></div></div><div class="wb"><div class="filecol"><h4>Assessment Record</h4></div><div class="filecol"><h4>Student Work Samples</h4></div></div>';
+    c.querySelector('b').textContent=workTitle(w,i);
+    c.querySelector('small').textContent=w.mode==='paper'?'Marked on the paper':(w.mode==='form'?'With an evaluation form':'Choose how it is marked in section 2');
+    var cols=c.querySelectorAll('.filecol');
+    slotsOf(w).forEach(function(s){ var p=imgs[s[0]]; slot(cols[s[2]==='Assessment Record'?0:1],s[0],s[1]); });
+    box.appendChild(c);
+    // load images of new slots
+    slotsOf(w).forEach(function(s){ if(!imgs[s[0]]) DQU.IDB.get(IKEY+s[0]).then(function(v){ if(v&&v.length){ imgs[s[0]]=v; var el=c.querySelector('.slot[data-key="'+s[0]+'"]'); if(el) drawSlot(el,s[0]); checks(); } }); });
+  });
+}
+function cardsTitles(){[].forEach.call(document.querySelectorAll('.workcard'),function(c,i){var w=st.works[i];if(w)c.querySelector('b').textContent=workTitle(w,i);});}
+
+/* ---------- checks ---------- */
+function problems(){
+  var P=[],W=[];
+  if(planC&&!st.section)P.push(['Choose the section (Male or Female).','s1','section']);
+  if(!st.works.length)P.push(['Add the assessment works.','s2',null]);
+  st.works.forEach(function(w,i){var m=[];
+    if(!String(w.t).trim())m.push('the work name'); if(!w.type)m.push('the type'); if(!String(w.wk).trim())m.push('the week');
+    if(!(num(w.w)>0))m.push('the weight'); if(!w.c.length)m.push('the CLOs it measures'); if(!w.mode)m.push('how it is marked');
+    if(m.length)P.push(['Work '+(i+1)+': choose or enter '+(m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0])+'.','s2',null]);});
+  var tot=Math.round(st.works.reduce(function(a,b){return a+num(b.w);},0)*100)/100;
+  if(st.works.length&&tot!==100)P.push(['The weights must total 100% (now '+tot+'%).','s2',null]);
+  var types=st.works.map(function(w){return w.type;});
+  TYPES[kind].must.forEach(function(t){if(types.indexOf(t)<0)P.push(['Required for this course: add a work of type “'+t+'”.','s2',null]);});
+  if(!(imgs.grades||[]).length)P.push(['Add the total grades image.','s3',null]);
+  st.works.forEach(function(w,i){var miss=slotsOf(w).filter(function(s){return !(imgs[s[0]]||[]).length;}).map(function(s){return s[1].toLowerCase();});
+    if(miss.length)P.push(['Work '+(i+1)+': add '+miss.join('; ')+'.','s4',null]);});
+  var codes=cloCodes(), used={}; st.works.forEach(function(w){w.c.forEach(function(c){used[c]=1;});});
+  var un=codes.filter(function(c){return !used[c];}); if(st.works.length&&un.length)W.push(['Not measured by any work: CLO '+un.join(', ')+'. Check this is intended.','s2',null]);
+  return {P:P,W:W};
+}
+function checks(){
+  var r=problems(), ul=$('checks'); ul.innerHTML='';
+  if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate the files.';ul.appendChild(li);}
+  r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView();if(p[2]){var el=$(p[2]);el.classList.add('invalid');}});li.appendChild(a);ul.appendChild(li);});
+  var bad={};r.P.forEach(function(p){bad[p[1]]=1;});
+  [].forEach.call(document.querySelectorAll('#rail a'),function(a){var id=a.getAttribute('href').slice(1);if(id!=='sGen')a.classList.toggle('ok',!bad[id]);});
+  return r;
+}
+function buildRail(){
+  var ol=$('rail'); [].forEach.call(document.querySelectorAll('#form > section'),function(s,i){
+    var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;
+    a.innerHTML='<span class="rn"><span>'+(s.id==='sGen'?'✓':(i+1))+'</span></span><span class="rt"></span>';a.querySelector('.rt').textContent=s.dataset.title;li.appendChild(a);ol.appendChild(li);});
+}
+function motion(){
+  var links=[].slice.call(document.querySelectorAll('#rail a'));
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});});},{rootMargin:'-40% 0px -55% 0px'});
+    [].forEach.call(document.querySelectorAll('#form > section'),function(s){spy.observe(s);});
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target);}});},{threshold:.05});
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){rv.observe(el);});
+  } else [].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in');});
+  var prog=$('progress');window.addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(m>0?Math.min(scrollY/m,1):0)+')';},{passive:true});
+}
+
+/* ---------- generate ---------- */
+var MAXW=6000000, MAXH=7400000;
+function build(tplUrl,fill,stampType,title){
+  return fetch(tplUrl).then(function(r){if(!r.ok)throw new Error('The template could not be downloaded.');return r.arrayBuffer();})
+  .then(function(b){return JSZip.loadAsync(b);}).then(function(zip){
+    var pkg=new DQU.Package(zip), sem=DQU.semesterNow(), sec=st.section;
+    return Promise.all([zip.file('word/document.xml').async('string'),pkg.open()]).then(function(r){
+      var doc=DQU.parse(r[0]), root=doc.documentElement;
+      var v={TITLE:C.title,CODE:C.code,PROGRAM:C.pp.replace(' / ',' – '),SECTION:sec,SEMESTER:sem};
+      Object.keys(v).forEach(function(k){if(!DQU.setToken(root,'{{'+k+'}}',v[k]))throw new Error('Template field missing: '+k);});
+      // models
+      var M={}; ['H1','H2','BODY','CAP'].forEach(function(k){var t=DQU.tokenT(root,'{{M:'+k+'}}');if(t){M[k]=DQU.closest(t,'p');}});
+      var WN='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+      function pPr(p){var x=DQU.els(p,'pPr')[0];if(!x){x=doc.createElementNS(WN,'w:pPr');p.insertBefore(x,p.firstChild);}return x;}
+      function setKeep(p,on){var x=pPr(p),k=DQU.els(x,'keepNext')[0];if(on&&!k){x.insertBefore(doc.createElementNS(WN,'w:keepNext'),x.firstChild);}if(!on&&k)x.removeChild(k);}
+      function center(p){var x=pPr(p),j=DQU.els(x,'jc')[0];if(!j){j=doc.createElementNS(WN,'w:jc');x.appendChild(j);}j.setAttributeNS(WN,'w:val','center');}
+      function par(model,text){var p=model.cloneNode(true);var t=DQU.tokenT(p,'{{M:'+(model===M.H1?'H1':model===M.H2?'H2':model===M.BODY?'BODY':'CAP')+'}}');t.textContent=text;t.setAttribute('xml:space','preserve');
+        if(model===M.CAP)setKeep(p,false); else setKeep(p,true); return p;}
+      // an image stays on the page of its caption; the caption never pulls the next block
+      function images(list){return (list||[]).map(function(im){var p=pkg.imageParagraph(doc,M.BODY,im.bytes,'jpeg',im.w,im.h,MAXW,MAXH);setKeep(p,true);center(p);return p;});}
+      var nodes=fill(doc,root,M,par,images);
+      Object.keys(M).forEach(function(k){M[k].parentNode.removeChild(M[k]);});
+      var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
+      zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
+      var heads=Object.keys(zip.files).filter(function(f){return /^word\/header\d+\.xml$/.test(f);});
+      return Promise.all(heads.map(function(f){return zip.file(f).async('string').then(function(x){
+        zip.file(f,x.split('[Course Code]').join(DQU.esc(C.code)).split('[Course Title]').join(DQU.esc(C.title)).split('[Semester]').join(DQU.esc(sem)).split('[Male / Female]').join(DQU.esc(sec)));});}))
+      .then(function(){var s=sec==='Female'?'F':'M';
+        zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,stampType,C.code,sem,s].join(' | '),title+' – '+C.code+' '+C.title,[DQU.STAMP,stampType,C.code,sem,s].join(';'),'Course instructor'));
+        return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});});
+    });
+  });
+}
+function fillRecord(doc,root,M,par,images){
+  var W=st.works;
+  DQU.cloneRows(root,'{{PN}}',W,function(row,w,i){DQU.setToken(row,'{{PN}}',String(i+1));DQU.setToken(row,'{{PW}}',cleanName(w.t));DQU.setToken(row,'{{PT}}',w.type);
+    DQU.setToken(row,'{{PK}}',cleanWeek(w.wk));DQU.setToken(row,'{{PP}}',num(w.w)+'%');DQU.setToken(row,'{{PC}}',w.c.join(', '));});
+  DQU.setToken(root,'{{PTOT}}',Math.round(W.reduce(function(a,b){return a+num(b.w);},0)*100)/100+'%');
+  DQU.replacePar(root,'{{P:GRADES}}',images(imgs.grades));
+  var out=[], fig=1;
+  W.forEach(function(w,i){var n=i+1; out.push(par(M.H2,workTitle(w,i)));
+    if(w.mode==='paper'){fig++; out.push(par(M.BODY,'The questions of Work '+n+' with their model answer are shown in Figure '+fig+'.'));
+      out=out.concat(images(imgs[w.id+':qa'])); out.push(par(M.CAP,'Figure '+fig+': Work '+n+' – questions and model answer'));}
+    else{var a=fig+1; out.push(par(M.BODY,'The blank evaluation form of Work '+n+' is shown in Figure '+a+', and the form completed for three students (High, Mid and Low pass) in Figures '+(a+1)+' to '+(a+3)+'.'));
+      fig++; out=out.concat(images(imgs[w.id+':blank'])); out.push(par(M.CAP,'Figure '+fig+': Work '+n+' – blank evaluation form'));
+      LEVELS.forEach(function(L){fig++; out=out.concat(images(imgs[w.id+':f'+L[0]])); out.push(par(M.CAP,'Figure '+fig+': Work '+n+' – completed evaluation form – '+L[1]));});}
+  });
+  DQU.replacePar(root,'{{P:WORKS}}',out);
+}
+function fillSamples(doc,root,M,par,images){
+  var out=[], fig=0;
+  st.works.forEach(function(w,i){var n=i+1, paper=w.mode==='paper'; out.push(par(M.H1,workTitle(w,i)));
+    LEVELS.forEach(function(L){fig++; out.push(par(M.H2,L[1]));
+      out.push(par(M.BODY,(paper?'The marked answer paper of the ':'The work of the ')+L[1]+' student is shown in Figure '+fig+'.'));
+      out=out.concat(images(imgs[w.id+(paper?':p':':s')+L[0]]));
+      out.push(par(M.CAP,'Figure '+fig+': Work '+n+' – '+L[1]+' – '+(paper?'marked answer paper':'student work')));});
+  });
+  DQU.replacePar(root,'{{P:WORKS}}',out);
+}
+var blobs={};
+function generate(){
+  var r=checks(); if(r.P.length){$('sGen').scrollIntoView();toast('Please complete the items marked in red first.');return;}
+  var btn=$('genBtn'); btn.disabled=true; btn.textContent='Making the files…';
+  build('assets/templates/assessment_record.docx',fillRecord,'AssessmentRecord','Assessment Record')
+  .then(function(b1){blobs.r=b1;return build('assets/templates/student_work.docx',fillSamples,'StudentWork','Student Work Samples');})
+  .then(function(b2){blobs.s=b2;
+    var n1=C.code+'_AssessmentRecord.docx', n2=C.code+'_StudentWork.docx', d=$('done');
+    d.innerHTML='<b style="color:var(--navy)">Your two files are ready.</b> Download both, check them in Word, then upload them as <b>Assessment Record</b> and <b>Student Work Samples</b> when you submit your course files.<div class="dl"><button class="btn btn-navy btn-sm" type="button" id="d1"></button><button class="btn btn-navy btn-sm" type="button" id="d2"></button></div>';
+    $('d1').textContent='⬇ '+n1; $('d2').textContent='⬇ '+n2;
+    $('d1').addEventListener('click',function(){DQU.download(blobs.r,n1);}); $('d2').addEventListener('click',function(){DQU.download(blobs.s,n2);});
+    d.classList.add('on'); DQU.download(blobs.r,n1); toast('Downloaded '+n1+'. Click the second button for '+n2+'.');
+  }).catch(function(e){toast('The files could not be made: '+e.message);console.error(e);})
+  .then(function(){btn.disabled=false;btn.textContent='Generate the two files';});
+}
+})();
+</script>
+</body>
+</html>
