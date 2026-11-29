@@ -223,17 +223,17 @@ function specFields(){
   if(C.desc&&C.desc.length){ $('descField').hidden=true; $('descHelp').textContent='Section A of the FDM, copied from the approved course specification.';
     lockBox($('roDesc'),LOCK+'<div class="specbox">'+C.desc.map(function(p){return '<p>'+DQU.esc(p)+'</p>';}).join('')+'</div>'); st.desc=C.desc.join('\n'); }
   if(C.refs&&(C.refs.ess.length||C.refs.sup.length)){
-    $('refsHelp').textContent='Section D of the FDM, copied from the approved course specification. You may add other references below.';
-    var h=LOCK+'<div class="specbox">';
-    if(C.refs.ess.length)h+='<p class="rh">Essential references</p>'+C.refs.ess.map(function(p){return '<p>'+DQU.esc(p)+'</p>';}).join('');
-    if(C.refs.sup.length)h+='<p class="rh">Supportive references</p>'+C.refs.sup.map(function(p){return '<p>'+DQU.esc(p)+'</p>';}).join('');
-    lockBox($('roRefs'),h+'</div>');
-    $('refsLabel').innerHTML='Additional references <span class="opt">(optional, one per line)</span>';
+    // references: copied from the specification, then open for the instructor to correct or complete
+    $('refsHelp').textContent='Section D of the FDM. Copied from the approved course specification as written; correct or complete it if a reference is cut or out of date. One reference per line.';
+    var L=[]; if(C.refs.ess.length){L.push('Essential references:');L=L.concat(C.refs.ess);} if(C.refs.sup.length){L.push('Supportive references:');L=L.concat(C.refs.sup);}
+    if(st.refs==null||st.refs==='') st.refs=L.join('\n');
+    $('refs').rows=Math.min(14,L.length+2);
+    var b=document.createElement('button');b.type='button';b.className='btn btn-line btn-sm';b.style.marginTop='10px';b.textContent='Restore the specification text';
+    b.addEventListener('click',function(){if(confirm('Replace the references with the text of the specification?')){st.refs=L.join('\n');$('refs').value=st.refs;save();checks();}});
+    $('refs').parentNode.appendChild(b);
   }
 }
-function specRefs(){ if(!(C.refs&&(C.refs.ess.length||C.refs.sup.length))) return null;
-  var L=[]; if(C.refs.ess.length){L.push('Essential references:');L=L.concat(C.refs.ess);} if(C.refs.sup.length){L.push('Supportive references:');L=L.concat(C.refs.sup);}
-  var extra=String(st.refs||'').trim(); if(extra){L.push('Additional references:');L=L.concat(extra.split('\n'));} return L.join('\n'); }
+
 
 /* ---------------- CLOs ---------------- */
 function cloList(){ // [{g,code,t,p}]
@@ -359,7 +359,7 @@ function problems(){
   if(C.type==='Theoretical'&&st.tasks.length){var all=st.tasks.map(function(t){return t.t.toLowerCase();}).join(' | ');
     if(all.indexOf('mid')<0)W.push(['No midterm task found. Midterm and final exams are required in theoretical courses.','s4',null]);
     if(all.indexOf('final')<0)W.push(['No final exam task found. Midterm and final exams are required in theoretical courses.','s4',null]);}
-  if(!specRefs())need('refs','Enter at least one reference.','s5');
+  need('refs','Enter at least one reference.','s5');
   if(!imgs.sched.length&&!String($('schedText').value).trim())P.push(['Add the timetable (images or a note).','s6',null]);
   if(studio&&!imgs.proj.length&&!String($('projText').value).trim())P.push(['Add the project program (images or text).','s7',null]);
   return {P:P,W:W};
@@ -423,7 +423,7 @@ function generate(){
         DQU.setToken(row,'{{AW}}',num(t.w)+'%');DQU.setToken(row,'{{AC}}',t.c.join(', '));DQU.setToken(row,'{{AL}}',t.ai);DQU.setToken(row,'{{AD}}',t.dec);});
       // text sections
       DQU.replacePar(root,'{{P:DESC}}',DQU.textParagraphs(root,'{{P:DESC}}',(C.desc&&C.desc.length)?C.desc.join('\n'):st.desc));
-      DQU.replacePar(root,'{{P:REFS}}',DQU.textParagraphs(root,'{{P:REFS}}',specRefs()||st.refs));
+      DQU.replacePar(root,'{{P:REFS}}',DQU.textParagraphs(root,'{{P:REFS}}',st.refs));
       // matrix
       var hdr=['CLO'].concat(st.tasks.map(function(t,i){return String(i+1);}));
       var rows=[hdr].concat(L.map(function(c){return [c.code].concat(st.tasks.map(function(t){return t.c.indexOf(c.code)>=0?'✓':'';}));}));
