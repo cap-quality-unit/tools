@@ -1,206 +1,257 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>أداة توليد مواد اليوم الأول – مثال توضيحي</title>
+<title>Course Files Submission · Development and Quality Unit</title>
+<link rel="icon" href="assets/cap-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#233A5E;--navy-deep:#1B2E4B;--gold:#C9A227;--gold-light:#E2CB8C;--teal-deep:#0E7C7B;--tint-teal:#E3F2F1;--clay:#A0522D;--ink:#2B2B2B;--text-secondary:#4A5568;--text-tertiary:#6B7280;--border:#D0D7E1;--zebra:#F3F3F3;--slide-ground:#F6F3EE;--note:#FFF6DD;--bad:#C0392B}
+:root{--navy:#233A5E;--navy-deep:#1B2E4B;--gold:#C9A227;--gold-light:#E2CB8C;--teal-deep:#0E7C7B;--teal-tint:#E3F2F1;--teal-border:#BFE0DD;--clay:#A0522D;--cream:#F7F3EC;--ink:#2B2B2B;--text-2:#4A5568;--border-card:#D9DEE5;--note:#FFF6DD;--green:#1E8449}
 *{box-sizing:border-box}
-body{margin:0;background:var(--slide-ground);color:var(--ink);font-family:Tajawal,Arial,sans-serif;font-size:16px;line-height:1.6}
-header{background:var(--navy);color:#fff;padding:22px 24px 18px;position:relative;overflow:hidden}
-header .tri{position:absolute;top:0;left:24px;display:flex;gap:4px}
-header .tri span{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--gold)}
-header .eyebrow{font-family:Cairo;color:var(--gold);font-size:14px;margin:0}
-header h1{font-family:Cairo;font-size:26px;margin:2px 0 4px}
-header p{margin:0;color:#DDE6F0;font-size:15px}
-main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
-.demo{background:var(--note);border:1px solid var(--gold);padding:10px 14px;margin-bottom:18px;font-size:15px}
-.card{background:#fff;border:1px solid #D9DEE5;border-radius:6.67px;box-shadow:0 2.42px 4.2px rgba(0,0,0,.18);padding:18px;margin-bottom:18px}
-.card h2{font-family:Cairo;color:var(--navy);font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
-.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal-deep);color:#fff;font-family:Cairo;font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
-label{display:block;font-family:Cairo;font-size:14px;color:var(--navy);margin-bottom:4px}
-input,select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:4px;font:inherit;background:#fff}
-input:focus,select:focus{outline:2px solid var(--teal-deep);outline-offset:0}
-table{width:100%;border-collapse:collapse}
-th{background:var(--navy);color:#fff;font-family:Cairo;font-weight:600;font-size:14px;padding:8px;text-align:right}
-td{padding:6px;border-bottom:1px solid var(--border)}
-tr:nth-child(even) td{background:var(--zebra)}
-td input{padding:7px 8px}
-.row-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
-button{font-family:Cairo;font-size:15px;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
-.btn-add{background:var(--tint-teal);color:var(--teal-deep);border:1px solid #BFE0DD}
-.btn-del{background:transparent;color:var(--text-tertiary);padding:4px 8px;font-size:18px}
-.btn-main{background:var(--navy);color:#fff;font-size:18px;padding:12px 30px}
-.btn-main:hover{background:var(--navy-deep)}
-.total{font-family:Cairo;font-size:15px}
-.total.ok{color:var(--teal-deep)} .total.bad{color:var(--bad)}
-.msg{display:none;margin-top:14px;padding:12px 14px;border-radius:4px;font-size:15px}
-.msg.err{display:block;background:#FDECEA;border:1px solid var(--bad);color:#7B241C}
-.msg.ok{display:block;background:var(--tint-teal);border:1px solid #BFE0DD;color:#0B5F5E}
-.locked{font-size:14px;color:var(--text-secondary);margin:0 0 10px}
-footer{text-align:center;color:var(--text-tertiary);font-size:13px;padding:14px;background:var(--navy-deep);color:#AFC0D6}
-@media (max-width:640px){.grid{grid-template-columns:1fr}}
+body{margin:0;background:var(--cream);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+a{color:var(--teal-deep)}a:hover{color:var(--navy)}
+p{text-align:justify}
+.wrap{max-width:1200px;margin:0 auto}
+.btn{display:inline-block;font-weight:700;text-decoration:none;padding:12px 24px;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{filter:brightness(1.12)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{color:#fff}
+.btn-teal{background:var(--teal-deep);color:#fff}.btn-teal:hover{color:#fff}
+.btn-gold{background:var(--gold);color:var(--navy-deep)}.btn-gold:hover{color:var(--navy-deep)}
+.btn-line{background:#fff;color:var(--navy);border:2px solid var(--navy);padding:10px 22px}
+.btn[aria-disabled=true]{background:#E5E7EB;color:#6B7280;cursor:not-allowed;filter:none}
+header{background:#fff;border-bottom:4px solid var(--teal-deep)}
+.top{padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-weight:600;font-size:15px}
+.top nav a.l{color:var(--navy);text-decoration:none;padding:10px 14px}
+.stripe{display:flex;height:8px}.stripe div{flex:1}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--clay)}
+h1{margin:12px 0 0;font-weight:800;font-size:54px;line-height:1.1;color:var(--navy)}
+h2{margin:6px 0 24px;font-weight:800;font-size:34px;color:var(--navy)}
+h3{margin:0 0 8px;font-weight:700;font-size:19px;color:var(--navy)}
+section{padding:60px 24px}
+.white{background:#fff}
+.hero{padding:56px 24px 64px;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.lead{margin:0;font-size:19px;line-height:1.7;max-width:640px}
+.goldrule{width:120px;height:5px;background:var(--gold);margin:22px 0}
+.sem{flex:1 1 320px;background:var(--navy);color:#fff;padding:28px;text-align:center}
+.sem ul{margin:8px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.8;color:#DDE6F0}
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid var(--border-card);padding:24px}
+.card p{margin:0;font-size:16px;line-height:1.7;color:var(--text-2)}
+.num{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.tool{border-top:6px solid var(--teal-deep);display:flex;flex-direction:column;gap:10px}
+.tool p{flex-grow:1}
+.soon{font-size:14px;color:var(--text-2)}
+/* course picker */
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.picker label{display:block;font-weight:700;font-size:15px;color:var(--navy);margin-bottom:6px}
+.picker select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #B8C2D1;background:#fff;color:var(--ink)}
+.picker select:disabled{background:#F3F3F3;color:#6B7280}
+#courseCard{margin-top:24px;border-top:6px solid var(--navy)}
+#courseCard .ctitle{font-weight:800;font-size:26px;color:var(--navy);margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pill{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:#E9EEF5;color:var(--navy)}
+.pill.b{background:#F6EADF;color:var(--clay)}.pill.c{background:var(--teal-tint);color:var(--teal-deep)}
+.facts{margin:18px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.8}
+.facts b{color:var(--navy)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+#courseCard .hint{font-size:15px;color:var(--text-2);margin:12px 0 0}
+/* files list */
+.flist{border-top:3px solid var(--navy);background:#fff}
+.frow{display:flex;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid var(--border-card)}
+.fn{width:36px;height:36px;border-radius:50%;background:var(--teal-deep);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ft{flex-grow:1;font-size:18px;font-weight:600;color:var(--navy)}
+.tag{font-size:14px;font-weight:700;color:#fff;background:var(--navy);padding:6px 12px;white-space:nowrap}
+.note{margin-top:24px;background:var(--note);border:2px solid var(--gold);padding:20px 24px}
+.submit{background:var(--navy);text-align:center}
+.submit h2{color:#fff;margin:18px 0 10px}
+.submit p{margin:0 auto 26px;max-width:640px;font-size:18px;line-height:1.7;color:#DDE6F0;text-align:center}
+footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:26px 24px;text-align:center}
+@media (max-width:600px){h1{font-size:38px}h2{font-size:28px}.top nav a.l{padding:8px}}
 </style>
 </head>
 <body>
+
 <header>
- <div class="tri"><span></span><span></span><span></span></div>
- <p class="eyebrow">وحدة التطوير والجودة · كلية العمارة والتخطيط</p>
- <h1>أداة توليد مواد اليوم الأول (FDM)</h1>
- <p>عبّئ الخانات ثم اضغط «توليد الملف» لتحصل على ملف Word الرسمي جاهزاً للرفع في النموذج.</p>
+<div class="wrap top">
+<img src="assets/lockup.png" alt="Architecture Department – Qassim University, College of Architecture and Planning" style="height:88px;width:auto">
+<nav aria-label="Main menu">
+<a class="l" href="#steps">How it works</a>
+<a class="l" href="#course">Your course</a>
+<a class="l" href="#files">Prepare your files</a>
+<a class="btn btn-navy" href="#submit" style="padding:10px 18px">Submit files</a>
+<img src="assets/cap-icon.png" alt="CAP Quality Unit" style="width:64px;height:64px;margin-left:10px">
+</nav>
+</div>
+<div class="stripe" aria-hidden="true"><div style="background:#C6C6C6"></div><div style="background:#9D9D9C"></div><div style="background:#069297"></div><div style="background:#C56917"></div><div style="background:#212B59"></div><div style="background:#9B2524"></div><div style="background:#5B6B8C"></div></div>
 </header>
+
 <main>
- <div class="demo"><b>مثال توضيحي:</b> هذه الصفحة لشرح فكرة أداة التوليد فقط، وأقسامها ليست أقسام النموذج الرسمي. الأداة الفعلية تُبنى على القالب الرسمي المعتمد.</div>
+<section class="wrap hero" style="padding-left:24px;padding-right:24px">
+<div style="flex:999 1 560px;min-width:0">
+<div class="eyebrow">DEVELOPMENT AND QUALITY UNIT · COLLEGE OF ARCHITECTURE AND PLANNING</div>
+<h1>Course Files <span style="color:var(--teal-deep)">Submission</span></h1>
+<div class="goldrule" aria-hidden="true"></div>
+<p class="lead">One place for everything a course instructor needs: generate the course files from the department's approved templates, then submit them in one step. The system saves each file in the course folder and names it automatically.</p>
+<div class="actions" style="margin-top:30px">
+<a class="btn btn-navy" href="#course" style="font-size:17px;padding:14px 28px">Choose your course</a>
+<a class="btn btn-line" href="#submit" style="font-size:17px">Submit files</a>
+</div>
+</div>
+<aside class="sem">
+<img src="assets/triangles.png" alt="" aria-hidden="true" style="width:180px;height:auto;display:block;margin:0 auto">
+<div style="font-weight:700;font-size:15px;color:var(--gold-light);margin-top:18px">Current semester</div>
+<div id="semNo" style="font-weight:800;font-size:64px;line-height:1.1">–</div>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.7;color:#DDE6F0;text-align:center">The semester is set from the submission date; you do not choose it:</p>
+<ul><li>1 January – 14 June: first semester</li><li>15 June – 31 December: second semester</li></ul>
+</aside>
+</section>
 
- <section class="card">
-  <h2><span class="num">1</span>بيانات المقرر</h2>
-  <div class="grid">
-   <div><label for="code">رمز المقرر</label><input id="code" placeholder="مثل: ARC1001" dir="ltr"></div>
-   <div><label for="title">اسم المقرر</label><input id="title" placeholder="مثل: التصميم المعماري (1)"></div>
-   <div><label for="sem">الفصل الدراسي</label><select id="sem"></select></div>
-   <div><label for="sec">الشعبة</label>
-    <select id="sec"><option value="M">طلاب (M)</option><option value="F">طالبات (F)</option><option value="MF">مشترك طلاب وطالبات (MF)</option></select></div>
-   <div style="grid-column:1/-1"><label for="instructor">عضو هيئة التدريس</label><input id="instructor" placeholder="الاسم كما يظهر رسمياً"></div>
-  </div>
- </section>
+<section id="steps" class="white">
+<div class="wrap">
+<div class="eyebrow">FOUR STEPS</div>
+<h2>How it works</h2>
+<div class="grid g4">
+<div class="card"><div class="num">1</div><h3>Choose your course and generate its files</h3><p>FDM, Assessment Record, Student Work Samples and the Course Report. The specification data is filled in for you.</p></div>
+<div class="card"><div class="num">2</div><h3>Complete the CLO sheet and Form 5</h3><p>The Course CLO Assessment sheet and Form 5, using the approved templates.</p></div>
+<div class="card"><div class="num">3</div><h3>Submit the files</h3><p>One form, signed in with your university email. It opens with your course already selected; you only upload the files.</p></div>
+<div class="card"><div class="num">4</div><h3>Receive a confirmation email</h3><p>In Arabic and English, listing where your files were saved. A resubmission replaces the earlier file.</p></div>
+</div>
+</div>
+</section>
 
- <section class="card">
-  <h2><span class="num">2</span>الخطة الأسبوعية</h2>
-  <p class="locked">عناوين الجدول ثابتة لا تتغير، ويمكنك إضافة صفوف فقط.</p>
-  <table><thead><tr><th style="width:110px">الأسبوع</th><th>الموضوع</th><th style="width:40px"></th></tr></thead><tbody id="weeks"></tbody></table>
-  <div class="row-actions"><button class="btn-add" type="button" id="addWeek">+ إضافة أسبوع</button></div>
- </section>
+<section id="course">
+<div class="wrap">
+<div class="eyebrow">START HERE</div>
+<h2>Your course</h2>
+<div class="picker">
+<div><label for="selPP">Program and plan</label><select id="selPP"><option value="">Choose…</option></select></div>
+<div><label for="selG">Course group</label><select id="selG" disabled><option value="">Choose…</option></select></div>
+<div><label for="selC">Course</label><select id="selC" disabled><option value="">Choose…</option></select></div>
+</div>
 
- <section class="card">
-  <h2><span class="num">3</span>توزيع درجات التقييم</h2>
-  <p class="locked">لن يُولَّد الملف إلا إذا كان مجموع الأوزان 100%.</p>
-  <table><thead><tr><th>أداة التقييم</th><th style="width:130px">الوزن %</th><th style="width:40px"></th></tr></thead><tbody id="assess"></tbody></table>
-  <div class="row-actions"><button class="btn-add" type="button" id="addAssess">+ إضافة أداة تقييم</button><span class="total" id="total"></span></div>
- </section>
+<div id="courseCard" class="card" hidden>
+<p class="ctitle" id="cTitle"></p>
+<div class="pills" id="cPills"></div>
+<ul class="facts" id="cFacts"></ul>
+<div class="actions">
+<a class="btn btn-gold" id="cSubmit" href="#" target="_blank" rel="noopener">Submit files for this course</a>
+</div>
+<p class="hint" id="cHint"></p>
+</div>
+</div>
+</section>
 
- <div style="text-align:center"><button class="btn-main" type="button" id="gen">توليد الملف</button></div>
- <div class="msg" id="msg" role="status"></div>
+<section id="tools" class="white">
+<div class="wrap">
+<div class="eyebrow">THE DEPARTMENT'S APPROVED TEMPLATES</div>
+<h2>Generators</h2>
+<div class="grid g3">
+<div class="card tool"><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification.</p><a class="btn" aria-disabled="true" style="align-self:flex-start">Available soon</a></div>
+<div class="card tool"><h3>Assessment Record · Student Work Samples</h3><p>The assessment plan from the specification, the evaluation forms or model answers, then the work of three students for every assessment.</p><a class="btn" aria-disabled="true" style="align-self:flex-start">Available soon</a></div>
+<div class="card tool" style="border-top-color:var(--navy)"><h3>Course Report · TP-154 / TP-156</h3><p>The official form, unchanged. The CLOs and related PLO codes come from the specification; you complete the rest.</p><a class="btn" aria-disabled="true" style="align-self:flex-start">Available soon</a></div>
+</div>
+<p class="soon" style="margin-top:16px">The generators open with the course you chose above.</p>
+</div>
+</section>
+
+<section id="files">
+<div class="wrap">
+<div class="eyebrow">BEFORE YOU SUBMIT</div>
+<h2 style="margin-bottom:10px">Prepare these files</h2>
+<p style="margin:0 0 24px;font-size:17px;line-height:1.7;color:var(--text-2)">Have them ready in this order, the same order as the submission form. All files are Word, except the Course CLO Assessment, which is Excel. Extra files are optional PDFs: up to 10 files; if you have more, merge them into one PDF.</p>
+<div class="flist">
+<div class="frow"><div class="fn">1</div><div class="ft">First Day Materials</div><div class="tag">Word (.docx)</div></div>
+<div class="frow"><div class="fn">2</div><div class="ft">Course Report</div><div class="tag">Word (.docx)</div></div>
+<div class="frow"><div class="fn">3</div><div class="ft">Assessment Record</div><div class="tag">Word (.docx)</div></div>
+<div class="frow"><div class="fn">4</div><div class="ft">Student Work Samples</div><div class="tag">Word (.docx)</div></div>
+<div class="frow"><div class="fn">5</div><div class="ft">Student Activities – extra files</div><div class="tag" style="background:var(--clay)">PDF (optional)</div></div>
+<div class="frow"><div class="fn">6</div><div class="ft">Course CLO Assessment</div><div class="tag" style="background:var(--green)">Excel (.xlsx)</div></div>
+<div class="frow"><div class="fn">7</div><div class="ft">Form 5</div><div class="tag">Word (.docx)</div></div>
+</div>
+<p style="margin:18px 0 0;font-size:16px;line-height:1.7;color:var(--text-2)">* The course specification is added by the system.</p>
+<p style="margin:4px 0 0;font-size:16px;line-height:1.7;color:var(--text-2)">* In Architecture Plan C, the course coordinator also uploads the combined Course Report (M&amp;F) and Form 5 (M&amp;F).</p>
+<div class="note"><div style="font-weight:700;font-size:18px;color:var(--navy)">Please note</div>
+<p style="margin:8px 0 0;font-size:16px;line-height:1.7">This site is for the teaching staff of the College of Architecture and Planning. Please do not share the link. Submission requires signing in with your university email.</p></div>
+</div>
+</section>
+
+<section id="submit" class="submit">
+<img src="assets/triangles.png" alt="" aria-hidden="true" style="width:220px;height:auto">
+<h2>Ready to submit?</h2>
+<p id="subText">Choose your course first; the form then opens with it already selected.</p>
+<a class="btn btn-gold" id="subBtn" href="#course" style="font-size:18px;padding:14px 34px;font-weight:800">Choose your course</a>
+</section>
 </main>
-<footer>وحدة التطوير والجودة · كلية العمارة والتخطيط · جامعة القصيم</footer>
+
+<footer>
+<img src="assets/cap-icon.png" alt="" aria-hidden="true" style="width:72px;height:72px;display:block;margin:0 auto 12px">
+<div style="font-weight:700;font-size:16px;color:#fff">Development and Quality Unit · College of Architecture and Planning · Qassim University</div>
+<div style="margin-top:6px;font-size:15px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
+</footer>
+
 <script>
-// ===== Minimal DOCX builder (no libraries, works offline) =====
-const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_TABLE[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
-function zipStore(files) {
-  const enc = new TextEncoder(); const parts = []; const central = []; let offset = 0;
-  for (const f of files) {
-    const name = enc.encode(f.name); const data = enc.encode(f.data); const crc = crc32(data);
-    const lh = new DataView(new ArrayBuffer(30));
-    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
-    lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true);
-    lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
-    parts.push(new Uint8Array(lh.buffer), name, data);
-    const ch = new DataView(new ArrayBuffer(46));
-    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
-    ch.setUint16(10, 0, true); ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true);
-    ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true);
-    ch.setUint16(30, 0, true); ch.setUint16(32, 0, true); ch.setUint16(34, 0, true); ch.setUint16(36, 0, true);
-    ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
-    central.push(new Uint8Array(ch.buffer), name);
-    offset += 30 + name.length + data.length;
-  }
-  const cdSize = central.reduce((s, a) => s + a.length, 0);
-  const end = new DataView(new ArrayBuffer(22));
-  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
-  end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
-  const all = [...parts, ...central, new Uint8Array(end.buffer)];
-  const out = new Uint8Array(all.reduce((s, a) => s + a.length, 0)); let p = 0; for (const a of all) { out.set(a, p); p += a.length; }
-  return out;
-}
-const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const NAVY = "233A5E", TEAL = "0E7C7B", INK = "2B2B2B";
-function run(text, o = {}) {
-  return `<w:r><w:rPr><w:rFonts w:ascii="Cairo" w:hAnsi="Cairo" w:cs="Cairo"/>${o.bold ? "<w:b/><w:bCs/>" : ""}<w:color w:val="${o.color || INK}"/><w:sz w:val="${o.size || 22}"/><w:szCs w:val="${o.size || 22}"/><w:rtl/></w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r>`;
-}
-function para(text, o = {}) {
-  return `<w:p><w:pPr><w:bidi/><w:jc w:val="${o.align || "right"}"/><w:spacing w:before="${o.before || 0}" w:after="${o.after ?? 120}"/></w:pPr>${run(text, o)}</w:p>`;
-}
-function cell(text, o = {}) {
-  return `<w:tc><w:tcPr><w:tcW w:w="${o.w}" w:type="dxa"/>${o.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>` : ""}</w:tcPr>${para(text, { bold: o.bold, color: o.color, size: 20, after: 0, align: o.align })}</w:tc>`;
-}
-function table(head, rows, widths) {
-  const b = `<w:tblBorders>${["top","bottom","insideH","insideV","left","right"].map(s => `<w:${s} w:val="single" w:sz="4" w:color="D0D7E1"/>`).join("")}</w:tblBorders>`;
-  let x = `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="${widths.reduce((a, c) => a + c, 0)}" w:type="dxa"/>${b}</w:tblPr><w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>`;
-  x += `<w:tr><w:trPr><w:tblHeader/></w:trPr>${head.map((h, i) => cell(h, { w: widths[i], fill: NAVY, color: "FFFFFF", bold: true })).join("")}</w:tr>`;
-  rows.forEach((r, ri) => { x += `<w:tr>${r.map((c, i) => cell(c, { w: widths[i], fill: ri % 2 ? "F3F3F3" : null })).join("")}</w:tr>`; });
-  return x + `</w:tbl>`;
-}
-const STAMP = "DQU-GEN-v1";
-function buildDocx(d) {
-  let body = "";
-  body += para("جامعة القصيم · كلية العمارة والتخطيط · قسم العمارة", { size: 20, color: "4A5568", align: "center" });
-  body += para("مواد اليوم الأول للمقرر (مثال توضيحي)", { bold: true, size: 34, color: NAVY, align: "center", after: 60 });
-  body += para("First Day Materials (FDM) – Demo", { size: 22, color: TEAL, align: "center", after: 240 });
-  body += para("1. بيانات المقرر", { bold: true, size: 26, color: NAVY, before: 120 });
-  body += table(["البيان", "القيمة"], [
-    ["رمز المقرر", d.code], ["اسم المقرر", d.title], ["الفصل الدراسي", d.sem],
-    ["الشعبة", d.secLabel], ["عضو هيئة التدريس", d.instructor]], [3000, 6000]);
-  body += para("2. الخطة الأسبوعية", { bold: true, size: 26, color: NAVY, before: 240 });
-  body += table(["الأسبوع", "الموضوع"], d.weeks.map(w => [w.week, w.topic]), [1800, 7200]);
-  body += para("3. توزيع درجات التقييم", { bold: true, size: 26, color: NAVY, before: 240 });
-  body += table(["أداة التقييم", "الوزن %"], d.assess.map(a => [a.name, String(a.weight)]).concat([["المجموع", "100"]]), [6000, 3000]);
-  const sect = `<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/><w:bidi/></w:sectPr>`;
-  const NS = `xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"`;
-  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body}${sect}</w:body></w:document>`;
-  const footer = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ${NS}>${para("وُلِّد هذا الملف بالأداة الرسمية لوحدة التطوير والجودة · " + STAMP + " · " + d.generatedAt, { size: 16, color: "6B7280", align: "center", after: 0 })}</w:ftr>`;
-  const files = [
-    { name: "[Content_Types].xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>` },
-    { name: "_rels/.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>` },
-    { name: "word/_rels/document.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>` },
-    { name: "word/document.xml", data: doc },
-    { name: "word/footer1.xml", data: footer }
-  ];
-  return zipStore(files);
-}
-// ===== Page logic =====
 (function(){
-  // Semester rule: Dec–Jun -> ...1 ; Jul–Nov -> ...2 ; Hijri = Gregorian - 579 (Jan–Nov) or - 578 (Dec)
-  const now=new Date(), m=now.getMonth()+1, y=now.getFullYear();
-  const hy=(m===12?y-578:y-579)%100, term=(m>=7&&m<=11)?2:1;
-  const cur=String(hy)+term, sem=document.getElementById('sem');
-  const opts=[String(hy)+"1",String(hy)+"2",String(hy+1)+"1"];
-  opts.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;if(v===cur)o.selected=true;sem.appendChild(o);});
+  // Semester rule, same as the flows: 1 Jan–14 Jun = x1, 15 Jun–31 Dec = x2; Hijri = year − 579
+  var now=new Date(), y=now.getFullYear(), md=(now.getMonth()+1)*100+now.getDate();
+  document.getElementById('semNo').textContent=String(y-579).slice(2)+(md>=615?'2':'1');
 
-  const weeks=document.getElementById('weeks'), assess=document.getElementById('assess');
-  function delBtn(tr,after){const b=document.createElement('button');b.type='button';b.className='btn-del';b.title='حذف الصف';b.textContent='×';b.onclick=()=>{tr.remove();after&&after();};return b;}
-  function addWeek(n,t){const tr=document.createElement('tr');tr.innerHTML='<td><input class="w-n" value="'+(n||'')+'"></td><td><input class="w-t" value="'+(t||'')+'"></td><td></td>';tr.lastChild.appendChild(delBtn(tr));weeks.appendChild(tr);}
-  function addAssess(a,w){const tr=document.createElement('tr');tr.innerHTML='<td><input class="a-n" value="'+(a||'')+'"></td><td><input class="a-w" type="number" min="0" max="100" value="'+(w??'')+'"></td><td></td>';tr.lastChild.appendChild(delBtn(tr,sum));tr.querySelector('.a-w').addEventListener('input',sum);assess.appendChild(tr);sum();}
-  function sum(){let s=0;assess.querySelectorAll('.a-w').forEach(i=>s+=Number(i.value)||0);const t=document.getElementById('total');t.textContent='المجموع: '+s+'%';t.className='total '+(s===100?'ok':'bad');return s;}
-  for(let i=1;i<=3;i++)addWeek(i,'');
-  addAssess('أعمال الفصل','');addAssess('الاختبار النهائي','');
-  document.getElementById('addWeek').onclick=()=>addWeek(weeks.children.length+1,'');
-  document.getElementById('addAssess').onclick=()=>addAssess('','');
-
-  document.getElementById('gen').onclick=function(){
-    const msg=document.getElementById('msg'), v=id=>document.getElementById(id).value.trim();
-    const errs=[]; const code=v('code').toUpperCase().replace(/\s+/g,'');
-    if(!/^[A-Z]{2,5}\d{3,4}$/.test(code))errs.push('رمز المقرر غير صحيح (مثال صحيح: ARC1001).');
-    if(!v('title'))errs.push('اكتب اسم المقرر.');
-    if(!v('instructor'))errs.push('اكتب اسم عضو هيئة التدريس.');
-    const ws=[...weeks.querySelectorAll('tr')].map(tr=>({week:tr.querySelector('.w-n').value.trim(),topic:tr.querySelector('.w-t').value.trim()})).filter(w=>w.topic);
-    if(!ws.length)errs.push('أدخل موضوعاً واحداً على الأقل في الخطة الأسبوعية.');
-    const as=[...assess.querySelectorAll('tr')].map(tr=>({name:tr.querySelector('.a-n').value.trim(),weight:Number(tr.querySelector('.a-w').value)||0})).filter(a=>a.name);
-    if(sum()!==100)errs.push('مجموع أوزان التقييم يجب أن يساوي 100%.');
-    if(errs.length){msg.className='msg err';msg.innerHTML='<b>لم يُولَّد الملف:</b><br>'+errs.join('<br>');return;}
-    const sec=v('sec'), secLabel=document.getElementById('sec').selectedOptions[0].textContent;
-    const today=new Date().toISOString().slice(0,10);
-    const bytes=buildDocx({code,title:v('title'),sem:v('sem'),secLabel,instructor:v('instructor'),weeks:ws,assess:as,generatedAt:today});
-    const name=code+'_'+v('sem')+'_'+sec+'_FDM_'+STAMP+'.docx';
-    const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
-    msg.className='msg ok';msg.innerHTML='<b>تم توليد الملف:</b> '+name+'<br>الخطوة التالية: ارجع إلى نموذج التسليم وارفع هذا الملف في خانة «مواد اليوم الأول».';
-  };
+  var BASE='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=';
+  var D=null, sPP=document.getElementById('selPP'), sG=document.getElementById('selG'), sC=document.getElementById('selC');
+  function opt(sel,v,t){var o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o);}
+  function reset(sel){sel.innerHTML='';opt(sel,'','Choose…');}
+  function store(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function load(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+  function link(c){
+    var q=function(id,val){return '&'+id+'='+encodeURIComponent('"'+val+'"');};
+    return BASE+D.form+q(D.pq,c.pp)+q(c.gq,c.g)+q(c.cq,c.opt);
+  }
+  function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i;});}
+  function fillGroups(){reset(sG);reset(sC);sC.disabled=true;
+    if(!sPP.value){sG.disabled=true;return;}
+    uniq(D.courses.filter(function(c){return c.pp===sPP.value;}).map(function(c){return c.g;})).forEach(function(g){opt(sG,g,g);});
+    sG.disabled=false;}
+  function fillCourses(){reset(sC);
+    if(!sG.value){sC.disabled=true;return;}
+    D.courses.filter(function(c){return c.pp===sPP.value&&c.g===sG.value;}).forEach(function(c){opt(sC,c.code,c.opt);});
+    sC.disabled=false;}
+  function current(){return D.courses.filter(function(c){return c.pp===sPP.value&&c.g===sG.value&&c.code===sC.value;})[0];}
+  function show(){
+    var c=sC.value?current():null, card=document.getElementById('courseCard'), sb=document.getElementById('subBtn'), st=document.getElementById('subText');
+    if(!c){card.hidden=true;sb.href='#course';sb.removeAttribute('target');sb.textContent='Choose your course';st.textContent='Choose your course first; the form then opens with it already selected.';return;}
+    card.hidden=false;store('dqu_course',[c.pp,c.g,c.code].join('|'));
+    var planC=/Plan C$/.test(c.pp), interior=/^Interior/.test(c.pp);
+    document.getElementById('cTitle').textContent=c.code+' · '+c.title;
+    var p=document.getElementById('cPills');p.innerHTML='';
+    [[c.pp,planC?'c':(/Plan B$/.test(c.pp)&&!interior?'b':'')],[c.g,''],[c.type==='Theoretical'?'Theoretical course':'Studio / Working course','']].forEach(function(x){var s=document.createElement('span');s.className='pill '+x[1];s.textContent=x[0];p.appendChild(s);});
+    var f=document.getElementById('cFacts');f.innerHTML='';
+    var rows=[
+      ['Assessment',c.type==='Theoretical'?'Midterm and final exam (required); quizzes and assignments as your course needs':'Stage submissions and the final project; no midterm or final exam'],
+      ['FDM template',c.fdm==='Studio'?'FDM Studio':'FDM Theoretical'],
+      ['Learning outcomes',c.locked?(c.clos.length+' CLOs from the course specification (fixed)'):'No specification on file: you enter the CLOs'],
+      ['Assessment plan',c.plan.length?(c.plan.length+' items from the specification (you can edit them)'):'You enter the assessment plan'],
+      ['Section',planC?'You choose Male or Female in the form':(interior?'Female (set automatically)':'Male (set automatically)')]
+    ];
+    rows.forEach(function(r){var li=document.createElement('li');var b=document.createElement('b');b.textContent=r[0]+': ';li.appendChild(b);li.appendChild(document.createTextNode(r[1]));f.appendChild(li);});
+    var a=document.getElementById('cSubmit');a.href=link(c);
+    document.getElementById('cHint').textContent=planC?'The form opens with your course selected. You then choose your section and say whether you are the course coordinator (the coordinator also uploads the combined M&F files).':'The form opens with your course selected; you only upload the files.';
+    sb.href=link(c);sb.target='_blank';sb.rel='noopener';sb.textContent='Submit files for '+c.code;
+    st.textContent='The form opens with '+c.code+' already selected. The system saves your files in the course folder automatically.';
+  }
+  sPP.addEventListener('change',function(){fillGroups();show();});
+  sG.addEventListener('change',function(){fillCourses();show();});
+  sC.addEventListener('change',show);
+  fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+    D=d; uniq(d.courses.map(function(c){return c.pp;})).forEach(function(v){opt(sPP,v,v);});
+    var s=load('dqu_course').split('|');
+    if(s.length===3&&d.courses.some(function(c){return c.pp===s[0]&&c.g===s[1]&&c.code===s[2];})){
+      sPP.value=s[0];fillGroups();sG.value=s[1];fillCourses();sC.value=s[2];show();}
+  }).catch(function(){document.getElementById('course').insertAdjacentHTML('beforeend','<p class="wrap" style="color:#C0392B">The course list could not be loaded. Please refresh the page.</p>');});
 })();
 </script>
 </body>
