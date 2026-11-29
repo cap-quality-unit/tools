@@ -77,16 +77,46 @@ h3{margin:0 0 8px;font-weight:700;font-size:19px;color:var(--navy)}
 .sem p{text-align:center;margin:12px 0 0;font-size:15px;line-height:1.7;color:#DDE6F0}
 .sem ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.9;color:#DDE6F0}
 
-/* hero: what this site holds */
-.contents{margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0}
-.contents a{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);padding:16px 18px;height:100%;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
-.contents a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(27,46,75,.12);border-color:var(--teal-border)}
-.contents .ic{flex:0 0 42px;height:42px;display:flex;align-items:center;justify-content:center;background:var(--tint-navy);color:var(--navy);transition:background .3s,color .3s}
-.contents a:hover .ic{background:var(--teal);color:#fff}
-.contents b{display:block;color:var(--navy);font-size:16px}
-.contents small{display:block;color:var(--text-2);font-size:14px;line-height:1.55;margin-top:3px}
-.contents a.last{border-color:var(--gold);background:var(--note)}
-.contents a.last .ic{background:var(--gold);color:var(--navy-deep)}
+/* hero: the journey */
+.hero .wrap{align-items:center}
+.sem{margin-top:0}
+.hero .jwrap{display:block}
+.journey{margin-top:56px}
+.jhead{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.jline{flex:1;height:1px;background:var(--line)}
+.jcount{font-size:13px;font-weight:700;color:var(--text-2);letter-spacing:.06em;text-transform:uppercase}
+.jsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.jsteps::before{content:"";position:absolute;left:40px;right:40px;top:41px;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal) 72%,var(--gold));transform-origin:left;transform:scaleX(0);transition:transform 1.4s .3s var(--ease);z-index:2;pointer-events:none}
+.journey.in .jsteps::before{transform:scaleX(1)}
+.jsteps li{position:relative}
+.jsteps a{display:flex;flex-direction:column;gap:14px;height:100%;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);padding:20px 20px 22px;position:relative;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.jsteps a:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(27,46,75,.14);border-color:var(--teal-border)}
+.jn{position:relative;z-index:3;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #fff;transition:transform .35s var(--ease)}
+.jsteps a:hover .jn{transform:scale(1.1)}
+.jt b{display:block;color:var(--navy);font-size:17px}
+.jt small{display:block;color:var(--text-2);font-size:14px;line-height:1.55;margin-top:4px}
+.ja{position:absolute;right:18px;top:26px;font-size:20px;color:var(--teal);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .35s var(--ease)}
+.jsteps a:hover .ja{opacity:1;transform:none}
+.jsteps a.final{background:var(--navy);border-color:var(--navy)}
+.jsteps a.final .jn{background:var(--gold);color:var(--navy-deep);box-shadow:0 0 0 6px var(--navy)}
+.jsteps a.final b{color:#fff}.jsteps a.final small{color:#DDE6F0}.jsteps a.final .ja{color:var(--gold);opacity:1;transform:none}
+.jsteps a.final:hover{box-shadow:0 16px 32px rgba(27,46,75,.35)}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.journey.in a.final .ja{animation:nudge 1.6s 1.8s ease-in-out infinite}
+
+/* stage header + next-stage link, shared by every section */
+.stage{display:flex;align-items:center;gap:12px}
+.stage .sn{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.stage.last .sn{background:var(--gold);color:var(--navy-deep)}
+.next{margin-top:44px;display:flex;justify-content:flex-end}
+.next a{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--navy);border:1px solid var(--line);background:#fff;padding:12px 18px 12px 14px;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.next a:hover{transform:translateX(4px);box-shadow:0 10px 22px rgba(27,46,75,.12);border-color:var(--teal-border)}
+.next .sn{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.next a.last .sn{background:var(--gold);color:var(--navy-deep)}
+.next small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);font-weight:700}
+.next b{display:block;font-size:16px}
+.next .arr{font-size:20px;color:var(--teal);margin-left:6px}
+.white .next a{background:var(--cream)}
 
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
@@ -153,6 +183,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 
 @media (max-width:980px){
  .hero .wrap{grid-template-columns:1fr}
+ .jsteps{grid-template-columns:repeat(2,minmax(0,1fr))}.jsteps::before{display:none}
  .sem{margin-top:0}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}
  .tools,.picker{grid-template-columns:1fr}
@@ -169,7 +200,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 }
 @media (max-width:600px){
  section{padding:60px 0}
- .contents,.steps{grid-template-columns:1fr}
+ .jsteps,.steps{grid-template-columns:1fr}
  .logo{height:50px}
  p{text-align:left}
  .facts{grid-template-columns:1fr}
@@ -192,7 +223,6 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <a href="#steps">How it works</a>
 <a href="#tools">Generators</a>
 <a href="#files">Prepare your files</a>
-<a class="go" href="#course">Your course</a>
 <img class="capicon" src="assets/cap-icon.png" alt="CAP Quality Unit">
 </nav>
 </div>
@@ -210,16 +240,6 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead rv" style="--d:.16s">One place for everything a course instructor needs: generate the course files from the department's approved templates, then submit them in one step. The system saves each file in the course folder and names it automatically.</p>
 
-<ul class="contents" aria-label="On this site">
-<li class="rv" style="--d:.22s"><a href="#steps"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><path d="M10 6h10M10 18h10M5 8v8"/></svg></span><span><b>How it works</b><small>The four steps, from choosing your course to the confirmation email</small></span></a></li>
-<li class="rv" style="--d:.28s"><a href="#tools"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg></span><span><b>Generators</b><small>FDM, Assessment Record, Student Work Samples and the Course Report</small></span></a></li>
-<li class="rv" style="--d:.34s"><a href="#files"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span><b>Prepare your files</b><small>The seven files, their format and the order of the form</small></span></a></li>
-<li class="rv" style="--d:.40s"><a class="last" href="#course"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><span><b>Your course</b><small>Choose your course, see what it needs, then submit its files</small></span></a></li>
-</ul>
-
-<div class="rv" style="margin-top:30px;--d:.46s">
-<a class="btn btn-navy" href="#course">Choose your course <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-</div>
 </div>
 
 <aside class="sem rv" style="--d:.3s">
@@ -230,11 +250,22 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <ul><li>1 January – 14 June: first semester</li><li>15 June – 31 December: second semester</li></ul>
 </aside>
 </div>
+<div class="wrap jwrap">
+<div class="journey" id="journey">
+<div class="jhead rv"><span class="eyebrow">Your journey</span><span class="jline" aria-hidden="true"></span><span class="jcount">4 stages</span></div>
+<ol class="jsteps" aria-label="Your journey on this site">
+<li class="rv" style="--d:.05s"><a href="#steps"><span class="jn">1</span><span class="jt"><b>How it works</b><small>The four steps, from choosing your course to the confirmation email</small></span><span class="ja" aria-hidden="true">→</span></a></li>
+<li class="rv" style="--d:.15s"><a href="#tools"><span class="jn">2</span><span class="jt"><b>Generators</b><small>FDM, Assessment Record, Student Work Samples and the Course Report</small></span><span class="ja" aria-hidden="true">→</span></a></li>
+<li class="rv" style="--d:.25s"><a href="#files"><span class="jn">3</span><span class="jt"><b>Prepare your files</b><small>The seven files, their format and the order of the form</small></span><span class="ja" aria-hidden="true">→</span></a></li>
+<li class="rv" style="--d:.35s"><a class="final" href="#course"><span class="jn">4</span><span class="jt"><b>Choose your course</b><small>See what your course needs, then submit its files</small></span><span class="ja" aria-hidden="true">↓</span></a></li>
+</ol>
+</div>
+</div>
 </section>
 
 <section id="steps" class="white">
 <div class="wrap">
-<div class="eyebrow rv">Four steps</div>
+<div class="stage rv"><span class="sn">1</span><span class="eyebrow">Stage 1 of 4 · Four steps</span></div>
 <h2 class="rv">How it works</h2>
 <div class="steps">
 <div class="step rv" style="--d:0s"><div class="num">1</div><h3>Choose your course and generate its files</h3><p>FDM, Assessment Record, Student Work Samples and the Course Report. The specification data is filled in for you.</p></div>
@@ -242,12 +273,13 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <div class="step rv" style="--d:.2s"><div class="num">3</div><h3>Submit the files</h3><p>One form, signed in with your university email. It opens with your course already selected; you only upload the files.</p></div>
 <div class="step rv" style="--d:.3s"><div class="num">4</div><h3>Receive a confirmation email</h3><p>In Arabic and English, listing where your files were saved. A resubmission replaces the earlier file.</p></div>
 </div>
+<div class="next rv"><a href="#tools"><span class="sn">2</span><span><small>Next stage</small><b>Generators</b></span><span class="arr" aria-hidden="true">→</span></a></div>
 </div>
 </section>
 
 <section id="tools">
 <div class="wrap">
-<div class="eyebrow rv">The department's approved templates</div>
+<div class="stage rv"><span class="sn">2</span><span class="eyebrow">Stage 2 of 4 · The department's approved templates</span></div>
 <h2 class="rv">Generators</h2>
 <p class="intro rv">Each generator opens with the course you choose in <a href="#course">Your course</a>, fills in the data from the course specification, and gives you a ready Word file.</p>
 <div class="tools">
@@ -255,12 +287,13 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <div class="tool rv" style="--d:.1s"><span class="badge">Available soon</span><h3>Assessment Record · Student Work Samples</h3><p>The assessment plan from the specification, the evaluation forms or model answers, then the work of three students for every assessment.</p><a class="btn" aria-disabled="true">Open the generator</a></div>
 <div class="tool rv" style="--d:.2s;border-top-color:var(--navy)"><span class="badge">Available soon</span><h3>Course Report · TP-154 / TP-156</h3><p>The official form, unchanged. The CLOs and related PLO codes come from the specification; you complete the rest.</p><a class="btn" aria-disabled="true">Open the generator</a></div>
 </div>
+<div class="next rv"><a href="#files"><span class="sn">3</span><span><small>Next stage</small><b>Prepare your files</b></span><span class="arr" aria-hidden="true">→</span></a></div>
 </div>
 </section>
 
 <section id="files" class="white">
 <div class="wrap">
-<div class="eyebrow rv">Before you submit</div>
+<div class="stage rv"><span class="sn">3</span><span class="eyebrow">Stage 3 of 4 · Before you submit</span></div>
 <h2 class="rv">Prepare these files</h2>
 <p class="intro rv">Have them ready in this order, the same order as the submission form. All files are Word, except the Course CLO Assessment, which is Excel. Extra files are optional PDFs: up to 10 files; if you have more, merge them into one PDF.</p>
 <div class="flist rv">
@@ -276,13 +309,14 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <p class="foot rv">* In Architecture Plan C, the course coordinator also uploads the combined Course Report (M&amp;F) and Form 5 (M&amp;F).</p>
 <div class="note rv"><b style="color:var(--navy);font-size:17px">Please note</b>
 <p>This site is for the teaching staff of the College of Architecture and Planning. Please do not share the link. Submission requires signing in with your university email.</p></div>
+<div class="next rv"><a href="#course" class="last"><span class="sn">4</span><span><small>Next stage</small><b>Choose your course</b></span><span class="arr" aria-hidden="true">→</span></a></div>
 </div>
 </section>
 
 <section id="course">
 <div class="wrap">
-<div class="eyebrow rv">Last step</div>
-<h2 class="rv">Your course</h2>
+<div class="stage last rv"><span class="sn">4</span><span class="eyebrow">Stage 4 of 4 · Last step</span></div>
+<h2 class="rv">Choose your course</h2>
 <p class="intro rv">Choose your program and plan, then the course group, then the course. You will see what your course needs, and the button that opens the submission form with your course already selected.</p>
 <div class="picker rv">
 <div class="field" id="fPP"><label for="selPP"><i>1</i>Program and plan</label><select id="selPP"><option value="">Choose…</option></select></div>
@@ -351,7 +385,8 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
     new IntersectionObserver(function(es){if(es[0].isIntersecting)links.forEach(function(a){a.setAttribute('aria-current','false');});},{rootMargin:'-45% 0px -50% 0px'}).observe(hero);
     var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
     [].forEach.call(document.querySelectorAll('.rv'),function(el){rv.observe(el);});
-  } else {[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in');});}
+    rv.observe($('journey'));
+  } else {[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in');});$('journey').classList.add('in');}
 
   /* course picker */
   var BASE='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=';
