@@ -411,7 +411,7 @@ function generate(){
   .then(function(buf){return JSZip.loadAsync(buf);})
   .then(function(zip){
     var pkg=new DQU.Package(zip);
-    return Promise.all([zip.file('word/document.xml').async('string'),pkg.open()]).then(function(r){
+    return Promise.all([zip.file('word/document.xml').async('string'),pkg.open(),zip.file('word/styles.xml').async('string')]).then(function(r){
       var doc=DQU.parse(r[0]), root=doc.documentElement;
       var v={TITLE:C.title,CODE:C.code,PROGRAM:prog,LEVEL:C.lv||st.level,SECTION:sec,SEMESTER:sem,YEAR:DQU.academicYear(sem),CREDIT:C.cr||st.credit,
         INSTRUCTOR:st.instructor,COORD:st.coord||'',EMAIL:st.email,PHONE:st.phone||'',OFFICE:st.office||'',HOURS:st.hours,DAYS:st.days||''};
@@ -458,7 +458,7 @@ function generate(){
       block('{{P:SCHEDULE}}',imgs.sched,st.schedText);
       if(studio) block('{{P:PROJECT}}',imgs.proj,st.projText);
       var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
-      zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
+      DQU.justifyAll(doc,r[2]); zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
       // running header
       var heads=Object.keys(zip.files).filter(function(f){return /^word\/header\d+\.xml$/.test(f);});
       return Promise.all(heads.map(function(f){return zip.file(f).async('string').then(function(x){

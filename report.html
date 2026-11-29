@@ -68,6 +68,14 @@
 .seg2 label:last-child span{border-right:0}
 .seg2 input:checked+span{background:var(--navy);color:#fff}
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.chartbox{border:1px solid var(--line);background:#fff;padding:10px;margin-bottom:12px}
+.chartbox canvas{width:100%;height:auto;display:block}
+.figs .fig{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:12px;align-items:start;border:1px solid var(--line);background:#FAFBFD;padding:10px;margin-bottom:10px}
+.figs .fig img{width:150px;height:110px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.figs .fig textarea{min-height:110px;font-size:14.5px}
+.figs .fig .tools{display:flex;flex-direction:column;gap:6px}
+.figs .add{border:2px dashed #B8C2D1;background:#FAFBFD;padding:16px;text-align:center;cursor:pointer;color:var(--text-2);font-weight:600;margin-bottom:10px}
+.figs .add:hover,.figs .add.drag{border-color:var(--teal);background:var(--teal-tint);color:var(--teal)}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
 </head>
@@ -118,7 +126,7 @@
 <div class="grid3">
 <div class="f"><label>Course</label><div class="ro" id="roCourse"></div></div>
 <div class="f"><label>Program</label><div class="ro" id="roProgram"></div></div>
-<div class="f"><label>Department · College · Institution</label><div class="ro">Architecture · Architecture and Planning · Qassim University</div></div>
+<div class="f"><label>Department · College · Institution</label><div class="ro" id="roDept"></div></div>
 <div class="f"><label>Semester</label><div class="ro locked" id="roSem"></div><div class="hint" id="semHint"></div></div>
 <div class="f"><label>Form</label><div class="ro locked" id="roForm"></div></div>
 <div class="f"><label>Location</label><div class="ro">Main campus</div></div>
@@ -142,8 +150,9 @@
 <div class="sum" id="gsum"></div>
 <div class="hint">Completed the course = students with a grade from A+ to F. Starting the course = completed + denied entry + in progress + incomplete + withdrawn. Percentages are of the students who completed the course.</div>
 <div class="part" style="margin-top:22px">
-<h3>Comment on student grades <span class="req" style="color:var(--red)">*</span></h3>
-<p class="help2">Including particular factors (if any) affecting the results. You may add a chart of the grade distribution.</p>
+<h3>Comment on student grades</h3>
+<p class="help2">The grade distribution curve is drawn from the numbers above and goes into the report first. Write your comment under it (including particular factors, if any, affecting the results).</p>
+<div class="chartbox"><canvas id="gchart" width="1400" height="760" aria-label="Grade distribution curve"></canvas></div>
 <div data-box="GRADES"></div>
 </div>
 <div class="part" id="pCenters" hidden>
@@ -162,7 +171,7 @@
 <p class="help" id="s3help">Section B. The CLOs and their related PLO codes come from the approved specification and are fixed. The assessment methods come from your assessment plan; check them. The target is the Department's single target of 75% for every CLO. Enter the actual level of each CLO from your CLO Excel file.</p>
 <div class="fdmload" id="fdmLoad">
 <div><b id="planSrcT">Assessment plan</b><span id="planSrc"></span></div>
-<button class="btn btn-navy btn-sm" type="button" id="fdmBtn">Load the plan from my FDM file</button>
+<button class="btn btn-navy btn-sm" type="button" id="fdmBtn">Load the plan from my FDM or Assessment Record file</button>
 <input type="file" id="fdmPick" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
 </div>
 <div class="fdmmsg" id="fdmMsg" hidden></div>
@@ -180,20 +189,20 @@
 <p class="help" id="s4help"></p>
 <div class="part" id="pTopics"><h3>C. Topics not covered</h3><div data-rows="TOPICS"></div></div>
 <div class="part" id="pPrev"><h3>D. Improvement actions from last offering</h3><div data-rows="PREV"></div></div>
-<div class="part" id="pEval"><h3>E. Overall student evaluation and comments <span class="req" style="color:var(--red)">*</span></h3><p class="help2">The results of the course evaluation survey and the students' comments. You may add a screenshot of the survey results.</p><div data-box="EVAL"></div></div>
+<div class="part" id="pEval"><h3>E. Overall student evaluation and comments <span class="req" style="color:var(--red)">*</span></h3><p class="help2">Add the screenshot(s) of the course evaluation survey results, each with an optional comment under it, and your overall comment at the end.</p><div data-fig="EVAL"></div><div data-box="EVAL"></div></div>
 <div class="part" id="pDiff" hidden><h3>C. Difficulties and challenges</h3><div data-rows="DIFF"></div></div>
 <div class="part"><h3 id="planH">F. Course improvement plan</h3><p class="help2">Every CLO below the 75% target needs an improvement action here.</p><div data-rows="PLAN"></div></div>
-<div class="part" id="pAppr" hidden><h3>E. Report approval <span class="opt" style="font-weight:500;font-size:13px;color:var(--text-2)">(optional – after the Department Council)</span></h3>
-<div class="grid3"><div class="f"><label for="ap0">Council</label><input type="text" id="ap0" placeholder="e.g. Department Council No. 3, 1448 AH"></div><div class="f"><label for="ap1">Reference No.</label><input type="text" id="ap1"></div><div class="f"><label for="ap2">Date</label><input type="text" id="ap2"></div></div></div>
+<div class="part" id="pAppr" hidden><h3>E. Report approval</h3><p class="help2">Filled in as in the Department’s approved training report; change it to your council decision if it differs.</p>
+<div class="grid3"><div class="f"><label for="ap0">Council / Committee</label><input type="text" id="ap0"></div><div class="f"><label for="ap1">Reference No.</label><input type="text" id="ap1"></div><div class="f"><label for="ap2">Date</label><input type="text" id="ap2"></div></div></div>
 </section>
 
 <section class="card rv" id="s5" data-title="CLO methodology">
-<header><span class="sn">5</span><h2>CLO assessment methodology</h2></header>
-<p class="help">Section G. The matrix is made from your assessment plan. Add the screenshots from your CLO Excel file for the other three parts.</p>
-<div class="part"><h3>1. CLO and assignment methods matrix</h3><div id="g1prev"></div><div data-box="G1" data-noimg-when-matrix="1"></div></div>
-<div class="part"><h3>2. CLO assessment <span class="req" style="color:var(--red)">*</span></h3><div data-box="G2"></div></div>
-<div class="part"><h3>3. CLO assessment rubric <span class="req" style="color:var(--red)">*</span></h3><div data-box="G3"></div></div>
-<div class="part"><h3>4. CLO direct and indirect comparison results <span class="req" style="color:var(--red)">*</span></h3><p class="help2">You may add the link to the indirect-assessment questionnaire responses in the text.</p><div data-box="G4"></div></div>
+<header><span class="sn">5</span><h2 id="s5h">CLO assessment methodology</h2></header>
+<p class="help" id="s5help">Section G. The matrix is made from your assessment plan. For every part you can add several images from your CLO Excel file, each with an optional comment under it.</p>
+<div class="part"><h3>1. CLO and assignment methods matrix</h3><div id="g1prev"></div><div data-fig="G1"></div></div>
+<div class="part"><h3>2. CLO assessment <span class="req" style="color:var(--red)">*</span></h3><div data-fig="G2"></div></div>
+<div class="part"><h3>3. CLO assessment rubric <span class="req" style="color:var(--red)">*</span></h3><div data-fig="G3"></div></div>
+<div class="part"><h3>4. CLO direct and indirect comparison results <span class="req" style="color:var(--red)">*</span></h3><p class="help2">Add the link to the indirect-assessment questionnaire responses in the comment under the image, if you have it.</p><div data-fig="G4"></div></div>
 </section>
 
 <section class="card rv" id="sGen" data-title="Generate">
@@ -227,6 +236,8 @@ var $=function(id){return document.getElementById(id);};
 var C=null, KEY='', IKEY='', st=null, imgs={}, planC=false, interior=false, FE=false;
 var GR=['A+','A','B+','B','C+','C','D+','D','F'], STS=['Denied Entry','In Progress','Incomplete','Pass','Fail','Withdrawn'];
 var TARGET=75;
+var APPROVAL=['Department Council’s NO. 1 for Academic Year 1445-1446H','Recommendation 06/01/49/42 - for Topic NO. 6','September 2025']; // as in the Department's approved TP-156 report
+function dept(){return /^Interior/.test(C.pp)?'Interior Design':'Architecture';}
 var ROWS={
   TOPICS:{cols:['Topic','Reason for not covering / discrepancies','Extent of their impact on learning outcomes','Compensating action'],none:'All topics were covered.',noneText:['All topics in the course specification were covered.','','','']},
   PREV:{cols:['Action','Percentage of achievement','Comments'],none:'There were no improvement actions from the last offering.',noneText:['No improvement actions were planned in the last offering of the course.','','']},
@@ -270,11 +281,11 @@ function planInfo(){
   var a=null,f=null;
   try{a=JSON.parse(localStorage.getItem('dqu_assess|'+C.pp+'|'+C.code)||'null');}catch(e){}
   try{f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
-  if(st.fdmPlan&&st.fdmPlan.works&&st.fdmPlan.works.length) return {src:'Taken from the FDM file you loaded ('+st.fdmPlan.file+').',works:st.fdmPlan.works,linked:true};
+  if(st.fdmPlan&&st.fdmPlan.works&&st.fdmPlan.works.length) return {src:'Taken from the '+(st.fdmPlan.kind||'FDM')+' file you loaded ('+st.fdmPlan.file+').',works:st.fdmPlan.works,linked:true};
   if(a&&a.works&&a.works.length) return {src:'Taken from your Assessment Record entries for '+C.code+' in this browser.',works:a.works.map(function(w){return {t:cleanName(w.t),type:w.type||'',c:(w.c||[]).slice()};}),linked:true};
   if(f&&f.tasks&&f.tasks.length) return {src:'Taken from your FDM entries for '+C.code+' in this browser.',works:f.tasks.map(function(w){return {t:cleanName(w.t),c:(w.c||[]).slice()};}),linked:true};
-  if(C.plan&&C.plan.length) return {src:'Taken from the course specification, which does not link the works to the CLOs. Load your FDM file, or type the methods of each CLO.',works:C.plan.map(function(p){return {t:cleanName(p.w),c:[]};}),linked:false};
-  return {src:'No assessment plan was found. Load your FDM file, or type the methods of each CLO.',works:[],linked:false};
+  if(C.plan&&C.plan.length) return {src:'Taken from the course specification, which does not link the works to the CLOs. Load your FDM or Assessment Record file, or type the methods of each CLO.',works:C.plan.map(function(p){return {t:cleanName(p.w),c:[]};}),linked:false};
+  return {src:'No assessment plan was found. Load your FDM or Assessment Record file, or type the methods of each CLO.',works:[],linked:false};
 }
 /* the Assessment Methods column names the kind of work (as in the Assessment Record), not the full task wording */
 function kindOf(){return C.fe?'fe':(C.type==='Theoretical'?'theo':'studio');}
@@ -302,14 +313,16 @@ function init(){
   $('roCourse').textContent=C.code+' '+C.title; $('roProgram').textContent=C.pp.replace(' / ',' – ');
   $('roSem').textContent=semLabel(DQU.semesterNow()); $('semHint').textContent='Set from today\'s date, as in the submission system · academic year '+DQU.academicYear(DQU.semesterNow());
   $('roForm').textContent=form+(FE?' (training course)':'');
+  $('roDept').textContent=dept()+' · Architecture and Planning · Qassim University';
   var saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
   var me={}; try{me=JSON.parse(localStorage.getItem('dqu_me')||'{}');}catch(e){}
   var fd=null; try{fd=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
   if(saved){st=saved;setTimeout(function(){toast('Your saved entries for '+C.code+' were restored.');},600);}
   else{
-    st={section:'',instructor:me.instructor||'',coord:(fd&&fd.coord)||'',fsup:'',floc:'',nsec:'',rdate:today(),g:{},act:{},com:{},meth:{},rows:{},none:{},box:{},ap:['','',''],cloRows:null};
+    st={section:'',instructor:me.instructor||'',coord:(fd&&fd.coord)||'',fsup:'',floc:'',nsec:'',rdate:today(),g:{},act:{},com:{},meth:{},rows:{},none:{},box:{},ap:APPROVAL.slice(),cloRows:null};
     if(fd&&fd.section) st.section=fd.section;
   }
+  if(!st.ap||!st.ap.some(function(x){return String(x||'').trim();}))st.ap=APPROVAL.slice();
   st.rows=st.rows||{}; st.none=st.none||{}; st.box=st.box||{}; st.g=st.g||{}; st.act=st.act||{}; st.com=st.com||{}; st.meth=st.meth||{};
   if(!C.locked&&!st.cloRows){ // no specification: start from the CLOs of your FDM entries
     st.cloRows=[]; if(fd&&fd.clos) fd.clos.forEach(function(c){if(String(c.t||'').trim())st.cloRows.push({g:c.g,t:c.t,p:''});});
@@ -321,7 +334,8 @@ function init(){
     $('s3h').textContent='Field experience learning outcomes'; $('planH').textContent='D. Field experience improvement plan';
     $('s4').dataset.title='Challenges and plan'; $('s4h').textContent='Difficulties, improvement plan and approval';
     $('s4help').textContent='Sections C, D and E of the TP-156 form.';
-    var s5=$('s5'); s5.parentNode.removeChild(s5);
+    $('s5').dataset.title='Direct and indirect CLOs'; $('s5h').textContent='Direct and indirect CLOs assessment';
+    $('s5help').textContent='Section F of the training report. The matrix is made from your assessment plan. For every part you can add several images from your CLO Excel file, each with an optional comment under it.';
   } else $('s4help').textContent='Sections C to F of the TP-154 form. Where a table has nothing to report, tick the box under it instead of leaving it empty.';
   // section
   var secOpts=planC?[['','Choose…'],['Male','Male section'],['Female','Female section'],['Combined','Combined report (M & F) – course coordinator']]:[[interior?'Female':'Male',interior?'Female section':'Male section']];
@@ -340,9 +354,10 @@ function init(){
   document.querySelector('.rail .gen').addEventListener('click',function(){$('sGen').scrollIntoView();});
   $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+' on this page, images included? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){} DQU.IDB.clearPrefix(IKEY).then(function(){location.reload();});}});
   buildGrades();
-  var boxKeys=[].map.call(document.querySelectorAll('[data-box]'),function(b){return b.dataset.box;});
+  var boxKeys=[].map.call(document.querySelectorAll('[data-fig]'),function(b){return b.dataset.fig;});
   Promise.all(boxKeys.map(function(k){return DQU.IDB.get(IKEY+k).then(function(v){if(v)imgs[k]=v;});})).then(function(){
     [].forEach.call(document.querySelectorAll('[data-box]'),buildBox);
+    [].forEach.call(document.querySelectorAll('[data-fig]'),buildFigs);
     [].forEach.call(document.querySelectorAll('[data-rows]'),buildRows);
     renderClos(); buildRail(); motion(); checks();
   });
@@ -364,35 +379,59 @@ function buildGrades(){
     inp.addEventListener('input',function(){inp.value=inp.value.replace(/[^\d]/g,'');st.g[k]=inp.value;saveSoon();gshow();checks();});});
   gshow();
 }
-function gshow(){var r=gcalc();
+function gshow(){var r=gcalc();drawChart($('gchart'),r.counts.slice(0,9));
   $('gtab').querySelector('[data-c=P]').textContent=r.entered?r.pass:''; $('gtab').querySelector('[data-c=FL]').textContent=r.entered?r.fail:'';
   [].forEach.call($('gtab').querySelectorAll('[data-p]'),function(td){td.textContent=r.entered?r.pct[+td.dataset.p]+'%':'';});
   $('gsum').innerHTML='<span>Starting the course: <b>'+(r.entered?r.start:'–')+'</b></span><span>Completed the course: <b>'+(r.entered?r.done:'–')+'</b></span><span>Pass rate: <b>'+(r.done?fmt2(r.pass*100/r.done)+'%':'–')+'</b></span>';}
 
-/* ---------- text + images boxes ---------- */
-var picking=null;
+/* ---------- grade distribution curve (drawn from section A.1; it goes into the report as an image) ---------- */
+function drawChart(cv,counts){if(!cv)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height,L=150,R=50,T=90,B=130,max=Math.max(1,Math.max.apply(null,counts));
+  var step=max<=5?1:(max<=10?2:(max<=25?5:10)),top=Math.ceil(max/step)*step+step;
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.fillStyle='#262626';g.font='bold 34px Calibri, Carlito, Arial, sans-serif';g.textAlign='center';g.fillText('Grade Distribution Curve',W/2,52);
+  g.strokeStyle='#D9D9D9';g.lineWidth=2;g.font='26px Calibri, Carlito, Arial, sans-serif';g.fillStyle='#404040';
+  for(var v=0;v<=top;v+=step){var y=T+(H-T-B)*(1-v/top);g.beginPath();g.moveTo(L,y);g.lineTo(W-R,y);g.stroke();g.textAlign='right';g.fillText(String(v),L-16,y+9);}
+  var n=counts.length,dx=(W-L-R)/n,pts=counts.map(function(c,i){return [L+dx*(i+.5),T+(H-T-B)*(1-c/top)];});
+  g.textAlign='center';GR.forEach(function(k,i){g.fillStyle='#404040';g.fillText(k,pts[i][0],H-B+42);});
+  g.font='bold 28px Calibri, Carlito, Arial, sans-serif';g.fillText('Grade categories',L+(W-L-R)/2,H-30);
+  g.save();g.translate(44,T+(H-T-B)/2);g.rotate(-Math.PI/2);g.fillText('No. of Students',0,0);g.restore();
+  g.strokeStyle='#4472C4';g.lineWidth=6;g.lineJoin='round';g.beginPath();pts.forEach(function(p,i){if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1]);});g.stroke();
+  pts.forEach(function(p,i){g.fillStyle='#4472C4';g.beginPath();g.arc(p[0],p[1],10,0,Math.PI*2);g.fill();g.fillStyle='#262626';g.font='bold 26px Calibri, Carlito, Arial, sans-serif';g.fillText(String(counts[i]),p[0],p[1]-22);});}
+function chartImage(){var cv=document.createElement('canvas');cv.width=1400;cv.height=760;drawChart(cv,gcalc().counts.slice(0,9));
+  return new Promise(function(res){cv.toBlob(function(b){b.arrayBuffer().then(function(buf){res({w:cv.width,h:cv.height,bytes:new Uint8Array(buf)});});},'image/png');});}
+
+/* ---------- text boxes ---------- */
+function buildBox(el){var key=el.dataset.box;
+  var ta=document.createElement('textarea');ta.rows=4;ta.value=st.box[key]||'';ta.id='box_'+key;
+  ta.placeholder=key==='GRADES'?'Your comment under the curve. Each line becomes one paragraph.':(key==='EVAL'?'Your overall comment (optional when you added images). Each line becomes one paragraph.':'Type here. Each line becomes one paragraph.');
+  ta.addEventListener('input',function(){st.box[key]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});el.appendChild(ta);}
+
+/* ---------- figures: several images, each with an optional comment under it ---------- */
+var picking=null, capSave={};
 $('picker').addEventListener('change',function(){var f=$('picker').files;if(picking&&f.length)addImages(picking.key,f,picking.box);$('picker').value='';});
+function storeSoon(key){clearTimeout(capSave[key]);capSave[key]=setTimeout(function(){DQU.IDB.set(IKEY+key,imgs[key]||[]);},500);}
 function addImages(key,files,box){var list=[].filter.call(files,function(f){return /^image\//.test(f.type);});
   if(!list.length){toast('Please choose image files (JPG or PNG).');return;}
   Promise.all(list.map(function(f){return DQU.readImage(f,1600).catch(function(e){toast(e.message);return null;});})).then(function(r){
-    imgs[key]=(imgs[key]||[]).concat(r.filter(Boolean));DQU.IDB.set(IKEY+key,imgs[key]);drawThumbs(box,key);checks();});}
-function drawThumbs(d,key){var th=d.querySelector('.th');th.innerHTML='';var L=imgs[key]||[];
-  L.forEach(function(im,i){var x=document.createElement('div');x.innerHTML='<img alt=""><button type="button" aria-label="Remove image">✕</button>';x.querySelector('img').src=im.preview;x.title=im.name;
-    x.querySelector('button').addEventListener('click',function(){L.splice(i,1);imgs[key]=L;DQU.IDB.set(IKEY+key,L);drawThumbs(d,key);checks();});th.appendChild(x);});}
-function buildBox(el){var key=el.dataset.box;
-  var ta=document.createElement('textarea');ta.rows=4;ta.value=st.box[key]||'';ta.placeholder='Type here. Each line becomes one paragraph.';ta.id='box_'+key;
-  ta.addEventListener('input',function(){st.box[key]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});el.appendChild(ta);
-  if(['GRADES','EVAL','G1','G2','G3','G4'].indexOf(key)<0) return;
-  var d=document.createElement('div');d.className='slot';d.innerHTML='<div class="sl"><span>Images (optional)</span><button type="button">+ Add images</button></div><div class="th"></div>';
-  if(/^G[234]$/.test(key)) d.querySelector('span').textContent='Screenshots from your CLO Excel file';
-  if(key==='G1') d.querySelector('span').textContent='Matrix image (only if the matrix cannot be made from the plan)';
-  d.querySelector('button').addEventListener('click',function(){picking={key:key,box:d};$('picker').click();});
-  ['dragenter','dragover'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.add('drag');});});
-  ['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.remove('drag');});});
-  d.addEventListener('drop',function(e){addImages(key,e.dataTransfer.files,d);});
-  el.appendChild(d);drawThumbs(d,key);
-  if(key==='G1'){ta.placeholder='Optional text under the matrix.';}
-}
+    imgs[key]=(imgs[key]||[]).concat(r.filter(Boolean).map(function(im){im.cap='';return im;}));DQU.IDB.set(IKEY+key,imgs[key]);drawFigs(box,key);checks();});}
+function buildFigs(el){var key=el.dataset.fig;el.classList.add('figs');drawFigs(el,key);}
+function drawFigs(el,key){el.innerHTML='';var L=imgs[key]||[];
+  L.forEach(function(im,i){var d=document.createElement('div');d.className='fig';
+    d.innerHTML='<img alt=""><textarea placeholder="Comment under this image (optional)"></textarea><div class="tools"><button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib del" data-a="del" aria-label="Remove image">✕</button></div>';
+    d.querySelector('img').src=im.preview;d.querySelector('img').title=im.name;var ta=d.querySelector('textarea');ta.value=im.cap||'';
+    ta.addEventListener('input',function(){im.cap=ta.value;storeSoon(key);checks();});
+    d.querySelector('.tools').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
+      if(a==='del')L.splice(i,1);if(a==='up'&&i>0)L.splice(i-1,0,L.splice(i,1)[0]);if(a==='down'&&i<L.length-1)L.splice(i+1,0,L.splice(i,1)[0]);
+      imgs[key]=L;DQU.IDB.set(IKEY+key,L);drawFigs(el,key);checks();});
+    el.appendChild(d);});
+  var add=document.createElement('div');add.className='add';add.tabIndex=0;add.setAttribute('role','button');
+  add.textContent=key==='G1'?'+ Add images of the matrix (needed only if it cannot be made from the plan) – or drop them here':'+ Add images – or drop them here';
+  add.addEventListener('click',function(){picking={key:key,box:el};$('picker').click();});
+  add.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();add.click();}});
+  ['dragenter','dragover'].forEach(function(ev){add.addEventListener(ev,function(e){e.preventDefault();add.classList.add('drag');});});
+  ['dragleave','drop'].forEach(function(ev){add.addEventListener(ev,function(e){e.preventDefault();add.classList.remove('drag');});});
+  add.addEventListener('drop',function(e){addImages(key,e.dataTransfer.files,el);});
+  el.appendChild(add);}
 
 /* ---------- row tables ---------- */
 function buildRows(el){var key=el.dataset.rows, R=ROWS[key];
@@ -455,7 +494,7 @@ function renderClos(keepEdit){
   save(); g1Preview();
 }
 function g1Preview(){var el=$('g1prev');if(!el)return;var M=matrixRows(planInfo());
-  if(!M){el.innerHTML='<div class="hint" style="margin:0 0 6px">The matrix cannot be made from the plan, because the plan does not link every work to its CLOs. Load your FDM file in section 3, or add an image of the matrix.</div>';return;}
+  if(!M){el.innerHTML='<div class="hint" style="margin:0 0 6px">The matrix cannot be made from the plan, because the plan does not link every work to its CLOs. Load your FDM or Assessment Record file in section 3, or add an image of the matrix.</div>';return;}
   var h='<div class="matrix" style="margin-top:0"><table><tr>'+M[0].map(function(c){return '<th>'+DQU.esc(c)+'</th>';}).join('')+'</tr>';
   M.slice(1).forEach(function(r){h+='<tr>'+r.map(function(c,i){return '<td class="'+(i===1?'tname':(c==='✓'?'x':''))+'">'+DQU.esc(c)+'</td>';}).join('')+'</tr>';});
   el.innerHTML=h+'</table></div><div class="hint">Made from your assessment plan; it goes into the report as a table.</div>';}
@@ -467,41 +506,47 @@ function kids(n,local){return [].filter.call(n.childNodes,function(x){return x.l
 function tables(root){return DQU.els(root,'tbl').map(function(t){return kids(t,'tr').map(function(tr){return kids(tr,'tc').map(cellText);});});}
 function readFdm(file){
   $('fdmMsg').hidden=true;
-  var bad='This file was not made by the FDM generator, so its plan cannot be read. Choose the file you downloaded from the FDM generator (named like '+C.code+'_FDM.docx).';
+  var bad='This file was not made by our generators, so its plan cannot be read. Choose the file you downloaded from the FDM generator or the assessment generator (named like '+C.code+'_FDM.docx or '+C.code+'_AssessmentRecord.docx).';
   if(!/\.docx$/i.test(file.name)){msg('bad',bad);return;}
   JSZip.loadAsync(file).then(function(zip){var core=zip.file('docProps/core.xml'),docx=zip.file('word/document.xml');if(!core||!docx)throw new Error(bad);return Promise.all([core.async('string'),docx.async('string')]);})
   .then(function(r){
     var title=(DQU.parse(r[0]).getElementsByTagNameNS('http://purl.org/dc/elements/1.1/','title')[0]||{}).textContent||'';
     var p=title.split('|').map(function(s){return s.trim();});
-    if(p[0]!==DQU.STAMP||p[1]!=='FDM') throw new Error(bad);
-    if(p[2]!==C.code) throw new Error('This FDM is for '+p[2]+', not '+C.code+'. Nothing was changed.');
+    if(p[0]!==DQU.STAMP||(p[1]!=='FDM'&&p[1]!=='AssessmentRecord')) throw new Error(bad);
+    var kindName=p[1]==='FDM'?'FDM':'Assessment Record';
+    if(p[2]!==C.code) throw new Error('This '+kindName+' is for '+p[2]+', not '+C.code+'. Nothing was changed.');
     var T=tables(DQU.parse(r[1]).documentElement),cover={};
-    var tc=T.filter(function(t){return t[0]&&t[0][0]==='Course Title';})[0]; if(!tc) throw new Error('The course table of this FDM could not be found. Nothing was changed.');
+    var tc=T.filter(function(t){return t[0]&&t[0][0]==='Course Title';})[0]; if(!tc) throw new Error('The course table of this '+kindName+' could not be found. Nothing was changed.');
     tc.forEach(function(row){for(var i=0;i+1<row.length;i+=2)cover[row[i]]=row[i+1];});
     var wantProg=C.pp.replace(' / ',' – ');
-    if(cover['Course Code']!==C.code) throw new Error('This FDM is for '+cover['Course Code']+', not '+C.code+'. Nothing was changed.');
-    if(cover['Program']!==wantProg) throw new Error('This FDM belongs to '+(cover['Program']||'another program')+', but this page is for '+wantProg+'. The same course code exists in more than one program, so nothing was changed.');
-    var tp=T.filter(function(t){return t[0]&&t[0][0]==='No.'&&t[0][1]==='Assessment task'&&t[0][2]==='Week'&&/^Weight/.test(t[0][3]||'');})[0];
-    if(!tp) throw new Error('The assessment table of this FDM could not be found. Nothing was changed.');
-    var works=tp.slice(1).filter(function(row){return /^\d+$/.test(row[0]);}).map(function(row){return {t:cleanName(row[1]),c:String(row[4]||'').split(/[,;\s]+/).filter(function(x){return /^[123]\.\d{1,2}$/.test(x);})};});
-    if(!works.length) throw new Error('The assessment table of this FDM is empty. Nothing was changed.');
-    var sem=cover['Semester'],now=DQU.semesterNow();
-    if(sem&&sem!==now&&!confirm('This FDM was made for semester '+sem+', and the current semester is '+now+'. Use its plan anyway?')) return;
+    if(cover['Course Code']!==C.code) throw new Error('This '+kindName+' is for '+cover['Course Code']+', not '+C.code+'. Nothing was changed.');
+    if(cover['Program']!==wantProg) throw new Error('This '+kindName+' belongs to '+(cover['Program']||'another program')+', but this page is for '+wantProg+'. The same course code exists in more than one program, so nothing was changed.');
+    // FDM: No. | Assessment task | Week | Weight (%) | CLOs …   Assessment Record: No. | Assessment work | Type | Week | Weight | CLOs
+    var isAR=p[1]==='AssessmentRecord', works;
+    var tp=T.filter(function(t){var h0=t[0]||[];return isAR?(h0[0]==='No.'&&h0[1]==='Assessment work'&&h0[2]==='Type'&&h0[5]==='CLOs'):(h0[0]==='No.'&&h0[1]==='Assessment task'&&h0[2]==='Week'&&/^Weight/.test(h0[3]||''));})[0];
+    if(!tp) throw new Error('The assessment table of this '+kindName+' could not be found. Nothing was changed.');
+    function codesOf(s){return String(s||'').split(/[,;\s]+/).filter(function(x){return /^[123]\.\d{1,2}$/.test(x);});}
+    works=tp.slice(1).filter(function(row){return /^\d+$/.test(row[0]);}).map(function(row){return isAR?{t:cleanName(row[1]),type:row[2]||'',c:codesOf(row[5])}:{t:cleanName(row[1]),c:codesOf(row[4])};});
+    if(!works.length) throw new Error('The assessment table of this '+kindName+' is empty. Nothing was changed.');
+    var sem=cover['Semester'],now=DQU.semesterNow(),sec=cover['Section'];
+    if(sem&&sem!==now&&!confirm('This '+kindName+' was made for semester '+sem+', and the current semester is '+now+'. Use its plan anyway?')) return;
+    if(planC&&sec&&st.section&&st.section!=='Combined'&&sec!==st.section&&!confirm('This '+kindName+' is for the '+sec+' section, and this report is for the '+st.section+' section. Use its plan anyway?')) return;
     var fc=[],tclo=T.filter(function(t){return t[0]&&/^Course Learning Outcomes/.test(t[0][0]);})[0];
     if(tclo) tclo.forEach(function(row){if(/^[123]\.\d{1,2}$/.test(row[0])&&String(row[1]||'').trim())fc.push({c:row[0],t:row[1]});});
     var codes=C.locked?C.clos.map(function(c){return String(c.c);}):fc.map(function(x){return x.c;}),dropped=[];
     works.forEach(function(w){w.c=w.c.filter(function(x){var ok=codes.indexOf(x)>=0;if(!ok)dropped.push(x);return ok;});});
     if(!C.locked&&fc.length&&!(st.cloRows||[]).some(function(r){return String(r.t||'').trim();})) st.cloRows=fc.map(function(x){return {g:{'1':'K','2':'S','3':'V'}[x.c.charAt(0)],t:x.t,p:''};});
-    st.fdmPlan={file:file.name,works:works};
+    st.fdmPlan={file:file.name,works:works,kind:kindName};
     st.methAuto={}; cloList().forEach(function(c){st.methAuto[c.c]=true;});
     save(); renderClos(); checks();
-    msg('ok','The plan was loaded from '+file.name+' ('+C.code+', '+wantProg+', semester '+(sem||'?')+'): '+works.length+' works. The assessment methods of every CLO were filled from it; check them.'+(dropped.length?' Not in the CLO list and left out: CLO '+dropped.filter(function(x,i,a){return a.indexOf(x)===i;}).join(', ')+'.':''));
+    msg('ok','The plan was loaded from '+file.name+' ('+kindName+', '+C.code+', '+wantProg+(sec?', '+sec:'')+', semester '+(sem||'?')+'): '+works.length+' works. The assessment methods of every CLO were filled from it; check them.'+(dropped.length?' Not in the CLO list and left out: CLO '+dropped.filter(function(x,i,a){return a.indexOf(x)===i;}).join(', ')+'.':''));
   }).catch(function(e){msg('bad',e.message||'The file could not be read.');});
 }
 
 /* ---------- checks ---------- */
 function hasAr(s){return /[؀-ۿ]/.test(String(s||''));}
 function boxFilled(k){return String(st.box[k]||'').trim()||(imgs[k]||[]).length;}
+function figN(k){return (imgs[k]||[]).length;}
 function problems(){
   var P=[],W=[];
   if(planC&&!st.section)P.push(['Choose who the report is for (Male section, Female section or the combined report).','s1','section']);
@@ -512,7 +557,6 @@ function problems(){
   if(!(int(st.nsec)>0))P.push(['Enter the number of sections.','s1','nsec']);
   if(!String(st.rdate||'').trim())P.push(['Enter the report date.','s1','rdate']);
   var g=gcalc(); if(!g.entered||!g.done)P.push(['Enter the grade distribution (the number of students for each grade).','s2',null]);
-  if(!String(st.box.GRADES||'').trim())P.push(['Write the comment on student grades.','s2','box_GRADES']);
   if(FE){ if(!st.rows.CENTERS||!st.rows.CENTERS.some(function(r){return String(r[0]).trim();}))P.push(['Add at least one training center with its evaluation.','s2',null]);
     if(!String(st.box.RECOA||'').trim())P.push(['Write the recommendations on the student results.','s2','box_RECOA']); }
   var L=cloList();
@@ -530,14 +574,16 @@ function problems(){
     if(!has&&!st.none[k])P.push(['“'+ROWS[k].cols[0]+'”: add a row, or tick “'+ROWS[k].none+'”','s4',null]);
     if(has&&(st.rows[k]||[]).some(function(r){return !String(r[0]).trim()&&r.some(function(x){return String(x).trim();});}))P.push(['“'+ROWS[k].cols[0]+'”: a row has no '+ROWS[k].cols[0].toLowerCase()+'.','s4',null]);});
   if(below.length&&st.none.PLAN)P.push(['CLO '+below.join(', ')+' is below the 75% target, so the improvement plan cannot be empty.','s4',null]);
-  if(!FE){ if(!String(st.box.EVAL||'').trim())P.push(['Write the overall student evaluation and comments.','s4','box_EVAL']);
-    if(!matrixRows(planInfo())&&!(imgs.G1||[]).length)P.push(['G1: load your FDM file (section 3) so the matrix can be made, or add an image of the matrix.','s5',null]);
-    ['G2','G3','G4'].forEach(function(k,i){if(!boxFilled(k))P.push(['G'+(i+2)+': add the screenshot from your CLO Excel file.','s5',null]);}); }
+  if(!FE&&!boxFilled('EVAL'))P.push(['E: add the survey results (image) or write the overall student evaluation and comments.','s4','box_EVAL']);
+  var GL=FE?'F':'G';
+  if(!matrixRows(planInfo())&&!figN('G1'))P.push([GL+'1: load your FDM file or Assessment Record (section 3) so the matrix can be made, or add an image of the matrix.','s5',null]);
+  ['G2','G3','G4'].forEach(function(k,i){if(!figN(k))P.push([GL+(i+2)+': add the image(s) from your CLO Excel file.','s5',null]);});
   // warnings
   var ar=[];[['instructor','the instructor'],['coord','the coordinator'],['fsup','the field supervisor'],['floc','the location']].forEach(function(x){if(hasAr(st[x[0]]))ar.push(x[1]);});
   Object.keys(st.box).forEach(function(k){if(hasAr(st.box[k]))ar.push('a text box');});
   Object.keys(st.rows).forEach(function(k){if((st.rows[k]||[]).some(function(r){return r.some(hasAr);}))ar.push('a table');});
   L.forEach(function(c){if(hasAr(st.meth[c.c])||hasAr(st.com[c.c]))ar.push('CLO '+c.c);});
+  Object.keys(imgs).forEach(function(k){if((imgs[k]||[]).some(function(im){return hasAr(im.cap);}))ar.push('a comment under an image');});
   if(ar.length)W.push(['Arabic text was found in '+ar.filter(function(x,i,a){return a.indexOf(x)===i;}).join(', ')+'. The report is written in English.','s1',null]);
   if(g.entered&&String(st.nsec).trim()&&int(st.nsec)>1&&st.section!=='Combined'&&planC)W.push(['More than one section is entered for a single-section report. Check the number of sections.','s1','nsec']);
   return {P:P,W:W};
@@ -571,14 +617,15 @@ function generate(){
   var r=checks(); if(r.P.length){$('sGen').scrollIntoView();toast('Please complete the items marked in red first.');return;}
   var btn=$('genBtn');btn.disabled=true;btn.textContent='Making the report…';
   var tpl=FE?'assets/templates/tp156.docx':'assets/templates/tp154.docx';
-  fetch(tpl).then(function(x){if(!x.ok)throw new Error('The template could not be downloaded.');return x.arrayBuffer();})
+  var chart=null;
+  chartImage().then(function(c){chart=c;return fetch(tpl);}).then(function(x){if(!x.ok)throw new Error('The template could not be downloaded.');return x.arrayBuffer();})
   .then(function(b){return JSZip.loadAsync(b);}).then(function(zip){
     var pkg=new DQU.Package(zip);
-    return Promise.all([zip.file('word/document.xml').async('string'),pkg.open()]).then(function(res){
+    return Promise.all([zip.file('word/document.xml').async('string'),pkg.open(),zip.file('word/styles.xml').async('string')]).then(function(res){
       var doc=DQU.parse(res[0]),root=doc.documentElement,sem=DQU.semesterNow(),g=gcalc(),L=cloList(),P=planInfo();
       function set(tok,val){if(!DQU.setToken(root,tok,val))throw new Error('Template field missing: '+tok);}
       var secTxt=st.section==='Combined'?'M & F':(st.section==='Female'?'F':'M');
-      var cv={TITLE:C.title,CODE:C.code,DEPT:'Architecture',PROG:C.pp.replace(' / ',' – '),COLLEGE:'Architecture and Planning',INST:'Qassim University',
+      var cv={TITLE:C.title,CODE:C.code,DEPT:dept(),PROG:C.pp.replace(' / ',' – '),COLLEGE:'Architecture and Planning',INST:'Qassim University',
         AY:DQU.academicYear(sem),SEM:semLabel(sem),INSTR:st.instructor.trim(),COORD:(st.coord||'').trim(),FSUP:(st.fsup||'').trim(),FLOC:(st.floc||'').trim(),
         NSEC:String(int(st.nsec)),NSTART:String(g.start),NDONE:String(g.done),DATE:st.rdate.trim()};
       Object.keys(cv).forEach(function(k){if(DQU.tokenT(root,'{{CV:'+k+'}}'))set('{{CV:'+k+'}}',cv[k]);});
@@ -600,21 +647,25 @@ function generate(){
         if(!items.length)items=[st.none[k]&&R.noneText?R.noneText:R.cols.map(function(){return '';})];
         DQU.cloneRows(root,'{{R:'+k+':0}}',items,function(row,it){R.cols.forEach(function(c,j){DQU.setToken(row,'{{R:'+k+':'+j+'}}',String(it[j]||'').trim().replace(/\s*\n\s*/g,' '));});});});
       if(DQU.tokenT(root,'{{AP:0}}'))[0,1,2].forEach(function(i){set('{{AP:'+i+'}}',String(st.ap[i]||'').trim());});
-      // boxes: text paragraphs, then images; G1 holds the matrix table
-      var M=FE?null:matrixRows(P);
+      // boxes: [matrix] → images, each followed by its comment → text; the grade curve opens the GRADES box
+      var M=matrixRows(P);
       ['GRADES','RECO','RECOA','EVAL','G1','G2','G3','G4'].forEach(function(k){var t=DQU.tokenT(root,'{{BOX:'+k+'}}');if(!t)return;
         var p=DQU.closest(t,'p'),tc=DQU.closest(p,'tc'),tcw=DQU.els(tc,'tcW')[0],cw=tcw?parseInt(tcw.getAttributeNS(WN,'w')||tcw.getAttribute('w:w'),10):9600;if(!(cw>2000))cw=9600;
-        var nodes=[];
+        var maxW=(cw-300)*635,nodes=[];
+        function para(text){var q=p.cloneNode(true),tt=DQU.tokenT(q,'{{BOX:'+k+'}}');tt.textContent=text;tt.setAttribute('xml:space','preserve');return q;}
+        function keepNext(q){var ppr=DQU.els(q,'pPr')[0];if(ppr&&!DQU.els(ppr,'keepNext').length)ppr.insertBefore(doc.createElementNS(WN,'w:keepNext'),ppr.firstChild);return q;}
+        if(k==='GRADES') nodes.push(keepNext(pkg.imageParagraph(doc,p,chart.bytes,'png',chart.w,chart.h,Math.min(maxW,5600000),4000000)));
         if(k==='G1'&&M){var codes=M[0].length-2,cwid=Math.max(560,Math.min(900,Math.floor((cw-300-900)/(codes+3)))),first=560,name=cw-300-first-codes*cwid;
           var tb=DQU.table(doc,[first,name].concat(M[0].slice(2).map(function(){return cwid;})),M,{leftCols:[1],tintCols:[0],boldCols:[0]});
           DQU.els(tb,'shd').forEach(function(s){var f=s.getAttributeNS(WN,'fill')||s.getAttribute('w:fill');if(f==='233A5E')s.setAttributeNS(WN,'w:fill','4C3D8E');if(f==='E9EEF5')s.setAttributeNS(WN,'w:fill','F2F2F2');});
           nodes.push(tb);}
-        lines(st.box[k]).forEach(function(line){var q=p.cloneNode(true),tt=DQU.tokenT(q,'{{BOX:'+k+'}}');tt.textContent=line;tt.setAttribute('xml:space','preserve');nodes.push(q);});
-        if(!(k==='G1'&&M))(imgs[k]||[]).forEach(function(im){nodes.push(pkg.imageParagraph(doc,p,im.bytes,'jpeg',im.w,im.h,(cw-300)*635,7000000));});
-        if(!nodes.length||nodes[nodes.length-1].localName!=='p'){var e=p.cloneNode(true),et=DQU.tokenT(e,'{{BOX:'+k+'}}');et.textContent='';nodes.push(e);}
+        (imgs[k]||[]).forEach(function(im){var ip=pkg.imageParagraph(doc,p,im.bytes,'jpeg',im.w,im.h,maxW,7000000),cl=lines(im.cap);
+          nodes.push(cl.length?keepNext(ip):ip);cl.forEach(function(line){nodes.push(para(line));});});
+        lines(st.box[k]).forEach(function(line){nodes.push(para(line));});
+        if(!nodes.length||nodes[nodes.length-1].localName!=='p')nodes.push(para(''));
         DQU.replacePar(root,'{{BOX:'+k+'}}',nodes);});
       var left=DQU.text(root).match(/\{\{[A-Z0-9:]+\}\}/g);if(left)throw new Error('Unfilled template fields: '+left.join(', '));
-      zip.file('word/document.xml',DQU.serialize(doc));pkg.close();
+      DQU.justifyAll(doc,res[2]); zip.file('word/document.xml',DQU.serialize(doc));pkg.close();
       var sc=st.section==='Combined'?'MF':(st.section==='Female'?'F':'M'),type=FE?'FEReport':'CourseReport';
       zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,type,C.code,sem,sc].join(' | '),(FE?'Field Experience Report – ':'Course Report – ')+C.code+' '+C.title+' – '+(st.section==='Combined'?'Combined (M & F)':st.section+' section'),[DQU.STAMP,type,C.code,sem,sc].join(';'),st.instructor.trim()));
       return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});

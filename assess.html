@@ -437,7 +437,7 @@ function build(tplUrl,fill,stampType,title){
   return fetch(tplUrl).then(function(r){if(!r.ok)throw new Error('The template could not be downloaded.');return r.arrayBuffer();})
   .then(function(b){return JSZip.loadAsync(b);}).then(function(zip){
     var pkg=new DQU.Package(zip), sem=DQU.semesterNow(), sec=st.section;
-    return Promise.all([zip.file('word/document.xml').async('string'),pkg.open()]).then(function(r){
+    return Promise.all([zip.file('word/document.xml').async('string'),pkg.open(),zip.file('word/styles.xml').async('string')]).then(function(r){
       var doc=DQU.parse(r[0]), root=doc.documentElement;
       var v={TITLE:C.title,CODE:C.code,PROGRAM:C.pp.replace(' / ',' – '),SECTION:sec,SEMESTER:sem};
       Object.keys(v).forEach(function(k){if(!DQU.setToken(root,'{{'+k+'}}',v[k]))throw new Error('Template field missing: '+k);});
@@ -454,7 +454,7 @@ function build(tplUrl,fill,stampType,title){
       var nodes=fill(doc,root,M,par,images);
       Object.keys(M).forEach(function(k){M[k].parentNode.removeChild(M[k]);});
       var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
-      zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
+      DQU.justifyAll(doc,r[2]); zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
       var heads=Object.keys(zip.files).filter(function(f){return /^word\/header\d+\.xml$/.test(f);});
       return Promise.all(heads.map(function(f){return zip.file(f).async('string').then(function(x){
         zip.file(f,x.split('[Course Code]').join(DQU.esc(C.code)).split('[Course Title]').join(DQU.esc(C.title)).split('[Semester]').join(DQU.esc(sem)).split('[Male / Female]').join(DQU.esc(sec)));});}))

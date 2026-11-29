@@ -243,13 +243,47 @@
       }); }).catch(function () { return false; });
     }
   };
+  /* Department rule: every body paragraph is justified (Paragraph → Alignment: Justify).
+     Left as they are: headings, titles, table-of-contents lines, captions and paragraphs set to centre or right. */
+  function justifyAll(doc, stylesXml) {
+    var info = {};
+    if (stylesXml) {
+      var sd = parse(stylesXml);
+      els(sd.documentElement, 'style').forEach(function (s) {
+        var id = s.getAttributeNS(W, 'styleId') || s.getAttribute('w:styleId'), nm = els(s, 'name')[0], jc = els(s, 'jc')[0];
+        var name = nm ? (nm.getAttributeNS(W, 'val') || nm.getAttribute('w:val') || '') : '';
+        info[id] = { jc: jc ? (jc.getAttributeNS(W, 'val') || jc.getAttribute('w:val')) : null,
+          skip: /^(heading|toc|title|subtitle|caption|header|footer)/i.test(name) || /^(Heading|TOC|Title|Subtitle|Caption)/.test(id || '') || els(s, 'outlineLvl').length > 0 };
+      });
+    }
+    var n = 0;
+    els(doc.documentElement, 'p').forEach(function (p) {
+      var ppr = null; for (var c = p.firstChild; c; c = c.nextSibling) if (c.localName === 'pPr') { ppr = c; break; }
+      var ps = ppr ? els(ppr, 'pStyle')[0] : null, sid = ps ? (ps.getAttributeNS(W, 'val') || ps.getAttribute('w:val')) : 'Normal';
+      var si = info[sid] || {};
+      if (si.skip || /^(Heading|TOC|Title|Caption)/.test(sid) || (ppr && els(ppr, 'outlineLvl').length)) return;
+      if (!text(p).trim()) return;
+      if (els(p, 'fldSimple').length || els(p, 'instrText').some(function (t) { return /TOC|PAGEREF/.test(t.textContent); })) return;
+      var jc = ppr ? [].filter.call(ppr.childNodes, function (x) { return x.localName === 'jc'; })[0] : null;
+      var v = jc ? (jc.getAttributeNS(W, 'val') || jc.getAttribute('w:val')) : si.jc;
+      if (v && v !== 'left' && v !== 'start') return;   // centre, right, already justified
+      if (!ppr) { ppr = doc.createElementNS(W, 'w:pPr'); p.insertBefore(ppr, p.firstChild); }
+      if (!jc) {
+        jc = doc.createElementNS(W, 'w:jc');
+        var before = [].filter.call(ppr.childNodes, function (x) { return ['textDirection', 'textAlignment', 'textboxTightWrap', 'outlineLvl', 'divId', 'cnfStyle', 'rPr', 'sectPr', 'pPrChange'].indexOf(x.localName) >= 0; })[0];
+        ppr.insertBefore(jc, before || null);
+      }
+      jc.setAttributeNS(W, 'w:val', 'both'); n++;
+    });
+    return n;
+  }
   function weekText(w) { w = String(w || '').trim(); return /^week/i.test(w) ? 'Week' + w.slice(4) : 'Week ' + w; }
 
   global.DQU = {
     W: W, STAMP: STAMP, parse: parse, serialize: serialize, els: els, text: text, closest: closest, esc: esc,
     tokenT: tokenT, setToken: setToken, replacePar: replacePar, textParagraphs: textParagraphs, cloneRows: cloneRows,
     Package: Package, table: table, noteBox: noteBox, rowFill: rowFill, coreXml: coreXml, readImage: readImage, download: download,
-    IDB: IDB, weekText: weekText,
+    IDB: IDB, weekText: weekText, justifyAll: justifyAll,
     semesterNow: semesterNow, nextSemester: nextSemester, academicYear: academicYear
   };
 })(window);
