@@ -85,7 +85,7 @@ h3{margin:0 0 8px;font-weight:700;font-size:19px;color:var(--navy)}
 .jhead{display:flex;align-items:center;gap:16px;margin-bottom:22px}
 .jline{flex:1;height:1px;background:var(--line)}
 .jcount{font-size:13px;font-weight:700;color:var(--text-2);letter-spacing:.06em;text-transform:uppercase}
-.jsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.jsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
 .jsteps::before{content:"";position:absolute;left:40px;right:40px;top:41px;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal) 72%,var(--gold));transform-origin:left;transform:scaleX(0);transition:transform 1.4s .3s var(--ease);z-index:2;pointer-events:none}
 .journey.in .jsteps::before{transform:scaleX(1)}
 .jsteps li{position:relative}
@@ -171,6 +171,28 @@ h3{margin:0 0 8px;font-weight:700;font-size:19px;color:var(--navy)}
 .actions{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:26px;align-items:center}
 #courseCard .hint{margin:0;flex:1 1 320px;font-size:15px;line-height:1.65;color:var(--text-2)}
 
+
+.who{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;white-space:nowrap}
+.who.gen{color:var(--teal);background:var(--teal-tint);border:1px solid var(--teal-border)}
+.who.you{color:var(--clay);background:var(--clay-tint);border:1px solid #EBD3BF}
+.who.opt{color:var(--text-2);background:#F3F4F6;border:1px solid var(--line)}
+.forcourse{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);padding:14px 18px;margin:0 0 22px;font-size:15.5px}
+.forcourse.none{border-left-color:var(--gold);background:var(--note)}
+.forcourse b{color:var(--navy)}
+.forcourse a{font-weight:600}
+.submitband{background:var(--cream)}
+.subgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);gap:28px;align-items:center}
+.ready{list-style:none;margin:0;padding:0}
+.ready li{position:relative;padding:10px 0 10px 34px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55}
+.ready li::before{content:"✓";position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.subbox{background:var(--navy);color:#fff;padding:28px;position:relative}
+.subbox::before{content:"";position:absolute;inset:8px;border:1px solid rgba(226,203,140,.35);pointer-events:none}
+.subbox .sc{font-weight:800;font-size:22px;margin:0 0 6px}
+.subbox p{margin:0 0 18px;color:#DDE6F0;font-size:15px;line-height:1.65;text-align:left}
+.subbox .btn{position:relative;z-index:1}
+@media (max-width:980px){.subgrid{grid-template-columns:1fr}.jsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.frow{flex-wrap:wrap}.frow .ft{flex-basis:calc(100% - 52px)}.frow .who{margin-left:52px}}
+
 /* ---------- footer ---------- */
 footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px 24px;text-align:center}
 .totop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border:0;background:var(--navy);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(27,46,75,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease),background .2s;z-index:40}
@@ -223,8 +245,8 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <button class="burger" id="burger" aria-label="Open the menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 <nav class="menu" id="menu" aria-label="Main menu">
 <a href="#steps">How it works</a>
+<a href="#files">What you will submit</a>
 <a href="#tools">Generators</a>
-<a href="#files">Prepare your files</a>
 <img class="capicon" src="assets/cap-icon.png" alt="CAP Quality Unit">
 </nav>
 </div>
@@ -254,12 +276,13 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 </div>
 <div class="wrap jwrap">
 <div class="journey" id="journey">
-<div class="jhead rv"><span class="eyebrow">Your journey</span><span class="jline" aria-hidden="true"></span><span class="jcount">4 stages</span></div>
+<div class="jhead rv"><span class="eyebrow">Your journey</span><span class="jline" aria-hidden="true"></span><span class="jcount">5 stages</span></div>
 <ol class="jsteps" aria-label="Your journey on this site">
-<li class="rv" style="--d:.05s"><a href="#steps"><span class="jn">1</span><span class="jt"><b>How it works</b><small>The four steps, from choosing your course to the confirmation email</small></span><span class="ja" aria-hidden="true">→</span></a></li>
-<li class="rv" style="--d:.15s"><a href="#tools"><span class="jn">2</span><span class="jt"><b>Generators</b><small>FDM, Assessment Record, Student Work Samples and the Course Report</small></span><span class="ja" aria-hidden="true">→</span></a></li>
-<li class="rv" style="--d:.25s"><a href="#files"><span class="jn">3</span><span class="jt"><b>Prepare your files</b><small>The seven files, their format and the order of the form</small></span><span class="ja" aria-hidden="true">→</span></a></li>
-<li class="rv" style="--d:.35s"><a class="final" href="#course"><span class="jn">4</span><span class="jt"><b>Choose your course</b><small>See what your course needs, then submit its files</small></span><span class="ja" aria-hidden="true">↓</span></a></li>
+<li class="rv" style="--d:.05s"><a href="#steps"><span class="jn">1</span><span class="jt"><b>How it works</b><small>The whole process in four steps</small></span><span class="ja" aria-hidden="true">→</span></a></li>
+<li class="rv" style="--d:.12s"><a href="#files"><span class="jn">2</span><span class="jt"><b>What you will submit</b><small>Seven files: which the generators make and which you prepare</small></span><span class="ja" aria-hidden="true">→</span></a></li>
+<li class="rv" style="--d:.19s"><a href="#course"><span class="jn">3</span><span class="jt"><b>Choose your course</b><small>Once only; everything after opens with it</small></span><span class="ja" aria-hidden="true">→</span></a></li>
+<li class="rv" style="--d:.26s"><a href="#tools"><span class="jn">4</span><span class="jt"><b>Generators</b><small>FDM, Assessment Record, Student Work Samples, Course Report</small></span><span class="ja" aria-hidden="true">→</span></a></li>
+<li class="rv" style="--d:.33s"><a class="final" href="#submit"><span class="jn">5</span><span class="jt"><b>Submit your files</b><small>The form opens with your course selected</small></span><span class="ja" aria-hidden="true">↓</span></a></li>
 </ol>
 </div>
 </div>
@@ -267,74 +290,91 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 
 <section id="steps" class="white">
 <div class="wrap">
-<div class="stage rv"><span class="sn">1</span><span class="eyebrow">Stage 1 of 4 · Four steps</span></div>
+<div class="stage rv"><span class="sn">1</span><span class="eyebrow">Stage 1 of 5 · The whole process</span></div>
 <h2 class="rv">How it works</h2>
 <div class="steps">
-<div class="step rv" style="--d:0s"><div class="num">1</div><h3>Choose your course and generate its files</h3><p>FDM, Assessment Record, Student Work Samples and the Course Report. The specification data is filled in for you.</p></div>
-<div class="step rv" style="--d:.1s"><div class="num">2</div><h3>Complete the CLO sheet and Form 5</h3><p>The Course CLO Assessment sheet and Form 5, using the approved templates.</p></div>
-<div class="step rv" style="--d:.2s"><div class="num">3</div><h3>Submit the files</h3><p>One form, signed in with your university email. It opens with your course already selected; you only upload the files.</p></div>
-<div class="step rv" style="--d:.3s"><div class="num">4</div><h3>Receive a confirmation email</h3><p>In Arabic and English, listing where your files were saved. A resubmission replaces the earlier file.</p></div>
+<div class="step rv" style="--d:0s"><div class="num">1</div><h3>Choose your course</h3><p>Once, at stage 3. The generators and the submission form then open with your course.</p></div>
+<div class="step rv" style="--d:.1s"><div class="num">2</div><h3>Generate four files</h3><p>FDM, Assessment Record, Student Work Samples and the Course Report. The specification data is filled in for you.</p></div>
+<div class="step rv" style="--d:.2s"><div class="num">3</div><h3>Prepare three files yourself</h3><p>The Course CLO Assessment sheet and Form 5, plus any extra student activities (optional).</p></div>
+<div class="step rv" style="--d:.3s"><div class="num">4</div><h3>Submit and get a confirmation</h3><p>One form, signed in with your university email. An email in Arabic and English lists where your files were saved.</p></div>
 </div>
-<div class="next rv"><a href="#tools"><span class="sn">2</span><span><small>Next stage</small><b>Generators</b></span><span class="arr" aria-hidden="true">→</span></a></div>
-</div>
-</section>
-
-<section id="tools">
-<div class="wrap">
-<div class="stage rv"><span class="sn">2</span><span class="eyebrow">Stage 2 of 4 · The department's approved templates</span></div>
-<h2 class="rv">Generators</h2>
-<p class="intro rv">Each generator opens with the course you choose in <a href="#course">Your course</a>, fills in the data from the course specification, and gives you a ready Word file.</p>
-<div class="tools">
-<div class="tool rv" style="--d:0s"><span class="badge live">Available now</span><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification.</p><a class="btn btn-teal" href="fdm.html">Open the generator <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<div class="tool rv" style="--d:.1s"><span class="badge">Available soon</span><h3>Assessment Record · Student Work Samples</h3><p>The assessment plan from the specification, the evaluation forms or model answers, then the work of three students for every assessment.</p><a class="btn" aria-disabled="true">Open the generator</a></div>
-<div class="tool rv" style="--d:.2s;border-top-color:var(--navy)"><span class="badge">Available soon</span><h3>Course Report · TP-154 / TP-156</h3><p>The official form, unchanged. The CLOs and related PLO codes come from the specification; you complete the rest.</p><a class="btn" aria-disabled="true">Open the generator</a></div>
-</div>
-<div class="next rv"><a href="#files"><span class="sn">3</span><span><small>Next stage</small><b>Prepare your files</b></span><span class="arr" aria-hidden="true">→</span></a></div>
+<div class="next rv"><a href="#files"><span class="sn">2</span><span><small>Next stage</small><b>What you will submit</b></span><span class="arr" aria-hidden="true">→</span></a></div>
 </div>
 </section>
 
-<section id="files" class="white">
+<section id="files">
 <div class="wrap">
-<div class="stage rv"><span class="sn">3</span><span class="eyebrow">Stage 3 of 4 · Before you submit</span></div>
-<h2 class="rv">Prepare these files</h2>
-<p class="intro rv">Have them ready in this order, the same order as the submission form. All files are Word, except the Course CLO Assessment, which is Excel. Extra files are optional PDFs: up to 10 files; if you have more, merge them into one PDF.</p>
+<div class="stage rv"><span class="sn">2</span><span class="eyebrow">Stage 2 of 5 · Read only – nothing to do yet</span></div>
+<h2 class="rv">What you will submit</h2>
+<p class="intro rv">Seven files, in the order of the submission form. The files marked <b style="color:var(--teal)">Generator</b> are made for you at stage 4, so there is nothing to prepare for them now. Prepare only the files marked <b style="color:var(--clay)">You prepare</b>.</p>
 <div class="flist rv">
-<div class="frow"><div class="fn">1</div><div class="ft">First Day Materials</div><div class="tag">Word (.docx)</div></div>
-<div class="frow"><div class="fn">2</div><div class="ft">Course Report</div><div class="tag">Word (.docx)</div></div>
-<div class="frow"><div class="fn">3</div><div class="ft">Assessment Record</div><div class="tag">Word (.docx)</div></div>
-<div class="frow"><div class="fn">4</div><div class="ft">Student Work Samples</div><div class="tag">Word (.docx)</div></div>
-<div class="frow"><div class="fn">5</div><div class="ft">Student Activities – extra files</div><div class="tag" style="background:var(--clay)">PDF (optional)</div></div>
-<div class="frow"><div class="fn">6</div><div class="ft">Course CLO Assessment</div><div class="tag" style="background:var(--green)">Excel (.xlsx)</div></div>
-<div class="frow"><div class="fn">7</div><div class="ft">Form 5</div><div class="tag">Word (.docx)</div></div>
+<div class="frow"><div class="fn">1</div><div class="ft">First Day Materials</div><div class="who gen">Generator</div><div class="tag">Word (.docx)</div></div>
+<div class="frow"><div class="fn">2</div><div class="ft">Course Report</div><div class="who gen">Generator</div><div class="tag">Word (.docx)</div></div>
+<div class="frow"><div class="fn">3</div><div class="ft">Assessment Record</div><div class="who gen">Generator</div><div class="tag">Word (.docx)</div></div>
+<div class="frow"><div class="fn">4</div><div class="ft">Student Work Samples</div><div class="who gen">Generator</div><div class="tag">Word (.docx)</div></div>
+<div class="frow"><div class="fn">5</div><div class="ft">Student Activities – extra files</div><div class="who opt">You prepare · optional</div><div class="tag" style="background:var(--clay)">PDF</div></div>
+<div class="frow"><div class="fn">6</div><div class="ft">Course CLO Assessment</div><div class="who you">You prepare</div><div class="tag" style="background:var(--green)">Excel (.xlsx)</div></div>
+<div class="frow"><div class="fn">7</div><div class="ft">Form 5</div><div class="who you">You prepare</div><div class="tag">Word (.docx)</div></div>
 </div>
-<p class="foot rv" style="margin-top:18px">* The course specification is added by the system.</p>
+<p class="foot rv" style="margin-top:18px">* The course specification is added by the system; you do not upload it.</p>
+<p class="foot rv">* Extra files: up to 10 PDFs; if you have more, merge them into one PDF.</p>
 <p class="foot rv">* In Architecture Plan C, the course coordinator also uploads the combined Course Report (M&amp;F) and Form 5 (M&amp;F).</p>
-<div class="note rv"><b style="color:var(--navy);font-size:17px">Please note</b>
-<p>This site is for the teaching staff of the College of Architecture and Planning. Please do not share the link. Submission requires signing in with your university email.</p></div>
-<div class="next rv"><a href="#course" class="last"><span class="sn">4</span><span><small>Next stage</small><b>Choose your course</b></span><span class="arr" aria-hidden="true">→</span></a></div>
+<div class="next rv"><a href="#course"><span class="sn">3</span><span><small>Next stage</small><b>Choose your course</b></span><span class="arr" aria-hidden="true">→</span></a></div>
 </div>
 </section>
 
-<section id="course">
+<section id="course" class="white">
 <div class="wrap">
-<div class="stage last rv"><span class="sn">4</span><span class="eyebrow">Stage 4 of 4 · Last step</span></div>
+<div class="stage rv"><span class="sn">3</span><span class="eyebrow">Stage 3 of 5 · Once only</span></div>
 <h2 class="rv">Choose your course</h2>
-<p class="intro rv">Choose your program and plan, then the course group, then the course. You will see what your course needs, and the button that opens the submission form with your course already selected.</p>
+<p class="intro rv">Choose your program and plan, then the course group, then the course. Your choice is kept in this browser: the generators and the submission form open with it.</p>
 <div class="picker rv">
 <div class="field" id="fPP"><label for="selPP"><i>1</i>Program and plan</label><select id="selPP"><option value="">Choose…</option></select></div>
 <div class="field" id="fG"><label for="selG"><i>2</i>Course group</label><select id="selG" disabled><option value="">Choose…</option></select></div>
 <div class="field" id="fC"><label for="selC"><i>3</i>Course</label><select id="selC" disabled><option value="">Choose…</option></select></div>
 </div>
-<div class="empty" id="empty">Your course details and the submit button appear here.</div>
+<div class="empty" id="empty">Your course details appear here.</div>
 <div id="courseCard" hidden aria-live="polite">
 <p class="ctitle" id="cTitle"></p>
 <div class="pills" id="cPills"></div>
 <div class="facts" id="cFacts"></div>
-<div class="actions">
-<a class="btn btn-gold" id="cSubmit" href="#" target="_blank" rel="noopener">Submit files for this course <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<p class="hint" id="cHint"></p>
 </div>
+<div class="next rv"><a href="#tools"><span class="sn">4</span><span><small>Next stage</small><b>Generators</b></span><span class="arr" aria-hidden="true">→</span></a></div>
 </div>
+</section>
+
+<section id="tools">
+<div class="wrap">
+<div class="stage rv"><span class="sn">4</span><span class="eyebrow">Stage 4 of 5 · The department's approved templates</span></div>
+<h2 class="rv">Generators</h2>
+<p class="intro rv">Each generator opens with your course, fills in the data from the course specification, and gives you a ready Word file. Generate the four files, then go to the last stage.</p>
+<div class="forcourse rv" id="forCourse"></div>
+<div class="tools">
+<div class="tool rv" style="--d:0s" data-gen="fdm.html"><span class="badge live">Available now</span><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification.</p><a class="btn"></a></div>
+<div class="tool rv" style="--d:.1s"><span class="badge">Available soon</span><h3>Assessment Record · Student Work Samples</h3><p>The assessment plan from the specification, the evaluation forms or model answers, then the work of three students for every assessment.</p><a class="btn" aria-disabled="true">Available soon</a></div>
+<div class="tool rv" style="--d:.2s;border-top-color:var(--navy)"><span class="badge">Available soon</span><h3>Course Report · TP-154 / TP-156</h3><p>The official form, unchanged. The CLOs and related PLO codes come from the specification; you complete the rest.</p><a class="btn" aria-disabled="true">Available soon</a></div>
+</div>
+<div class="next rv"><a href="#submit" class="last"><span class="sn">5</span><span><small>Next stage</small><b>Submit your files</b></span><span class="arr" aria-hidden="true">→</span></a></div>
+</div>
+</section>
+
+<section id="submit" class="submitband">
+<div class="wrap">
+<div class="stage last rv"><span class="sn">5</span><span class="eyebrow">Stage 5 of 5 · Last step</span></div>
+<h2 class="rv">Submit your files</h2>
+<div class="subgrid rv">
+<div>
+<p class="intro" style="margin-bottom:16px">Before you open the form, check that you have the seven files on your device.</p>
+<ul class="ready">
+<li>First Day Materials, Course Report, Assessment Record and Student Work Samples – from the generators</li>
+<li>Course CLO Assessment and Form 5 – prepared by you</li>
+<li>Extra student activities – optional PDFs</li>
+</ul>
+</div>
+<div class="subbox" id="subBox"></div>
+</div>
+<div class="note rv"><b style="color:var(--navy);font-size:17px">Please note</b>
+<p>This site is for the teaching staff of the College of Architecture and Planning. Please do not share the link. Submission requires signing in with your university email.</p></div>
 </div>
 </section>
 </main>
@@ -412,7 +452,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
   function show(){
     marks();
     var c=sC.value?current():null, card=$('courseCard');
-    if(!c){card.classList.remove('on');card.hidden=true;$('empty').hidden=false;return;}
+    if(!c){card.classList.remove('on');card.hidden=true;$('empty').hidden=false;after(null);return;}
     $('empty').hidden=true; card.hidden=false; card.classList.remove('on'); void card.offsetWidth; card.classList.add('on');
     store('dqu_course',[c.pp,c.g,c.code].join('|'));
     var planC=/Plan C$/.test(c.pp), interior=/^Interior/.test(c.pp);
@@ -427,9 +467,32 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
       ['Assessment plan',c.plan.length?(c.plan.length+' items from the specification (you can edit them)'):'You enter the assessment plan'],
       ['Section',planC?'You choose Male or Female in the form':(interior?'Female (set automatically)':'Male (set automatically)')]
     ].forEach(function(r){var d=document.createElement('div');d.className='fact';var b=document.createElement('b');b.textContent=r[0];var s=document.createElement('span');s.textContent=r[1];d.appendChild(b);d.appendChild(s);f.appendChild(d);});
-    $('cSubmit').href=link(c);
-    $('cHint').textContent=planC?'The form opens with your course selected. You then choose your section and say whether you are the course coordinator (the coordinator also uploads the combined M&F files).':'The form opens with your course selected; you only upload the files.';
+    after(c);
   }
+
+  var ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function after(c){
+    var fc=$('forCourse'), sb=$('subBox');
+    if(!c){
+      fc.className='forcourse none rv in';
+      fc.innerHTML='<span>No course chosen yet. The generators open with your course, so please <a href="#course">choose your course at stage 3</a> first.</span>';
+      sb.innerHTML='<p class="sc">No course chosen yet</p><p>The form opens with your course already selected. Please choose your course at stage 3 first.</p><a class="btn btn-gold" href="#course">Go to stage 3: choose your course</a>';
+    } else {
+      var q='?pp='+encodeURIComponent(c.pp)+'&g='+encodeURIComponent(c.g)+'&c='+encodeURIComponent(c.code);
+      fc.className='forcourse rv in'; fc.innerHTML='';
+      var sp=document.createElement('span');sp.innerHTML='Generators open for <b></b>';sp.querySelector('b').textContent=c.code+' · '+c.title+' ('+c.pp+')';fc.appendChild(sp);
+      var ch=document.createElement('a');ch.href='#course';ch.textContent='Change course';fc.appendChild(ch);
+      var planC=/Plan C$/.test(c.pp);
+      sb.innerHTML='<p class="sc"></p><p></p><a class="btn btn-gold" target="_blank" rel="noopener"></a>';
+      sb.querySelector('.sc').textContent=c.code+' · '+c.title;
+      sb.querySelectorAll('p')[1].textContent=planC?'The form opens with your course selected. You then choose your section and say whether you are the course coordinator (the coordinator also uploads the combined M&F files).':'The form opens with your course selected; you only upload the files, in the order of stage 2.';
+      var a=sb.querySelector('a');a.href=link(c);a.innerHTML='Submit files for '+DQUesc(c.code)+' '+ARROW;
+    }
+    [].forEach.call(document.querySelectorAll('.tool[data-gen]'),function(t){var b=t.querySelector('.btn');
+      if(c){b.className='btn btn-teal';b.removeAttribute('aria-disabled');b.href=t.dataset.gen+'?pp='+encodeURIComponent(c.pp)+'&g='+encodeURIComponent(c.g)+'&c='+encodeURIComponent(c.code);b.innerHTML='Open for '+DQUesc(c.code)+' '+ARROW;}
+      else {b.className='btn btn-line';b.removeAttribute('aria-disabled');b.href='#course';b.textContent='Choose your course first';}});
+  }
+  function DQUesc(x){return String(x).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
   sPP.addEventListener('change',function(){fillGroups();show();});
   sG.addEventListener('change',function(){fillCourses();show();});
   sC.addEventListener('change',show);
@@ -437,7 +500,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
     D=d; uniq(d.courses.map(function(c){return c.pp;})).forEach(function(v){opt(sPP,v,v);});
     var s=load('dqu_course').split('|');
     if(s.length===3&&d.courses.some(function(c){return c.pp===s[0]&&c.g===s[1]&&c.code===s[2];})){
-      sPP.value=s[0];fillGroups();sG.value=s[1];fillCourses();sC.value=s[2];show();}
+      sPP.value=s[0];fillGroups();sG.value=s[1];fillCourses();sC.value=s[2];show();} else after(null);
   }).catch(function(){$('empty').textContent='The course list could not be loaded. Please refresh the page.';});
 })();
 </script>
