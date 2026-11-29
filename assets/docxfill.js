@@ -133,17 +133,32 @@
       var head = ri === 0;
       x += '<w:tr>' + (head ? '<w:trPr><w:tblHeader/></w:trPr>' : '');
       row.forEach(function (cell, ci) {
-        var fill = head ? '233A5E' : (ci === 0 ? 'E9EEF5' : (ri % 2 ? 'FFFFFF' : 'F7F9FC'));
+        var fill = head ? '233A5E' : ((opts.tintCols || [0]).indexOf(ci) >= 0 ? 'E9EEF5' : (ri % 2 ? 'FFFFFF' : 'F7F9FC'));
         var color = head ? 'FFFFFF' : (cell === '✓' ? '0E7C7B' : '2B2B2B');
-        var bold = head || ci === 0 || cell === '✓';
+        var bold = head || (opts.boldCols || [0]).indexOf(ci) >= 0 || cell === '✓';
         x += '<w:tc><w:tcPr><w:tcW w:w="' + widthsDxa[ci] + '" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="' + fill + '"/><w:vAlign w:val="center"/></w:tcPr>' +
-          '<w:p><w:pPr><w:bidi w:val="0"/><w:spacing w:before="0" w:after="0"/><w:jc w:val="' + (ci === 0 && !head && opts.leftFirst ? 'left' : 'center') + '"/></w:pPr>' +
+          '<w:p><w:pPr><w:bidi w:val="0"/><w:spacing w:before="0" w:after="0"/><w:jc w:val="' + ((opts.leftCols || []).indexOf(ci) >= 0 && !head ? 'left' : 'center') + '"/></w:pPr>' +
           '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' + (bold ? '<w:b/>' : '') + '<w:color w:val="' + color + '"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">' + esc(cell) + '</w:t></w:r></w:p></w:tc>';
       });
       x += '</w:tr>';
     });
     x += '</w:tbl>';
     return doc.importNode(parse(x).documentElement, true);
+  }
+
+  /* ---------- light-grey note box (one-cell table) ---------- */
+  function noteBox(doc, txt, widthDxa) {
+    widthDxa = widthDxa || 9800;
+    var x = '<w:tbl xmlns:w="' + W + '"><w:tblPr><w:bidiVisual w:val="0"/><w:tblW w:w="' + widthDxa + '" w:type="dxa"/><w:jc w:val="center"/>' +
+      '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="BFC8D6"/><w:left w:val="single" w:sz="4" w:color="BFC8D6"/><w:bottom w:val="single" w:sz="4" w:color="BFC8D6"/><w:right w:val="single" w:sz="4" w:color="BFC8D6"/></w:tblBorders>' +
+      '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="120" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:bottom w:w="120" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      '<w:tblGrid><w:gridCol w:w="' + widthDxa + '"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="700"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="' + widthDxa + '" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="F2F2F2"/><w:vAlign w:val="center"/></w:tcPr>' +
+      '<w:p><w:pPr><w:bidi w:val="0"/><w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:i/><w:color w:val="4A5568"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">' + esc(txt) + '</w:t></w:r></w:p></w:tc></w:tr></w:tbl>';
+    return doc.importNode(parse(x).documentElement, true);
+  }
+  /* set the cell fill of every cell in a row */
+  function rowFill(row, fill, shade) {
+    els(row, 'shd').forEach(function (s) { s.setAttributeNS(W, 'w:fill', fill); if (shade) s.setAttributeNS(W, 'w:themeFillShade', shade); else s.removeAttributeNS(W, 'themeFillShade'); });
   }
 
   /* ---------- properties (hidden stamp) ---------- */
@@ -197,7 +212,7 @@
   global.DQU = {
     W: W, STAMP: STAMP, parse: parse, serialize: serialize, els: els, text: text, closest: closest, esc: esc,
     tokenT: tokenT, setToken: setToken, replacePar: replacePar, textParagraphs: textParagraphs, cloneRows: cloneRows,
-    Package: Package, table: table, coreXml: coreXml, readImage: readImage, download: download,
+    Package: Package, table: table, noteBox: noteBox, rowFill: rowFill, coreXml: coreXml, readImage: readImage, download: download,
     semesterNow: semesterNow, nextSemester: nextSemester, academicYear: academicYear
   };
 })(window);

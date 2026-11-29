@@ -315,9 +315,9 @@ function totals(){var t=st.tasks.reduce(function(a,b){return a+num(b.w);},0);t=M
   $('totalMsg').textContent=t===100?'The weights total 100%.':(t>100?'The weights are '+(Math.round((t-100)*100)/100)+'% over 100%.':'Add '+(Math.round((100-t)*100)/100)+'% to reach 100%.');return t;}
 function matrix(){
   var L=cloList(), box=$('matrix'); if(!st.tasks.length||!L.length){box.innerHTML='';return;}
-  var h='<div class="mini" style="font-size:12.5px;font-weight:700;color:var(--clay);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px">CLOs &amp; Assignments Matrix · built from your choices</div><table><tr><th>CLO</th>';
-  st.tasks.forEach(function(t,i){h+='<th title="'+DQU.esc(t.t)+'">'+(i+1)+'</th>';});h+='</tr>';
-  L.forEach(function(c){h+='<tr><td>'+DQU.esc(c.code)+'</td>';st.tasks.forEach(function(t){var x=t.c.indexOf(c.code)>=0;h+='<td class="'+(x?'x':'')+'">'+(x?'✓':'')+'</td>';});h+='</tr>';});
+  var h='<div class="mini" style="font-size:12.5px;font-weight:700;color:var(--clay);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px">CLOs &amp; Assignments Matrix · built from your choices</div><table><tr><th>No.</th><th style="text-align:left">Assessment task</th>';
+  L.forEach(function(c){h+='<th>'+DQU.esc(c.code)+'</th>';});h+='</tr>';
+  st.tasks.forEach(function(t,i){h+='<tr><td>'+(i+1)+'</td><td class="tname">'+DQU.esc(t.t||'')+'</td>';L.forEach(function(c){var x=t.c.indexOf(c.code)>=0;h+='<td class="'+(x?'x':'')+'">'+(x?'✓':'')+'</td>';});h+='</tr>';});
   box.innerHTML=h+'</table>';
 }
 
@@ -417,8 +417,11 @@ function generate(){
         INSTRUCTOR:st.instructor,COORD:st.coord||'',EMAIL:st.email,PHONE:st.phone||'',OFFICE:st.office||'',HOURS:st.hours,DAYS:st.days||''};
       Object.keys(v).forEach(function(k){if(!DQU.setToken(root,'{{'+k+'}}',(v[k]||'').trim()))throw new Error('Template field missing: '+k);});
       // Table 1 – CLOs
+      // RULE: rows alternate light / darker grey in each group; a group with no CLO keeps one empty row
       GROUPS.forEach(function(G){
-        DQU.cloneRows(root,'{{C'+G[0]+'}}',L.filter(function(c){return c.g===G[0];}),function(row,c){DQU.setToken(row,'{{C'+G[0]+'}}',c.code);DQU.setToken(row,'{{T'+G[0]+'}}',c.t);});
+        var items=L.filter(function(c){return c.g===G[0];}); if(!items.length) items=[{code:'',t:''}];
+        DQU.cloneRows(root,'{{C'+G[0]+'}}',items,function(row,c,i){DQU.setToken(row,'{{C'+G[0]+'}}',c.code);DQU.setToken(row,'{{T'+G[0]+'}}',c.t);
+          if(i%2) DQU.rowFill(row,'D9D9D9','D9'); else DQU.rowFill(row,'F2F2F2','F2');});
       });
       // Table 2 – tasks
       DQU.cloneRows(root,'{{AN}}',st.tasks,function(row,t,i){
@@ -426,20 +429,24 @@ function generate(){
         DQU.setToken(row,'{{AW}}',num(t.w)+'%');DQU.setToken(row,'{{AC}}',t.c.join(', '));DQU.setToken(row,'{{AL}}',t.ai);DQU.setToken(row,'{{AD}}',t.dec);});
       // text sections
       if(C.fe){
-        // no description / references sections for field-experience courses: drop the headings, their TOC lines and the placeholders
-        DQU.els(root,'p').forEach(function(p){var t=DQU.text(p).trim();if(/^A\. Course Description/.test(t)||/^D\. References \(Textbook\)/.test(t))p.parentNode.removeChild(p);});
-        DQU.replacePar(root,'{{P:DESC}}',[]); DQU.replacePar(root,'{{P:REFS}}',[]);
+        // cover subtitle of the theoretical template, adapted for training courses
+        DQU.els(root,'t').forEach(function(t){if(t.textContent.indexOf('theoretical and computer courses')>=0)t.textContent=t.textContent.replace('theoretical and computer courses','field-experience (training) courses');});
+        // RULE: a section the course specification form does not have keeps its heading (numbering, contents and page layout
+        // stay as in the template) and shows a light-grey box saying so
+        DQU.replacePar(root,'{{P:DESC}}',[DQU.noteBox(doc,'Not applicable: the course specification (TP-156 field-experience form) has no course description section.')]);
+        DQU.replacePar(root,'{{P:REFS}}',[DQU.noteBox(doc,'Not applicable: the course specification (TP-156 field-experience form) has no references section.')]);
       } else {
         DQU.replacePar(root,'{{P:DESC}}',DQU.textParagraphs(root,'{{P:DESC}}',(C.desc&&C.desc.length)?C.desc.join('\n'):st.desc));
         DQU.replacePar(root,'{{P:REFS}}',DQU.textParagraphs(root,'{{P:REFS}}',st.refs));
       }
       // matrix
-      var hdr=['CLO'].concat(st.tasks.map(function(t,i){return String(i+1);}));
-      var rows=[hdr].concat(L.map(function(c){return [c.code].concat(st.tasks.map(function(t){return t.c.indexOf(c.code)>=0?'✓':'';}));}));
-      var n=st.tasks.length, first=1100, rest=Math.max(420,Math.floor((9800-first)/Math.max(n,1)));
-      var widths=[first].concat(st.tasks.map(function(){return rest;}));
-      var mtab=DQU.table(doc,widths,rows,{});
-      var leg=DQU.textParagraphs(root,'{{P:MATRIX}}','CLO codes as in Table 1; task numbers 1–'+n+' as in Table 2.');
+      // CLOs & Assignments Matrix: one row per assessment task (number and name), one column per CLO
+      var hdr=['No.','Assessment task'].concat(L.map(function(c){return c.code;}));
+      var rows=[hdr].concat(st.tasks.map(function(t,i){return [String(i+1),t.t.trim()].concat(L.map(function(c){return t.c.indexOf(c.code)>=0?'✓':'';}));}));
+      var nC=Math.max(L.length,1), colW=Math.max(430,Math.min(700,Math.floor(5200/nC))), taskW=9800-560-colW*nC;
+      var widths=[560,Math.max(2400,taskW)].concat(L.map(function(){return colW;}));
+      var mtab=DQU.table(doc,widths,rows,{leftCols:[1],tintCols:[0,1],boldCols:[0]});
+      var leg=DQU.textParagraphs(root,'{{P:MATRIX}}','✓ = the task assesses the CLO. CLO codes as in Table 1; tasks as in Table 2.');
       DQU.replacePar(root,'{{P:MATRIX}}',[mtab].concat(leg));
       // images + notes
       function block(token,list,note){

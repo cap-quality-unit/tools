@@ -458,10 +458,10 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
     var planC=/Plan C$/.test(c.pp), interior=/^Interior/.test(c.pp);
     $('cTitle').textContent=c.code+' · '+c.title;
     var p=$('cPills');p.innerHTML='';
-    [[c.pp,planC?'c':(!interior?'b':'')],[c.g,''],[c.type==='Theoretical'?'Theoretical course':'Studio / Working course','']].forEach(function(x){var s=document.createElement('span');s.className='pill '+x[1];s.textContent=x[0];p.appendChild(s);});
+    [[c.pp,planC?'c':(!interior?'b':'')],[c.g,''],[c.fe?'Training course':(c.type==='Theoretical'?'Theoretical course':'Studio / Working course'),'']].forEach(function(x){var s=document.createElement('span');s.className='pill '+x[1];s.textContent=x[0];p.appendChild(s);});
     var f=$('cFacts');f.innerHTML='';
     [
-      ['Assessment',c.type==='Theoretical'?'Midterm and final exam (required); quizzes and assignments as your course needs':'Stage submissions and the final project; no midterm or final exam'],
+      ['Assessment',c.fe?'Training stages and the final report; no midterm or final exam':(c.type==='Theoretical'?'Midterm and final exam (required); quizzes and assignments as your course needs':'Stage submissions and the final project; no midterm or final exam')],
       ['FDM template',c.fdm==='Studio'?'FDM Studio':'FDM Theoretical'],
       ['Learning outcomes',c.locked?(c.clos.length+' CLOs from the course specification (fixed)'):'No specification on file: you enter the CLOs'],
       ['Assessment plan',c.plan.length?(c.plan.length+' items from the specification (you can edit them)'):'You enter the assessment plan'],

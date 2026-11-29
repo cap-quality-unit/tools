@@ -160,3 +160,4 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:28px
 .specbox p.rh{font-weight:800;color:var(--clay);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
 .subhead{display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin:4px 0 12px}
 .subhead .lock{text-transform:none;letter-spacing:0}
+.matrix td.tname{text-align:left;background:var(--tint-navy);font-weight:600;color:var(--navy);min-width:220px}
