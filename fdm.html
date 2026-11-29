@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#233A5E">
+<title>FDM generator · Course Files · Development and Quality Unit</title>
+<link rel="icon" href="assets/cap-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/gen.css">
+</head>
+<body>
+
+<header id="top">
+<div class="wrap bar">
+<a href="index.html" aria-label="Course Files home"><img class="logo" src="assets/lockup.png" alt="Architecture Department – Qassim University, College of Architecture and Planning"></a>
+<nav class="menu" aria-label="Main menu">
+<a href="index.html#steps">How it works</a>
+<a href="index.html#tools">Generators</a>
+<a href="index.html#files">Prepare your files</a>
+<img class="capicon" src="assets/cap-icon.png" alt="CAP Quality Unit">
+</nav>
+</div>
+<div class="stripe" aria-hidden="true"><i style="background:#C6C6C6"></i><i style="background:#9D9D9C"></i><i style="background:#069297"></i><i style="background:#C56917"></i><i style="background:#212B59"></i><i style="background:#9B2524"></i><i style="background:#5B6B8C"></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="ghero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="index.html#tools">Generators</a><span>›</span><span>First Day Materials</span></nav>
+<h1 style="margin-top:14px">First Day Materials <span style="color:var(--teal)">(FDM)</span></h1>
+<div class="goldrule" aria-hidden="true"></div>
+<p class="lead">Fill in the sections below, then generate the Word file. The approved template is chosen from your course, and everything taken from the course specification is filled in for you. What you type stays in your browser; nothing is sent anywhere.</p>
+<div class="coursebar" id="coursebar" hidden>
+<span class="ct" id="cbTitle"></span>
+<span class="meta" id="cbMeta"></span>
+<a href="index.html#course">Change course</a>
+</div>
+<div class="note" id="nocourse" hidden style="margin-top:24px">No course is chosen yet. Please <a href="index.html#course"><b>choose your course</b></a> first; this page then opens with it.</div>
+</div>
+</section>
+
+<div class="wrap layout" id="app" hidden>
+<aside class="rail" aria-label="Sections">
+<ol id="rail"></ol>
+<button class="btn btn-gold gen" type="button" data-go="sGen">Generate the Word file</button>
+</aside>
+
+<div id="form">
+
+<section class="card rv" id="s1" data-title="Course and instructor">
+<header><span class="sn">1</span><h2>Course and instructor</h2></header>
+<p class="help">These details fill the cover table and the running header of every page.</p>
+<div class="grid3">
+<div class="f"><label>Course</label><div class="ro" id="roCourse"></div></div>
+<div class="f"><label>Program and plan</label><div class="ro" id="roProgram"></div></div>
+<div class="f"><label>Template</label><div class="ro" id="roTemplate"></div></div>
+<div class="f"><label for="sem">Semester <span class="req">*</span></label><select id="sem"></select><div class="hint" id="semHint"></div></div>
+<div class="f"><label for="section">Section <span class="req">*</span></label><select id="section"></select></div>
+<div class="f"><label for="level">Level <span class="req">*</span></label><select id="level"><option value="">Choose…</option></select></div>
+<div class="f"><label for="credit">Credit hours <span class="req">*</span></label><input type="text" id="credit" inputmode="numeric" placeholder="e.g. 3"></div>
+<div class="f"><label for="instructor">Course instructor <span class="req">*</span></label><input type="text" id="instructor" placeholder="e.g. Dr. Name Surname"></div>
+<div class="f"><label for="coord">Course coordinator <span class="opt">(optional)</span></label><input type="text" id="coord"></div>
+<div class="f"><label for="email">Instructor email <span class="req">*</span></label><input type="email" id="email" placeholder="name@qu.edu.sa"></div>
+<div class="f"><label for="phone">Instructor phone <span class="opt">(optional)</span></label><input type="tel" id="phone"></div>
+<div class="f"><label for="office">Office number <span class="opt">(optional)</span></label><input type="text" id="office"></div>
+<div class="f"><label for="hours">Office hours <span class="req">*</span></label><input type="text" id="hours" placeholder="e.g. Sun & Tue 10:00–12:00"></div>
+<div class="f"><label for="days">Instructor day(s) <span class="opt">(optional)</span></label><input type="text" id="days" placeholder="e.g. Sunday, Tuesday"></div>
+</div>
+</section>
+
+<section class="card rv" id="s2" data-title="Course description">
+<header><span class="sn">2</span><h2>Course description</h2></header>
+<p class="help">Section A of the FDM. Each line you type becomes one paragraph.</p>
+<div class="f"><label for="desc">Course description <span class="req">*</span></label><textarea id="desc" rows="6"></textarea></div>
+</section>
+
+<section class="card rv" id="s3" data-title="Learning outcomes">
+<header><span class="sn">3</span><h2>Course learning outcomes</h2></header>
+<p class="help" id="cloHelp"></p>
+<div id="cloBox"></div>
+</section>
+
+<section class="card rv" id="s4" data-title="Assessment tasks">
+<header><span class="sn">4</span><h2>Assessment tasks</h2></header>
+<p class="help" id="taskHelp">Table 2 of the FDM. For each task give the week, the weight, the CLOs it measures and the permitted AI level. The CLOs &amp; Assignments Matrix is built from your choices; you do not enter it again.</p>
+<div class="tasks" id="tasks"></div>
+<button class="btn btn-line btn-sm" type="button" id="addTask">+ Add a task</button>
+<div class="total" style="margin-top:18px"><b id="totalNo">0%</b><div class="meter" id="meter"><i></i></div><span id="totalMsg" class="hint" style="margin:0"></span></div>
+<p class="legend">AI levels: <b style="color:#C0392B">0</b> = No AI · <b style="color:#B9770E">1</b> = Language and references · <b style="color:#1E8449">2</b> = Enhancement and analysis, only as the instructor specifies. AI-use declaration: whether students attach the AI-use declaration to this task.</p>
+<div class="matrix" id="matrix"></div>
+</section>
+
+<section class="card rv" id="s5" data-title="References">
+<header><span class="sn">5</span><h2>References (textbook)</h2></header>
+<p class="help">Section D. One reference per line.</p>
+<div class="f"><label for="refs">References <span class="req">*</span></label><textarea id="refs" rows="5"></textarea></div>
+</section>
+
+<section class="card rv" id="s6" data-title="Timetable">
+<header><span class="sn">6</span><h2>Course timetable (schedule)</h2></header>
+<p class="help">Section H. Add the timetable as one or more images (a screenshot or a photo of each page), and any short note. Images appear in the order you add them, at full page width.</p>
+<div class="drop" id="dropSched" tabindex="0" role="button"><b>Add images</b> – click here or drop files<br><small>JPG or PNG · large images are reduced automatically</small></div>
+<input type="file" id="fileSched" accept="image/*" multiple hidden>
+<div class="thumbs" id="thumbSched"></div>
+<div class="f" style="margin-top:16px"><label for="schedText">Note under the timetable <span class="opt">(optional)</span></label><textarea id="schedText" rows="3" style="min-height:80px"></textarea></div>
+</section>
+
+<section class="card rv" id="s7" data-title="Project program" data-studio="1">
+<header><span class="sn">7</span><h2>Project program</h2></header>
+<p class="help">Section I (studio and working-drawing courses). Add the project brief as images, and any short text.</p>
+<div class="drop" id="dropProj" tabindex="0" role="button"><b>Add images</b> – click here or drop files<br><small>JPG or PNG · large images are reduced automatically</small></div>
+<input type="file" id="fileProj" accept="image/*" multiple hidden>
+<div class="thumbs" id="thumbProj"></div>
+<div class="f" style="margin-top:16px"><label for="projText">Project program text <span class="opt">(optional if you add images)</span></label><textarea id="projText" rows="4" style="min-height:90px"></textarea></div>
+</section>
+
+<section class="card rv" id="sGen" data-title="Generate">
+<header><span class="sn" style="background:var(--gold);color:var(--navy-deep)">✓</span><h2>Check and generate</h2></header>
+<p class="help">Everything below must be green before the file is made. Click an item to go to it.</p>
+<ul class="checks" id="checks"></ul>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center">
+<button class="btn btn-gold" type="button" id="genBtn">Generate the Word file</button>
+<button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this course</button>
+</div>
+<div class="done" id="done"></div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer>
+<div style="font-weight:700;font-size:15px">Development and Quality Unit · College of Architecture and Planning · Qassim University</div>
+<div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/jszip.min.js"></script>
+<script src="assets/docxfill.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var C=null, KEY='', st=null, imgs={sched:[],proj:[]}, studio=false, planC=false, interior=false;
+var GROUPS=[['K','1','Knowledge and understanding'],['S','2','Skills'],['V','3','Values, autonomy and responsibility']];
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},2600);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var saveSoon=(function(){var h;return function(){clearTimeout(h);h=setTimeout(save,400);};})();
+
+/* ---------------- course ---------------- */
+function pick(d){
+  var q=new URLSearchParams(location.search), want=null;
+  if(q.get('c')) want=[q.get('pp'),q.get('g'),q.get('c')];
+  else { try{ var s=(localStorage.getItem('dqu_course')||'').split('|'); if(s.length===3) want=s; }catch(e){} }
+  if(!want) return null;
+  return d.courses.filter(function(c){return (!want[0]||c.pp===want[0])&&(!want[1]||c.g===want[1])&&c.code===want[2];})[0]||null;
+}
+fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+  C=pick(d);
+  if(!C){$('nocourse').hidden=false;return;}
+  studio=C.fdm==='Studio'; planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp);
+  KEY='dqu_fdm|'+C.pp+'|'+C.code;
+  init();
+}).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
+
+function init(){
+  $('coursebar').hidden=false; $('app').hidden=false;
+  $('cbTitle').textContent=C.code+' · '+C.title;
+  [C.pp,C.g,studio?'FDM Studio':'FDM Theoretical'].forEach(function(t,i){var s=document.createElement('span');s.className='chip'+(i===2?' gold':'');s.textContent=t;$('cbMeta').appendChild(s);});
+  $('roCourse').textContent=C.code+' '+C.title;
+  $('roProgram').textContent=C.pp.replace(' / ',' – ');
+  $('roTemplate').textContent=studio?'FDM Studio (studio and working drawings)':'FDM Theoretical (theoretical and computer courses)';
+  if(!studio){var s7=$('s7');s7.parentNode.removeChild(s7);}
+  // stored entries
+  var saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  st=saved||{tasks:C.plan.map(function(p){return {t:p.w||'',wk:String(p.wk||''),w:String(p.pct==null?'':p.pct),c:[],ai:'',dec:''};}),clos:[]};
+  if(!C.locked&&!st.clos.length) st.clos=[{g:'K',t:''},{g:'S',t:''},{g:'V',t:''}];
+  if(saved) setTimeout(function(){toast('Your saved entries for '+C.code+' were restored.');},600);
+  // semester
+  var now=DQU.semesterNow(), nx=DQU.nextSemester(now);
+  [now,nx].forEach(function(s,i){var o=document.createElement('option');o.value=s;o.textContent=s+(i?' (next semester)':' (current semester)');$('sem').appendChild(o);});
+  if(!st.sem||[now,nx].indexOf(st.sem)<0) st.sem=now;
+  // section
+  (planC?[['','Choose…'],['Male','Male (M)'],['Female','Female (F)']]:[[interior?'Female':'Male',interior?'Female (F)':'Male (M)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];$('section').appendChild(e);});
+  if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
+  for(var i=1;i<=10;i++){var o=document.createElement('option');o.value='Level '+i;o.textContent='Level '+i;$('level').appendChild(o);}
+  ['sem','section','level','credit','instructor','coord','email','phone','office','hours','days','desc','refs','schedText','projText'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    if(st[id]!=null) el.value=st[id];
+    el.addEventListener('input',function(){st[id]=el.value;el.classList.remove('invalid');saveSoon();if(id==='sem')semHint();checks();});
+    el.addEventListener('change',function(){st[id]=el.value;saveSoon();checks();});
+  });
+  st.sem=$('sem').value; semHint();
+  renderClos(); renderTasks(); setupImages('Sched','sched'); if(studio) setupImages('Proj','proj');
+  buildRail(); motion(); checks();
+  $('addTask').addEventListener('click',function(){st.tasks.push({t:'',wk:'',w:'',c:[],ai:'',dec:''});renderTasks();save();var l=$('tasks').lastElementChild;if(l)l.querySelector('input').focus();});
+  $('genBtn').addEventListener('click',generate);
+  document.querySelector('.rail .gen').addEventListener('click',function(){$('sGen').scrollIntoView();});
+  $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+'? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){} location.reload();}});
+}
+function semHint(){$('semHint').textContent='Academic year '+DQU.academicYear($('sem').value);}
+
+/* ---------------- CLOs ---------------- */
+function cloList(){ // [{g,code,t,p}]
+  if(C.locked) return C.clos.map(function(c){var g=({'1':'K','2':'S','3':'V'})[String(c.c).charAt(0)]||'K';return {g:g,code:String(c.c),t:c.t,p:c.p};});
+  var out=[];GROUPS.forEach(function(G){var n=0;st.clos.forEach(function(c){if(c.g===G[0]&&c.t.trim()){n++;out.push({g:G[0],code:G[1]+'.'+n,t:c.t.trim(),p:''});}});});
+  return out;
+}
+function renderClos(){
+  var box=$('cloBox'); box.innerHTML='';
+  if(C.locked){
+    $('cloHelp').innerHTML='Table 1 of the FDM. These CLOs come from the approved course specification and cannot be changed here.';
+    var lk=document.createElement('span');lk.className='lock';lk.textContent='🔒 From the course specification · fixed';box.appendChild(lk);
+    var t=document.createElement('table');t.className='clotable';t.innerHTML='<thead><tr><th>Code</th><th>Course learning outcome</th><th>PLO</th></tr></thead>';
+    var tb=document.createElement('tbody');var L=cloList();
+    GROUPS.forEach(function(G){var rows=L.filter(function(c){return c.g===G[0];});if(!rows.length)return;
+      var g=document.createElement('tr');g.className='grp';g.innerHTML='<td>'+G[1]+'</td><td colspan="2"></td>';g.children[1].textContent=G[2];tb.appendChild(g);
+      rows.forEach(function(c){var r=document.createElement('tr');r.innerHTML='<td class="code"></td><td></td><td class="plo"></td>';r.children[0].textContent=c.code;r.children[1].textContent=c.t;r.children[2].textContent=c.p||'';tb.appendChild(r);});});
+    t.appendChild(tb);box.appendChild(t);return;
+  }
+  $('cloHelp').innerHTML='Table 1 of the FDM. There is no approved specification on file for this course, so please enter its CLOs. Codes are numbered for you.';
+  GROUPS.forEach(function(G){
+    var h=document.createElement('div');h.style.cssText='margin-top:18px;font-weight:800;color:var(--navy)';h.textContent=G[1]+'. '+G[2];box.appendChild(h);
+    var n=0;
+    st.clos.forEach(function(c,i){ if(c.g!==G[0])return; n++;
+      var row=document.createElement('div');row.className='cloedit';
+      row.innerHTML='<div class="code"></div><textarea rows="2" style="min-height:58px"></textarea><button type="button" class="ib del" aria-label="Remove this CLO">✕</button>';
+      row.children[0].textContent=G[1]+'.'+n; var ta=row.children[1]; ta.value=c.t; ta.dataset.clo=i;
+      ta.addEventListener('input',function(){c.t=ta.value;ta.classList.remove('invalid');saveSoon();renderTaskChips();checks();});
+      row.children[2].addEventListener('click',function(){st.clos.splice(i,1);renderClos();renderTasks();save();});
+      box.appendChild(row);});
+    var add=document.createElement('button');add.type='button';add.className='btn btn-line btn-sm';add.style.marginTop='10px';add.textContent='+ Add a CLO to '+G[1];
+    add.addEventListener('click',function(){st.clos.push({g:G[0],t:''});renderClos();renderTasks();save();});
+    box.appendChild(add);
+  });
+}
+
+/* ---------------- tasks ---------------- */
+function renderTasks(){
+  var box=$('tasks'); box.innerHTML=''; var codes=cloList().map(function(c){return c.code;});
+  st.tasks.forEach(function(tk,i){
+    tk.c=tk.c.filter(function(c){return codes.indexOf(c)>=0;});
+    var d=document.createElement('div');d.className='task';d.dataset.i=i;
+    d.innerHTML='<div class="tn">'+(i+1)+'</div><div>'+
+      '<div class="row1"><div><div class="mini">Assessment task</div><input type="text" data-k="t" placeholder="e.g. Midterm exam"></div><div><div class="mini">Week</div><input type="text" data-k="wk" placeholder="e.g. 7"></div><div><div class="mini">Weight (%)</div><input type="text" inputmode="decimal" data-k="w" placeholder="e.g. 20"></div></div>'+
+      '<div class="row2"><div><div class="mini">CLOs measured</div><div class="chips" data-chips></div></div>'+
+      '<div><div class="mini">AI level</div><div class="seg ai" role="radiogroup" aria-label="AI level"></div></div>'+
+      '<div><div class="mini">AI-use declaration</div><div class="seg" role="radiogroup" aria-label="AI-use declaration"></div></div></div></div>'+
+      '<div class="tools"><button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib del" data-a="del" aria-label="Remove this task">✕</button></div>';
+    [].forEach.call(d.querySelectorAll('input[data-k]'),function(inp){var k=inp.dataset.k;inp.value=tk[k]||'';inp.addEventListener('input',function(){tk[k]=inp.value;inp.classList.remove('invalid');saveSoon();totals();matrix();checks();});});
+    var segA=d.querySelector('.seg.ai'), segD=d.querySelectorAll('.seg')[1];
+    ['0','1','2'].forEach(function(v){segA.insertAdjacentHTML('beforeend','<label><input type="radio" name="ai'+i+'" value="'+v+'"'+(tk.ai===v?' checked':'')+'><span>'+v+'</span></label>');});
+    ['Yes','No'].forEach(function(v){segD.insertAdjacentHTML('beforeend','<label><input type="radio" name="dec'+i+'" value="'+v+'"'+(tk.dec===v?' checked':'')+'><span>'+v+'</span></label>');});
+    segA.addEventListener('change',function(e){tk.ai=e.target.value; if(!tk.dec){tk.dec=tk.ai==='0'?'No':'Yes';var r=segD.querySelector('input[value="'+tk.dec+'"]');if(r)r.checked=true;} segA.classList.remove('invalid');segD.classList.remove('invalid');save();checks();});
+    segD.addEventListener('change',function(e){tk.dec=e.target.value;segD.classList.remove('invalid');save();checks();});
+    d.querySelector('.tools').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
+      if(a==='del'){if((tk.t||tk.w)&&!confirm('Remove task '+(i+1)+'?'))return;st.tasks.splice(i,1);}
+      if(a==='up'&&i>0){st.tasks.splice(i-1,0,st.tasks.splice(i,1)[0]);}
+      if(a==='down'&&i<st.tasks.length-1){st.tasks.splice(i+1,0,st.tasks.splice(i,1)[0]);}
+      renderTasks();save();checks();});
+    box.appendChild(d);
+  });
+  renderTaskChips(); totals(); matrix();
+}
+function renderTaskChips(){
+  var codes=cloList().map(function(c){return c.code;});
+  [].forEach.call(document.querySelectorAll('.task'),function(d){var tk=st.tasks[+d.dataset.i],box=d.querySelector('[data-chips]');box.innerHTML='';
+    if(!codes.length){box.innerHTML='<span class="hint" style="margin:0">Enter the CLOs in section 3 first.</span>';return;}
+    codes.forEach(function(c){var l=document.createElement('label');l.innerHTML='<input type="checkbox"><span></span>';l.children[1].textContent=c;var cb=l.children[0];cb.checked=tk.c.indexOf(c)>=0;
+      cb.addEventListener('change',function(){if(cb.checked){if(tk.c.indexOf(c)<0)tk.c.push(c);}else tk.c=tk.c.filter(function(x){return x!==c;});tk.c.sort(function(a,b){return parseFloat(a)-parseFloat(b)||a.localeCompare(b);});box.classList.remove('invalid');save();matrix();checks();});
+      box.appendChild(l);});});
+  matrix();
+}
+function num(v){var n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n;}
+function totals(){var t=st.tasks.reduce(function(a,b){return a+num(b.w);},0);t=Math.round(t*100)/100;
+  $('totalNo').textContent=t+'%';var m=$('meter');m.querySelector('i').style.width=Math.min(t,100)+'%';m.className='meter'+(t===100?' ok':(t>100?' over':''));
+  $('totalMsg').textContent=t===100?'The weights total 100%.':(t>100?'The weights are '+(Math.round((t-100)*100)/100)+'% over 100%.':'Add '+(Math.round((100-t)*100)/100)+'% to reach 100%.');return t;}
+function matrix(){
+  var L=cloList(), box=$('matrix'); if(!st.tasks.length||!L.length){box.innerHTML='';return;}
+  var h='<div class="mini" style="font-size:12.5px;font-weight:700;color:var(--clay);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px">CLOs &amp; Assignments Matrix · built from your choices</div><table><tr><th>CLO</th>';
+  st.tasks.forEach(function(t,i){h+='<th title="'+DQU.esc(t.t)+'">'+(i+1)+'</th>';});h+='</tr>';
+  L.forEach(function(c){h+='<tr><td>'+DQU.esc(c.code)+'</td>';st.tasks.forEach(function(t){var x=t.c.indexOf(c.code)>=0;h+='<td class="'+(x?'x':'')+'">'+(x?'✓':'')+'</td>';});h+='</tr>';});
+  box.innerHTML=h+'</table>';
+}
+
+/* ---------------- images ---------------- */
+function setupImages(Suf,key){
+  var drop=$('drop'+Suf), file=$('file'+Suf), thumbs=$('thumb'+Suf);
+  function add(files){var list=[].filter.call(files,function(f){return /^image\//.test(f.type);});
+    if(!list.length){toast('Please choose image files (JPG or PNG).');return;}
+    Promise.all(list.map(function(f){return DQU.readImage(f).catch(function(e){toast(e.message);return null;});})).then(function(r){r.forEach(function(x){if(x)imgs[key].push(x);});draw();checks();});}
+  function draw(){thumbs.innerHTML='';imgs[key].forEach(function(im,i){var d=document.createElement('div');d.className='thumb';d.innerHTML='<span class="ord">'+(i+1)+'</span><img alt=""><small></small><button type="button" aria-label="Remove image">✕</button>';d.querySelector('img').src=im.preview;d.querySelector('small').textContent=im.name;d.querySelector('button').addEventListener('click',function(){imgs[key].splice(i,1);draw();checks();});thumbs.appendChild(d);});}
+  drop.addEventListener('click',function(){file.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click();}});
+  file.addEventListener('change',function(){add(file.files);file.value='';});
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){add(e.dataTransfer.files);});
+}
+
+/* ---------------- checks ---------------- */
+function problems(){
+  var P=[], W=[];
+  function need(id,label,sec){var el=$(id);if(el&&!String(el.value||'').trim())P.push([label,sec,id]);}
+  if(planC) need('section','Choose the section (Male or Female).','s1');
+  need('level','Choose the level.','s1'); need('credit','Enter the credit hours.','s1'); need('instructor','Enter the course instructor.','s1');
+  var em=($('email').value||'').trim(); if(!em)P.push(['Enter the instructor email.','s1','email']); else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))P.push(['The instructor email does not look complete.','s1','email']);
+  need('hours','Enter the office hours.','s1');
+  need('desc','Write the course description.','s2');
+  if(!C.locked){ if(!cloList().length)P.push(['Enter at least one CLO.','s3',null]); }
+  if(!st.tasks.length)P.push(['Add the assessment tasks.','s4',null]);
+  st.tasks.forEach(function(t,i){var m=[];
+    if(!String(t.t).trim())m.push('the task name');
+    if(!String(t.wk).trim())m.push('the week');
+    if(!(num(t.w)>0))m.push('the weight');
+    if(!t.c.length)m.push('the CLOs it measures');
+    if(t.ai==='')m.push('the AI level');
+    if(t.dec==='')m.push('the AI-use declaration');
+    if(m.length)P.push(['Task '+(i+1)+': choose or enter '+(m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0])+'.','s4',null]);});
+  var tot=st.tasks.reduce(function(a,b){return a+num(b.w);},0); if(st.tasks.length&&Math.round(tot*100)/100!==100)P.push(['The task weights must total 100% (now '+Math.round(tot*100)/100+'%).','s4',null]);
+  var L=cloList(), used={}; st.tasks.forEach(function(t){t.c.forEach(function(c){used[c]=1;});});
+  var unused=L.filter(function(c){return !used[c.code];}).map(function(c){return c.code;});
+  if(st.tasks.length&&unused.length)W.push(['Not measured by any task: CLO '+unused.join(', ')+'. Check this is intended.','s4',null]);
+  if(C.type==='Theoretical'&&st.tasks.length){var all=st.tasks.map(function(t){return t.t.toLowerCase();}).join(' | ');
+    if(all.indexOf('mid')<0)W.push(['No midterm task found. Midterm and final exams are required in theoretical courses.','s4',null]);
+    if(all.indexOf('final')<0)W.push(['No final exam task found. Midterm and final exams are required in theoretical courses.','s4',null]);}
+  need('refs','Enter at least one reference.','s5');
+  if(!imgs.sched.length&&!String($('schedText').value).trim())P.push(['Add the timetable (images or a note).','s6',null]);
+  if(studio&&!imgs.proj.length&&!String($('projText').value).trim())P.push(['Add the project program (images or text).','s7',null]);
+  return {P:P,W:W};
+}
+function checks(){
+  var r=problems(), ul=$('checks'); ul.innerHTML='';
+  if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate the file.';ul.appendChild(li);}
+  r.P.forEach(function(p){var li=document.createElement('li');li.className='bad';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){go(p[1],p[2]);});li.appendChild(a);ul.appendChild(li);});
+  r.W.forEach(function(p){var li=document.createElement('li');li.className='warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){go(p[1],p[2]);});li.appendChild(a);ul.appendChild(li);});
+  // rail ticks
+  var bad={};r.P.forEach(function(p){bad[p[1]]=1;});
+  [].forEach.call(document.querySelectorAll('#rail a'),function(a){var id=a.getAttribute('href').slice(1);if(id!=='sGen')a.classList.toggle('ok',!bad[id]);});
+  return r;
+}
+function go(sec,id){var s=$(sec);if(s)s.scrollIntoView();if(id){var el=$(id);if(el){el.classList.add('invalid');setTimeout(function(){el.focus({preventScroll:true});},450);}}}
+
+/* ---------------- rail + motion ---------------- */
+function buildRail(){
+  var ol=$('rail'); [].forEach.call(document.querySelectorAll('#form > section'),function(s,i){
+    var li=document.createElement('li'), a=document.createElement('a'); a.href='#'+s.id;
+    a.innerHTML='<span class="rn"><span>'+(s.id==='sGen'?'✓':(i+1))+'</span></span><span class="rt"></span>'; a.querySelector('.rt').textContent=s.dataset.title;
+    li.appendChild(a); ol.appendChild(li);});
+  // renumber section badges (Project program is removed for theoretical courses)
+  [].forEach.call(document.querySelectorAll('#form > section'),function(s,i){if(s.id!=='sGen')s.querySelector('.sn').textContent=i+1;});
+}
+function motion(){
+  var links=[].slice.call(document.querySelectorAll('#rail a'));
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});});},{rootMargin:'-40% 0px -55% 0px'});
+    [].forEach.call(document.querySelectorAll('#form > section'),function(s){spy.observe(s);});
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target);}});},{threshold:.08});
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){rv.observe(el);});
+  } else [].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in');});
+  var prog=$('progress');
+  window.addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(m>0?Math.min(scrollY/m,1):0)+')';},{passive:true});
+}
+
+/* ---------------- generate ---------------- */
+function generate(){
+  var r=checks();
+  if(r.P.length){$('sGen').scrollIntoView();toast('Please complete the items marked in red first.');return;}
+  var btn=$('genBtn'); btn.disabled=true; btn.textContent='Making the file…';
+  var tplUrl='assets/templates/'+(studio?'fdm_studio.docx':'fdm_theoretical.docx');
+  var sec=st.section, sem=st.sem, prog=C.pp.replace(' / ',' – '), L=cloList();
+  fetch(tplUrl).then(function(res){if(!res.ok)throw new Error('The template could not be downloaded.');return res.arrayBuffer();})
+  .then(function(buf){return JSZip.loadAsync(buf);})
+  .then(function(zip){
+    var pkg=new DQU.Package(zip);
+    return Promise.all([zip.file('word/document.xml').async('string'),pkg.open()]).then(function(r){
+      var doc=DQU.parse(r[0]), root=doc.documentElement;
+      var v={TITLE:C.title,CODE:C.code,PROGRAM:prog,LEVEL:st.level,SECTION:sec,SEMESTER:sem,YEAR:DQU.academicYear(sem),CREDIT:st.credit,
+        INSTRUCTOR:st.instructor,COORD:st.coord||'',EMAIL:st.email,PHONE:st.phone||'',OFFICE:st.office||'',HOURS:st.hours,DAYS:st.days||''};
+      Object.keys(v).forEach(function(k){if(!DQU.setToken(root,'{{'+k+'}}',(v[k]||'').trim()))throw new Error('Template field missing: '+k);});
+      // Table 1 – CLOs
+      GROUPS.forEach(function(G){
+        DQU.cloneRows(root,'{{C'+G[0]+'}}',L.filter(function(c){return c.g===G[0];}),function(row,c){DQU.setToken(row,'{{C'+G[0]+'}}',c.code);DQU.setToken(row,'{{T'+G[0]+'}}',c.t);});
+      });
+      // Table 2 – tasks
+      DQU.cloneRows(root,'{{AN}}',st.tasks,function(row,t,i){
+        DQU.setToken(row,'{{AN}}',String(i+1));DQU.setToken(row,'{{AT}}',t.t.trim());DQU.setToken(row,'{{AK}}',t.wk.trim());
+        DQU.setToken(row,'{{AW}}',num(t.w)+'%');DQU.setToken(row,'{{AC}}',t.c.join(', '));DQU.setToken(row,'{{AL}}',t.ai);DQU.setToken(row,'{{AD}}',t.dec);});
+      // text sections
+      DQU.replacePar(root,'{{P:DESC}}',DQU.textParagraphs(root,'{{P:DESC}}',st.desc));
+      DQU.replacePar(root,'{{P:REFS}}',DQU.textParagraphs(root,'{{P:REFS}}',st.refs));
+      // matrix
+      var hdr=['CLO'].concat(st.tasks.map(function(t,i){return String(i+1);}));
+      var rows=[hdr].concat(L.map(function(c){return [c.code].concat(st.tasks.map(function(t){return t.c.indexOf(c.code)>=0?'✓':'';}));}));
+      var n=st.tasks.length, first=1100, rest=Math.max(420,Math.floor((9800-first)/Math.max(n,1)));
+      var widths=[first].concat(st.tasks.map(function(){return rest;}));
+      var mtab=DQU.table(doc,widths,rows,{});
+      var leg=DQU.textParagraphs(root,'{{P:MATRIX}}','CLO codes as in Table 1; task numbers 1–'+n+' as in Table 2.');
+      DQU.replacePar(root,'{{P:MATRIX}}',[mtab].concat(leg));
+      // images + notes
+      function block(token,list,note){
+        var model=DQU.closest(DQU.tokenT(root,token),'p'), nodes=[];
+        list.forEach(function(im){nodes.push(pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6200000,8200000));});
+        nodes=nodes.concat(DQU.textParagraphs(root,token,note||''));
+        DQU.replacePar(root,token,nodes);
+      }
+      block('{{P:SCHEDULE}}',imgs.sched,st.schedText);
+      if(studio) block('{{P:PROJECT}}',imgs.proj,st.projText);
+      var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
+      zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
+      // running header
+      var heads=Object.keys(zip.files).filter(function(f){return /^word\/header\d+\.xml$/.test(f);});
+      return Promise.all(heads.map(function(f){return zip.file(f).async('string').then(function(x){
+        x=x.split('[Course Code]').join(DQU.esc(C.code)).split('[Course Title]').join(DQU.esc(C.title)).split('[Semester]').join(DQU.esc(sem)).split('[Male / Female]').join(DQU.esc(sec));
+        zip.file(f,x);});})).then(function(){
+        var tag=[DQU.STAMP,'FDM',C.code,sem,sec==='Female'?'F':'M'].join(' | ');
+        zip.file('docProps/core.xml',DQU.coreXml(tag,'First Day Materials – '+C.code+' '+C.title,[DQU.STAMP,'FDM',C.code,sem,sec==='Female'?'F':'M'].join(';'),st.instructor.trim()));
+        return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+      });
+    });
+  }).then(function(blob){
+    var name=C.code+'_FDM.docx'; DQU.download(blob,name);
+    var d=$('done'); d.innerHTML='<b style="color:var(--navy)">Your file is ready: '+DQU.esc(name)+'</b><br>Check it in Word, then upload it as <b>First Day Materials</b> when you submit your course files. You can come back to this page at any time: your entries are kept in this browser.';
+    d.classList.add('on'); toast('Downloaded '+name);
+  }).catch(function(e){toast('The file could not be made: '+e.message);console.error(e);})
+  .then(function(){btn.disabled=false;btn.textContent='Generate the Word file';});
+}
+})();
+</script>
+</body>
+</html>

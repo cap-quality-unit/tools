@@ -132,6 +132,8 @@ h3{margin:0 0 8px;font-weight:700;font-size:19px;color:var(--navy)}
 .tool:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,46,75,.1)}
 .tool p{margin:0;flex-grow:1;font-size:15.5px;line-height:1.7;color:var(--text-2)}
 .tool .btn{align-self:flex-start;padding:10px 20px}
+.badge.live{color:var(--teal);background:var(--teal-tint)}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{color:#fff}.btn-teal:hover svg{transform:translateX(4px)}
 .badge{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--clay);background:var(--clay-tint);padding:4px 10px}
 
 /* ---------- files ---------- */
@@ -283,7 +285,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <h2 class="rv">Generators</h2>
 <p class="intro rv">Each generator opens with the course you choose in <a href="#course">Your course</a>, fills in the data from the course specification, and gives you a ready Word file.</p>
 <div class="tools">
-<div class="tool rv" style="--d:0s"><span class="badge">Available soon</span><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification.</p><a class="btn" aria-disabled="true">Open the generator</a></div>
+<div class="tool rv" style="--d:0s"><span class="badge live">Available now</span><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification.</p><a class="btn btn-teal" href="fdm.html">Open the generator <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <div class="tool rv" style="--d:.1s"><span class="badge">Available soon</span><h3>Assessment Record · Student Work Samples</h3><p>The assessment plan from the specification, the evaluation forms or model answers, then the work of three students for every assessment.</p><a class="btn" aria-disabled="true">Open the generator</a></div>
 <div class="tool rv" style="--d:.2s;border-top-color:var(--navy)"><span class="badge">Available soon</span><h3>Course Report · TP-154 / TP-156</h3><p>The official form, unchanged. The CLOs and related PLO codes come from the specification; you complete the rest.</p><a class="btn" aria-disabled="true">Open the generator</a></div>
 </div>

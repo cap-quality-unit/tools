@@ -1,0 +1,203 @@
+/* docxfill.js – fills the department's Word templates in the browser.
+   Development and Quality Unit, College of Architecture and Planning.
+   Nothing entered by the instructor leaves the browser. Needs JSZip. */
+(function (global) {
+  'use strict';
+  var W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  var NS = {
+    w: W,
+    r: 'http://schemas.openxmlformats.org/officeDocument/2006/relationships',
+    wp: 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing',
+    a: 'http://schemas.openxmlformats.org/drawingml/2006/main',
+    pic: 'http://schemas.openxmlformats.org/drawingml/2006/picture'
+  };
+  var STAMP = 'DQU-GEN-v1';
+
+  function parse(str) {
+    var d = new DOMParser().parseFromString(str, 'application/xml');
+    if (d.getElementsByTagName('parsererror').length) throw new Error('XML could not be read');
+    return d;
+  }
+  function serialize(doc) { return new XMLSerializer().serializeToString(doc); }
+  function els(root, local) { return Array.prototype.slice.call(root.getElementsByTagNameNS(W, local)); }
+  function text(el) { return els(el, 't').map(function (t) { return t.textContent; }).join(''); }
+  function closest(el, local) { while (el && !(el.namespaceURI === W && el.localName === local)) el = el.parentNode; return el; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* the w:t that holds a token, or null */
+  function tokenT(root, token) {
+    var ts = els(root, 't');
+    for (var i = 0; i < ts.length; i++) if (ts[i].textContent.indexOf(token) >= 0) return ts[i];
+    return null;
+  }
+  function setToken(root, token, value) {
+    var t = tokenT(root, token);
+    if (!t) return false;
+    t.textContent = t.textContent.split(token).join(value == null ? '' : String(value));
+    t.setAttribute('xml:space', 'preserve');
+    return true;
+  }
+  /* replace the paragraph that holds a token by a list of nodes */
+  function replacePar(root, token, nodes) {
+    var t = tokenT(root, token); if (!t) throw new Error('Template token missing: ' + token);
+    var p = closest(t, 'p'), parent = p.parentNode;
+    nodes.forEach(function (n) { parent.insertBefore(n, p); });
+    parent.removeChild(p);
+  }
+  /* clone the token paragraph once per line of text */
+  function textParagraphs(root, token, value) {
+    var t = tokenT(root, token); if (!t) throw new Error('Template token missing: ' + token);
+    var model = closest(t, 'p');
+    var lines = String(value || '').replace(/\r/g, '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    return lines.map(function (line) {
+      var p = model.cloneNode(true);
+      var tt = tokenT(p, token); tt.textContent = line; tt.setAttribute('xml:space', 'preserve');
+      return p;
+    });
+  }
+  /* clone the table row that holds a token for each item; fill(row, item, i) */
+  function cloneRows(root, token, items, fill) {
+    var t = tokenT(root, token); if (!t) throw new Error('Template token missing: ' + token);
+    var tr = closest(t, 'tr'), parent = tr.parentNode;
+    items.forEach(function (it, i) { var r = tr.cloneNode(true); fill(r, it, i); parent.insertBefore(r, tr); });
+    parent.removeChild(tr);
+  }
+
+  /* ---------- images ---------- */
+  function Package(zip) { this.zip = zip; this.n = 0; this.rels = null; this.ct = null; }
+  Package.prototype.open = function () {
+    var self = this;
+    return Promise.all([
+      this.zip.file('word/_rels/document.xml.rels').async('string'),
+      this.zip.file('[Content_Types].xml').async('string')
+    ]).then(function (r) { self.rels = parse(r[0]); self.ct = parse(r[1]); });
+  };
+  /* bytes: Uint8Array (jpeg or png); w,h in pixels; maxWidthEmu = text width */
+  Package.prototype.imageParagraph = function (doc, modelPar, bytes, ext, w, h, maxWidthEmu, maxHeightEmu) {
+    this.n++;
+    var id = 'rIdDqu' + this.n, name = 'dqu_image' + this.n + '.' + ext;
+    this.zip.file('word/media/' + name, bytes);
+    var rel = this.rels.createElementNS('http://schemas.openxmlformats.org/package/2006/relationships', 'Relationship');
+    rel.setAttribute('Id', id);
+    rel.setAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image');
+    rel.setAttribute('Target', 'media/' + name);
+    this.rels.documentElement.appendChild(rel);
+    var exts = Array.prototype.map.call(this.ct.documentElement.childNodes, function (n) { return n.getAttribute && n.getAttribute('Extension'); });
+    if (exts.indexOf(ext) < 0) {
+      var d = this.ct.createElementNS('http://schemas.openxmlformats.org/package/2006/content-types', 'Default');
+      d.setAttribute('Extension', ext); d.setAttribute('ContentType', ext === 'png' ? 'image/png' : 'image/jpeg');
+      this.ct.documentElement.insertBefore(d, this.ct.documentElement.firstChild);
+    }
+    var cx = maxWidthEmu, cy = Math.round(maxWidthEmu * h / w);
+    if (maxHeightEmu && cy > maxHeightEmu) { cy = maxHeightEmu; cx = Math.round(maxHeightEmu * w / h); }
+    var pid = 9000 + this.n;
+    var xml =
+      '<w:r xmlns:w="' + NS.w + '" xmlns:r="' + NS.r + '" xmlns:wp="' + NS.wp + '" xmlns:a="' + NS.a + '" xmlns:pic="' + NS.pic + '">' +
+      '<w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+      '<wp:docPr id="' + pid + '" name="Picture ' + pid + '"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic>' +
+      '<pic:nvPicPr><pic:cNvPr id="' + pid + '" name="' + name + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="' + id + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+      '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+    var run = doc.importNode(parse(xml).documentElement, true);
+    var p = modelPar.cloneNode(false);
+    var ppr = els(modelPar, 'pPr')[0];
+    if (ppr) {
+      ppr = ppr.cloneNode(true);
+      var jc = els(ppr, 'jc')[0];
+      if (!jc) { jc = doc.createElementNS(W, 'w:jc'); ppr.appendChild(jc); }
+      jc.setAttributeNS(W, 'w:val', 'center');
+      var sp = doc.createElementNS(W, 'w:spacing'); sp.setAttributeNS(W, 'w:before', '120'); sp.setAttributeNS(W, 'w:after', '120');
+      var old = els(ppr, 'spacing')[0]; if (old) ppr.removeChild(old);
+      ppr.insertBefore(sp, ppr.firstChild);
+      p.appendChild(ppr);
+    }
+    p.appendChild(run);
+    return p;
+  };
+  Package.prototype.close = function () {
+    this.zip.file('word/_rels/document.xml.rels', serialize(this.rels));
+    this.zip.file('[Content_Types].xml', serialize(this.ct));
+  };
+
+  /* ---------- small table builder (matrix) ---------- */
+  function table(doc, widthsDxa, rows, opts) {
+    opts = opts || {};
+    var total = widthsDxa.reduce(function (a, b) { return a + b; }, 0);
+    var b = '<w:top w:val="single" w:sz="4" w:color="BFC8D6"/><w:left w:val="single" w:sz="4" w:color="BFC8D6"/><w:bottom w:val="single" w:sz="4" w:color="BFC8D6"/><w:right w:val="single" w:sz="4" w:color="BFC8D6"/><w:insideH w:val="single" w:sz="4" w:color="BFC8D6"/><w:insideV w:val="single" w:sz="4" w:color="BFC8D6"/>';
+    var x = '<w:tbl xmlns:w="' + W + '"><w:tblPr><w:bidiVisual w:val="0"/><w:tblW w:w="' + total + '" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>' + b + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>';
+    widthsDxa.forEach(function (wd) { x += '<w:gridCol w:w="' + wd + '"/>'; });
+    x += '</w:tblGrid>';
+    rows.forEach(function (row, ri) {
+      var head = ri === 0;
+      x += '<w:tr>' + (head ? '<w:trPr><w:tblHeader/></w:trPr>' : '');
+      row.forEach(function (cell, ci) {
+        var fill = head ? '233A5E' : (ci === 0 ? 'E9EEF5' : (ri % 2 ? 'FFFFFF' : 'F7F9FC'));
+        var color = head ? 'FFFFFF' : (cell === '✓' ? '0E7C7B' : '2B2B2B');
+        var bold = head || ci === 0 || cell === '✓';
+        x += '<w:tc><w:tcPr><w:tcW w:w="' + widthsDxa[ci] + '" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="' + fill + '"/><w:vAlign w:val="center"/></w:tcPr>' +
+          '<w:p><w:pPr><w:bidi w:val="0"/><w:spacing w:before="0" w:after="0"/><w:jc w:val="' + (ci === 0 && !head && opts.leftFirst ? 'left' : 'center') + '"/></w:pPr>' +
+          '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' + (bold ? '<w:b/>' : '') + '<w:color w:val="' + color + '"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">' + esc(cell) + '</w:t></w:r></w:p></w:tc>';
+      });
+      x += '</w:tr>';
+    });
+    x += '</w:tbl>';
+    return doc.importNode(parse(x).documentElement, true);
+  }
+
+  /* ---------- properties (hidden stamp) ---------- */
+  function coreXml(title, subject, keywords, author) {
+    var now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+      '<dc:title>' + esc(title) + '</dc:title><dc:subject>' + esc(subject) + '</dc:subject><dc:creator>' + esc(author) + '</dc:creator>' +
+      '<cp:keywords>' + esc(keywords) + '</cp:keywords><dc:description>Generated by the Development and Quality Unit generators, College of Architecture and Planning, Qassim University.</dc:description>' +
+      '<cp:lastModifiedBy>' + esc(author) + '</cp:lastModifiedBy><cp:revision>1</cp:revision>' +
+      '<dcterms:created xsi:type="dcterms:W3CDTF">' + now + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + now + '</dcterms:modified></cp:coreProperties>';
+  }
+
+  /* ---------- images from the browser: shrink and re-encode ---------- */
+  function readImage(file, maxSide) {
+    maxSide = maxSide || 1800;
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        var w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+        c.toBlob(function (blob) {
+          URL.revokeObjectURL(url);
+          blob.arrayBuffer().then(function (buf) {
+            resolve({ name: file.name, w: w, h: h, ext: 'jpeg', bytes: new Uint8Array(buf), preview: c.toDataURL('image/jpeg', 0.6) });
+          });
+        }, 'image/jpeg', 0.88);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error(file.name + ' is not an image this browser can read.')); };
+      img.src = url;
+    });
+  }
+
+  function download(blob, name) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* Semester rule, the same as the flows: 1 Jan–14 Jun = x1, 15 Jun–31 Dec = x2; Hijri = year − 579 */
+  function semesterNow(d) {
+    d = d || new Date();
+    var md = (d.getMonth() + 1) * 100 + d.getDate();
+    return String(d.getFullYear() - 579).slice(2) + (md >= 615 ? '2' : '1');
+  }
+  function nextSemester(s) { return s.slice(2) === '1' ? s.slice(0, 2) + '2' : String(+s.slice(0, 2) + 1) + '1'; }
+  function academicYear(s) { var h = 1400 + (+s.slice(0, 2)); return h + ' AH (' + (h + 578) + '–' + (h + 579) + ')'; }
+
+  global.DQU = {
+    W: W, STAMP: STAMP, parse: parse, serialize: serialize, els: els, text: text, closest: closest, esc: esc,
+    tokenT: tokenT, setToken: setToken, replacePar: replacePar, textParagraphs: textParagraphs, cloneRows: cloneRows,
+    Package: Package, table: table, coreXml: coreXml, readImage: readImage, download: download,
+    semesterNow: semesterNow, nextSemester: nextSemester, academicYear: academicYear
+  };
+})(window);
