@@ -28,7 +28,7 @@
 .clor .cd{font-weight:800;color:var(--teal);font-size:16px;padding-top:2px}
 .clor .tx{font-size:15px;line-height:1.55}
 .clor .pl{font-weight:800;color:var(--clay);text-align:right}
-.clor .bot{display:grid;grid-template-columns:minmax(0,1fr) 90px 120px minmax(0,1fr);gap:12px;margin-top:12px;align-items:end}
+.clor .bot{display:grid;grid-template-columns:minmax(0,1fr) 90px 120px minmax(0,1.3fr);gap:12px;margin-top:12px;align-items:end}
 .clor .mini{font-size:12.5px;font-weight:700;color:var(--clay);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
 .clor .tg{background:var(--teal-tint);border:1px solid var(--teal-border);padding:11px 8px;text-align:center;font-weight:800;color:var(--navy)}
 .clor.below{box-shadow:inset 4px 0 0 var(--red)}
@@ -177,7 +177,6 @@
 <div class="fdmmsg" id="fdmMsg" hidden></div>
 <div id="cloEdit"></div>
 <div id="clos"></div>
-<datalist id="comments"><option value="Target achieved."><option value="Target achieved with a good margin."><option value="Target not achieved; an improvement action is in the plan."></datalist>
 <div class="part" style="margin-top:22px">
 <h3>Recommendations <span class="req" style="color:var(--red)">*</span></h3>
 <div data-box="RECO"></div>
@@ -237,6 +236,8 @@ var C=null, KEY='', IKEY='', st=null, imgs={}, planC=false, interior=false, FE=f
 var GR=['A+','A','B+','B','C+','C','D+','D','F'], STS=['Denied Entry','In Progress','Incomplete','Pass','Fail','Withdrawn'];
 var TARGET=75;
 var APPROVAL=['Department Council’s NO. 1 for Academic Year 1445-1446H','Recommendation 06/01/49/42 - for Topic NO. 6','September 2025']; // as in the Department's approved TP-156 report
+var COM_MET=['Target achieved.','Target achieved with a good margin.'],COM_BELOW=['Target not achieved; an improvement action is in the plan.'],ALLCOM=COM_MET.concat(COM_BELOW);
+function commentOptions(v){return v==null?ALLCOM.slice():(v>=TARGET?COM_MET.slice():COM_BELOW.slice());}
 function dept(){return /^Interior/.test(C.pp)?'Interior Design':'Architecture';}
 var ROWS={
   TOPICS:{cols:['Topic','Reason for not covering / discrepancies','Extent of their impact on learning outcomes','Compensating action'],none:'All topics were covered.',noneText:['All topics in the course specification were covered.','','','']},
@@ -481,13 +482,22 @@ function renderClos(keepEdit){
       var d=document.createElement('div');d.className='clor';d.dataset.code=c.c;
       d.innerHTML='<div class="top"><div class="cd"></div><div class="tx"></div><div class="pl"></div></div><div class="bot">'+
         '<div><div class="mini">Assessment methods</div><input type="text" data-k="m"></div><div><div class="mini">Target</div><div class="tg">75%</div></div>'+
-        '<div><div class="mini">Actual level (%)</div><input type="text" inputmode="decimal" data-k="a" placeholder="e.g. 81.5"></div><div><div class="mini">Comment</div><input type="text" data-k="c" list="comments"></div></div>';
+        '<div><div class="mini">Actual level (%)</div><input type="text" inputmode="decimal" data-k="a" placeholder="e.g. 81.5"></div><div><div class="mini">Comment</div><select data-k="cs" aria-label="Comment"></select></div></div>'+
+        '<textarea data-k="c" rows="2" placeholder="Write your comment on the result of this CLO." style="margin-top:10px;min-height:58px" hidden></textarea>';
       d.querySelector('.cd').textContent=c.c; d.querySelector('.tx').textContent=c.t; d.querySelector('.pl').textContent=c.p||'–';
-      var im=d.querySelector('[data-k=m]'),ia=d.querySelector('[data-k=a]'),ic=d.querySelector('[data-k=c]');
+      var im=d.querySelector('[data-k=m]'),ia=d.querySelector('[data-k=a]'),ic=d.querySelector('[data-k=c]'),cs=d.querySelector('[data-k=cs]');
       im.value=st.meth[c.c]||''; ia.value=st.act[c.c]==null?'':st.act[c.c]; ic.value=st.com[c.c]||'';
+      /* comment: a plain list (no typing filter), the choices follow the result; “Write my own comment” opens a box */
+      function fillCs(){var v=numv(st.act[c.c]),cur=String(st.com[c.c]||''),opts=commentOptions(v),own=cur&&opts.indexOf(cur)<0;
+        cs.innerHTML='';[['','Choose…']].concat(opts.map(function(o){return [o,o];})).concat([['__own','Write my own comment…']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];cs.appendChild(e);});
+        cs.value=own?'__own':cur; ic.hidden=!own; if(own)ic.value=cur;}
+      cs.addEventListener('change',function(){if(cs.value==='__own'){ic.hidden=false;ic.value=(st.comOwnText&&st.comOwnText[c.c])||'';st.com[c.c]=ic.value;ic.focus();}else{ic.hidden=true;st.com[c.c]=cs.value;}cs.classList.remove('invalid');save();checks();});
+      fillCs();
       im.addEventListener('input',function(){st.meth[c.c]=im.value;st.methAuto=st.methAuto||{};st.methAuto[c.c]=false;im.classList.remove('invalid');saveSoon();checks();});
-      ia.addEventListener('input',function(){ia.value=ia.value.replace(/[^\d.,]/g,'');st.act[c.c]=ia.value;ia.classList.remove('invalid');mark();saveSoon();checks();});
-      ic.addEventListener('input',function(){st.com[c.c]=ic.value;ic.classList.remove('invalid');saveSoon();checks();});
+      ia.addEventListener('input',function(){ia.value=ia.value.replace(/[^\d.,]/g,'');st.act[c.c]=ia.value;ia.classList.remove('invalid');
+        var cur=String(st.com[c.c]||'');if(cur&&ALLCOM.indexOf(cur)>=0&&commentOptions(numv(st.act[c.c])).indexOf(cur)<0)st.com[c.c]=''; // a chosen comment that no longer fits the result is cleared
+        fillCs();mark();saveSoon();checks();});
+      ic.addEventListener('input',function(){st.com[c.c]=ic.value;st.comOwnText=st.comOwnText||{};st.comOwnText[c.c]=ic.value;ic.classList.remove('invalid');saveSoon();checks();});
       function mark(){var v=numv(st.act[c.c]);d.classList.toggle('below',v!=null&&v<TARGET);d.classList.toggle('met',v!=null&&v>=TARGET);}
       mark(); box.appendChild(d);});
   });
@@ -564,10 +574,10 @@ function problems(){
   if(!C.locked)st.cloRows.forEach(function(r){if(String(r.t||'').trim()&&!String(r.p||'').trim())P.push(['Enter the related PLO code of every CLO.','s3',null]);});
   var missA=[],missM=[],missC=[],below=[];
   L.forEach(function(c){var v=numv(st.act[c.c]);if(v==null||v<0||v>100)missA.push(c.c);if(!String(st.meth[c.c]||'').trim())missM.push(c.c);
-    if(v!=null&&v<TARGET){below.push(c.c);if(!String(st.com[c.c]||'').trim())missC.push(c.c);}});
+    if(v!=null&&v<TARGET)below.push(c.c);if(!String(st.com[c.c]||'').trim())missC.push(c.c);});
   if(missA.length)P.push(['Enter the actual level (0–100%) of CLO '+missA.join(', ')+'.','s3',null]);
   if(missM.length)P.push(['Enter the assessment methods of CLO '+missM.join(', ')+'.','s3',null]);
-  if(missC.length)P.push(['CLO '+missC.join(', ')+' is below the 75% target: write a comment.','s3',null]);
+  if(missC.length)P.push(['Choose or write the comment of CLO '+missC.join(', ')+'.','s3',null]);
   if(!String(st.box.RECO||'').trim())P.push(['Write the recommendations on the CLO results.','s3','box_RECO']);
   var tabs=FE?['DIFF','PLAN']:['TOPICS','PREV','PLAN'];
   tabs.forEach(function(k){var has=(st.rows[k]||[]).some(function(r){return String(r[0]).trim();});
@@ -612,6 +622,7 @@ function motion(){var links=[].slice.call(document.querySelectorAll('#rail a'));
 
 /* ---------- generate ---------- */
 var WN='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+function cleanCell(s,first){s=String(s||'').replace(/\t/g,' ').replace(/\s*\n\s*/g,' ').trim();if(first)s=s.replace(/^(\(?\d{1,2}[.)\-–]|[•●▪\-–])\s+/,'');return s.replace(/\s{2,}/g,' ');}
 function lines(s){return String(s||'').replace(/\r/g,'').split('\n').map(function(x){return x.trim();}).filter(Boolean);}
 function generate(){
   var r=checks(); if(r.P.length){$('sGen').scrollIntoView();toast('Please complete the items marked in red first.');return;}
@@ -645,7 +656,7 @@ function generate(){
       Object.keys(ROWS).forEach(function(k){var t0=DQU.tokenT(root,'{{R:'+k+':0}}');if(!t0)return;var R=ROWS[k];
         var items=(st.rows[k]||[]).filter(function(r){return r.some(function(x){return String(x).trim();});});
         if(!items.length)items=[st.none[k]&&R.noneText?R.noneText:R.cols.map(function(){return '';})];
-        DQU.cloneRows(root,'{{R:'+k+':0}}',items,function(row,it){R.cols.forEach(function(c,j){DQU.setToken(row,'{{R:'+k+':'+j+'}}',String(it[j]||'').trim().replace(/\s*\n\s*/g,' '));});});});
+        DQU.cloneRows(root,'{{R:'+k+':0}}',items,function(row,it){R.cols.forEach(function(c,j){DQU.setToken(row,'{{R:'+k+':'+j+'}}',cleanCell(it[j],j===0));});});});
       if(DQU.tokenT(root,'{{AP:0}}'))[0,1,2].forEach(function(i){set('{{AP:'+i+'}}',String(st.ap[i]||'').trim());});
       // boxes: [matrix] → images, each followed by its comment → text; the grade curve opens the GRADES box
       var M=matrixRows(P);

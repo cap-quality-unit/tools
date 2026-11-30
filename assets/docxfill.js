@@ -263,6 +263,9 @@
       var si = info[sid] || {};
       if (si.skip || /^(Heading|TOC|Title|Caption)/.test(sid) || (ppr && els(ppr, 'outlineLvl').length)) return;
       if (!text(p).trim()) return;
+      // lines ended by a manual line break would be stretched across the page, and check-box lines are lists: leave them as they are
+      if (els(p, 'br').some(function (b) { var t = b.getAttributeNS(W, 'type') || b.getAttribute('w:type'); return !t || t === 'textWrapping'; })) return;
+      if (els(p, 'sdt').some(function (s) { return s.getElementsByTagNameNS('http://schemas.microsoft.com/office/word/2010/wordml', 'checkbox').length; })) return;
       if (els(p, 'fldSimple').length || els(p, 'instrText').some(function (t) { return /TOC|PAGEREF/.test(t.textContent); })) return;
       var jc = ppr ? [].filter.call(ppr.childNodes, function (x) { return x.localName === 'jc'; })[0] : null;
       var v = jc ? (jc.getAttributeNS(W, 'val') || jc.getAttribute('w:val')) : si.jc;

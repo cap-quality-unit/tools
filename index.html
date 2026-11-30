@@ -127,7 +127,7 @@ h3{margin:0 0 8px;font-weight:700;font-size:19px;color:var(--navy)}
 .step p{margin:0;font-size:15.5px;line-height:1.7;color:var(--text-2)}
 
 /* ---------- generators ---------- */
-.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .tool{background:#fff;border:1px solid var(--line);border-top:6px solid var(--teal);padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .tool:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,46,75,.1)}
 .tool p{margin:0;flex-grow:1;font-size:15.5px;line-height:1.7;color:var(--text-2)}
@@ -281,7 +281,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <li class="rv" style="--d:.05s"><a href="#steps"><span class="jn">1</span><span class="jt"><b>How it works</b><small>The whole process in four steps</small></span><span class="ja" aria-hidden="true">→</span></a></li>
 <li class="rv" style="--d:.12s"><a href="#files"><span class="jn">2</span><span class="jt"><b>What you will submit</b><small>Seven files: which the generators make and which you prepare</small></span><span class="ja" aria-hidden="true">→</span></a></li>
 <li class="rv" style="--d:.19s"><a href="#course"><span class="jn">3</span><span class="jt"><b>Choose your course</b><small>Once only; everything after opens with it</small></span><span class="ja" aria-hidden="true">→</span></a></li>
-<li class="rv" style="--d:.26s"><a href="#tools"><span class="jn">4</span><span class="jt"><b>Generators</b><small>FDM, Assessment Record, Student Work Samples, Course Report</small></span><span class="ja" aria-hidden="true">→</span></a></li>
+<li class="rv" style="--d:.26s"><a href="#tools"><span class="jn">4</span><span class="jt"><b>Generators</b><small>FDM, Assessment Record, Student Work Samples, Course Report, Form 5</small></span><span class="ja" aria-hidden="true">→</span></a></li>
 <li class="rv" style="--d:.33s"><a class="final" href="#submit"><span class="jn">5</span><span class="jt"><b>Submit your files</b><small>The form opens with your course selected</small></span><span class="ja" aria-hidden="true">↓</span></a></li>
 </ol>
 </div>
@@ -294,8 +294,8 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <h2 class="rv">How it works</h2>
 <div class="steps">
 <div class="step rv" style="--d:0s"><div class="num">1</div><h3>Choose your course</h3><p>Once, at stage 3. The generators and the submission form then open with your course.</p></div>
-<div class="step rv" style="--d:.1s"><div class="num">2</div><h3>Generate four files</h3><p>FDM, Assessment Record, Student Work Samples and the Course Report. The specification data is filled in for you.</p></div>
-<div class="step rv" style="--d:.2s"><div class="num">3</div><h3>Prepare three files yourself</h3><p>The Course CLO Assessment sheet and Form 5, plus any extra student activities (optional).</p></div>
+<div class="step rv" style="--d:.1s"><div class="num">2</div><h3>Generate five files</h3><p>FDM, Assessment Record, Student Work Samples, the Course Report and Form 5. The specification data is filled in for you.</p></div>
+<div class="step rv" style="--d:.2s"><div class="num">3</div><h3>Prepare your CLO sheet</h3><p>The Course CLO Assessment sheet (Excel), plus any extra student activities (optional).</p></div>
 <div class="step rv" style="--d:.3s"><div class="num">4</div><h3>Submit and get a confirmation</h3><p>One form, signed in with your university email. An email in Arabic and English lists where your files were saved.</p></div>
 </div>
 <div class="next rv"><a href="#files"><span class="sn">2</span><span><small>Next stage</small><b>What you will submit</b></span><span class="arr" aria-hidden="true">→</span></a></div>
@@ -314,7 +314,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <div class="frow"><div class="fn">4</div><div class="ft">Student Work Samples</div><div class="who gen">Generator</div><div class="tag">Word (.docx)</div></div>
 <div class="frow"><div class="fn">5</div><div class="ft">Student Activities – extra files</div><div class="who opt">You prepare · optional</div><div class="tag" style="background:var(--clay)">PDF</div></div>
 <div class="frow"><div class="fn">6</div><div class="ft">Course CLO Assessment</div><div class="who you">You prepare</div><div class="tag" style="background:var(--green)">Excel (.xlsx)</div></div>
-<div class="frow"><div class="fn">7</div><div class="ft">Form 5</div><div class="who you">You prepare</div><div class="tag">Word (.docx)</div></div>
+<div class="frow"><div class="fn">7</div><div class="ft">Form 5</div><div class="who gen">Generator</div><div class="tag">Word (.docx)</div></div>
 </div>
 <p class="foot rv" style="margin-top:18px">* The course specification is added by the system; you do not upload it.</p>
 <p class="foot rv">* Extra files: up to 10 PDFs; if you have more, merge them into one PDF.</p>
@@ -347,12 +347,13 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <div class="wrap">
 <div class="stage rv"><span class="sn">4</span><span class="eyebrow">Stage 4 of 5 · The department's approved templates</span></div>
 <h2 class="rv">Generators</h2>
-<p class="intro rv">Each generator opens in a new tab with your course, fills in the data from the course specification, and gives you a ready Word file. This page stays open, so you can come back to it at any time. Generate the four files, then go to the last stage.</p>
+<p class="intro rv">Each generator opens in a new tab with your course, fills in the data from the course specification, and gives you a ready Word file. This page stays open, so you can come back to it at any time. Generate the five files in this order, then go to the last stage.</p>
 <div class="forcourse rv" id="forCourse"></div>
 <div class="tools">
 <div class="tool rv" style="--d:0s" data-gen="fdm.html"><span class="badge live">Available now</span><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification.</p><a class="btn"></a></div>
 <div class="tool rv" style="--d:.1s" data-gen="assess.html"><span class="badge live">Available now</span><h3>Assessment Record · Student Work Samples</h3><p>One page makes both files. The plan comes from your FDM or the specification; add the evaluation forms or model answers and the work of three students for every assessment.</p><a class="btn"></a></div>
 <div class="tool rv" style="--d:.2s;border-top-color:var(--navy)" data-gen="report.html"><span class="badge live">Available now</span><h3>Course Report · TP-154 / TP-156</h3><p>The official form, unchanged; training courses get TP-156. The CLOs and related PLO codes come from the specification, the methods from your plan; you add the results.</p><a class="btn"></a></div>
+<div class="tool rv" style="--d:.3s;border-top-color:var(--clay)" data-gen="form5.html"><span class="badge live">Available now</span><h3>Form 5 · Course Improvement Reflection</h3><p>Make it after the Course Report: the previous actions and the CLO results are taken from it, so you only add your reflection and recommendations.</p><a class="btn"></a></div>
 </div>
 <div class="next rv"><a href="#submit" class="last"><span class="sn">5</span><span><small>Next stage</small><b>Submit your files</b></span><span class="arr" aria-hidden="true">→</span></a></div>
 </div>
@@ -366,8 +367,8 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <div>
 <p class="intro" style="margin-bottom:16px">Before you open the form, check that you have the seven files on your device.</p>
 <ul class="ready">
-<li>First Day Materials, Course Report, Assessment Record and Student Work Samples – from the generators</li>
-<li>Course CLO Assessment and Form 5 – prepared by you</li>
+<li>First Day Materials, Course Report, Assessment Record, Student Work Samples and Form 5 – from the generators</li>
+<li>Course CLO Assessment – prepared by you</li>
 <li>Extra student activities – optional PDFs</li>
 </ul>
 </div>
