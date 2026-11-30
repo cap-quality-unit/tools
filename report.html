@@ -623,7 +623,7 @@ function motion(){var links=[].slice.call(document.querySelectorAll('#rail a'));
 /* ---------- generate ---------- */
 var WN='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 function cleanCell(s,first){s=String(s||'').replace(/\t/g,' ').replace(/\s*\n\s*/g,' ').trim();if(first)s=s.replace(/^(\(?\d{1,2}[.)\-–]|[•●▪\-–])\s+/,'');return s.replace(/\s{2,}/g,' ');}
-function lines(s){return String(s||'').replace(/\r/g,'').split('\n').map(function(x){return x.trim();}).filter(Boolean);}
+function lines(s){return String(s||'').replace(/\r/g,'').replace(/[ \t]*\t[ \t]*/g,' ').split('\n').map(function(x){return x.trim();}).filter(Boolean);}
 function generate(){
   var r=checks(); if(r.P.length){$('sGen').scrollIntoView();toast('Please complete the items marked in red first.');return;}
   var btn=$('genBtn');btn.disabled=true;btn.textContent='Making the report…';
