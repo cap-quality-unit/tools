@@ -149,6 +149,7 @@ h3{margin:0 0 8px;font-weight:700;font-size:19px;color:var(--navy)}
 .vcard video{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#1B2E4B}
 .vcard h3{margin:12px 0 2px;font-size:18px;color:var(--navy)}
 .vcard p{margin:0;font-size:15px;color:var(--text-2)}
+.videos.one{grid-template-columns:1fr;max-width:960px;margin-left:auto;margin-right:auto}
 @media (max-width:820px){.videos{grid-template-columns:1fr}}
 .note{margin-top:24px;background:var(--note);border-left:6px solid var(--gold);padding:18px 24px}
 .note p{margin:6px 0 0;font-size:15.5px;line-height:1.7}
@@ -269,6 +270,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <h1 class="rv" style="--d:.08s">Course Files <span style="color:var(--teal)">Submission</span></h1>
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead rv" style="--d:.16s">One place for everything a course instructor needs: generate the course files from the department's approved templates, then submit them in one step. The system saves each file in the course folder and names it automatically.</p>
+<p class="rv" style="--d:.22s;display:flex;gap:10px;flex-wrap:wrap"><a class="wbtn" href="#steps" data-video="overview" data-title="Overview: the whole system"><i>▶</i>Watch the overview (4 min)</a><a class="wbtn" href="assets/guide.pdf" target="_blank" rel="noopener">Download the guide (PDF)</a></p>
 
 </div>
 
@@ -304,9 +306,8 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <div class="step rv" style="--d:.2s"><div class="num">3</div><h3>Prepare your CLO sheet</h3><p>The Course CLO Assessment sheet (Excel), plus any extra student activities (optional).</p></div>
 <div class="step rv" style="--d:.3s"><div class="num">4</div><h3>Submit and get a confirmation</h3><p>One form, signed in with your university email. An email in Arabic and English lists where your files were saved.</p></div>
 </div>
-<div class="videos rv">
-<div class="vcard"><video controls preload="none" poster="assets/video/generator.jpg"><source src="assets/video/generator.mp4" type="video/mp4"></video><h3>Watch: using a generator</h3><p>From choosing your course to the downloaded Word file (78 s).</p></div>
-<div class="vcard"><video controls preload="none" poster="assets/video/form.jpg"><source src="assets/video/form.mp4" type="video/mp4"></video><h3>Watch: submitting your files</h3><p>Filling in the form, the confirmation email, and what happens to a file not made by the generator (64 s).</p></div>
+<div class="videos one rv">
+<div class="vcard"><video controls preload="none" poster="assets/video/overview.jpg"><source src="assets/video/overview.mp4" type="video/mp4"></video><h3>Watch the overview: the whole system in four minutes</h3><p>Why it changed, the five generators, what happens after you submit, the hidden check and the rules. <a href="assets/guide.pdf" target="_blank" rel="noopener">Download the guide (PDF)</a>.</p></div>
 </div>
 <div class="next rv"><a href="#files"><span class="sn">2</span><span><small>Next stage</small><b>What you will submit</b></span><span class="arr" aria-hidden="true">→</span></a></div>
 </div>
@@ -363,10 +364,10 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <p class="intro rv">Each generator opens in a new tab with your course, fills in the data from the course specification, and gives you a ready Word file. This page stays open, so you can come back to it at any time. Generate the five files in this order, then go to the last stage.</p>
 <div class="forcourse rv" id="forCourse"></div>
 <div class="tools">
-<div class="tool rv" style="--d:0s" data-gen="fdm.html"><span class="badge live">Available now</span><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification.</p><a class="btn"></a></div>
-<div class="tool rv" style="--d:.1s" data-gen="assess.html"><span class="badge live">Available now</span><h3>Assessment Record · Student Work Samples</h3><p>One page makes both files. The plan comes from your FDM or the specification; add the evaluation forms or model answers and the work of three students for every assessment.</p><a class="btn"></a></div>
-<div class="tool rv" style="--d:.2s;border-top-color:var(--navy)" data-gen="report.html"><span class="badge live">Available now</span><h3>Course Report · TP-154 / TP-156</h3><p>The official form, unchanged; training courses get TP-156. The CLOs and related PLO codes come from the specification, the methods from your plan; you add the results.</p><a class="btn"></a></div>
-<div class="tool rv" style="--d:.3s;border-top-color:var(--clay)" data-gen="form5.html"><span class="badge live">Available now</span><h3>Form 5 · Course Improvement Reflection</h3><p>Make it after the Course Report: the previous actions and the CLO results are taken from it, so you only add your reflection and recommendations.</p><a class="btn"></a></div>
+<div class="tool rv" style="--d:0s" data-gen="fdm.html"><span class="badge live">Available now</span><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification.</p><a class="btn"></a><div><a class="wbtn" href="#" data-video="fdm" data-title="First Day Materials (FDM)"><i>▶</i>Watch how</a></div></div>
+<div class="tool rv" style="--d:.1s" data-gen="assess.html"><span class="badge live">Available now</span><h3>Assessment Record · Student Work Samples</h3><p>One page makes both files. The plan comes from your FDM or the specification; add the evaluation forms or model answers and the work of three students for every assessment.</p><a class="btn"></a><div><a class="wbtn" href="#" data-video="assess" data-title="Assessment Record · Student Work Samples"><i>▶</i>Watch how</a></div></div>
+<div class="tool rv" style="--d:.2s;border-top-color:var(--navy)" data-gen="report.html"><span class="badge live">Available now</span><h3>Course Report · TP-154 / TP-156</h3><p>The official form, unchanged; training courses get TP-156. The CLOs and related PLO codes come from the specification, the methods from your plan; you add the results.</p><a class="btn"></a><div><a class="wbtn" href="#" data-video="report" data-title="Course Report (TP-154)"><i>▶</i>Watch how: TP-154</a> <a class="wbtn" href="#" data-video="fe" data-title="Field Experience Report (TP-156)"><i>▶</i>Watch how: TP-156</a></div></div>
+<div class="tool rv" style="--d:.3s;border-top-color:var(--clay)" data-gen="form5.html"><span class="badge live">Available now</span><h3>Form 5 · Course Improvement Reflection</h3><p>Make it after the Course Report: the previous actions and the CLO results are taken from it, so you only add your reflection and recommendations.</p><a class="btn"></a><div><a class="wbtn" href="#" data-video="form5" data-title="Form 5"><i>▶</i>Watch how</a></div></div>
 </div>
 <div class="next rv"><a href="#submit" class="last"><span class="sn">5</span><span><small>Next stage</small><b>Submit your files</b></span><span class="arr" aria-hidden="true">→</span></a></div>
 </div>
@@ -387,6 +388,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 </div>
 <div class="subbox" id="subBox"></div>
 </div>
+<div class="videos one rv" style="margin:0 auto 26px"><div class="vcard"><video controls preload="none" poster="assets/video/form.jpg"><source src="assets/video/form.mp4" type="video/mp4"></video><h3>Watch: submitting your files</h3><p>Filling in the form, the confirmation email, and what happens to a file not made by the generator.</p></div></div>
 <div class="note rv"><b style="color:var(--navy);font-size:17px">Please note</b>
 <p>This site is for the teaching staff of the College of Architecture and Planning. Please do not share the link. Submission requires signing in with your university email.</p>
 <p>Allowed upload period: first-semester files from 1 January to 14 June, second-semester files from 15 June to 31 December. Generate your files in the same period in which you upload them.</p></div>
@@ -519,5 +521,6 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
   }).catch(function(){$('empty').textContent='The course list could not be loaded. Please refresh the page.';});
 })();
 </script>
+<script src="assets/watch.js"></script>
 </body>
 </html>

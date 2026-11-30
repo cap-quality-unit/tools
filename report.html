@@ -102,6 +102,7 @@
 <h1 style="margin-top:14px" id="h1">Course Report</h1>
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead" id="lead">The official form of the Education and Training Evaluation Commission, filled for you and not changed in any way. The course data and the CLOs with their related PLO codes come from the approved specification and are fixed; you add the results and comments. Everything stays in your browser, so you can come back and continue at any time.</p>
+<p><a class="wbtn" id="watchBtn" href="#" data-video="report" data-title="Course Report (TP-154)"><i>▶</i>Watch how (video)</a></p>
 <div class="coursebar" id="coursebar" hidden>
 <span class="ct" id="cbTitle"></span>
 <span class="meta" id="cbMeta"></span>
@@ -307,7 +308,7 @@ function matrixRows(P){var L=cloList(),codes=L.map(function(c){return c.c;});
 function init(){
   $('coursebar').hidden=false; $('app').hidden=false;
   var form=FE?'TP-156 Field Experience Report':'TP-154 Course Report';
-  $('h1').textContent=FE?'Field Experience Report':'Course Report'; $('crumbT').textContent=form;
+  $('h1').textContent=FE?'Field Experience Report':'Course Report';var wb=$('watchBtn');if(wb){wb.dataset.video=FE?'fe':'report';wb.dataset.title=FE?'Field Experience Report (TP-156)':'Course Report (TP-154)';} $('crumbT').textContent=form;
   document.title=(FE?'Field Experience Report':'Course Report')+' generator · Course Files · Development and Quality Unit';
   $('cbTitle').textContent=C.code+' · '+C.title;
   [C.pp,C.g,form].forEach(function(t,i){var s=document.createElement('span');s.className='chip'+(i===2?' gold':'');s.textContent=t;$('cbMeta').appendChild(s);});
@@ -692,5 +693,6 @@ function generate(){
 }
 })();
 </script>
+<script src="assets/watch.js"></script>
 </body>
 </html>
