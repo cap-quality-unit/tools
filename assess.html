@@ -460,7 +460,7 @@ function build(tplUrl,fill,stampType,title){
         zip.file(f,x.split('[Course Code]').join(DQU.esc(C.code)).split('[Course Title]').join(DQU.esc(C.title)).split('[Semester]').join(DQU.esc(sem)).split('[Male / Female]').join(DQU.esc(sec)));});}))
       .then(function(){var s=sec==='Female'?'F':'M';
         zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,stampType,C.code,sem,s].join(' | '),title+' – '+C.code+' '+C.title,[DQU.STAMP,stampType,C.code,sem,s].join(';'),'Course instructor'));
-        return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});});
+        return DQU.finish(zip);});
     });
   });
 }

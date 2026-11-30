@@ -438,7 +438,7 @@ function generate(){
       DQU.justifyAll(doc,res[1]);zip.file('word/document.xml',DQU.serialize(doc));
       var sc=st.section==='Combined'?'MF':(st.section==='Female'?'F':'M');
       zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,'Form5',C.code,sem,sc].join(' | '),'Form 5 – '+C.code+' '+C.title+' – '+(st.section==='Combined'?'Combined (M & F)':st.section+' section'),[DQU.STAMP,'Form5',C.code,sem,sc].join(';'),st.instructor.trim()));
-      return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+      return DQU.finish(zip);
     });
   }).then(function(blob){
     var name=C.code+(st.section==='Combined'?'_Form5_MF.docx':'_Form5.docx');DQU.download(blob,name);var d=$('done');

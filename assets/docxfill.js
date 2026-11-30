@@ -172,6 +172,30 @@
       '<dcterms:created xsi:type="dcterms:W3CDTF">' + now + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + now + '</dcterms:modified></cp:coreProperties>';
   }
 
+  /* ---------- read-only lock (Word "Restrict Editing", set by the Development and Quality Unit) ----------
+     The element below was produced by Microsoft Word itself (Tools > Protect Document > Read only + password);
+     only Word's salted hash is stored here, never the password. */
+  var LOCK = '<w:documentProtection w:edit="readOnly" w:enforcement="1" w:cryptProviderType="rsaAES" w:cryptAlgorithmClass="hash" w:cryptAlgorithmType="typeAny" w:cryptAlgorithmSid="14" w:cryptSpinCount="100000" w:hash="Qpxs5agL/LLshEiqPUVr1u8L+nhvRxK2mpNI/0w4Avf4quisW/dXVMuoYRBZH+l9QqH3v3l+NL0N8M0zGRGe0A==" w:salt="28WQyi6GX6Xz6bocDjW3Wg=="/>';
+  // settings.xml children that must come after w:documentProtection (ECMA-376 CT_Settings order)
+  var AFTER_LOCK = ['autoFormatOverride', 'styleLockTheme', 'styleLockQFSet', 'defaultTabStop', 'autoHyphenation', 'characterSpacingControl', 'compat', 'rsids'];
+  function lock(zip) {
+    var f = zip.file('word/settings.xml');
+    if (!f) return Promise.resolve(zip);
+    return f.async('string').then(function (x) {
+      x = x.replace(/<w:documentProtection\b[^>]*\/>/g, '');
+      var at = -1;
+      AFTER_LOCK.forEach(function (t) { var i = x.indexOf('<w:' + t + ' '); if (i < 0) i = x.indexOf('<w:' + t + '>'); if (i < 0) i = x.indexOf('<w:' + t + '/'); if (i >= 0 && (at < 0 || i < at)) at = i; });
+      if (at < 0) at = x.lastIndexOf('</w:settings>');
+      zip.file('word/settings.xml', x.slice(0, at) + LOCK + x.slice(at));
+      return zip;
+    });
+  }
+  function finish(zip) {
+    return lock(zip).then(function () {
+      return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    });
+  }
+
   /* ---------- images from the browser: shrink and re-encode ---------- */
   function readImage(file, maxSide) {
     maxSide = maxSide || 1800;
@@ -285,7 +309,7 @@
   global.DQU = {
     W: W, STAMP: STAMP, parse: parse, serialize: serialize, els: els, text: text, closest: closest, esc: esc,
     tokenT: tokenT, setToken: setToken, replacePar: replacePar, textParagraphs: textParagraphs, cloneRows: cloneRows,
-    Package: Package, table: table, noteBox: noteBox, rowFill: rowFill, coreXml: coreXml, readImage: readImage, download: download,
+    Package: Package, table: table, noteBox: noteBox, rowFill: rowFill, coreXml: coreXml, lock: lock, finish: finish, readImage: readImage, download: download,
     IDB: IDB, weekText: weekText, justifyAll: justifyAll,
     semesterNow: semesterNow, nextSemester: nextSemester, academicYear: academicYear
   };

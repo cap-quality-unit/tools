@@ -466,7 +466,7 @@ function generate(){
         zip.file(f,x);});})).then(function(){
         var tag=[DQU.STAMP,'FDM',C.code,sem,sec==='Female'?'F':'M'].join(' | ');
         zip.file('docProps/core.xml',DQU.coreXml(tag,'First Day Materials – '+C.code+' '+C.title,[DQU.STAMP,'FDM',C.code,sem,sec==='Female'?'F':'M'].join(';'),st.instructor.trim()));
-        return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+        return DQU.finish(zip);
       });
     });
   }).then(function(blob){
