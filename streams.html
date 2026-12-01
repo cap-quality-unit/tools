@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#233A5E">
+<title>Stream reviews · Stream reviews · Development and Quality Unit</title>
+<link rel="icon" href="assets/cap-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/gen.css">
+<link rel="stylesheet" href="assets/streams.css">
+</head>
+<body>
+<header id="top">
+<div class="wrap bar">
+<a href="index.html" aria-label="Course Files home"><img class="logo" src="assets/lockup.png" alt="Architecture Department – Qassim University, College of Architecture and Planning"></a>
+<nav class="menu" aria-label="Main menu">
+<a href="index.html">Course files</a>
+<a href="streams.html">Stream reviews</a>
+<img class="capicon" src="assets/cap-icon.png" alt="CAP Quality Unit">
+</nav>
+</div>
+<div class="stripe" aria-hidden="true"><i style="background:#C6C6C6"></i><i style="background:#9D9D9C"></i><i style="background:#069297"></i><i style="background:#C56917"></i><i style="background:#212B59"></i><i style="background:#9B2524"></i><i style="background:#5B6B8C"></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+<main>
+<section class="ghero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="streams.html">Stream reviews</a></nav>
+<h1 style="margin-top:14px">Stream reviews <span style="color:var(--teal)">·</span> Forms 1 to 4</h1>
+<div class="goldrule" aria-hidden="true"></div>
+<p class="lead">The stream supervisor and the stream members review the course files of the stream about a month into each new semester, then gather the improvement actions. The system fills everything it already knows, so you write only your judgement.</p>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
+</div>
+</section>
+<div class="wrap" style="padding-bottom:40px">
+<section class="card rv in" id="s1">
+<header><span class="sn">1</span><h2>Choose your stream</h2></header>
+<p class="help">The supervisors and members come from the Department's streams file. Your choice is remembered, so every form opens with it.</p>
+<div id="chooser"></div>
+</section>
+
+<section class="card rv in" id="s2">
+<header><span class="sn">2</span><h2>The review cycle</h2></header>
+<div class="cyc">
+<div><b>1 · Course files</b><span>The instructors submit their course files through the course-files website during the semester's upload period.</span></div>
+<div><b>2 · Forms 1 and 2</b><span>About a month into the next semester: the stream reviews every course. Courses that need correction get a Form 2.</span></div>
+<div><b>3 · Form 3</b><span>The supervisor writes the stream report of the semester from the review, the Course Reports and the Form 5 files.</span></div>
+<div><b>4 · Form 4</b><span>Once a year: the actions of the two semesters are followed up and the loop is closed.</span></div>
+</div>
+</section>
+
+<div class="hubcards">
+<section class="card rv in"><header><span class="sn">1</span><h2>Forms 1 and 2</h2></header><p>Course files review of the semester: completeness from the system, a result and a remark for each course, Form 2 made for you.</p><a class="btn btn-gold" href="review.html" target="_blank" rel="noopener" title="Opens in a new tab">Open Forms 1 and 2</a></section>
+<section class="card rv in"><header><span class="sn">2</span><h2>Form 3</h2></header><p>Stream report and action plan of the semester, filled from the review, the Course Reports and the Form 5 files of the stream.</p><a class="btn btn-gold" href="sform3.html" target="_blank" rel="noopener" title="Opens in a new tab">Open Form 3</a></section>
+<section class="card rv in"><header><span class="sn">3</span><h2>Form 4</h2></header><p>Yearly follow-up: the actions of both semesters with their suggested status, and the closing-the-loop decision.</p><a class="btn btn-gold" href="sform4.html" target="_blank" rel="noopener" title="Opens in a new tab">Open Form 4</a></section>
+</div>
+
+<section class="card rv in" id="s3" style="margin-top:22px">
+<header><span class="sn">✓</span><h2>Submit the review forms</h2></header>
+<p class="help">Every form made here is a Word file that opens read-only, like the course files. Submit them through the stream-review form; they are saved in the stream's folder and you receive a confirmation email.</p>
+<a class="btn btn-navy" id="submitBtn" href="#" target="_blank" rel="noopener">Submit review forms</a>
+<div class="hint" id="submitHint" style="margin-top:8px"></div>
+</section>
+</div>
+</main>
+<footer>
+<div style="font-weight:700;font-size:15px">Development and Quality Unit · College of Architecture and Planning · Qassim University</div>
+<div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/vendor/jszip.min.js"></script>
+<script src="assets/docxfill.js"></script>
+<script src="assets/streams.js"></script>
+<script>
+(function(){
+'use strict';
+var SUBMIT='';  /* the stream-review submission form (set when the form is ready) */
+SR.load().then(function(D){
+  SR.chooser(document.getElementById('chooser'),D,'sem',function(){});
+  var b=document.getElementById('submitBtn');
+  if(SUBMIT){b.href=SUBMIT;}else{b.removeAttribute('href');b.classList.add('disabled');b.style.opacity='.55';b.style.pointerEvents='none';document.getElementById('submitHint').textContent='The submission form opens here once it is ready.';}
+}).catch(function(){document.getElementById('chooser').textContent='The stream data could not be loaded. Please refresh the page.';});
+})();
+
+</script>
+</body>
+</html>

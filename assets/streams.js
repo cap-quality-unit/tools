@@ -1,0 +1,251 @@
+/* streams.js – shared helpers for the stream-review pages (Forms 1–4).
+   Development and Quality Unit, College of Architecture and Planning. Needs JSZip and docxfill.js. */
+(function (global) {
+  'use strict';
+  var W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', W14 = 'http://schemas.microsoft.com/office/word/2010/wordml';
+  var PLAN = { 'Architecture Program / Plan B': 'ArchB', 'Architecture Program / Plan C': 'ArchC', 'Interior Design Program / Plan A': 'IntA', 'Interior Design Program / Plan B': 'IntB' };
+  var OTHER = ['IC', 'ARAB', 'ENG', 'ESP', 'MATH', 'STAT', 'PHYS', 'PSYCH', 'MGMT'];
+  var AREAS = ['Curriculum and content', 'Teaching and learning', 'Assessment and evaluation', 'Resources and facilities', 'Other'];
+  var TARGET = 75;
+
+  function load() {
+    return Promise.all(['courses.json', 'streams.json'].map(function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+      .then(function (r) { var by = {}; r[0].courses.forEach(function (c) { by[c.pp + '|' + c.code] = c; }); return { courses: r[0].courses, by: by, plans: r[1].plans, source: r[1].source }; });
+  }
+  function two(n) { return ('0' + n).slice(-2); }
+  function streamLabel(s) { return 'Stream ' + two(s.no) + ' / ' + s.name; }
+  function programText(pp) { return pp.replace(' / ', ' – '); }
+  function dept(pp) { return /^Interior/.test(pp) ? 'Interior Design' : 'Architecture'; }
+  function isOther(code) { return OTHER.some(function (p) { return code.indexOf(p) === 0 && /\d/.test(code.charAt(p.length)); }); }
+  function semName(s) { return s + ' (' + (s.slice(2) === '1' ? 'First' : 'Second') + ' semester)'; }
+  function prevSem(s) { return s.slice(2) === '2' ? s.slice(0, 2) + '1' : String(+s.slice(0, 2) - 1) + '2'; }
+  function semOptions() { var now = DQU.semesterNow(), out = [], s = now; for (var i = 0; i < 5; i++) { s = prevSem(s); out.push(s); } return [now].concat(out); }
+  function yearOf(s) { return '14' + s.slice(0, 2); }
+  /* the courses of a stream offered in a semester (by the Streams workbook), other colleges' courses left out */
+  function offered(D, pp, st, sem) {
+    var out = [];
+    st.courses.forEach(function (c) {
+      if (isOther(c.code)) return;
+      var m = c.inst[sem + ':M'], f = c.inst[sem + ':F'], one = c.inst[sem];
+      if (!m && !f && !one) return;
+      var cc = D.by[pp + '|' + c.code] || { title: '', type: '' };
+      var secs = one ? (/^Interior/.test(pp) ? 'F' : 'M') : (m && f ? 'MF' : (m ? 'M' : 'F'));
+      var inst = one ? [one] : [m, f].filter(Boolean);
+      out.push({ code: c.code, title: cc.title, type: cc.type, secs: secs, inst: inst, instText: one ? one : [m ? m + ' (M)' : '', f ? f + ' (F)' : ''].filter(Boolean).join('; ') });
+    });
+    return out;
+  }
+  function choice() { try { return JSON.parse(localStorage.getItem('dqu_stream') || 'null'); } catch (e) { return null; } }
+  function setChoice(c) { try { localStorage.setItem('dqu_stream', JSON.stringify(c)); } catch (e) { } }
+  function findStream(D, pp, no) { var p = D.plans.filter(function (x) { return x.pp === pp; })[0]; return p ? p.streams.filter(function (s) { return s.no === +no; })[0] : null; }
+
+  /* ---------- the tracking list export (CSV or Excel) ---------- */
+  function csvRows(text) {
+    text = text.replace(/^\uFEFF/, ''); var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (q) { if (ch === '"') { if (text.charAt(i + 1) === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"') q = true; else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text.charAt(i + 1) === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return String(c).trim(); }); });
+  }
+  function xlsxRows(buf) {
+    return JSZip.loadAsync(buf).then(function (z) {
+      var ss = z.file('xl/sharedStrings.xml'), sh = z.file('xl/worksheets/sheet1.xml');
+      if (!sh) throw new Error('This Excel file has no sheet to read.');
+      return Promise.all([ss ? ss.async('string') : '', sh.async('string')]);
+    }).then(function (r) {
+      var S = [];
+      if (r[0]) { var d = new DOMParser().parseFromString(r[0], 'application/xml'); [].forEach.call(d.getElementsByTagName('si'), function (si) { S.push([].map.call(si.getElementsByTagName('t'), function (t) { return t.textContent; }).join('')); }); }
+      var doc = new DOMParser().parseFromString(r[1], 'application/xml'), rows = [];
+      [].forEach.call(doc.getElementsByTagName('row'), function (rw) {
+        var out = [];
+        [].forEach.call(rw.getElementsByTagName('c'), function (c) {
+          var ref = c.getAttribute('r') || '', col = 0, m = /^([A-Z]+)/.exec(ref);
+          if (m) for (var k = 0; k < m[1].length; k++) col = col * 26 + (m[1].charCodeAt(k) - 64);
+          var v = c.getElementsByTagName('v')[0], is = c.getElementsByTagName('is')[0], t = c.getAttribute('t'), val = '';
+          if (t === 's' && v) val = S[+v.textContent] || ''; else if (is) val = is.textContent; else if (v) val = v.textContent;
+          out[(col || out.length + 1) - 1] = val;
+        });
+        for (var j = 0; j < out.length; j++) if (out[j] == null) out[j] = '';
+        rows.push(out);
+      });
+      return rows.filter(function (r) { return r.some(function (c) { return String(c).trim(); }); });
+    });
+  }
+  function readList(file) {
+    var p = /\.csv$/i.test(file.name) ? file.text().then(csvRows) : (/\.xlsx$/i.test(file.name) ? file.arrayBuffer().then(xlsxRows) : Promise.reject(new Error('Choose the CSV (or Excel) file exported from the list “Course Files Tracker”.')));
+    return p.then(function (rows) {
+      if (rows.length < 2) throw new Error('The file has no rows.');
+      var H = rows[0].map(function (h) { return String(h).trim(); });
+      return rows.slice(1).map(function (r) { var o = {}; H.forEach(function (h, i) { o[h] = String(r[i] == null ? '' : r[i]).trim(); }); return o; });
+    });
+  }
+  function norm(h) { return String(h).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, ''); }
+  /* course code → completeness, read from the list rows of one semester, program and plan */
+  function completeness(rows, pp, sem) {
+    var prog = pp.split(' / ')[0], plan = pp.split(' / ')[1], out = {}, cols = null;
+    function colsOf(o) {
+      var c = { kinds: [] };
+      Object.keys(o).forEach(function (h) {
+        var n = norm(h), m;
+        if (n === 'title') c.title = h; else if (n === 'semester') c.sem = h; else if (n === 'program') c.prog = h; else if (n === 'plan') c.plan = h;
+        else if (n === 'coursecode' || n === 'code') c.code = h; else if (n === 'section') c.sec = h; else if (/^spec/.test(n)) c.spec = h;
+        else if (n === 'submission') c.sub = h; else if (/lastupload/.test(n)) c.last = h; else if (/folderlink|^link$/.test(n)) c.link = h;
+        else if ((m = /^(mandf|mf|combined|c|m|f)(fdm|firstdaymaterials?|assessment|clo|report|courseReport|form5)$/i.exec(n))) {
+          var who = m[1] === 'm' ? 'M' : (m[1] === 'f' ? 'F' : 'MF'), kind = m[2].toLowerCase();
+          kind = /fdm|firstday/.test(kind) ? 'fdm' : (/assess/.test(kind) ? 'assess' : (kind === 'clo' ? 'clo' : (/form5/.test(kind) ? 'form5' : 'report')));
+          c.kinds.push({ h: h, who: who, kind: kind });
+        }
+      });
+      return c;
+    }
+    rows.forEach(function (o) {
+      if (!cols) cols = colsOf(o);
+      var s = cols.sem ? o[cols.sem] : String(o[cols.title] || '').split('|')[0].trim();
+      if (String(s).trim() !== sem) return;
+      if (cols.prog && o[cols.prog] && o[cols.prog] !== prog) return;
+      if (cols.plan && o[cols.plan] && o[cols.plan] !== plan) return;
+      var code = cols.code ? o[cols.code] : String(o[cols.title] || '').split('|').pop().trim();
+      if (!code) return;
+      var r = { spec: null, fdm: null, report: null, assess: null, form5: null, clo: null, miss: [], last: cols.last ? o[cols.last] : '', link: cols.link ? o[cols.link] : '', sub: cols.sub ? o[cols.sub] : '' };
+      if (/^https?:/.test(r.link) && r.link.indexOf(', ') > 0) r.link = r.link.split(', ')[0].trim();
+      if (cols.spec) r.spec = o[cols.spec] === 'Yes';
+      var NAMES = { fdm: 'First Day Materials', assess: 'Assessment files', clo: 'CLO Excel', report: 'Course Report', form5: 'Form 5' };
+      ['fdm', 'assess', 'clo', 'report', 'form5'].forEach(function (k) {
+        var cs = cols.kinds.filter(function (x) { return x.kind === k; }), ok = true, any = false;
+        cs.forEach(function (x) { var v = o[x.h]; if (!v || v === 'N/A') return; any = true; if (v !== 'Yes') { ok = false; r.miss.push(NAMES[k] + ' (' + (x.who === 'MF' ? 'M&F' : x.who) + (v === 'Partial' ? ', partial' : '') + ')'); } });
+        r[k] = any ? ok : null;
+      });
+      if (r.spec === false) r.miss.unshift('Course specification');
+      out[code] = r;
+    });
+    return { map: out, found: !!cols && (cols.kinds.length > 0) };
+  }
+
+  /* ---------- reading a generated Word file ---------- */
+  function cellText(tc) { return DQU.els(tc, 'p').map(function (p) { return DQU.els(p, 't').map(function (t) { return t.textContent; }).join(''); }).join('\n').replace(/[ \t]+/g, ' ').trim(); }
+  function kids(n, l) { return [].filter.call(n.childNodes, function (x) { return x.localName === l; }); }
+  function readDocx(file) {
+    return JSZip.loadAsync(file).then(function (zip) {
+      var core = zip.file('docProps/core.xml'), doc = zip.file('word/document.xml');
+      if (!core || !doc) throw new Error(file.name + ' is not a Word file made by the generators.');
+      return Promise.all([core.async('string'), doc.async('string')]);
+    }).then(function (r) {
+      var title = (DQU.parse(r[0]).getElementsByTagNameNS('http://purl.org/dc/elements/1.1/', 'title')[0] || {}).textContent || '';
+      var stamp = title.split('|').map(function (s) { return s.trim(); });
+      var root = DQU.parse(r[1]).documentElement;
+      var tables = DQU.els(root, 'tbl').map(function (t) { return kids(t, 'tr').map(function (tr) { return kids(tr, 'tc').map(cellText); }); });
+      var boxes = {};
+      [].forEach.call(root.getElementsByTagNameNS(W, 'sdt'), function (s) {
+        var tg = s.getElementsByTagNameNS(W, 'tag')[0], cb = s.getElementsByTagNameNS(W14, 'checked')[0];
+        if (!tg || !cb) return; var key = tg.getAttributeNS(W, 'val') || tg.getAttribute('w:val');
+        var on = (cb.getAttributeNS(W14, 'val') || cb.getAttribute('w14:val')) === '1' || DQU.text(s).indexOf('☒') >= 0;
+        (boxes[key] = boxes[key] || []).push(on);
+      });
+      var pars = DQU.els(root, 'p').filter(function (p) { return !DQU.closest(p.parentNode, 'tbl'); }).map(function (p) { return DQU.text(p).trim(); });
+      return { name: file.name, stamp: stamp, gen: stamp[0] === DQU.STAMP, type: stamp[1] || '', tables: tables, boxes: boxes, pars: pars };
+    });
+  }
+  /* text between two headings (paragraphs) */
+  function between(pars, startRe, stopRe) { var on = false, out = []; pars.forEach(function (p) { if (on && stopRe.test(p)) on = false; if (on && p) out.push(p); if (startRe.test(p)) on = true; }); return out; }
+
+  /* ---------- check boxes and table rows in a template ---------- */
+  function tagOf(sdt) { var t = sdt.getElementsByTagNameNS(W, 'tag')[0]; return t ? (t.getAttributeNS(W, 'val') || t.getAttribute('w:val')) : ''; }
+  function setBox(sdt, on) {
+    var cb = sdt.getElementsByTagNameNS(W14, 'checked')[0]; if (cb) cb.setAttributeNS(W14, 'w14:val', on ? '1' : '0');
+    DQU.els(sdt, 'sdtContent').forEach(function (c) { DQU.els(c, 't').forEach(function (t) { t.textContent = on ? '☒' : '☐'; }); });
+  }
+  /* tick every box of a group whose label is in the list (or, for a function, returns true) */
+  function boxes(root, group, want) {
+    [].forEach.call(root.getElementsByTagNameNS(W, 'sdt'), function (s) {
+      var m = /^CB:([A-Z0-9]+):(.*)$/.exec(tagOf(s)); if (!m || m[1] !== group) return;
+      setBox(s, typeof want === 'function' ? !!want(m[2]) : want.indexOf(m[2]) >= 0);
+    });
+  }
+  function rowBoxes(row, group, label) { boxesIn(row, group, function (l) { return l === label; }); }
+  function boxesIn(el, group, fn) { [].forEach.call(el.getElementsByTagNameNS(W, 'sdt'), function (s) { var m = /^CB:([A-Z0-9]+):(.*)$/.exec(tagOf(s)); if (m && m[1] === group) setBox(s, !!fn(m[2])); }); }
+  function fillLines(root, key, text, fallback) {
+    var L = String(text || '').replace(/\r/g, '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!L.length) L = [fallback == null ? 'None.' : fallback];
+    var t = DQU.tokenT(root, '{{T:' + key + '}}'); if (!t) throw new Error('Template field missing: ' + key);
+    var p = DQU.closest(t, 'p');
+    if (!/^\{\{T:/.test(DQU.text(p).trim())) { DQU.setToken(root, '{{T:' + key + '}}', L.join(' ')); return; }
+    DQU.replacePar(root, '{{T:' + key + '}}', L.map(function (line) { var q = p.cloneNode(true), tt = DQU.tokenT(q, '{{T:' + key + '}}'); tt.textContent = line; tt.setAttribute('xml:space', 'preserve'); return q; }));
+  }
+  function make(tpl, fill, stamp, subject, author) {
+    return fetch('assets/templates/' + tpl, { cache: 'no-cache' }).then(function (x) { if (!x.ok) throw new Error('The template could not be downloaded.'); return x.arrayBuffer(); })
+      .then(function (b) { return JSZip.loadAsync(b); }).then(function (zip) {
+        return Promise.all([zip.file('word/document.xml').async('string'), zip.file('word/styles.xml').async('string')]).then(function (res) {
+          var doc = DQU.parse(res[0]), root = doc.documentElement;
+          fill(root);
+          var left = DQU.text(root).match(/\{\{[A-Z0-9:]+\}\}/g); if (left) throw new Error('Unfilled template fields: ' + left.join(', '));
+          DQU.justifyAll(doc, res[1]); zip.file('word/document.xml', DQU.serialize(doc));
+          zip.file('docProps/core.xml', DQU.coreXml([DQU.STAMP].concat(stamp).join(' | '), subject, [DQU.STAMP].concat(stamp).join(';'), author || 'Development and Quality Unit'));
+          return DQU.finish(zip);
+        });
+      });
+  }
+  /* ---------- a simple Excel file (one sheet) ---------- */
+  function xesc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ''); }
+  function colName(i) { var s = ''; i++; while (i) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+  function xlsx(sheet, rows, widths) {
+    var z = new JSZip();
+    z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+    z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+    z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + xesc(sheet) + '" sheetId="1" r:id="rId1"/></sheets></workbook>');
+    z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+    z.file('xl/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF233A5E"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFD0D7E1"/></left><right style="thin"><color rgb="FFD0D7E1"/></right><top style="thin"><color rgb="FFD0D7E1"/></top><bottom style="thin"><color rgb="FFD0D7E1"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>');
+    var cols = '<cols>' + (widths || []).map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols>';
+    var data = rows.map(function (r, i) { return '<row r="' + (i + 1) + '">' + r.map(function (v, j) { return '<c r="' + colName(j) + (i + 1) + '" t="inlineStr" s="' + (i ? 2 : 1) + '"><is><t xml:space="preserve">' + xesc(v) + '</t></is></c>'; }).join('') + '</row>'; }).join('');
+    z.file('xl/worksheets/sheet1.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' + (widths ? cols : '') + '<sheetData>' + data + '</sheetData><autoFilter ref="A1:' + colName(rows[0].length - 1) + rows.length + '"/></worksheet>');
+    return z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  function words(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2; }); }
+  function similar(a, b) { var A = words(a), B = words(b); if (!A.length || !B.length) return 0; var n = 0; A.forEach(function (w) { if (B.indexOf(w) >= 0) n++; }); return n / Math.min(A.length, B.length); }
+  function today() { var d = new Date(), M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear(); }
+
+
+  /* ---------- the stream chooser (program and plan → stream → semester or academic year) ---------- */
+  function chooser(box, D, mode, onChange) {
+    var c = choice() || {};
+    box.innerHTML = '<div class="pick"><div class="f"><label for="cPP">Program and plan</label><select id="cPP"></select></div>' +
+      '<div class="f"><label for="cST">Stream</label><select id="cST"></select></div>' +
+      '<div class="f"><label for="cSM">' + (mode === 'year' ? 'Academic year' : 'Semester reviewed') + '</label><select id="cSM"></select><div class="hint" id="cSMh"></div></div></div>' +
+      '<div class="team" id="cTeam"></div>';
+    var pp = box.querySelector('#cPP'), st = box.querySelector('#cST'), sm = box.querySelector('#cSM');
+    D.plans.forEach(function (p) { var o = document.createElement('option'); o.value = p.pp; o.textContent = p.pp; pp.appendChild(o); });
+    if (c.pp) pp.value = c.pp;
+    var sems = semOptions(), years = [];
+    sems.forEach(function (s) { var y = yearOf(s); if (years.indexOf(y) < 0) years.push(y); });
+    (mode === 'year' ? years : sems).forEach(function (v, i) { var o = document.createElement('option'); o.value = v; o.textContent = mode === 'year' ? v + ' AH (semesters ' + v.slice(2) + '1 and ' + v.slice(2) + '2)' : semName(v) + (i === 0 ? ' – current' : (i === 1 ? ' – the usual one to review' : '')); sm.appendChild(o); });
+    sm.value = mode === 'year' ? (c.year && years.indexOf(c.year) >= 0 ? c.year : yearOf(prevSem(DQU.semesterNow()))) : (c.sem && sems.indexOf(c.sem) >= 0 ? c.sem : prevSem(DQU.semesterNow()));
+    box.querySelector('#cSMh').textContent = mode === 'year' ? 'Form 4 covers the whole academic year.' : 'Reviews take place about a month into the next semester, so the previous semester is chosen for you.';
+    function fillStreams() {
+      var plan = D.plans.filter(function (p) { return p.pp === pp.value; })[0]; st.innerHTML = '';
+      plan.streams.forEach(function (s) { var o = document.createElement('option'); o.value = s.no; o.textContent = streamLabel(s) + (s.courses.length ? '' : ' (no courses)'); st.appendChild(o); });
+      if (c.pp === pp.value && c.no) st.value = c.no;
+    }
+    function changed() {
+      var s = findStream(D, pp.value, st.value), team = box.querySelector('#cTeam'); team.innerHTML = '';
+      var a = document.createElement('span'); a.className = 'sv'; a.textContent = 'Supervisor: ' + (s.supervisor || '–'); team.appendChild(a);
+      s.reviewers.forEach(function (r) { var b = document.createElement('span'); b.textContent = r; team.appendChild(b); });
+      c = { pp: pp.value, no: +st.value, sem: mode === 'year' ? (c.sem || prevSem(DQU.semesterNow())) : sm.value, year: mode === 'year' ? sm.value : (c.year || yearOf(sm.value)) };
+      setChoice(c); onChange({ pp: pp.value, stream: s, sem: sm.value, year: sm.value });
+    }
+    fillStreams();
+    pp.addEventListener('change', function () { fillStreams(); changed(); });
+    st.addEventListener('change', changed); sm.addEventListener('change', changed);
+    changed();
+  }
+
+  global.SR = {
+    PLAN: PLAN, AREAS: AREAS, TARGET: TARGET, load: load, two: two, streamLabel: streamLabel, programText: programText, dept: dept, isOther: isOther,
+    semName: semName, prevSem: prevSem, semOptions: semOptions, yearOf: yearOf, offered: offered, choice: choice, setChoice: setChoice, findStream: findStream,
+    readList: readList, completeness: completeness, readDocx: readDocx, between: between, boxes: boxes, boxesIn: boxesIn, rowBoxes: rowBoxes, fillLines: fillLines,
+    make: make, xlsx: xlsx, similar: similar, today: today, chooser: chooser
+  };
+})(window);

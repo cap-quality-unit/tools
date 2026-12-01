@@ -1,0 +1,1811 @@
+{
+"source": "Streams_v7_user.xlsx",
+"plans": [
+{
+"pp": "Architecture Program / Plan B",
+"streams": [
+{
+"no": 1,
+"name": "Drawing & Design",
+"supervisor": "Prof. Dr. Ahmed AlHazmi",
+"reviewers": [
+"Dr. Kifah",
+"Dr. Manel",
+"Dr. Esraa",
+"Dr. Rania"
+],
+"courses": [
+{
+"code": "ARCH103",
+"inst": {
+"471": "Dr. M. AlZahrani",
+"472": "Dr. M. AlZahrani"
+}
+},
+{
+"code": "ARCH204",
+"inst": {
+"471": "Dr. Shareef + Dr. A. Alharaby",
+"472": "Dr. Shareef + Dr. A. Alharaby",
+"481": "Dr. Abdulaziz AlShareef"
+}
+},
+{
+"code": "ARCH205",
+"inst": {
+"471": "Prof. Ahmed AbdelMonteleb",
+"472": "Dr. Albradie + ARCH. Borhan",
+"481": "Dr. Nashwan Al-Ansi"
+}
+},
+{
+"code": "ARCH306",
+"inst": {
+"471": "Prof. A. Alhazmi",
+"472": "Prof. A. Alhazmi",
+"481": "Prof. A. Alhazmy"
+}
+},
+{
+"code": "ARCH307",
+"inst": {
+"471": "Dr. Mostafa Ghareeb",
+"472": "Dr. Khalid Bazghifan + Arch. Ayman Alhaj",
+"481": "Dr. Mostafa Ghareeb"
+}
+},
+{
+"code": "ARCH408",
+"inst": {
+"471": "Dr. Ehab Sanad",
+"472": "Dr. Ehab Sanad",
+"481": "Dr. Ehab Sanad"
+}
+},
+{
+"code": "DEG100",
+"inst": {
+"471": "Dr. Hafiz"
+}
+},
+{
+"code": "DEG101",
+"inst": {
+"471": "Dr. Hafiz"
+}
+},
+{
+"code": "DEG102",
+"inst": {
+"471": "Dr. Hafiz"
+}
+},
+{
+"code": "DEG223",
+"inst": {
+"472": "Prof. Ahmed AbdelMonteleb"
+}
+},
+{
+"code": "ARCH305",
+"inst": {}
+},
+{
+"code": "DEG324",
+"inst": {
+"472": "Prof. Ahmed AbdelMonteleb"
+}
+},
+{
+"code": "DEG409",
+"inst": {
+"471": "Dr. M. Albaradei",
+"472": "Prof. Ahmed AbdelMonteleb",
+"481": "Prof. Ahmed AbdelMonteleb"
+}
+},
+{
+"code": "DEG453",
+"inst": {
+"471": "Dr. A. Mawad",
+"472": "Dr. A. Mawad",
+"481": "Dr. A. Mawad + Dr. Abdulaziz AlHaraby"
+}
+}
+]
+},
+{
+"no": 2,
+"name": "Computer Applications",
+"supervisor": "Dr. Ehab Sanad",
+"reviewers": [
+"Dr. Asma Rejeb"
+],
+"courses": [
+{
+"code": "ARCH431",
+"inst": {}
+},
+{
+"code": "DEG110",
+"inst": {
+"471": "Arch. Ayman"
+}
+},
+{
+"code": "DEG111",
+"inst": {
+"471": "Dr. Ehab Sanad",
+"472": "Dr. Ehab Sanad"
+}
+},
+{
+"code": "DEG312",
+"inst": {
+"471": "Arch. Ayman",
+"472": "Dr. Khalid Bazghifan",
+"481": "Dr. Hisham Khafagi"
+}
+},
+{
+"code": "DEG320",
+"inst": {}
+}
+]
+},
+{
+"no": 3,
+"name": "Construction & Structures",
+"supervisor": "Dr. Abdulaziz Alharaby",
+"reviewers": [
+"Dr. Hisham",
+"Dr. Essam",
+"Dr. Maha"
+],
+"courses": [
+{
+"code": "ARCH120",
+"inst": {
+"471": "Dr. Nashwan Al-Ansi"
+}
+},
+{
+"code": "ARCH121",
+"inst": {
+"471": "Dr. Mawad",
+"472": "Dr. Ehab Sanad"
+}
+},
+{
+"code": "ARCH470",
+"inst": {
+"472": "Dr. Ahmed Mawad",
+"481": "Dr. Essam AlMahmoud"
+}
+},
+{
+"code": "CE260",
+"inst": {
+"471": "Dr. M. Albadrani",
+"472": "Dr. M. Albadrani",
+"481": "Dr. M. Albadrani"
+}
+},
+{
+"code": "CE261",
+"inst": {
+"471": "Dr. Suliman AlTami",
+"472": "Dr. Suliman AlTami",
+"481": "Dr. Suliman AlTami"
+}
+},
+{
+"code": "CE262",
+"inst": {
+"471": "Dr. Mohammed AlFozan (4 Students)",
+"472": "Dr. Arshad Gamal",
+"481": "Dr. Raed AlSalhy"
+}
+},
+{
+"code": "CE399",
+"inst": {
+"471": "Dr. Suliman AlTami",
+"472": "Dr. Suliman AlTami",
+"481": "Dr. M. Albadrani"
+}
+},
+{
+"code": "DEG222",
+"inst": {
+"471": "Dr. Shareef",
+"472": "Dr. Shareef",
+"481": "Dr. Ahmed Mawad + Dr. Hisham Khafaji + Arch. Ayman AlHaj"
+}
+},
+{
+"code": "DEG323",
+"inst": {
+"471": "Dr. Albradie",
+"472": "Prof. Ahmed AbdelMonteleb",
+"481": "Dr. Fahd Alharby"
+}
+},
+{
+"code": "DEG465",
+"inst": {
+"471": "Dr. Essam AlMahmoud",
+"472": "Dr. Essam AlMahmoud",
+"481": "Dr. Essam AlMahmoud"
+}
+},
+{
+"code": "DEG466",
+"inst": {
+"471": "Dr. Albradie",
+"472": "Dr. Albradie",
+"481": "Dr. Ahmed Mawad"
+}
+}
+]
+},
+{
+"no": 4,
+"name": "Built Environment & Services",
+"supervisor": "ARCH. Ayman Alhaj",
+"reviewers": [
+"Dr. Fahd AlHarby"
+],
+"courses": [
+{
+"code": "ARCH130",
+"inst": {
+"471": "Arch. Ayman",
+"472": "Arch. Ayman"
+}
+},
+{
+"code": "ARCH471",
+"inst": {
+"471": "Dr. M. AlZahrani",
+"472": "Dr. M. AlZahrani",
+"481": "Dr. M. AlZahrani"
+}
+},
+{
+"code": "CE364",
+"inst": {
+"471": "Dr. Albradie",
+"472": "Dr. Albradie",
+"481": "Prof. Ahmed AbdelMonteleb"
+}
+},
+{
+"code": "DEG315",
+"inst": {}
+},
+{
+"code": "ME331",
+"inst": {
+"471": "Dr. Mohammed AlGhafis",
+"472": "Dr. Mohammed AlGhafis",
+"481": "Dr. Mostafa Ghareeb"
+}
+}
+]
+},
+{
+"no": 5,
+"name": "Theory & History of Architecture",
+"supervisor": "Dr. Nashwan Al-Ansi",
+"reviewers": [
+"Dr. A. Mawad",
+"Dr. Amna",
+"Dr. M. AlRahyani"
+],
+"courses": [
+{
+"code": "ARCH140",
+"inst": {
+"471": "Dr. Shareef",
+"472": "Dr. Shareef"
+}
+},
+{
+"code": "ARCH141",
+"inst": {
+"471": "Dr. Nashwan Al-Ansi",
+"472": "Dr. Nashwan Al-Ansi"
+}
+},
+{
+"code": "ARCH242",
+"inst": {
+"471": "Dr. Hafiz",
+"472": "Dr. Hafiz",
+"481": "Dr. Nashwan Al-Ansi"
+}
+},
+{
+"code": "ARCH243",
+"inst": {
+"471": "Prof. A. Alhazmi",
+"472": "Prof. A. Alhazmi",
+"481": "Prof. A. Alhazmy"
+}
+},
+{
+"code": "ARCH244",
+"inst": {
+"471": "Dr. M. AlZahrani",
+"472": "Dr. Kifah AlHazzaa",
+"481": "Dr. Hisham Khafagi"
+}
+},
+{
+"code": "ARCH245",
+"inst": {
+"471": "Ar. Borhan",
+"472": "Ar. Borhan",
+"481": "Dr. Essam AlMahmoud"
+}
+},
+{
+"code": "ARCH346",
+"inst": {
+"471": "Dr. Nashwan Al-Ansi",
+"472": "Dr. Nashwan Al-Ansi",
+"481": "Dr. Nashwan Al-Ansi"
+}
+},
+{
+"code": "ARCH430",
+"inst": {}
+},
+{
+"code": "ARCH440",
+"inst": {}
+},
+{
+"code": "ARCH441",
+"inst": {
+"471": "Dr. Hafiz",
+"472": "Dr. Hafiz"
+}
+},
+{
+"code": "DEG310",
+"inst": {
+"471": "Dr. Ehab Sanad",
+"472": "Dr. Ehab Sanad",
+"481": "Dr. Ehab Sanad"
+}
+},
+{
+"code": "DEG318",
+"inst": {
+"471": "Dr. Mohammed AlGhafis",
+"472": "Dr. Mohammed AlGhafis",
+"481": "Dr. Mohammed AlGhafis"
+}
+},
+{
+"code": "DEG330",
+"inst": {
+"472": "Ar. Borhan",
+"481": "Prof. M. AlMarwaei"
+}
+},
+{
+"code": "GE216",
+"inst": {
+"471": "Ar. Borhan",
+"472": "Ar. Borhan",
+"481": "Dr. Mostafa Ghareeb"
+}
+}
+]
+},
+{
+"no": 6,
+"name": "Planning & Housing",
+"supervisor": "Dr. Mostafa Ghareeb",
+"reviewers": [
+"Dr. Khaled Bazghifan",
+"Dr. Dalia"
+],
+"courses": [
+{
+"code": "ARCH350",
+"inst": {
+"471": "Dr. Mostafa Ghareeb",
+"472": "Dr. Mostafa Ghareeb",
+"481": "Dr. Mostafa Ghareeb"
+}
+},
+{
+"code": "ARCH351",
+"inst": {
+"471": "Dr. Mostafa Ghareeb",
+"472": "Dr. Mostafa Ghareeb",
+"481": "Dr. Mostafa Ghareeb"
+}
+},
+{
+"code": "ARCH352",
+"inst": {
+"471": "Prof. A. Alhazmi",
+"472": "Prof. A. Alhazmi",
+"481": "Prof. A. Alhazmy"
+}
+},
+{
+"code": "ARCH420",
+"inst": {
+"471": "Prof. M. AlMarwaei",
+"472": "Prof. M. AlMarwaei",
+"481": "Prof. M. AlMarwaei"
+}
+},
+{
+"code": "ARCH421",
+"inst": {}
+},
+{
+"code": "ARCH450",
+"inst": {}
+},
+{
+"code": "ARCH451",
+"inst": {}
+},
+{
+"code": "ARCH460",
+"inst": {}
+},
+{
+"code": "ARCH461",
+"inst": {
+"481": "Dr. AbdelAziz Alshareef"
+}
+},
+{
+"code": "DEG325",
+"inst": {}
+},
+{
+"code": "PPP450",
+"inst": {
+"471": "Dr. AbdelAziz Alshareef",
+"472": "Dr. AbdelAziz Alshareef (2 Students)",
+"481": "Dr. AbdelAziz Alshareef"
+}
+}
+]
+},
+{
+"no": 7,
+"name": "General Courses",
+"supervisor": "Prof. Rania Mosaad",
+"reviewers": [
+"Dr. Ghayda"
+],
+"courses": [
+{
+"code": "ENG106",
+"inst": {
+"471": "Dr. Bashar Ragheb Ouda",
+"472": "Dr. Bashar Ragheb Ouda"
+}
+},
+{
+"code": "ENG226",
+"inst": {
+"471": "Dr. Bashar Ragheb Ouda",
+"472": "Dr. Mohammed Maazy Alsahly",
+"481": "Dr. ???????"
+}
+},
+{
+"code": "MATH299",
+"inst": {
+"471": "Dr.Soud AlEteeby",
+"472": "Dr.Soud AlEteeby",
+"481": "Dr. Saleh AlAqlaa"
+}
+},
+{
+"code": "MGMT103",
+"inst": {
+"471": "Dr. Khaled AlMimian",
+"472": "Dr. Khaled AlMimian",
+"481": "Dr. Faial Alfahid"
+}
+},
+{
+"code": "STAT301",
+"inst": {
+"482": "https://quedusa-my.sharepoint.com/:w:/g/personal/ahm_ali_qu_edu_sa/IQDw40eVzs1lTI42TbVbp_5tAefuVRrKllmcDD_g35G8Mqw?e=hfyPIw"
+}
+}
+]
+}
+]
+},
+{
+"pp": "Architecture Program / Plan C",
+"streams": [
+{
+"no": 1,
+"name": "Drawing & Design",
+"supervisor": "Prof. Dr. Ahmed AlHazmi",
+"reviewers": [
+"Dr. Kifah",
+"Dr. Manel",
+"Dr. Esraa",
+"Dr. Rania"
+],
+"courses": [
+{
+"code": "ARC1001",
+"inst": {
+"471:M": "Arch. Ayman",
+"471:F": "Dr. Amna JAHANGIR",
+"472:M": "Dr. Hafiz",
+"472:F": "Dr. Asma REJEB",
+"481:M": "Dr. Mohammed Alrahyani + Dr. Fahd Alharby",
+"481:F": "Dr. Asma REJEB"
+}
+},
+{
+"code": "ARC1002",
+"inst": {
+"471:M": "Arch. Ayman",
+"471:F": "Dr. Dalia HOSSAM",
+"472:M": "Dr. Hafiz",
+"472:F": "Dr. Dalia HOSSAM",
+"481:M": "Dr. Mohammed Alrahyani + Prof. Mohammed AlMarwey + Dr. Fahd Alharby",
+"481:F": "Eng. Sawsen Al-Bargi"
+}
+},
+{
+"code": "ARC1003",
+"inst": {
+"471:M": "Arch. Ayman",
+"471:F": "Ms. Asma ALALWANI",
+"472:M": "Dr. Hafiz",
+"472:F": "Dr. Dalia HOSSAM",
+"481:M": "Dr. Mohammed Alrahyani + Dr. Fahd Alharby",
+"481:F": "Dr Marwa Mostafa"
+}
+},
+{
+"code": "ARC1004",
+"inst": {
+"471:M": "Dr. Ahmed Mawad + Arch. Borhan",
+"472:M": "Dr. Ahmed Mawad",
+"472:F": "Dr. Esraa ABBAS",
+"481:M": "Dr. Ahmed Mawad + Arch. Ayman Alhaj",
+"481:F": "Dr. Esraa Abbas"
+}
+},
+{
+"code": "ARC2005",
+"inst": {
+"472:M": "Dr. Kifah AlHazzaa + Dr. Nashwan Al-Ansi",
+"481:M": "Dr. Kifah AlHazzaa + Dr. Hesham Khafagi",
+"481:F": "Dr. Dalia Hossam + Dr. Amna JAHANGIR"
+}
+},
+{
+"code": "ARC2006",
+"inst": {
+"481:M": "Dr. Abdulaziz AlHaraby"
+}
+},
+{
+"code": "ARC3007",
+"inst": {}
+},
+{
+"code": "ARC3008",
+"inst": {}
+},
+{
+"code": "ARC4009",
+"inst": {}
+},
+{
+"code": "ARC4010",
+"inst": {}
+},
+{
+"code": "ARC4011",
+"inst": {}
+},
+{
+"code": "ARC5012",
+"inst": {}
+}
+]
+},
+{
+"no": 2,
+"name": "Computer Applications",
+"supervisor": "Dr. Ehab Sanad",
+"reviewers": [
+"Dr. Asma Rejeb"
+],
+"courses": [
+{
+"code": "ARC1101",
+"inst": {
+"471:M": "Dr. Ehab + Dr.Kifah",
+"471:F": "Dr. Asma REJEB",
+"472:M": "Dr. Kifah AlHazzaa",
+"472:F": "Dr. Amna JAHANGIR",
+"481:M": "Dr. Kifah AlHazzaa",
+"481:F": "Dr. Asma REJEB"
+}
+},
+{
+"code": "ARC1102",
+"inst": {
+"471:M": "Dr. Kifah AlHazzaa",
+"472:M": "Dr. M. Alzahrani",
+"472:F": "Dr, Amna JAHANGIR",
+"481:M": "Dr. Mohammed Alrahyani",
+"481:F": "Dr. Amna JAHANGIR"
+}
+},
+{
+"code": "ARC2103",
+"inst": {
+"472:M": "ARCH. Ayman",
+"481:M": "Arch. Ayman AlHaj",
+"481:F": "Dr. Ehab Sanad"
+}
+},
+{
+"code": "ARC3104",
+"inst": {}
+},
+{
+"code": "ARC4105",
+"inst": {}
+},
+{
+"code": "ARC4106",
+"inst": {}
+},
+{
+"code": "ARC4107",
+"inst": {}
+},
+{
+"code": "ARC4108",
+"inst": {}
+},
+{
+"code": "ARC5109",
+"inst": {}
+},
+{
+"code": "ARC5110",
+"inst": {}
+}
+]
+},
+{
+"no": 3,
+"name": "Construction & Structures",
+"supervisor": "Dr. Abdulaziz Alharaby",
+"reviewers": [
+"Dr. Hisham",
+"Dr. Essam",
+"Dr. Maha"
+],
+"courses": [
+{
+"code": "ARC2202",
+"inst": {
+"472:M": "Dr. Nashwan Al-Ansi",
+"481:M": "Dr. Nashwan Al-Ansi",
+"481:F": "Dr. Lamees AbdelKader"
+}
+},
+{
+"code": "ARC2203",
+"inst": {
+"481:M": "Dr. Ehab Sanad"
+}
+},
+{
+"code": "ARC2204",
+"inst": {
+"481:M": "Dr. Sulaiman Altamy"
+}
+},
+{
+"code": "ARC3205",
+"inst": {}
+},
+{
+"code": "ARC3206",
+"inst": {}
+},
+{
+"code": "ARC3207",
+"inst": {}
+},
+{
+"code": "ARC3208",
+"inst": {}
+},
+{
+"code": "ARC3209",
+"inst": {}
+},
+{
+"code": "ARC4210",
+"inst": {}
+},
+{
+"code": "ARC4211",
+"inst": {}
+},
+{
+"code": "ARC5215",
+"inst": {}
+},
+{
+"code": "ARC5216",
+"inst": {}
+},
+{
+"code": "ARC5217",
+"inst": {}
+},
+{
+"code": "MATH1791",
+"inst": {
+"471:M": "Dr. Lotfy Raihi",
+"471:F": "Dr. Lotfy Raihi",
+"472:M": "Dr. Lotfy Raihi",
+"472:F": "Dr. ALANOUD ALAMER",
+"481:M": "Dr. Mohammed Zidan",
+"481:F": "Dr. ALANOUD ALAMER"
+}
+},
+{
+"code": "ARC4212",
+"inst": {}
+},
+{
+"code": "ARC4213",
+"inst": {}
+},
+{
+"code": "ARC4214",
+"inst": {}
+},
+{
+"code": "ARC5218",
+"inst": {}
+},
+{
+"code": "ARC5219",
+"inst": {}
+}
+]
+},
+{
+"no": 4,
+"name": "Built Environment & Services",
+"supervisor": "ARCH. Ayman Alhaj",
+"reviewers": [
+"Dr. Fahd AlHarby"
+],
+"courses": [
+{
+"code": "ARC2302",
+"inst": {
+"472:M": "Arch. Ayman AlHaj",
+"481:M": "Arch. Ayman AlHaj",
+"481:F": "Dr. Asma Rejeb"
+}
+},
+{
+"code": "ARC4303",
+"inst": {}
+},
+{
+"code": "ARC4304",
+"inst": {}
+},
+{
+"code": "PHYS1301",
+"inst": {
+"472:M": "Dr. Essam AlOrfaag",
+"472:F": "Dr. Iman ABDELMOOTY",
+"481:M": "Dr. ???????"
+}
+},
+{
+"code": "ARC4305",
+"inst": {}
+},
+{
+"code": "ARC5306",
+"inst": {}
+},
+{
+"code": "ARC5307",
+"inst": {}
+}
+]
+},
+{
+"no": 5,
+"name": "Theory & History of Architecture",
+"supervisor": "Dr. Nashwan AlAnsy",
+"reviewers": [
+"Dr. A. Mawad",
+"Dr. Amna",
+"Dr. M. AlRahyani"
+],
+"courses": [
+{
+"code": "ARC1401",
+"inst": {
+"471:M": "Ar. Borhan",
+"472:M": "Dr. Khaled Bazghifan",
+"472:F": "Dr. Asma Rejeb",
+"481:M": "Dr. Mohammed Alrahyani",
+"481:F": "Dr. Asma REJEB"
+}
+},
+{
+"code": "ARC2402",
+"inst": {
+"472:M": "Dr. Nashwan Al-Ansi",
+"481:F": "Dr. Fahd AlHarby"
+}
+},
+{
+"code": "ARC2403",
+"inst": {
+"472:M": "Dr. Shareef",
+"481:M": "Dr. Abdulsalam Meshiqah",
+"481:F": "Dr. Amna Jahngier"
+}
+},
+{
+"code": "ARC2404",
+"inst": {
+"481:M": "Prof. Ahmed AlHazmi"
+}
+},
+{
+"code": "ARC3405",
+"inst": {}
+},
+{
+"code": "ARC4406",
+"inst": {}
+},
+{
+"code": "ARC4407",
+"inst": {}
+},
+{
+"code": "ARC4408",
+"inst": {}
+},
+{
+"code": "ARC4409",
+"inst": {}
+},
+{
+"code": "ARC5410",
+"inst": {}
+},
+{
+"code": "ARC5411",
+"inst": {}
+},
+{
+"code": "ARC5412",
+"inst": {}
+}
+]
+},
+{
+"no": 6,
+"name": "Planning & Housing",
+"supervisor": "Dr. Mostafa Ghareeb",
+"reviewers": [
+"Dr. Khaled Bazghifan",
+"Dr. Dalia"
+],
+"courses": [
+{
+"code": "ARC2501",
+"inst": {
+"481:M": "Dr. Fahd Alharby"
+}
+},
+{
+"code": "ARC3502",
+"inst": {}
+},
+{
+"code": "ARC3504",
+"inst": {}
+},
+{
+"code": "ARC3503",
+"inst": {}
+},
+{
+"code": "ARC4505",
+"inst": {}
+},
+{
+"code": "ARC4506",
+"inst": {}
+},
+{
+"code": "ARC5507",
+"inst": {}
+},
+{
+"code": "ARC5508",
+"inst": {}
+}
+]
+},
+{
+"no": 7,
+"name": "General Courses",
+"supervisor": "Prof. Rania Mosaad",
+"reviewers": [
+"Dr. Ghayda"
+],
+"courses": [
+{
+"code": "ARAB101",
+"inst": {
+"471:M": "Dr. Gaber AlSaree",
+"471:F": "Dr. Amera AlHanaia + Dr. Dalal AlAteebi",
+"472:M": "Dr. Gaber AlSaree",
+"481:M": "Dr. Khaled Altweegry",
+"481:F": "Dr. Samar AlAreeny"
+}
+},
+{
+"code": "ARAB103",
+"inst": {
+"471:M": "Dr. Mohammed Khalifa AlMaghzy",
+"471:F": "Dr. Arwa AlSaab",
+"472:M": "Dr. Mohammed Khalifa AlMaghzy",
+"481:M": "Dr. Moaaz AlDakhil"
+}
+},
+{
+"code": "ENG1101",
+"inst": {
+"471:M": "Dr. Abdel Gabar Gholam Hussein",
+"472:M": "Dr. Bashar Ragheb Ouda",
+"472:F": "Dr. Kifaya Ali Muhammad al-Rabdi",
+"481:M": "Dr. …............",
+"481:F": "Dr. Maha AlKhalaf"
+}
+},
+{
+"code": "ESP1002",
+"inst": {
+"471:M": "Dr. Mohammed Maazy Alsahly",
+"472:M": "Dr. Mohammed Maazy Alsahly",
+"472:F": "Dr. Noora Ali Suleiman Al-Suwainah",
+"481:M": "Dr. Mian Shah"
+}
+},
+{
+"code": "IC101",
+"inst": {
+"471:M": "Dr. Dekheil AlDekheil",
+"471:F": "Dr. Anfal Abdulrahman Ibrahim Al-Suhaibani + Dr. Abdullah Muhammad Suleiman Al-Salem + Dr. Anas AlsaGheir",
+"472:M": "Dr. Ahmed Rasheed Hussein",
+"472:F": "Dr. Shaima Fayez Muhammad Al-Fayez",
+"481:M": "Dr. …............ / Dr. …............"
+}
+},
+{
+"code": "IC102",
+"inst": {
+"471:M": "Dr. Yasser AlYahia",
+"471:F": "Dr. Aglan AlAglan",
+"472:F": "Dr. Aglan AlAglan",
+"481:M": "Dr. Nageh Bahig"
+}
+},
+{
+"code": "IC103",
+"inst": {
+"471:F": "Dr. Amgad AlTweegri",
+"472:M": "Dr. Mohammed Saleh Althaweeny",
+"472:F": "Dr. Zolfa AlKharat",
+"481:M": "Dr. Mohammed Saleh Althaweeny",
+"481:F": "Dr. Abeer Hamod Mousa"
+}
+},
+{
+"code": "IC104",
+"inst": {
+"471:M": "Dr. Suliman AlMahmeid",
+"472:M": "Dr. AlSaaed Shaban Ibrahim",
+"472:F": "Dr. Zolfa AlKharat",
+"481:M": "Dr. Mohammed Abdulrahman Aldakhiil",
+"481:F": "Dr. Khlood AlSahly"
+}
+},
+{
+"code": "PSYCH1101",
+"inst": {
+"471:M": "Dr. Ibrahim Zeid AlAboos",
+"471:F": "Dr. Fawzia Fahad Muhammad al-Shabeli",
+"472:F": "Dr. Jihan Awad",
+"481:M": "Dr. Ali Abdelrhman Alshahry",
+"481:F": "Dr. Khlood AlSahly"
+}
+},
+{
+"code": "STAT1061",
+"inst": {
+"471:M": "Dr. Mohammed Ali Khamis",
+"471:F": "Ms. Ekbal SOLAYMAN ALKASEER",
+"472:M": "Dr. Mohammed Alsayed",
+"472:F": "Dr. Metwally Al-Awadi + Dr. Khalid Hussein",
+"481:M": "Dr. Ghazy Shooob Ahmed"
+}
+}
+]
+}
+]
+},
+{
+"pp": "Interior Design Program / Plan A",
+"streams": [
+{
+"no": 1,
+"name": "Drawing & Interior Design",
+"supervisor": "Prof. Dr. Ahmed AlHazmi",
+"reviewers": [
+"Dr. Kifah",
+"Dr. Manel",
+"Dr. Esraa",
+"Dr. Rania"
+],
+"courses": [
+{
+"code": "ARC100",
+"inst": {
+"471": "Dr. Lamees ABDELKADER + Dr. Alaa ABDALLAH"
+}
+},
+{
+"code": "ARC101",
+"inst": {
+"471": "Dr. Dalia HOSSAM+ Dr. Lamees ABDELKADER"
+}
+},
+{
+"code": "IDES103",
+"inst": {
+"471": "Dr Ghayda ALHABIB + Dr. Alaa ABDALLAH",
+"472": "Dr Ghayda ALHABIB + Dr. Alaa ABDALLAH"
+}
+},
+{
+"code": "IDES201",
+"inst": {
+"471": "Dr. Manel MLAYEH",
+"472": "Prof. Maha RAMADAN",
+"481": "Prof. Maha RAMADAN + Prof.Rania MOSSAD"
+}
+},
+{
+"code": "IDES202",
+"inst": {
+"472": "Dr. Manel MLAYEH",
+"481": "Dr. Manel MLAYEH + Dr. Alaa ABDALLAH"
+}
+},
+{
+"code": "IDES301",
+"inst": {
+"481": "Prof.Rania MOSSAD"
+}
+},
+{
+"code": "IDES302",
+"inst": {}
+},
+{
+"code": "IDES341",
+"inst": {
+"481": "Prof. Maha RAMADAN + Prof.Rania MOSSAD + Dr. Ghidaa AlHabeeb"
+}
+},
+{
+"code": "IDES342",
+"inst": {}
+},
+{
+"code": "IDES401",
+"inst": {}
+},
+{
+"code": "IDES402",
+"inst": {}
+},
+{
+"code": "IDES403",
+"inst": {}
+}
+]
+},
+{
+"no": 2,
+"name": "Computer Applications in Interior Design",
+"supervisor": "Dr. Ehab Sanad",
+"reviewers": [
+"Dr. Asma Rejeb"
+],
+"courses": [
+{
+"code": "ARC111",
+"inst": {
+"471": "Dr. Lamees ABDELKADER/ Dr. Manel MLAYEH"
+}
+},
+{
+"code": "ARC112",
+"inst": {
+"471": "Dr. Amna JAHANGIR + Dr. Asma REJEB",
+"472": "Dr. Amna JAHANGIR + Dr. Asma REJEB"
+}
+},
+{
+"code": "IDES312",
+"inst": {
+"481": "Eng. Haifa AL BARGY"
+}
+}
+]
+},
+{
+"no": 3,
+"name": "Building Systems, Technology, and Professional Practice",
+"supervisor": "Dr. Abdulaziz Alharaby",
+"reviewers": [
+"Dr. Hisham",
+"Dr. Essam",
+"Dr. Maha"
+],
+"courses": [
+{
+"code": "ARC222",
+"inst": {
+"472": "Dr. Dalia HOSSAM",
+"481": "Dr. Lamees ABDELKADEER"
+}
+},
+{
+"code": "ARC341",
+"inst": {
+"471": "Dr. Dalia HOSSAM",
+"472": "Dr. Dalia HOSSAM",
+"481": "Dr. Dalia HOSSAM"
+}
+},
+{
+"code": "ARC423",
+"inst": {}
+},
+{
+"code": "ARC424",
+"inst": {}
+},
+{
+"code": "CE221",
+"inst": {
+"471": "Dr. Dalia HOSSAM",
+"472": "Dr. Dalia HOSSAM",
+"481": "Dr. Dalia HOSSAM"
+}
+},
+{
+"code": "CE223",
+"inst": {
+"472": "Dr. Lamees ABDELKADEER",
+"481": "Dr. Lamees ABDELKADEER"
+}
+},
+{
+"code": "CE224",
+"inst": {
+"472": "Dr. Dalia HOSSAM",
+"481": "Dr. Dalia HOSSAM"
+}
+},
+{
+"code": "CE323",
+"inst": {}
+},
+{
+"code": "IDES121",
+"inst": {
+"471": "Dr. Manel MLAYEH",
+"472": "Dr. Manel MLAYEH"
+}
+},
+{
+"code": "IDES321",
+"inst": {
+"481": "Dr. Lamees ABDELKADEER"
+}
+},
+{
+"code": "IDES322",
+"inst": {
+"481": "Dr. Esraa Abbas"
+}
+},
+{
+"code": "IDES331",
+"inst": {}
+},
+{
+"code": "IDES424",
+"inst": {}
+},
+{
+"code": "MGMT421",
+"inst": {}
+}
+]
+},
+{
+"no": 4,
+"name": "Eco-Friendly Interior Design",
+"supervisor": "ARCH. Ayman Alhaj",
+"reviewers": [
+"Dr. Fahd AlHarby"
+],
+"courses": [
+{
+"code": "ARC333",
+"inst": {
+"481": "Dr. Khaled BAZGHIFEN"
+}
+},
+{
+"code": "ME232",
+"inst": {
+"472": "Dr. Esraa ABBAS",
+"481": "Dr. Esraa ABBES"
+}
+}
+]
+},
+{
+"no": 5,
+"name": "Theories and History of Interior Design",
+"supervisor": "Dr. Nashwan AlAnsy",
+"reviewers": [
+"Dr. A. Mawad",
+"Dr. Amna",
+"Dr. M. AlRahyani"
+],
+"courses": [
+{
+"code": "ARC102",
+"inst": {
+"471": "Dr. Alaa ABDALLAH"
+}
+},
+{
+"code": "ARC141",
+"inst": {
+"471": "Dr. Amna JAHANGIR",
+"472": "Dr. Amna JAHANGIR"
+}
+},
+{
+"code": "IDES241",
+"inst": {
+"471": "Dr. Manel MLAYEH",
+"472": "Dr. Manel MLAYEH",
+"481": "Dr. Manel MLAYEH"
+}
+},
+{
+"code": "IDES242",
+"inst": {
+"472": "Dr. Manel MLAYEH",
+"481": "Dr. Manel MLAYEH"
+}
+}
+]
+},
+{
+"no": 6,
+"name": "Urban Studies",
+"supervisor": "Dr. Mostafa Ghareeb",
+"reviewers": [
+"Dr. Khaled Bazghifan",
+"Dr. Dalia"
+],
+"courses": [
+{
+"code": "PLN251",
+"inst": {
+"471": "Dr. Asma REJEB",
+"472": "Dr. Asma REJEB",
+"481": "Dr. Asma REJEB"
+}
+},
+{
+"code": "PLN351",
+"inst": {}
+}
+]
+},
+{
+"no": 7,
+"name": "General Courses",
+"supervisor": "Prof. Rania Mosaad",
+"reviewers": [
+"Dr. Ghayda"
+],
+"courses": [
+{
+"code": "ARAB101",
+"inst": {
+"471": "Amira Al-Hanaya + Dalal AlAteeby",
+"472": "Arwa Abdulrahman Saleh Al-Saab"
+}
+},
+{
+"code": "ARAB103",
+"inst": {
+"471": "Arwa Abdulrahman Saleh Al-Saab",
+"472": "Afnan Abdallah"
+}
+},
+{
+"code": "CSC105",
+"inst": {}
+},
+{
+"code": "CSC111",
+"inst": {}
+},
+{
+"code": "ENG0011",
+"inst": {}
+},
+{
+"code": "ENG0012",
+"inst": {}
+},
+{
+"code": "ENG161",
+"inst": {
+"471": "XXXXX Borhan Naranbi Shodahri XXXXX",
+"472": "XXXXX Borhan Naranbi Shodahri XXXXX"
+}
+},
+{
+"code": "ESP102",
+"inst": {}
+},
+{
+"code": "IC101",
+"inst": {
+"471": "Dr. Anfal Al-Suhaibani + Dr. Abdullah Al-Salem",
+"472": "Dr. Shaima Fayez Muhammad Al-Fayez"
+}
+},
+{
+"code": "IC102",
+"inst": {
+"471": "Anas Al-Saghir + Ajlan Al-Ajlan",
+"472": "Ajlan Mohammed Abdullah Al-Ajlan"
+}
+},
+{
+"code": "IC103",
+"inst": {
+"471": "Amjad Hamad Abdullah Al-Tuwajri",
+"472": "Zulfa Ahmed Mohammed Al-Kharat"
+}
+},
+{
+"code": "IC104",
+"inst": {
+"472": "Asma Mohammed Abdulrahman Mohammed"
+}
+},
+{
+"code": "MATH105",
+"inst": {
+"471": "Doaa Ibraheem Ataa Muhammad"
+}
+},
+{
+"code": "MGMT103",
+"inst": {
+"471": "Bashair Hamad Othman Al-Balaihi"
+}
+},
+{
+"code": "PHYS110",
+"inst": {}
+},
+{
+"code": "PHYS115",
+"inst": {}
+},
+{
+"code": "PSYCH101",
+"inst": {
+"471": "Fawziyah Fahd Muhammad al-Shabeli"
+}
+},
+{
+"code": "STAT100",
+"inst": {
+"471": "Ms. Ekbal SOLAYMAN ALKASEER"
+}
+}
+]
+}
+]
+},
+{
+"pp": "Interior Design Program / Plan B",
+"streams": [
+{
+"no": 1,
+"name": "Drawing & Interior Design",
+"supervisor": "Prof. Dr. Ahmed AlHazmi",
+"reviewers": [
+"Dr. Kifah",
+"Dr. Manel",
+"Dr. Esraa",
+"Dr. Rania"
+],
+"courses": [
+{
+"code": "ARC1001",
+"inst": {
+"471": "Dr. Alaa ABDULLAH + Dr. Asma + Dr. Amna",
+"472": "Dr. Esraa Abbas",
+"481": "Dr. Esraa Abbas"
+}
+},
+{
+"code": "ARC1002",
+"inst": {
+"471": "Dr Dalia HOSSAM + Ms. Asma ALALWANI",
+"472": "Dr. Manel MLAYEH",
+"481": "Dr. Ghaidaa AlHabeeb + Dr. Dalia Hossam"
+}
+},
+{
+"code": "ARC1003",
+"inst": {
+"471": "Dr. Ghayda ALHABIB / Ms. Asma ALALWANI",
+"472": "Dr. Ghayda ALHABIB",
+"481": "Dr. Esraa Shehata"
+}
+},
+{
+"code": "ARC1004",
+"inst": {
+"472": "Dr. Rania + Dr. Maha AlSaid",
+"481": "Dr. Maha Alsaid Ramdan"
+}
+},
+{
+"code": "IDES2005",
+"inst": {
+"481": "Dr. Manel MLAYEH + Dr. Ghaidaa + Dr. Alaa"
+}
+},
+{
+"code": "IDES2006",
+"inst": {}
+},
+{
+"code": "IDES2402",
+"inst": {
+"481": "Prof. Rania + Prof. Maha"
+}
+},
+{
+"code": "IDES2405",
+"inst": {}
+},
+{
+"code": "IDES3007",
+"inst": {}
+},
+{
+"code": "IDES3008",
+"inst": {}
+},
+{
+"code": "IDES3009",
+"inst": {}
+},
+{
+"code": "IDES3406",
+"inst": {}
+},
+{
+"code": "IDES4010",
+"inst": {}
+},
+{
+"code": "IDES4410",
+"inst": {}
+},
+{
+"code": "IDES4412",
+"inst": {}
+}
+]
+},
+{
+"no": 2,
+"name": "Computer Applications in Interior Design",
+"supervisor": "Dr. Ehab Sanad",
+"reviewers": [
+"Dr. Asma Rejeb"
+],
+"courses": [
+{
+"code": "ARC1101",
+"inst": {
+"471": "Ms Asma Alwani + Dr. Asma + Dr.Amna",
+"472": "Dr. Asma REJEB",
+"481": "Dr. Asma REJEB"
+}
+},
+{
+"code": "ARC1102",
+"inst": {
+"472": "Dr. Esraa ABBAS + Dr. Ghayda ALHABIB",
+"481": "Eng. Najlaa"
+}
+},
+{
+"code": "IDES2103",
+"inst": {
+"481": "Dr. Esraa + Dr. Amna"
+}
+},
+{
+"code": "IDES4109",
+"inst": {}
+},
+{
+"code": "IDES4110",
+"inst": {}
+},
+{
+"code": "IDES4111",
+"inst": {}
+}
+]
+},
+{
+"no": 3,
+"name": "Building Systems, Technology, and Professional Practice",
+"supervisor": "Dr. Abdulaziz Alharaby",
+"reviewers": [
+"Dr. Hisham",
+"Dr. Essam",
+"Dr. Maha"
+],
+"courses": [
+{
+"code": "ARC4210",
+"inst": {}
+},
+{
+"code": "ARC5215",
+"inst": {}
+},
+{
+"code": "ARC5216",
+"inst": {}
+},
+{
+"code": "IDES2202",
+"inst": {
+"481": "Dr. Dalia Hossam + Dr. Lames AbdelKader"
+}
+},
+{
+"code": "IDES2203",
+"inst": {}
+},
+{
+"code": "IDES2204",
+"inst": {}
+},
+{
+"code": "IDES3205",
+"inst": {}
+},
+{
+"code": "IDES3206",
+"inst": {}
+},
+{
+"code": "IDES3303",
+"inst": {}
+},
+{
+"code": "IDES4214",
+"inst": {}
+},
+{
+"code": "IDES4207",
+"inst": {}
+}
+]
+},
+{
+"no": 4,
+"name": "Eco-Friendly Interior Design",
+"supervisor": "ARCH. Ayman Alhaj",
+"reviewers": [
+"Dr. Fahd AlHarby"
+],
+"courses": [
+{
+"code": "ARC4408",
+"inst": {}
+},
+{
+"code": "IDES2302",
+"inst": {}
+},
+{
+"code": "IDES4305",
+"inst": {}
+},
+{
+"code": "IDES4414",
+"inst": {}
+},
+{
+"code": "IDES4507",
+"inst": {}
+},
+{
+"code": "IDES5304",
+"inst": {}
+}
+]
+},
+{
+"no": 5,
+"name": "Theories and History of Interior Design",
+"supervisor": "Dr. Nashwan AlAnsy",
+"reviewers": [
+"Dr. A. Mawad",
+"Dr. Amna",
+"Dr. M. AlRahyani"
+],
+"courses": [
+{
+"code": "ARC1401",
+"inst": {
+"472": "Dr. Alaa ABDALLAH",
+"481": "Dr. Ghaidaa AlHabeeb + Dr. Asma REJEB"
+}
+},
+{
+"code": "IDES2403",
+"inst": {
+"481": "Dr. Ghaidaa AlHabeeb"
+}
+},
+{
+"code": "IDES2404",
+"inst": {}
+},
+{
+"code": "IDES4411",
+"inst": {}
+},
+{
+"code": "IDES4413",
+"inst": {}
+}
+]
+},
+{
+"no": 6,
+"name": "Urban Studies",
+"supervisor": "Dr. Mostafa Ghareeb",
+"reviewers": [
+"Dr. Khaled Bazghifan",
+"Dr. Dalia"
+],
+"courses": []
+},
+{
+"no": 7,
+"name": "General Courses",
+"supervisor": "Prof. Rania Mosaad",
+"reviewers": [
+"Dr. Ghayda"
+],
+"courses": [
+{
+"code": "ENG1101",
+"inst": {
+"471": "Dr. Asjad Balah + Dr. Saleh Al-Owaimer",
+"472": "Dr. Kifaya Ali al-Rabdi + Dr. Maha AlKhalaf"
+}
+},
+{
+"code": "ESP1002",
+"inst": {
+"472": "Dr. Nawreen Qasem + Dr. Gholam Minas",
+"481": "Dr. Ambreen Shirwani + Dr. Waad AlSweed"
+}
+},
+{
+"code": "MATH1791",
+"inst": {
+"472": "Dr. ALANOUD ALAMER",
+"481": "Dr. ALANOUD ALAMER"
+}
+},
+{
+"code": "PHYS1301",
+"inst": {
+"472": "Dr. Iman ABDELMOOTY + Dr. Ameera ZIN ALABEDEEN",
+"481": "Dr. ???????"
+}
+},
+{
+"code": "PSYCH1101",
+"inst": {
+"471": "Dr. Fawzia Fahad Muhammad al-Shabeli",
+"481": "Dr. Maimona Suliman AlGanahi"
+}
+},
+{
+"code": "STAT1061",
+"inst": {
+"471": "Ms. Ekbal SOLAYMAN ALKASEER",
+"472": "Dr. Mohammed Alsayed + Dr. Ghazy Shoub + Dr. Metwally Al-Awadi + Arch. Khalid Hussein",
+"481": "Dr. Ghazy Shoub Ahmed / Dr. Ghazy Shoub Ahmed"
+}
+}
+]
+}
+]
+}
+]
+}
