@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css">
-<link rel="stylesheet" href="assets/streams.css">
+<link rel="stylesheet" href="assets/gen.css?v=202612011553">
+<link rel="stylesheet" href="assets/streams.css?v=202612011553">
 </head>
 <body>
 <header id="top">
@@ -107,8 +107,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js"></script>
-<script src="assets/streams.js"></script>
+<script src="assets/docxfill.js?v=202612011553"></script>
+<script src="assets/streams.js?v=202612011553"></script>
 <script>
 (function(){
 'use strict';
@@ -139,7 +139,7 @@ SR.load().then(function(d){D=d;
   $('overall').addEventListener('change',function(){st.t.overall=$('overall').value;save();checks();});
   $('genBtn').addEventListener('click',generate);
   $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything entered for this stream and semester on this device?')){try{localStorage.removeItem(KEY);}catch(e){}open();}});
-}).catch(function(){$('chooser').textContent='The stream data could not be loaded. Please refresh the page.';});
+}).catch(function(e){console.error(e);$('chooser').innerHTML='<div class="msg bad">The page could not start. Press <b>Ctrl + F5</b> (Mac: Cmd + Shift + R) to load the latest version of the site.</div>';});
 
 function open(){
   KEY='dqu_f3|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.sem;

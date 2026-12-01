@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css">
-<link rel="stylesheet" href="assets/streams.css">
+<link rel="stylesheet" href="assets/gen.css?v=202612011553">
+<link rel="stylesheet" href="assets/streams.css?v=202612011553">
 </head>
 <body>
 <header id="top">
@@ -81,8 +81,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js"></script>
-<script src="assets/streams.js"></script>
+<script src="assets/docxfill.js?v=202612011553"></script>
+<script src="assets/streams.js?v=202612011553"></script>
 <script>
 (function(){
 'use strict';
@@ -110,7 +110,7 @@ SR.load().then(function(d){D=d;
   $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything entered for this stream and semester on this device? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){}open();}});
   $('rdate').addEventListener('change',function(){st.rdate=$('rdate').value;save();applyClosure();render();checks();});
   $('who').addEventListener('change',function(){st.who=$('who').value;try{localStorage.setItem('dqu_reviewer',st.who);}catch(e){}save();});
-}).catch(function(){$('chooser').textContent='The stream data could not be loaded. Please refresh the page.';});
+}).catch(function(e){console.error(e);$('chooser').innerHTML='<div class="msg bad">The page could not start. Press <b>Ctrl + F5</b> (Mac: Cmd + Shift + R) to load the latest version of the site.</div>';});
 
 function open(){
   KEY='dqu_rev2|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.sem;
@@ -146,9 +146,10 @@ function applyClosure(){if(!st||!st.comp)return;
 function render(){var box=$('courses');box.innerHTML='';
   if(!CUR.courses.length){box.innerHTML='<div class="note">The streams file lists no course of this stream in semester '+CUR.sem+'. Choose another semester or stream.</div>';return;}
   CUR.courses.forEach(function(c){var r=st.rows[c.code],d=document.createElement('div');d.className='crs'+(r.nt?' nt':'');d.id='c_'+c.code;
-    d.innerHTML='<div class="hd"><span class="cd"></span><span class="tt"></span><span class="in"></span><span class="cl"></span><label class="ntsw"><input type="checkbox"> Not taught this semester</label></div><div class="bd"><div class="lamps"></div><div class="miss" hidden></div>'+
+    d.innerHTML='<div class="hd"><span class="cd"></span><span class="tt"></span><span class="in"></span><span class="cl"></span><label class="ntsw"><input type="checkbox"> Not taught this semester</label></div><div class="bd"><div class="f" style="max-width:520px;margin-bottom:10px"><label style="font-size:13px">Instructor(s) – from the streams file; edit if needed</label><input type="text" class="inst"></div><div class="lamps"></div><div class="miss" hidden></div>'+
       '<div class="verd"></div><textarea placeholder="Remark (what you checked or found)"></textarea><div class="fx" hidden></div></div>';
-    d.querySelector('.cd').textContent=c.code;d.querySelector('.tt').textContent=c.title;d.querySelector('.in').textContent=c.instText;
+    d.querySelector('.cd').textContent=c.code;d.querySelector('.tt').textContent=c.title;d.querySelector('.in').textContent=r.inst||c.instText;
+    var ii=d.querySelector('.inst');ii.value=r.inst||c.instText;ii.addEventListener('input',function(){r.inst=ii.value.trim()===c.instText?'':ii.value;d.querySelector('.in').textContent=ii.value;saveSoon();});
     var nt=d.querySelector('.ntsw input');nt.checked=!!r.nt;nt.addEventListener('change',function(){r.nt=nt.checked;save();applyClosure();render();checks();});
     if(r.nt){box.appendChild(d);return;}
     if(r.closed)d.querySelector('.cl').outerHTML='<span class="closed">Corrected · resubmitted '+nice(r.closed)+'</span>';
@@ -214,7 +215,7 @@ function form1(){var b=base(),revs=[];CUR.courses.forEach(function(c){var r=st.r
   },['StreamForm1',SR.PLAN[CUR.pp],String(CUR.stream.no),CUR.sem],'Form 1 – '+b.label+' – '+CUR.pp+' – '+CUR.sem,st.who);}
 function form2(c){var b=base(),r=st.rows[c.code],fx=r.fx.filter(function(x){return String(x.f||'').trim();});
   return SR.make('stream_form2.docx',function(root){
-    [b.label,c.code+' / '+c.title,c.instText,b.prog+' / '+b.dept,b.ay+' / '+b.sem,r.rev,nice(st.rdate)].forEach(function(v,i){DQU.setToken(root,'{{CV:'+i+'}}',v);});
+    [b.label,c.code+' / '+c.title,(r.inst||c.instText),b.prog+' / '+b.dept,b.ay+' / '+b.sem,r.rev,nice(st.rdate)].forEach(function(v,i){DQU.setToken(root,'{{CV:'+i+'}}',v);});
     DQU.cloneRows(root,'{{R:FD:0}}',fx,function(row,x){[x.comp,x.f,x.a,EVID,x.due||'Next resubmission'].forEach(function(v,j){DQU.setToken(row,'{{R:FD:'+j+'}}',String(v).replace(/\s*\n\s*/g,' ').trim());});
       SR.boxesIn(row,'CL',function(l){return l===(r.closed?'Closed':'Open');});});
     SR.boxes(root,'REC',function(l){return (r.v==='minor'&&/^Minor/.test(l))||(r.v==='major'&&/^Major/.test(l))||(r.closed&&/^Corrections have been completed/.test(l));});

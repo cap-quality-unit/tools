@@ -264,7 +264,7 @@
      <CODE>_<SEM>_<SEC>_<Label>.docx  copies of Course Reports and Form 5 files
      <CODE>_<SEM>_<SEC>_<Label>.txt   a note for every other submitted file (its content is the submission date)
      <CODE>_<SEM>_Spec.txt            the course specification was copied to the course folder */
-  var REVIEW_ROOT = '';   /* link to the "Stream Reviews" folder of the Unit's OneDrive (set when the folder is shared) */
+  var REVIEW_ROOT = 'https://quedusa-my.sharepoint.com/:f:/g/personal/cap_quality_qu_edu_sa/IgD5m9_Fo6j6QpTJenMGjedIATopHDa7x65igyD5dH6hnaM?e=61L6zr';   /* link to the "Stream Reviews" folder of the Unit's OneDrive (set when the folder is shared) */
   var NAME_RE = /^([A-Z]{2,6}\d{3,4})_(\d{3}|TEST)_(?:(M|F|MF)_)?([A-Za-z0-9]+)\.(docx|xlsx|txt)$/;
   function readPackage(files0) {
     return expand(files0).then(function (files) {

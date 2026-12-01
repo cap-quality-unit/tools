@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css">
-<link rel="stylesheet" href="assets/streams.css">
+<link rel="stylesheet" href="assets/gen.css?v=202612011553">
+<link rel="stylesheet" href="assets/streams.css?v=202612011553">
 </head>
 <body>
 <header id="top">
@@ -73,8 +73,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js"></script>
-<script src="assets/streams.js"></script>
+<script src="assets/docxfill.js?v=202612011553"></script>
+<script src="assets/streams.js?v=202612011553"></script>
 <script>
 (function(){
 'use strict';
@@ -83,7 +83,7 @@ SR.load().then(function(D){
   SR.chooser(document.getElementById('chooser'),D,'sem',function(){});
   var b=document.getElementById('submitBtn');
   if(SUBMIT){b.href=SUBMIT;}else{b.removeAttribute('href');b.classList.add('disabled');b.style.opacity='.55';b.style.pointerEvents='none';document.getElementById('submitHint').textContent='The submission form opens here once it is ready.';}
-}).catch(function(){document.getElementById('chooser').textContent='The stream data could not be loaded. Please refresh the page.';});
+}).catch(function(e){console.error(e);document.getElementById('chooser').innerHTML='<div class="msg bad">The page could not start. Press <b>Ctrl + F5</b> (Mac: Cmd + Shift + R) to load the latest version of the site.</div>';});
 })();
 
 </script>
