@@ -65,3 +65,9 @@ details.merge summary{cursor:pointer;color:var(--navy);font-weight:700}
 .verd label.v4:has(input:checked){background:#6B7280;border-color:#6B7280}
 .crs.nt .bd textarea,.crs.nt .lamps,.crs.nt .miss{display:none}
 .crs.nt .hd{opacity:.7}
+.loadbox span span,.loadbox span .semx{display:inline;margin:0;max-width:none}
+.ntsw{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13.5px;font-weight:700;color:var(--text-2);cursor:pointer;border:1px solid var(--line);background:#fff;padding:6px 10px}
+.ntsw input{width:16px;height:16px;accent-color:#6B7280}
+.crs.nt .bd{display:none}
+.crs.nt .hd{opacity:.75}
+.clr{background:none;border:0;color:var(--teal);font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:underline;padding:4px 6px}

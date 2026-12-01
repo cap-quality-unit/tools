@@ -143,7 +143,7 @@ function boxes(el,list,one){el.innerHTML='';list.forEach(function(lab){var l=doc
 
 /* ---------- Form 3 files ---------- */
 function loadF3(files0){var errs=[],n=0;
-  SR.expand(files0).then(function(files){return Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
+  SR.expand(files0).then(function(files){files=files.filter(function(f){return /\.docx$/i.test(f.name);});return Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
     docs.forEach(function(x){if(!x)return;
       if(!x.gen||x.type!=='StreamForm3'){errs.push(x.name+' is not a Form 3 made on the Form 3 page.');return;}
       if(x.stamp[2]!==SR.PLAN[CUR.pp]||+x.stamp[3]!==CUR.stream.no){errs.push(x.name+' is for another stream.');return;}
@@ -159,7 +159,7 @@ function loadF3(files0){var errs=[],n=0;
 
 /* ---------- next Course Reports: section D ---------- */
 function loadCR(files0){var errs=[],n=0,hit=0;
-  SR.expand(files0).then(function(files){return Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
+  SR.expand(files0).then(function(files){files=files.filter(function(f){return /\.docx$/i.test(f.name);});return Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
     docs.forEach(function(x){if(!x)return;
       if(!x.gen||(x.type!=='CourseReport'&&x.type!=='FEReport')){errs.push(x.name+' is not a Course Report made with the generator.');return;}
       var code=x.stamp[2],sem=x.stamp[3],sec=x.stamp[4],Dt=x.tables.filter(function(t){return t[0]&&t[0][0]==='Action'&&/Percentage/.test(t[0][1]||'');})[0]||[];n++;
@@ -213,7 +213,7 @@ function generate(){var pr=checks();if(pr.P.length){$('sGen').scrollIntoView();t
 /* ---------- the unit's summary of all streams ---------- */
 function unit(files){var errs=[],rows=[['Academic year','Program and plan','Stream','Course','Area of improvement','Improvement action','Responsible','Status','Evidence / location','Decision','Form 4 file']],n=0,PP={};
   Object.keys(SR.PLAN).forEach(function(k){PP[SR.PLAN[k]]=k;});
-  SR.expand(files).then(function(fs){return Promise.all(fs.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
+  SR.expand(files).then(function(fs){fs=fs.filter(function(f){return /\.docx$/i.test(f.name);});return Promise.all(fs.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
     docs.forEach(function(x){if(!x)return;if(!x.gen||x.type!=='StreamForm4'){errs.push(x.name+' is not a Form 4 made on this page.');return;}n++;
       var pp=PP[x.stamp[2]]||x.stamp[2],st0=SR.findStream(D,pp,x.stamp[3]),lab=st0?SR.streamLabel(st0):'Stream '+x.stamp[3];
       var T=x.tables.filter(function(t){return t[0]&&t[0][0]==='Improvement Action';})[0]||[];

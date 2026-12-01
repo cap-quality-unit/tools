@@ -53,9 +53,8 @@
 
 <section class="card rv in" id="s3">
 <header><span class="sn">3</span><h2>Course Reports and Form 5 files of the stream</h2></header>
-<p class="help">Choose all the Course Reports and Form 5 files of the stream at once (you can add more later), or one .zip file that holds them. They are read in this browser only and nothing is changed in OneDrive.</p>
-<div class="loadbox"><div><b>Load the files</b><span>Course Reports (TP-154 / TP-156) and Form 5 files made with the generators, for semester <span class="semx"></span>.</span></div>
-<button class="btn btn-navy btn-sm" type="button" id="filesBtn">Load Course Reports and Form 5 files</button><input type="file" id="filesPick" accept=".docx,.zip" multiple hidden></div>
+<p class="help">Load the same review files used for Forms 1 and 2 (the .zip of the folder Inputs of semester <span class="semx"></span>): the Course Reports and Form 5 files inside are read in this browser only, and nothing is changed in OneDrive.</p>
+<div class="outs" style="margin-bottom:14px"><a class="btn btn-navy btn-sm" id="rootBtn" href="#" target="_blank" rel="noopener">Open the review folder</a><button class="btn btn-gold btn-sm" type="button" id="filesBtn">Load the review files</button><input type="file" id="filesPick" accept=".zip,.docx" multiple hidden></div>
 <div class="msg" id="filesMsg" hidden></div>
 <div class="ap" id="filesTbl"></div>
 </section>
@@ -127,6 +126,7 @@ function nextSem(s){return s.slice(2)==='1'?s.slice(0,2)+'2':String(+s.slice(0,2
 function num(v){var n=parseFloat(String(v||'').replace('%','').replace(',','.'));return isNaN(n)?null:n;}
 
 SR.load().then(function(d){D=d;
+  var root=SR.REVIEW_ROOT();if(root)$('rootBtn').href=root;else{$('rootBtn').removeAttribute('href');$('rootBtn').style.opacity='.55';$('rootBtn').style.pointerEvents='none';}
   SR.chooser($('chooser'),D,'sem',function(c){CUR=c;open();});
   $('rdate').addEventListener('change',function(){st.rdate=$('rdate').value;save();checks();});
   $('f1Btn').addEventListener('click',function(){$('f1Pick').click();});
@@ -149,8 +149,8 @@ function open(){
   [].forEach.call(document.querySelectorAll('.semx'),function(e){e.textContent=CUR.sem;});
   $('rdate').value=st.rdate;['t_STR','t_WEAK','t_OPP','major','quOther','pri'].forEach(function(id){$(id).value=st.t[id]||'';});$('overall').value=st.t.overall||'';
   $('revMsg').hidden=true;$('filesMsg').hidden=true;
-  if(!st.rev){var r=null;try{r=JSON.parse(localStorage.getItem('dqu_rev|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.sem)||'null');}catch(e){}
-    if(r&&r.rows){st.rev={};CUR.courses.forEach(function(c){var x=r.rows[c.code];if(x&&x.v){var cc=r.comp&&r.comp[c.code];st.rev[c.code]={v:x.v,miss:cc?cc.miss.length>0:false};}});st.revSrc='Forms 1 and 2 made in this browser';}}
+  if(!st.rev){var r=null;try{r=JSON.parse(localStorage.getItem('dqu_rev2|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.sem)||'null');}catch(e){}
+    if(r&&r.rows){st.rev={};CUR.courses.forEach(function(c){var x=r.rows[c.code];if(x&&x.nt)st.rev[c.code]={v:'nt',miss:false};else if(x&&x.v){var cc=r.comp&&r.comp[c.code];st.rev[c.code]={v:x.v,miss:cc?cc.miss.length>0:false};}});st.revSrc='Forms 1 and 2 made in this browser';}}
   $('revSrc').textContent=st.rev?'Taken from '+st.revSrc+'. You can load the Form 1 file instead.':'Load the Form 1 of this stream and semester (or make Forms 1 and 2 in this browser first).';
   var q=$('qu');q.innerHTML='';QU.forEach(function(lab){var l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=st.qu.indexOf(lab)>=0;i.addEventListener('change',function(){st.qu=st.qu.filter(function(x){return x!==lab;});if(i.checked)st.qu.push(lab);save();});l.appendChild(i);l.appendChild(document.createTextNode(lab));q.appendChild(l);});
   renderNums();renderFiles();renderPlan();checks();
@@ -161,7 +161,7 @@ function loadF1(f0){var f;SR.expand([f0]).then(function(fs){f=fs.filter(function
   if(!x.gen||x.type!=='StreamForm1')throw new Error(f.name+' is not a Form 1 made on the Forms 1 and 2 page.');
   if(x.stamp[2]!==SR.PLAN[CUR.pp]||+x.stamp[3]!==CUR.stream.no||x.stamp[4]!==CUR.sem)throw new Error(f.name+' is for another stream or semester ('+x.stamp.slice(2).join(' · ')+').');
   st.rev={};(x.tables[1]||[]).slice(1).forEach(function(row){var code=String(row[1]||'').split('/')[0].trim(),rem=String(row[7]||'');
-    var v=/^Major/.test(rem)?'major':(/^Minor/.test(rem)?'minor':(/^Sound/.test(rem)?'ok':(/^Not taught/.test(rem)?'nt':'')));if(code&&v)st.rev[code]={v:v,miss:/Missing in the system/.test(rem)||row.slice(2,7).some(function(c){return /☒\s*No/.test(c);})};});
+    var v=/^Major/.test(rem)?'major':(/^Minor/.test(rem)?'minor':(/^(Sound|No remarks)/.test(rem)?'ok':(/^Not taught/.test(rem)?'nt':'')));if(code&&v)st.rev[code]={v:v,miss:/Missing in the system/.test(rem)||row.slice(2,7).some(function(c){return /☒\s*No/.test(c);})};});
   st.revSrc=f.name;save();renderNums();checks();$('revSrc').textContent='Taken from '+f.name+'.';msg('revMsg','ok','Read the results of '+Object.keys(st.rev).length+' courses from '+f.name+'.');
 }).catch(function(e){msg('revMsg','bad',e.message);});}
 function counts(){var R=st.rev||{},codes=Object.keys(R).filter(function(c){return R[c].v!=='nt';}),comp=codes.filter(function(c){return R[c].v==='ok'&&!R[c].miss;}),imp=codes.filter(function(c){return R[c].v!=='ok'||R[c].miss;});
@@ -172,7 +172,7 @@ function renderNums(){var n=counts(),box=$('nums');box.innerHTML='';
 
 /* ---------- Course Reports and Form 5 files ---------- */
 function loadFiles(files0){var ok=0,errs=[];
-  SR.expand(files0).then(function(files){return Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
+  SR.expand(files0).then(function(files){files=files.filter(function(f){return /\.docx$/i.test(f.name);});return Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
     docs.forEach(function(x){if(!x)return;
       if(!x.gen||['CourseReport','FEReport','Form5'].indexOf(x.type)<0){errs.push(x.name+' is not a Course Report or Form 5 made with the generators.');return;}
       var code=x.stamp[2],sem=x.stamp[3],sec=x.stamp[4]||'';

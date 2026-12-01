@@ -12,7 +12,7 @@
 "Dr. Kifah AlHazzaa",
 "Dr. Manel Mlayeh",
 "Dr. Esraa Abbaas",
-"Dr. Rania"
+"Prof. Rania Mosaad"
 ],
 "courses": [
 {
@@ -35,7 +35,7 @@
 "inst": {
 "471": "Prof. Ahmed AbdelMonteleb",
 "472": "Dr. Albradie + ARCH. Borhan",
-"481": "Dr. Nashwan Al-Ansi"
+"481": "Dr. Nashwan Alansy"
 }
 },
 {
@@ -107,9 +107,9 @@
 {
 "code": "DEG453",
 "inst": {
-"471": "Dr. A. Mawad",
-"472": "Dr. A. Mawad",
-"481": "Dr. A. Mawad + Dr. Abdulaziz AlHaraby"
+"471": "Dr. Ahmed Mawad",
+"472": "Dr. Ahmed Mawad",
+"481": "Dr. Ahmed Mawad + Dr. Abdulaziz AlHaraby"
 }
 }
 ]
@@ -159,14 +159,14 @@
 "supervisor": "Dr. Abdulaziz Alharaby",
 "reviewers": [
 "Dr. Hisham Khafaji",
-"Dr. Essam",
+"Dr. Essam AlMahmoud",
 "Prof. Maha Ramdan"
 ],
 "courses": [
 {
 "code": "ARCH120",
 "inst": {
-"471": "Dr. Nashwan Al-Ansi"
+"471": "Dr. Nashwan Alansy"
 }
 },
 {
@@ -299,9 +299,9 @@
 "name": "Theory & History of Architecture",
 "supervisor": "Dr. Nashwan Alansy",
 "reviewers": [
-"Dr. A. Mawad",
+"Dr. Ahmed Mawad",
 "Dr. Amna Jahangir",
-"Dr. M. AlRahyani"
+"Dr. Mohammed AlRahyani"
 ],
 "courses": [
 {
@@ -314,8 +314,8 @@
 {
 "code": "ARCH141",
 "inst": {
-"471": "Dr. Nashwan Al-Ansi",
-"472": "Dr. Nashwan Al-Ansi"
+"471": "Dr. Nashwan Alansy",
+"472": "Dr. Nashwan Alansy"
 }
 },
 {
@@ -323,7 +323,7 @@
 "inst": {
 "471": "Dr. Hafiz",
 "472": "Dr. Hafiz",
-"481": "Dr. Nashwan Al-Ansi"
+"481": "Dr. Nashwan Alansy"
 }
 },
 {
@@ -353,9 +353,9 @@
 {
 "code": "ARCH346",
 "inst": {
-"471": "Dr. Nashwan Al-Ansi",
-"472": "Dr. Nashwan Al-Ansi",
-"481": "Dr. Nashwan Al-Ansi"
+"471": "Dr. Nashwan Alansy",
+"472": "Dr. Nashwan Alansy",
+"481": "Dr. Nashwan Alansy"
 }
 },
 {
@@ -543,7 +543,7 @@
 "Dr. Kifah AlHazzaa",
 "Dr. Manel Mlayeh",
 "Dr. Esraa Abbaas",
-"Dr. Rania"
+"Prof. Rania Mosaad"
 ],
 "courses": [
 {
@@ -592,7 +592,7 @@
 {
 "code": "ARC2005",
 "inst": {
-"472:M": "Dr. Kifah AlHazzaa + Dr. Nashwan Al-Ansi",
+"472:M": "Dr. Kifah AlHazzaa + Dr. Nashwan Alansy",
 "481:M": "Dr. Kifah AlHazzaa + Dr. Hesham Khafagi",
 "481:F": "Dr. Dalia Hossam + Dr. Amna JAHANGIR"
 }
@@ -702,15 +702,15 @@
 "supervisor": "Dr. Abdulaziz Alharaby",
 "reviewers": [
 "Dr. Hisham Khafaji",
-"Dr. Essam",
+"Dr. Essam AlMahmoud",
 "Prof. Maha Ramdan"
 ],
 "courses": [
 {
 "code": "ARC2202",
 "inst": {
-"472:M": "Dr. Nashwan Al-Ansi",
-"481:M": "Dr. Nashwan Al-Ansi",
+"472:M": "Dr. Nashwan Alansy",
+"481:M": "Dr. Nashwan Alansy",
 "481:F": "Dr. Lamees AbdelKader"
 }
 },
@@ -850,16 +850,16 @@
 "name": "Theory & History of Architecture",
 "supervisor": "Dr. Nashwan Alansy",
 "reviewers": [
-"Dr. A. Mawad",
+"Dr. Ahmed Mawad",
 "Dr. Amna Jahangir",
-"Dr. M. AlRahyani"
+"Dr. Mohammed AlRahyani"
 ],
 "courses": [
 {
 "code": "ARC1401",
 "inst": {
 "471:M": "Ar. Borhan",
-"472:M": "Dr. Khaled Bazghifan",
+"472:M": "Dr. Khalid Bazghifan",
 "472:F": "Dr. Asma Rejeb",
 "481:M": "Dr. Mohammed Alrahyani",
 "481:F": "Dr. Asma REJEB"
@@ -868,7 +868,7 @@
 {
 "code": "ARC2402",
 "inst": {
-"472:M": "Dr. Nashwan Al-Ansi",
+"472:M": "Dr. Nashwan Alansy",
 "481:F": "Dr. Fahd AlHarby"
 }
 },
@@ -1085,7 +1085,7 @@
 "Dr. Kifah AlHazzaa",
 "Dr. Manel Mlayeh",
 "Dr. Esraa Abbaas",
-"Dr. Rania"
+"Prof. Rania Mosaad"
 ],
 "courses": [
 {
@@ -1097,7 +1097,7 @@
 {
 "code": "ARC101",
 "inst": {
-"471": "Dr. Dalia HOSSAM+ Dr. Lamees ABDELKADER"
+"471": "Dr. Dalia HOSSAM + Dr. Lamees ABDELKADER"
 }
 },
 {
@@ -1191,7 +1191,7 @@
 "supervisor": "Dr. Abdulaziz Alharaby",
 "reviewers": [
 "Dr. Hisham Khafaji",
-"Dr. Essam",
+"Dr. Essam AlMahmoud",
 "Prof. Maha Ramdan"
 ],
 "courses": [
@@ -1305,9 +1305,9 @@
 "name": "Theories and History of Interior Design",
 "supervisor": "Dr. Nashwan Alansy",
 "reviewers": [
-"Dr. A. Mawad",
+"Dr. Ahmed Mawad",
 "Dr. Amna Jahangir",
-"Dr. M. AlRahyani"
+"Dr. Mohammed AlRahyani"
 ],
 "courses": [
 {
@@ -1486,13 +1486,13 @@
 "Dr. Kifah AlHazzaa",
 "Dr. Manel Mlayeh",
 "Dr. Esraa Abbaas",
-"Dr. Rania"
+"Prof. Rania Mosaad"
 ],
 "courses": [
 {
 "code": "ARC1001",
 "inst": {
-"471": "Dr. Alaa ABDULLAH + Dr. Asma + Dr. Amna",
+"471": "Dr. Alaa ABDULLAH + Dr. Asma + Dr. Amna Jahangir",
 "472": "Dr. Esraa Abbas",
 "481": "Dr. Esraa Abbas"
 }
@@ -1516,7 +1516,7 @@
 {
 "code": "ARC1004",
 "inst": {
-"472": "Dr. Rania + Dr. Maha AlSaid",
+"472": "Prof. Rania Mosaad + Dr. Maha AlSaid",
 "481": "Dr. Maha Alsaid Ramdan"
 }
 },
@@ -1596,7 +1596,7 @@
 {
 "code": "IDES2103",
 "inst": {
-"481": "Dr. Esraa + Dr. Amna"
+"481": "Dr. Esraa Abbaas + Dr. Amna Jahangir"
 }
 },
 {
@@ -1619,7 +1619,7 @@
 "supervisor": "Dr. Abdulaziz Alharaby",
 "reviewers": [
 "Dr. Hisham Khafaji",
-"Dr. Essam",
+"Dr. Essam AlMahmoud",
 "Prof. Maha Ramdan"
 ],
 "courses": [
@@ -1710,9 +1710,9 @@
 "name": "Theories and History of Interior Design",
 "supervisor": "Dr. Nashwan Alansy",
 "reviewers": [
-"Dr. A. Mawad",
+"Dr. Ahmed Mawad",
 "Dr. Amna Jahangir",
-"Dr. M. AlRahyani"
+"Dr. Mohammed AlRahyani"
 ],
 "courses": [
 {

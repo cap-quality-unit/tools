@@ -251,18 +251,56 @@
         var out = [];
         z.forEach(function (path, e) {
           var base = path.split('/').pop();
-          if (e.dir || !base || /^~\$|^\._/.test(base) || /__MACOSX/.test(path) || !/\.(docx|csv|xlsx)$/i.test(base)) return;
-          out.push(e.async('blob').then(function (b) { return new File([b], base); }));
+          if (e.dir || !base || /^~\$|^\._/.test(base) || /__MACOSX/.test(path) || !/\.(docx|csv|xlsx|txt)$/i.test(base)) return;
+          out.push(e.async('blob').then(function (b) { return new File([b], base, e.date ? { lastModified: e.date.getTime() } : {}); }));
         });
         return Promise.all(out);
       });
     })).then(function (lists) { return [].concat.apply([], lists); });
   }
 
+
+  /* ---------- the stream's review files (copies and notes made by the submission flow) ----------
+     <CODE>_<SEM>_<SEC>_<Label>.docx  copies of Course Reports and Form 5 files
+     <CODE>_<SEM>_<SEC>_<Label>.txt   a note for every other submitted file (its content is the submission date)
+     <CODE>_<SEM>_Spec.txt            the course specification was copied to the course folder */
+  var REVIEW_ROOT = '';   /* link to the "Stream Reviews" folder of the Unit's OneDrive (set when the folder is shared) */
+  var NAME_RE = /^([A-Z]{2,6}\d{3,4})_(\d{3}|TEST)_(?:(M|F|MF)_)?([A-Za-z0-9]+)\.(docx|xlsx|txt)$/;
+  function readPackage(files0) {
+    return expand(files0).then(function (files) {
+      var pkg = { items: {}, docs: [], n: 0 };
+      return Promise.all(files.map(function (f) {
+        var m = NAME_RE.exec(f.name); if (!m) { if (/\.docx$/i.test(f.name)) pkg.docs.push(f); return null; }
+        var it = { code: m[1], sem: m[2], sec: m[3] || '', label: m[4], date: f.lastModified ? new Date(f.lastModified).toISOString().slice(0, 10) : '' };
+        pkg.n++; (pkg.items[it.code] = pkg.items[it.code] || []).push(it);
+        if (m[5] === 'docx') pkg.docs.push(f);
+        if (m[5] === 'txt') return f.text().then(function (t) { var d = /(\d{4}-\d{2}-\d{2})/.exec(t); if (d) it.date = d[1]; });
+        return null;
+      })).then(function () { return pkg; });
+    });
+  }
+  function pkgStatus(pkg, pp, course, sem) {
+    var items = (pkg.items[course.code] || []).filter(function (x) { return x.sem === sem; });
+    var secs = /Plan C$/.test(pp) ? (course.secs === 'MF' ? ['M', 'F'] : [course.secs]) : [/^Interior/.test(pp) ? 'F' : 'M'];
+    function has(sec, labels) { return items.some(function (x) { return x.sec === sec && labels.indexOf(x.label) >= 0; }); }
+    var r = { spec: items.some(function (x) { return x.label === 'Spec'; }), miss: [], last: '' }, NAMES = { fdm: 'First Day Materials', assess: 'Assessment files', clo: 'CLO Excel', report: 'Course Report', form5: 'Form 5' };
+    var need = { fdm: [['FDM']], assess: [['AssessmentRecord'], ['StudentWork']], clo: [['CLO']], report: [['CourseReport', 'FEReport']], form5: [['Form5']] };
+    Object.keys(need).forEach(function (k) {
+      var ok = true;
+      secs.forEach(function (sec) { var all = need[k].every(function (L) { return has(sec, L); }); if (!all) { ok = false; r.miss.push(NAMES[k] + (secs.length > 1 || /Plan C$/.test(pp) ? ' (' + sec + ')' : '')); } });
+      if (course.secs === 'MF' && (k === 'report' || k === 'form5') && !has('MF', need[k][0])) { ok = false; r.miss.push(NAMES[k] + ' (M&F combined)'); }
+      r[k] = ok;
+    });
+    if (!r.spec) r.miss.unshift('Course specification');
+    items.forEach(function (x) { if (x.date > r.last) r.last = x.date; });
+    if (!items.length) r.miss = ['No file submitted'];
+    return r;
+  }
+
   global.SR = {
     PLAN: PLAN, AREAS: AREAS, TARGET: TARGET, load: load, two: two, streamLabel: streamLabel, programText: programText, dept: dept, isOther: isOther,
     semName: semName, prevSem: prevSem, semOptions: semOptions, yearOf: yearOf, offered: offered, choice: choice, setChoice: setChoice, findStream: findStream,
     readList: readList, completeness: completeness, readDocx: readDocx, between: between, boxes: boxes, boxesIn: boxesIn, rowBoxes: rowBoxes, fillLines: fillLines,
-    make: make, xlsx: xlsx, similar: similar, today: today, chooser: chooser, expand: expand
+    make: make, xlsx: xlsx, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; }
   };
 })(window);
