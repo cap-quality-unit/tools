@@ -47,7 +47,7 @@
 <section class="card rv in" id="s2">
 <header><span class="sn">2</span><h2>The two Form 3 reports of the year</h2></header>
 <div class="loadbox"><div><b>Load the Form 3 files</b><span id="f3Src">The Form 3 of each semester of the year (made on the Form 3 page). Their action plans make the list below.</span></div>
-<button class="btn btn-navy btn-sm" type="button" id="f3Btn">Load Form 3 files</button><input type="file" id="f3Pick" accept=".docx" multiple hidden></div>
+<button class="btn btn-navy btn-sm" type="button" id="f3Btn">Load Form 3 files</button><input type="file" id="f3Pick" accept=".docx,.zip" multiple hidden></div>
 <div class="msg" id="f3Msg" hidden></div>
 </section>
 
@@ -55,7 +55,7 @@
 <header><span class="sn">3</span><h2>The next Course Reports (for the status)</h2></header>
 <p class="help">Section D of the next Course Report of each course (“Improvement actions from last offering”) gives the percentage of achievement of each action. Load those reports: the status and the decision are suggested from them, and you confirm.</p>
 <div class="loadbox"><div><b>Load the next Course Reports</b><span>Course Reports of the courses of this stream from the semesters after the action plan.</span></div>
-<button class="btn btn-line btn-sm" type="button" id="crBtn">Load Course Reports</button><input type="file" id="crPick" accept=".docx" multiple hidden></div>
+<button class="btn btn-line btn-sm" type="button" id="crBtn">Load Course Reports</button><input type="file" id="crPick" accept=".docx,.zip" multiple hidden></div>
 <div class="msg" id="crMsg" hidden></div>
 </section>
 
@@ -84,7 +84,7 @@
 <section class="card rv in" id="sUnit" style="margin-top:28px;border-top:6px solid var(--gold)">
 <header><span class="sn" style="background:var(--navy)">QU</span><h2>For the Development and Quality Unit: all streams in one Excel file</h2></header>
 <p class="help">Choose the Form 4 files of all streams and plans of a year. One Excel file is made with every improvement action, its course, area, status and decision, ready to sort and filter.</p>
-<button class="btn btn-navy" type="button" id="unitBtn">Choose the Form 4 files and make the Excel file</button><input type="file" id="unitPick" accept=".docx" multiple hidden>
+<button class="btn btn-navy" type="button" id="unitBtn">Choose the Form 4 files and make the Excel file</button><input type="file" id="unitPick" accept=".docx,.zip" multiple hidden>
 <div class="msg" id="unitMsg" hidden style="margin-top:14px"></div>
 </section>
 </div>
@@ -142,8 +142,8 @@ function boxes(el,list,one){el.innerHTML='';list.forEach(function(lab){var l=doc
   i.checked=one?st.cd===lab:st.sr.indexOf(lab)>=0;i.addEventListener('change',function(){if(one)st.cd=lab;else{st.sr=st.sr.filter(function(x){return x!==lab;});if(i.checked)st.sr.push(lab);}save();checks();});l.appendChild(i);l.appendChild(document.createTextNode(lab));el.appendChild(l);});}
 
 /* ---------- Form 3 files ---------- */
-function loadF3(files){var errs=[],n=0;
-  Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});})).then(function(docs){
+function loadF3(files0){var errs=[],n=0;
+  SR.expand(files0).then(function(files){return Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
     docs.forEach(function(x){if(!x)return;
       if(!x.gen||x.type!=='StreamForm3'){errs.push(x.name+' is not a Form 3 made on the Form 3 page.');return;}
       if(x.stamp[2]!==SR.PLAN[CUR.pp]||+x.stamp[3]!==CUR.stream.no){errs.push(x.name+' is for another stream.');return;}
@@ -158,8 +158,8 @@ function loadF3(files){var errs=[],n=0;
     msg('f3Msg',errs.length?'warn':'ok',n+' Form 3 file'+(n===1?'':'s')+' read; '+st.acts.length+' actions.'+(errs.length?' Not used: '+errs.join(' '):''));});}
 
 /* ---------- next Course Reports: section D ---------- */
-function loadCR(files){var errs=[],n=0,hit=0;
-  Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});})).then(function(docs){
+function loadCR(files0){var errs=[],n=0,hit=0;
+  SR.expand(files0).then(function(files){return Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
     docs.forEach(function(x){if(!x)return;
       if(!x.gen||(x.type!=='CourseReport'&&x.type!=='FEReport')){errs.push(x.name+' is not a Course Report made with the generator.');return;}
       var code=x.stamp[2],sem=x.stamp[3],sec=x.stamp[4],Dt=x.tables.filter(function(t){return t[0]&&t[0][0]==='Action'&&/Percentage/.test(t[0][1]||'');})[0]||[];n++;
@@ -213,7 +213,7 @@ function generate(){var pr=checks();if(pr.P.length){$('sGen').scrollIntoView();t
 /* ---------- the unit's summary of all streams ---------- */
 function unit(files){var errs=[],rows=[['Academic year','Program and plan','Stream','Course','Area of improvement','Improvement action','Responsible','Status','Evidence / location','Decision','Form 4 file']],n=0,PP={};
   Object.keys(SR.PLAN).forEach(function(k){PP[SR.PLAN[k]]=k;});
-  Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});})).then(function(docs){
+  SR.expand(files).then(function(fs){return Promise.all(fs.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
     docs.forEach(function(x){if(!x)return;if(!x.gen||x.type!=='StreamForm4'){errs.push(x.name+' is not a Form 4 made on this page.');return;}n++;
       var pp=PP[x.stamp[2]]||x.stamp[2],st0=SR.findStream(D,pp,x.stamp[3]),lab=st0?SR.streamLabel(st0):'Stream '+x.stamp[3];
       var T=x.tables.filter(function(t){return t[0]&&t[0][0]==='Improvement Action';})[0]||[];

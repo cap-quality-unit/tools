@@ -7,11 +7,11 @@
 {
 "no": 1,
 "name": "Drawing & Design",
-"supervisor": "Prof. Dr. Ahmed AlHazmi",
+"supervisor": "Prof. Ahmed AlHazmy",
 "reviewers": [
-"Dr. Kifah",
-"Dr. Manel",
-"Dr. Esraa",
+"Dr. Kifah AlHazzaa",
+"Dr. Manel Mlayeh",
+"Dr. Esraa Abbaas",
 "Dr. Rania"
 ],
 "courses": [
@@ -158,9 +158,9 @@
 "name": "Construction & Structures",
 "supervisor": "Dr. Abdulaziz Alharaby",
 "reviewers": [
-"Dr. Hisham",
+"Dr. Hisham Khafaji",
 "Dr. Essam",
-"Dr. Maha"
+"Prof. Maha Ramdan"
 ],
 "courses": [
 {
@@ -252,7 +252,7 @@
 {
 "no": 4,
 "name": "Built Environment & Services",
-"supervisor": "ARCH. Ayman Alhaj",
+"supervisor": "Arch. Ayman AlHaj",
 "reviewers": [
 "Dr. Fahd AlHarby"
 ],
@@ -297,10 +297,10 @@
 {
 "no": 5,
 "name": "Theory & History of Architecture",
-"supervisor": "Dr. Nashwan Al-Ansi",
+"supervisor": "Dr. Nashwan Alansy",
 "reviewers": [
 "Dr. A. Mawad",
-"Dr. Amna",
+"Dr. Amna Jahangir",
 "Dr. M. AlRahyani"
 ],
 "courses": [
@@ -411,8 +411,8 @@
 "name": "Planning & Housing",
 "supervisor": "Dr. Mostafa Ghareeb",
 "reviewers": [
-"Dr. Khaled Bazghifan",
-"Dr. Dalia"
+"Dr. Khalid Bazghifan",
+"Dr. Dalia Hossam Eldeen"
 ],
 "courses": [
 {
@@ -488,7 +488,7 @@
 "name": "General Courses",
 "supervisor": "Prof. Rania Mosaad",
 "reviewers": [
-"Dr. Ghayda"
+"Dr. Ghayda Alhabib"
 ],
 "courses": [
 {
@@ -538,11 +538,11 @@
 {
 "no": 1,
 "name": "Drawing & Design",
-"supervisor": "Prof. Dr. Ahmed AlHazmi",
+"supervisor": "Prof. Ahmed AlHazmy",
 "reviewers": [
-"Dr. Kifah",
-"Dr. Manel",
-"Dr. Esraa",
+"Dr. Kifah AlHazzaa",
+"Dr. Manel Mlayeh",
+"Dr. Esraa Abbaas",
 "Dr. Rania"
 ],
 "courses": [
@@ -701,9 +701,9 @@
 "name": "Construction & Structures",
 "supervisor": "Dr. Abdulaziz Alharaby",
 "reviewers": [
-"Dr. Hisham",
+"Dr. Hisham Khafaji",
 "Dr. Essam",
-"Dr. Maha"
+"Prof. Maha Ramdan"
 ],
 "courses": [
 {
@@ -802,7 +802,7 @@
 {
 "no": 4,
 "name": "Built Environment & Services",
-"supervisor": "ARCH. Ayman Alhaj",
+"supervisor": "Arch. Ayman AlHaj",
 "reviewers": [
 "Dr. Fahd AlHarby"
 ],
@@ -848,10 +848,10 @@
 {
 "no": 5,
 "name": "Theory & History of Architecture",
-"supervisor": "Dr. Nashwan AlAnsy",
+"supervisor": "Dr. Nashwan Alansy",
 "reviewers": [
 "Dr. A. Mawad",
-"Dr. Amna",
+"Dr. Amna Jahangir",
 "Dr. M. AlRahyani"
 ],
 "courses": [
@@ -925,8 +925,8 @@
 "name": "Planning & Housing",
 "supervisor": "Dr. Mostafa Ghareeb",
 "reviewers": [
-"Dr. Khaled Bazghifan",
-"Dr. Dalia"
+"Dr. Khalid Bazghifan",
+"Dr. Dalia Hossam Eldeen"
 ],
 "courses": [
 {
@@ -970,7 +970,7 @@
 "name": "General Courses",
 "supervisor": "Prof. Rania Mosaad",
 "reviewers": [
-"Dr. Ghayda"
+"Dr. Ghayda Alhabib"
 ],
 "courses": [
 {
@@ -1080,11 +1080,11 @@
 {
 "no": 1,
 "name": "Drawing & Interior Design",
-"supervisor": "Prof. Dr. Ahmed AlHazmi",
+"supervisor": "Prof. Ahmed AlHazmy",
 "reviewers": [
-"Dr. Kifah",
-"Dr. Manel",
-"Dr. Esraa",
+"Dr. Kifah AlHazzaa",
+"Dr. Manel Mlayeh",
+"Dr. Esraa Abbaas",
 "Dr. Rania"
 ],
 "courses": [
@@ -1190,9 +1190,9 @@
 "name": "Building Systems, Technology, and Professional Practice",
 "supervisor": "Dr. Abdulaziz Alharaby",
 "reviewers": [
-"Dr. Hisham",
+"Dr. Hisham Khafaji",
 "Dr. Essam",
-"Dr. Maha"
+"Prof. Maha Ramdan"
 ],
 "courses": [
 {
@@ -1280,7 +1280,7 @@
 {
 "no": 4,
 "name": "Eco-Friendly Interior Design",
-"supervisor": "ARCH. Ayman Alhaj",
+"supervisor": "Arch. Ayman AlHaj",
 "reviewers": [
 "Dr. Fahd AlHarby"
 ],
@@ -1303,10 +1303,10 @@
 {
 "no": 5,
 "name": "Theories and History of Interior Design",
-"supervisor": "Dr. Nashwan AlAnsy",
+"supervisor": "Dr. Nashwan Alansy",
 "reviewers": [
 "Dr. A. Mawad",
-"Dr. Amna",
+"Dr. Amna Jahangir",
 "Dr. M. AlRahyani"
 ],
 "courses": [
@@ -1345,8 +1345,8 @@
 "name": "Urban Studies",
 "supervisor": "Dr. Mostafa Ghareeb",
 "reviewers": [
-"Dr. Khaled Bazghifan",
-"Dr. Dalia"
+"Dr. Khalid Bazghifan",
+"Dr. Dalia Hossam Eldeen"
 ],
 "courses": [
 {
@@ -1368,7 +1368,7 @@
 "name": "General Courses",
 "supervisor": "Prof. Rania Mosaad",
 "reviewers": [
-"Dr. Ghayda"
+"Dr. Ghayda Alhabib"
 ],
 "courses": [
 {
@@ -1481,11 +1481,11 @@
 {
 "no": 1,
 "name": "Drawing & Interior Design",
-"supervisor": "Prof. Dr. Ahmed AlHazmi",
+"supervisor": "Prof. Ahmed AlHazmy",
 "reviewers": [
-"Dr. Kifah",
-"Dr. Manel",
-"Dr. Esraa",
+"Dr. Kifah AlHazzaa",
+"Dr. Manel Mlayeh",
+"Dr. Esraa Abbaas",
 "Dr. Rania"
 ],
 "courses": [
@@ -1618,9 +1618,9 @@
 "name": "Building Systems, Technology, and Professional Practice",
 "supervisor": "Dr. Abdulaziz Alharaby",
 "reviewers": [
-"Dr. Hisham",
+"Dr. Hisham Khafaji",
 "Dr. Essam",
-"Dr. Maha"
+"Prof. Maha Ramdan"
 ],
 "courses": [
 {
@@ -1674,7 +1674,7 @@
 {
 "no": 4,
 "name": "Eco-Friendly Interior Design",
-"supervisor": "ARCH. Ayman Alhaj",
+"supervisor": "Arch. Ayman AlHaj",
 "reviewers": [
 "Dr. Fahd AlHarby"
 ],
@@ -1708,10 +1708,10 @@
 {
 "no": 5,
 "name": "Theories and History of Interior Design",
-"supervisor": "Dr. Nashwan AlAnsy",
+"supervisor": "Dr. Nashwan Alansy",
 "reviewers": [
 "Dr. A. Mawad",
-"Dr. Amna",
+"Dr. Amna Jahangir",
 "Dr. M. AlRahyani"
 ],
 "courses": [
@@ -1747,8 +1747,8 @@
 "name": "Urban Studies",
 "supervisor": "Dr. Mostafa Ghareeb",
 "reviewers": [
-"Dr. Khaled Bazghifan",
-"Dr. Dalia"
+"Dr. Khalid Bazghifan",
+"Dr. Dalia Hossam Eldeen"
 ],
 "courses": []
 },
@@ -1757,7 +1757,7 @@
 "name": "General Courses",
 "supervisor": "Prof. Rania Mosaad",
 "reviewers": [
-"Dr. Ghayda"
+"Dr. Ghayda Alhabib"
 ],
 "courses": [
 {

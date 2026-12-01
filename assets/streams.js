@@ -242,10 +242,27 @@
     changed();
   }
 
+
+  /* files chosen by the user: a .zip (for example a OneDrive folder downloaded as one file) is opened and its Word/CSV/Excel files are used */
+  function expand(files) {
+    return Promise.all([].slice.call(files).map(function (f) {
+      if (!/\.zip$/i.test(f.name)) return Promise.resolve([f]);
+      return JSZip.loadAsync(f).then(function (z) {
+        var out = [];
+        z.forEach(function (path, e) {
+          var base = path.split('/').pop();
+          if (e.dir || !base || /^~\$|^\._/.test(base) || /__MACOSX/.test(path) || !/\.(docx|csv|xlsx)$/i.test(base)) return;
+          out.push(e.async('blob').then(function (b) { return new File([b], base); }));
+        });
+        return Promise.all(out);
+      });
+    })).then(function (lists) { return [].concat.apply([], lists); });
+  }
+
   global.SR = {
     PLAN: PLAN, AREAS: AREAS, TARGET: TARGET, load: load, two: two, streamLabel: streamLabel, programText: programText, dept: dept, isOther: isOther,
     semName: semName, prevSem: prevSem, semOptions: semOptions, yearOf: yearOf, offered: offered, choice: choice, setChoice: setChoice, findStream: findStream,
     readList: readList, completeness: completeness, readDocx: readDocx, between: between, boxes: boxes, boxesIn: boxesIn, rowBoxes: rowBoxes, fillLines: fillLines,
-    make: make, xlsx: xlsx, similar: similar, today: today, chooser: chooser
+    make: make, xlsx: xlsx, similar: similar, today: today, chooser: chooser, expand: expand
   };
 })(window);
