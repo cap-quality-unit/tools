@@ -36,6 +36,7 @@
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead">Fill in the sections below, then generate the Word file. The approved template is chosen from your course, and everything taken from the course specification is filled in for you. What you type stays in your browser; nothing is sent anywhere.</p>
 <p><a class="wbtn" id="watchBtn" href="#" data-video="fdm" data-title="First Day Materials (FDM)"><i>▶</i>Watch how (video)</a></p>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries and images are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
 <div class="coursebar" id="coursebar" hidden>
 <span class="ct" id="cbTitle"></span>
 <span class="meta" id="cbMeta"></span>
@@ -153,7 +154,7 @@
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var C=null, KEY='', st=null, imgs={sched:[],proj:[]}, studio=false, planC=false, interior=false;
+var C=null, KEY='', IKEY='', st=null, imgs={sched:[],proj:[]}, studio=false, planC=false, interior=false;
 var GROUPS=[['K','1','Knowledge and understanding'],['S','2','Skills'],['V','3','Values, autonomy and responsibility']];
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},2600);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
@@ -171,7 +172,7 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
   C=pick(d);
   if(!C){$('nocourse').hidden=false;return;}
   studio=C.fdm==='Studio'; planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp);
-  KEY='dqu_fdm|'+C.pp+'|'+C.code;
+  KEY='dqu_fdm|'+C.pp+'|'+C.code; IKEY='dqu_fimg|'+C.pp+'|'+C.code+'|';
   init();
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
@@ -214,7 +215,7 @@ function init(){
   $('addTask').addEventListener('click',function(){st.tasks.push({t:'',wk:'',w:'',c:[],ai:'',dec:''});renderTasks();save();var l=$('tasks').lastElementChild;if(l)l.querySelector('input').focus();});
   $('genBtn').addEventListener('click',generate);
   document.querySelector('.rail .gen').addEventListener('click',function(){$('sGen').scrollIntoView();});
-  $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+'? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){} location.reload();}});
+  $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+', images included? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){} DQU.IDB.clearPrefix(IKEY).then(function(){location.reload();});}});
 }
 function semHint(){$('semHint').textContent='Set from today\'s date, as in the submission system · academic year '+DQU.academicYear(st.sem);}
 var LOCK='<span class="lock">🔒 From the course specification · fixed</span>';
@@ -327,8 +328,9 @@ function setupImages(Suf,key){
   var drop=$('drop'+Suf), file=$('file'+Suf), thumbs=$('thumb'+Suf);
   function add(files){var list=[].filter.call(files,function(f){return /^image\//.test(f.type);});
     if(!list.length){toast('Please choose image files (JPG or PNG).');return;}
-    Promise.all(list.map(function(f){return DQU.readImage(f).catch(function(e){toast(e.message);return null;});})).then(function(r){r.forEach(function(x){if(x)imgs[key].push(x);});draw();checks();});}
-  function draw(){thumbs.innerHTML='';imgs[key].forEach(function(im,i){var d=document.createElement('div');d.className='thumb';d.innerHTML='<span class="ord">'+(i+1)+'</span><img alt=""><small></small><button type="button" aria-label="Remove image">✕</button>';d.querySelector('img').src=im.preview;d.querySelector('small').textContent=im.name;d.querySelector('button').addEventListener('click',function(){imgs[key].splice(i,1);draw();checks();});thumbs.appendChild(d);});}
+    Promise.all(list.map(function(f){return DQU.readImage(f).catch(function(e){toast(e.message);return null;});})).then(function(r){r.forEach(function(x){if(x)imgs[key].push(x);});DQU.IDB.set(IKEY+key,imgs[key]);draw();checks();});}
+  function draw(){thumbs.innerHTML='';imgs[key].forEach(function(im,i){var d=document.createElement('div');d.className='thumb';d.innerHTML='<span class="ord">'+(i+1)+'</span><img alt=""><small></small><button type="button" aria-label="Remove image">✕</button>';d.querySelector('img').src=im.preview;d.querySelector('small').textContent=im.name;d.querySelector('button').addEventListener('click',function(){imgs[key].splice(i,1);DQU.IDB.set(IKEY+key,imgs[key]);draw();checks();});thumbs.appendChild(d);});}
+  DQU.IDB.get(IKEY+key).then(function(v){if(v&&v.length&&!imgs[key].length){imgs[key]=v;draw();checks();}});
   drop.addEventListener('click',function(){file.click();});
   drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click();}});
   file.addEventListener('change',function(){add(file.files);file.value='';});
