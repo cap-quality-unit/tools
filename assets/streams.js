@@ -35,6 +35,20 @@
     });
     return out;
   }
+  /* courses of the stream that the streams file does not list for the semester, but the reviewer says were taught */
+  function extraKey(pp, no, sem) { return 'dqu_extra|' + pp + '|' + no + '|' + sem; }
+  function extras(pp, no, sem) { try { return JSON.parse(localStorage.getItem(extraKey(pp, no, sem)) || '[]'); } catch (e) { return []; } }
+  function setExtras(pp, no, sem, list) { try { localStorage.setItem(extraKey(pp, no, sem), JSON.stringify(list)); } catch (e) { } }
+  function notListed(D, pp, st, sem) {
+    var have = offered(D, pp, st, sem).map(function (c) { return c.code; }), out = [];
+    st.courses.forEach(function (c) { if (isOther(c.code) || have.indexOf(c.code) >= 0) return; var cc = D.by[pp + '|' + c.code] || { title: '', type: '' };
+      out.push({ code: c.code, title: cc.title, type: cc.type, secs: /^Interior/.test(pp) ? 'F' : 'M', inst: [], instText: '', extra: true }); });
+    return out;
+  }
+  function taught(D, pp, st, sem) {
+    var ex = extras(pp, st.no, sem);
+    return offered(D, pp, st, sem).concat(notListed(D, pp, st, sem).filter(function (c) { return ex.indexOf(c.code) >= 0; }));
+  }
   function choice() { try { return JSON.parse(localStorage.getItem('dqu_stream') || 'null'); } catch (e) { return null; } }
   function setChoice(c) { try { localStorage.setItem('dqu_stream', JSON.stringify(c)); } catch (e) { } }
   function findStream(D, pp, no) { var p = D.plans.filter(function (x) { return x.pp === pp; })[0]; return p ? p.streams.filter(function (s) { return s.no === +no; })[0] : null; }
@@ -221,9 +235,9 @@
     if (c.pp) pp.value = c.pp;
     var sems = semOptions(), years = [];
     sems.forEach(function (s) { var y = yearOf(s); if (years.indexOf(y) < 0) years.push(y); });
-    (mode === 'year' ? years : sems).forEach(function (v, i) { var o = document.createElement('option'); o.value = v; o.textContent = mode === 'year' ? v + ' AH (semesters ' + v.slice(2) + '1 and ' + v.slice(2) + '2)' : semName(v) + (i === 0 ? ' – current' : (i === 1 ? ' – the usual one to review' : '')); sm.appendChild(o); });
-    sm.value = mode === 'year' ? (c.year && years.indexOf(c.year) >= 0 ? c.year : yearOf(prevSem(DQU.semesterNow()))) : (c.sem && sems.indexOf(c.sem) >= 0 ? c.sem : prevSem(DQU.semesterNow()));
-    box.querySelector('#cSMh').textContent = mode === 'year' ? 'Form 4 covers the whole academic year.' : 'Reviews take place about a month into the next semester, so the previous semester is chosen for you.';
+    (mode === 'year' ? years : sems).forEach(function (v, i) { var o = document.createElement('option'); o.value = v; o.textContent = mode === 'year' ? v + ' AH (semesters ' + v.slice(2) + '1 and ' + v.slice(2) + '2)' : semName(v) + (i === 0 ? ' – to review now' : ''); sm.appendChild(o); });
+    sm.value = mode === 'year' ? (c.year && years.indexOf(c.year) >= 0 ? c.year : yearOf(prevSem(DQU.semesterNow()))) : (c.sem && sems.indexOf(c.sem) >= 0 ? c.sem : DQU.semesterNow());
+    box.querySelector('#cSMh').textContent = mode === 'year' ? 'Form 4 covers the whole academic year.' : 'Review rule: first-semester files are reviewed right after they are submitted in January, by March at the latest; second-semester files are reviewed in October, after the summer break. The semester to review now is chosen for you.';
     function fillStreams() {
       var plan = D.plans.filter(function (p) { return p.pp === pp.value; })[0]; st.innerHTML = '';
       plan.streams.forEach(function (s) { var o = document.createElement('option'); o.value = s.no; o.textContent = streamLabel(s) + (s.courses.length ? '' : ' (no courses)'); st.appendChild(o); });
@@ -233,7 +247,7 @@
       var s = findStream(D, pp.value, st.value), team = box.querySelector('#cTeam'); team.innerHTML = '';
       var a = document.createElement('span'); a.className = 'sv'; a.textContent = 'Supervisor: ' + (s.supervisor || '–'); team.appendChild(a);
       s.reviewers.forEach(function (r) { var b = document.createElement('span'); b.textContent = r; team.appendChild(b); });
-      c = { pp: pp.value, no: +st.value, sem: mode === 'year' ? (c.sem || prevSem(DQU.semesterNow())) : sm.value, year: mode === 'year' ? sm.value : (c.year || yearOf(sm.value)) };
+      c = { pp: pp.value, no: +st.value, sem: mode === 'year' ? (c.sem || DQU.semesterNow()) : sm.value, year: mode === 'year' ? sm.value : (c.year || yearOf(sm.value)) };
       setChoice(c); onChange({ pp: pp.value, stream: s, sem: sm.value, year: sm.value });
     }
     fillStreams();
@@ -299,7 +313,7 @@
 
   global.SR = {
     PLAN: PLAN, AREAS: AREAS, TARGET: TARGET, load: load, two: two, streamLabel: streamLabel, programText: programText, dept: dept, isOther: isOther,
-    semName: semName, prevSem: prevSem, semOptions: semOptions, yearOf: yearOf, offered: offered, choice: choice, setChoice: setChoice, findStream: findStream,
+    semName: semName, prevSem: prevSem, semOptions: semOptions, yearOf: yearOf, offered: offered, taught: taught, notListed: notListed, extras: extras, setExtras: setExtras, choice: choice, setChoice: setChoice, findStream: findStream,
     readList: readList, completeness: completeness, readDocx: readDocx, between: between, boxes: boxes, boxesIn: boxesIn, rowBoxes: rowBoxes, fillLines: fillLines,
     make: make, xlsx: xlsx, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; }
   };

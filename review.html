@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612011920">
-<link rel="stylesheet" href="assets/streams.css?v=202612011920">
+<link rel="stylesheet" href="assets/gen.css?v=202612012128">
+<link rel="stylesheet" href="assets/streams.css?v=202612012128">
 </head>
 <body>
 <header id="top">
@@ -81,14 +81,14 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js?v=202612011920"></script>
-<script src="assets/streams.js?v=202612011920"></script>
+<script src="assets/docxfill.js?v=202612012128"></script>
+<script src="assets/streams.js?v=202612012128"></script>
 <script>
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var D=null,CUR=null,KEY='',st=null;
-var LAMPS=[['spec','Specification'],['fdm','FDM'],['report','Course Report'],['assess','Assessment files'],['form5','Form 5'],['clo','CLO Excel']];
+var LAMPS=[['spec','Course Specification'],['fdm','First Day Materials (FDM)'],['report','Course Report'],['assess','Assessment files'],['form5','Form 5']];
 var COMPS=['Course specification','First Day Materials (FDM)','Course Report','Assessment Record','Student Work Samples','Course CLO Assessment (Excel)','Form 5','Extra files','Other'];
 var VERD=[['ok','No remarks'],['minor','Minor correction'],['major','Major correction']];
 var EVID='Corrected file resubmitted through the course-files website (the new file replaces the old one).';
@@ -120,7 +120,7 @@ function open(){
   $('rdate').value=st.rdate;
   var w=$('who');w.innerHTML='';members().forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;w.appendChild(o);});
   if(members().indexOf(st.who)<0)st.who=members().indexOf(me)>=0?me:(members()[0]||'');w.value=st.who;
-  CUR.courses=SR.offered(D,CUR.pp,CUR.stream,CUR.sem);
+  CUR.courses=SR.taught(D,CUR.pp,CUR.stream,CUR.sem);
   CUR.courses.forEach(function(c){if(!st.rows[c.code])st.rows[c.code]={v:'',nt:false,remark:'',rev:'',fx:[],man:{}};});
   $('pkgMsg').hidden=true;
   if(st.comp)msg('pkgMsg','ok','Review files loaded on '+st.compAt+'. Load them again after the instructors resubmit.');
@@ -133,7 +133,7 @@ function loadPkg(files){
     if(!pkg.n)throw new Error('No review file was found. Choose the .zip file of the folder Inputs of this stream and semester.');
     var map={},found=0;CUR.courses.forEach(function(c){map[c.code]=SR.pkgStatus(pkg,CUR.pp,c,CUR.sem);if((pkg.items[c.code]||[]).some(function(x){return x.sem===CUR.sem;}))found++;});
     if(!found)throw new Error('These review files have no course of this stream in semester '+CUR.sem+'. Check the stream and semester chosen above.');
-    st.comp=map;st.compAt=new Date().toLocaleString('en-GB');applyClosure();save();render();checks();
+    Object.keys(st.rows).forEach(function(k){st.rows[k].man={};});st.comp=map;st.compAt=new Date().toLocaleString('en-GB');applyClosure();save();render();checks();
     msg('pkgMsg','ok','Read the review files: '+found+' of the '+CUR.courses.length+' courses of this stream have submitted files.'+(found<CUR.courses.length?' A course without files has not been submitted yet.':''));
   }).catch(function(e){msg('pkgMsg','bad',e.message||'The files could not be read.');});}
 function comp(code){return st.comp?(st.comp[code]||null):null;}
@@ -144,19 +144,21 @@ function applyClosure(){if(!st||!st.comp)return;
 
 /* ---------- courses ---------- */
 function render(){var box=$('courses');box.innerHTML='';
-  if(!CUR.courses.length){box.innerHTML='<div class="note">The streams file lists no course of this stream in semester '+CUR.sem+'. Choose another semester or stream.</div>';return;}
+  if(!CUR.courses.length){box.innerHTML='<div class="note">The streams file lists no course of this stream in semester '+CUR.sem+'. If a course was taught, add it from the list below; otherwise choose another semester or stream.</div>';extraBox(box);return;}
   CUR.courses.forEach(function(c){var r=st.rows[c.code],d=document.createElement('div');d.className='crs'+(r.nt?' nt':'');d.id='c_'+c.code;
-    d.innerHTML='<div class="hd"><span class="cd"></span><span class="tt"></span><span class="in"></span><span class="cl"></span><label class="ntsw"><input type="checkbox"> Not taught this semester</label></div><div class="bd"><div class="f" style="max-width:520px;margin-bottom:10px"><label style="font-size:13px">Instructor(s) – from the streams file; edit if needed</label><input type="text" class="inst"></div><div class="lamps"></div><div class="miss" hidden></div>'+
-      '<div class="verd"></div><textarea placeholder="Remark (what you checked or found)"></textarea><div class="fx" hidden></div></div>';
+    d.innerHTML='<div class="hd"><span class="cd"></span><span class="tt"></span><span class="in"></span><span class="cl"></span><label class="ntsw"><input type="checkbox"> Not taught this semester</label></div><div class="bd"><div class="f" style="max-width:520px;margin-bottom:10px"><label style="font-size:13px">Instructor(s) – from the streams file; edit if needed</label><input type="text" class="inst"></div><div class="qh">1. Files in the review folder <b>· required</b><span class="qs"></span></div><div class="files"></div><div class="miss" hidden></div>'+
+      '<div class="qh">2. Result of the review <b>· required</b></div><div class="verd"></div><textarea placeholder="Remark (what you checked or found)"></textarea><div class="fx" hidden></div></div>';
     d.querySelector('.cd').textContent=c.code;d.querySelector('.tt').textContent=c.title;d.querySelector('.in').textContent=r.inst||c.instText;
     var ii=d.querySelector('.inst');ii.value=r.inst||c.instText;ii.addEventListener('input',function(){r.inst=ii.value.trim()===c.instText?'':ii.value;d.querySelector('.in').textContent=ii.value;saveSoon();});
     var nt=d.querySelector('.ntsw input');nt.checked=!!r.nt;nt.addEventListener('change',function(){r.nt=nt.checked;save();applyClosure();render();checks();});
     if(r.nt){box.appendChild(d);return;}
     if(r.closed)d.querySelector('.cl').outerHTML='<span class="closed">Corrected · resubmitted '+nice(r.closed)+'</span>';
     else if(needsF2(r))d.querySelector('.cl').outerHTML='<span class="open">Form 2 · open</span>';
-    var L=d.querySelector('.lamps');LAMPS.forEach(function(k){var v=val(c.code,k[0]),s=document.createElement('span');s.className='lamp'+(v===true?' y':(v===false?' n':''))+(st.comp?'':' click');s.textContent=(v===true?'✓ ':(v===false?'✕ ':'? '))+k[1];
-      if(!st.comp){s.title='Click to change';s.addEventListener('click',function(){var cur=val(c.code,k[0]);r.man[k[0]]=cur===null?true:(cur===true?false:null);if(r.man[k[0]]===null)delete r.man[k[0]];save();render();checks();});}
-      L.appendChild(s);});
+    var L=d.querySelector('.files');d.querySelector('.qs').textContent=st.comp?'Filled from the review files you loaded; change any answer if needed.':'Load the review files (step 2) to fill these in, or answer Yes or No for each file.';
+    LAMPS.forEach(function(k){var v=val(c.code,k[0]),row=document.createElement('div');row.className='fi'+(v===null?' unk':'');row.innerHTML='<span class="fn"></span>';row.querySelector('.fn').textContent=k[1];
+      [['Yes',true],['No',false]].forEach(function(o){var l=document.createElement('label');l.className=o[1]?'yes':'no';l.innerHTML='<input type="radio"><span></span>';var inp=l.querySelector('input');inp.name='f_'+c.code+'_'+k[0];inp.checked=v===o[1];l.querySelector('span').textContent=o[0];
+        inp.addEventListener('change',function(){r.man[k[0]]=o[1];save();render();checks();});row.appendChild(l);});
+      L.appendChild(row);});
     var cc=comp(c.code);if(cc&&cc.miss.length){var m=d.querySelector('.miss');m.hidden=false;m.textContent='Missing in the review files: '+cc.miss.join(', ')+'.';}
     var V=d.querySelector('.verd');VERD.forEach(function(v,i){var l=document.createElement('label');l.className='v'+(i+1);l.innerHTML='<input type="radio"><span></span>';var inp=l.querySelector('input');inp.name='v_'+c.code;inp.checked=r.v===v[0];l.querySelector('span').textContent=v[1];
       inp.addEventListener('change',function(){r.v=v[0];if(!r.rev)r.rev=st.who;if(needsF2(r)&&!r.fx.length)r.fx.push({comp:'',f:r.remark||'',a:'',due:''});save();applyClosure();render();checks();});V.appendChild(l);});
@@ -172,21 +174,30 @@ function render(){var box=$('courses');box.innerHTML='';
         var td3=document.createElement('td'),i3=document.createElement('input');i3.type='text';i3.placeholder='e.g. 2 weeks';i3.value=x.due||'';i3.addEventListener('input',function(){x.due=i3.value;saveSoon();});td3.appendChild(i3);tr.appendChild(td3);
         var td4=document.createElement('td');td4.innerHTML='<button type="button" class="ib del" aria-label="Remove finding">✕</button>';td4.querySelector('button').addEventListener('click',function(){r.fx.splice(i,1);save();render();checks();});tr.appendChild(td4);t.appendChild(tr);});
       fx.querySelector('button.btn').addEventListener('click',function(){r.fx.push({comp:'',f:'',a:'',due:''});save();render();checks();});}
-    box.appendChild(d);});}
+    box.appendChild(d);});extraBox(box);}
+function extraBox(box){var L=SR.notListed(D,CUR.pp,CUR.stream,CUR.sem);if(!L.length)return;var ex=SR.extras(CUR.pp,CUR.stream.no,CUR.sem);
+  var d=document.createElement('div');d.className='extra';d.innerHTML='<div class="qh">Other courses of this stream <span class="qs">The streams file does not list these courses for semester '+CUR.sem+'. If one of them was taught, tick it to add it to the review.</span></div><div class="exl"></div>';
+  var l=d.querySelector('.exl');L.forEach(function(c){var lab=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=ex.indexOf(c.code)>=0;
+    i.addEventListener('change',function(){var e=SR.extras(CUR.pp,CUR.stream.no,CUR.sem).filter(function(x){return x!==c.code;});if(i.checked)e.push(c.code);SR.setExtras(CUR.pp,CUR.stream.no,CUR.sem,e);open();});
+    lab.appendChild(i);lab.appendChild(document.createTextNode(' '+c.code+' '+c.title+' · taught this semester'));l.appendChild(lab);});
+  box.appendChild(d);}
 
 /* ---------- checks ---------- */
 function problems(){var P=[],W=[];
   if(!st.rdate)P.push(['Enter the review date.','s1']);
   if(!CUR.courses.length)P.push(['There is no course to review in this stream and semester.','s3']);
   CUR.courses.forEach(function(c){var r=st.rows[c.code];if(r.nt)return;
+    var unk=LAMPS.filter(function(k){return val(c.code,k[0])===null;});
+    if(unk.length)P.push([c.code+': answer Yes or No for '+unk.map(function(k){return k[1];}).join(', ')+' (or load the review files in step 2).','c_'+c.code]);
     if(!r.v)P.push([c.code+': choose the result (or tick “Not taught this semester”).','c_'+c.code]);
+    if(!String(r.inst||c.instText||'').trim())P.push([c.code+': enter the instructor(s).','c_'+c.code]);
     else{if(!r.rev)P.push([c.code+': choose the reviewer.','c_'+c.code]);
       if(needsF2(r)){var fx=r.fx.filter(function(x){return String(x.f||'').trim()||String(x.a||'').trim();});
         if(!fx.length)P.push([c.code+': add at least one finding for Form 2.','c_'+c.code]);
         else if(fx.some(function(x){return !x.comp||!String(x.f||'').trim()||!String(x.a||'').trim();}))P.push([c.code+': every finding needs the component, the finding and the corrective action.','c_'+c.code]);}}
     var miss=LAMPS.slice(0,5).filter(function(k){return val(c.code,k[0])===false;});
     if(r.v==='ok'&&miss.length)W.push([c.code+' has no remarks, but files are missing ('+miss.map(function(k){return k[1];}).join(', ')+').','c_'+c.code]);});
-  if(!st.comp&&CUR.courses.some(function(c){return !st.rows[c.code].nt&&LAMPS.slice(0,5).some(function(k){return val(c.code,k[0])===null;});}))W.push(['Load the review files (step 2), or tick the files of every course yourself; unknown files are left unticked in Form 1.','s2']);
+
   return {P:P,W:W};}
 function checks(){if(!st)return;var r=problems(),ul=$('checks');ul.innerHTML='';
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate the forms.';ul.appendChild(li);}

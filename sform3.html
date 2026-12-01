@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612011920">
-<link rel="stylesheet" href="assets/streams.css?v=202612011920">
+<link rel="stylesheet" href="assets/gen.css?v=202612012128">
+<link rel="stylesheet" href="assets/streams.css?v=202612012128">
 </head>
 <body>
 <header id="top">
@@ -85,8 +85,9 @@
 
 <section class="card rv in" id="s7">
 <header><span class="sn">7</span><h2>VII. Recommendations to the Quality Unit</h2></header>
+<p class="help">Required: tick at least one, or write one under Other.</p>
 <div class="boxes" id="qu"></div>
-<div class="f" style="margin-top:8px"><label for="quOther">Other (optional)</label><input type="text" id="quOther"></div>
+<div class="f" style="margin-top:8px"><label for="quOther">Other</label><input type="text" id="quOther"></div>
 <div class="f" style="margin-top:12px"><label for="pri">Priority recommendations, rationale, expected support and proposed timeline</label><textarea id="pri" rows="4" placeholder="Optional. Each line becomes one paragraph."></textarea></div>
 </section>
 
@@ -107,8 +108,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js?v=202612011920"></script>
-<script src="assets/streams.js?v=202612011920"></script>
+<script src="assets/docxfill.js?v=202612012128"></script>
+<script src="assets/streams.js?v=202612012128"></script>
 <script>
 (function(){
 'use strict';
@@ -145,14 +146,14 @@ function open(){
   KEY='dqu_f3|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.sem;
   try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
   if(!st)st={rdate:iso(new Date()),rev:null,revSrc:'',files:{},plan:[],t:{},qu:[]};
-  CUR.courses=SR.offered(D,CUR.pp,CUR.stream,CUR.sem);
+  CUR.courses=SR.taught(D,CUR.pp,CUR.stream,CUR.sem);
   [].forEach.call(document.querySelectorAll('.semx'),function(e){e.textContent=CUR.sem;});
   $('rdate').value=st.rdate;['t_STR','t_WEAK','t_OPP','major','quOther','pri'].forEach(function(id){$(id).value=st.t[id]||'';});$('overall').value=st.t.overall||'';
   $('revMsg').hidden=true;$('filesMsg').hidden=true;
   if(!st.rev){var r=null;try{r=JSON.parse(localStorage.getItem('dqu_rev2|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.sem)||'null');}catch(e){}
     if(r&&r.rows){st.rev={};CUR.courses.forEach(function(c){var x=r.rows[c.code];if(x&&x.nt)st.rev[c.code]={v:'nt',miss:false};else if(x&&x.v){var cc=r.comp&&r.comp[c.code];st.rev[c.code]={v:x.v,miss:cc?cc.miss.length>0:false};}});st.revSrc='Forms 1 and 2 made in this browser';}}
   $('revSrc').textContent=st.rev?'Taken from '+st.revSrc+'. You can load the Form 1 file instead.':'Load the Form 1 of this stream and semester (or make Forms 1 and 2 in this browser first).';
-  var q=$('qu');q.innerHTML='';QU.forEach(function(lab){var l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=st.qu.indexOf(lab)>=0;i.addEventListener('change',function(){st.qu=st.qu.filter(function(x){return x!==lab;});if(i.checked)st.qu.push(lab);save();});l.appendChild(i);l.appendChild(document.createTextNode(lab));q.appendChild(l);});
+  var q=$('qu');q.innerHTML='';QU.forEach(function(lab){var l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=st.qu.indexOf(lab)>=0;i.addEventListener('change',function(){st.qu=st.qu.filter(function(x){return x!==lab;});if(i.checked)st.qu.push(lab);save();checks();});l.appendChild(i);l.appendChild(document.createTextNode(lab));q.appendChild(l);});
   renderNums();renderFiles();renderPlan();checks();
 }
 
@@ -162,6 +163,8 @@ function loadF1(f0){var f;SR.expand([f0]).then(function(fs){f=fs.filter(function
   if(x.stamp[2]!==SR.PLAN[CUR.pp]||+x.stamp[3]!==CUR.stream.no||x.stamp[4]!==CUR.sem)throw new Error(f.name+' is for another stream or semester ('+x.stamp.slice(2).join(' · ')+').');
   st.rev={};(x.tables[1]||[]).slice(1).forEach(function(row){var code=String(row[1]||'').split('/')[0].trim(),rem=String(row[7]||'');
     var v=/^Major/.test(rem)?'major':(/^Minor/.test(rem)?'minor':(/^(Sound|No remarks)/.test(rem)?'ok':(/^Not taught/.test(rem)?'nt':'')));if(code&&v)st.rev[code]={v:v,miss:/Missing in the system/.test(rem)||row.slice(2,7).some(function(c){return /☒\s*No/.test(c);})};});
+  var have=CUR.courses.map(function(c){return c.code;}),add=SR.notListed(D,CUR.pp,CUR.stream,CUR.sem).filter(function(c){return st.rev[c.code]&&st.rev[c.code].v!=='nt'&&have.indexOf(c.code)<0;});
+  if(add.length){SR.setExtras(CUR.pp,CUR.stream.no,CUR.sem,SR.extras(CUR.pp,CUR.stream.no,CUR.sem).concat(add.map(function(c){return c.code;})));CUR.courses=SR.taught(D,CUR.pp,CUR.stream,CUR.sem);renderFiles();renderPlan();}
   st.revSrc=f.name;save();renderNums();checks();$('revSrc').textContent='Taken from '+f.name+'.';msg('revMsg','ok','Read the results of '+Object.keys(st.rev).length+' courses from '+f.name+'.');
 }).catch(function(e){msg('revMsg','bad',e.message);});}
 function counts(){var R=st.rev||{},codes=Object.keys(R).filter(function(c){return R[c].v!=='nt';}),comp=codes.filter(function(c){return R[c].v==='ok'&&!R[c].miss;}),imp=codes.filter(function(c){return R[c].v!=='ok'||R[c].miss;});
@@ -230,6 +233,7 @@ function problems(){var P=[],W=[],n=counts();
   if(on.some(function(p){return !String(p.act||'').trim()||!String(p.resp||'').trim();}))P.push(['VI: every action used needs the action and the responsible.','s5']);
   if(!String(st.t.major||'').trim())P.push(['II: write the major observations.','s6']);
   if(!st.t.overall)P.push(['II: choose the overall stream evaluation.','s6']);
+  if(!st.qu.length&&!String(st.t.quOther||'').trim())P.push(['VII: tick at least one recommendation to the Quality Unit, or write one under Other.','s7']);
   var missing=act().filter(function(c){return !filesOf('Form5',c.code).length;}).map(function(c){return c.code;});
   if(missing.length&&Object.keys(st.files).length)W.push(['No Form 5 loaded for: '+missing.join(', ')+'.','s3']);
   return {P:P,W:W};}

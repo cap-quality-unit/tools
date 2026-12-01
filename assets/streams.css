@@ -71,3 +71,26 @@ details.merge summary{cursor:pointer;color:var(--navy);font-weight:700}
 .crs.nt .bd{display:none}
 .crs.nt .hd{opacity:.75}
 .clr{background:none;border:0;color:var(--teal);font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:underline;padding:4px 6px}
+/* required questions on each course card (Forms 1 and 2) */
+.qh{font-size:15px;font-weight:800;color:var(--navy);margin:14px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.qh b{color:var(--red);font-weight:700;font-size:13px}
+.qh .qs{font-size:13px;font-weight:500;color:var(--text-2);flex-basis:100%}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;margin-bottom:6px}
+.fi{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;padding:8px 10px}
+.fi.unk{border:2px solid #E0A82E;background:#FFF9EC}
+.fi .fn{flex:1;font-size:14.5px;font-weight:700;color:var(--navy)}
+.fi label{display:flex;align-items:center;gap:6px;border:1px solid #B8C2D1;padding:6px 14px;cursor:pointer;font-size:14px;font-weight:700;color:var(--navy);background:#fff}
+.fi label input{accent-color:var(--gold)}
+.fi label.yes:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}
+.fi label.no:has(input:checked){background:var(--red);border-color:var(--red);color:#fff}
+.crs.nt .files,.crs.nt .qh{display:none}
+.extra{border:1px dashed #B8C2D1;background:#FAFBFD;padding:6px 16px 14px;margin-top:14px}
+.exl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:6px 14px}
+.exl label{font-size:14px;color:var(--navy);display:flex;gap:8px;align-items:center;cursor:pointer}
+.exl input{width:17px;height:17px;accent-color:var(--gold)}
+/* option groups (Form 3 VII, Form 4 IV and V): one clear card per option */
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px;margin:6px 0 4px}
+.boxes label{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);background:#fff;padding:11px 13px;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.boxes label:hover{border-color:#B8C2D1}
+.boxes label input{flex:0 0 auto;width:17px;height:17px;margin:2px 0 0;accent-color:var(--navy)}
+.boxes label:has(input:checked){background:var(--tint-navy);border-color:var(--navy);color:var(--navy);font-weight:600}

@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612011920">
-<link rel="stylesheet" href="assets/streams.css?v=202612011920">
+<link rel="stylesheet" href="assets/gen.css?v=202612012128">
+<link rel="stylesheet" href="assets/streams.css?v=202612012128">
 </head>
 <body>
 <header id="top">
@@ -67,7 +67,7 @@
 <section class="card rv in" id="s5">
 <header><span class="sn">5</span><h2>III–V. Lessons, recommendations and decision</h2></header>
 <div class="f"><label for="next">III. Lessons learned and recommendations for the next cycle <span class="req">*</span></label><textarea id="next" rows="4" placeholder="Each line becomes one paragraph."></textarea></div>
-<div class="part" style="margin-top:14px"><h3 style="color:var(--navy)">IV. Stream supervisor recommendations</h3><div class="boxes" id="sr"></div><div class="f"><label for="srOther">Other (optional)</label><input type="text" id="srOther"></div></div>
+<div class="part" style="margin-top:14px"><h3 style="color:var(--navy)">IV. Stream supervisor recommendations <span class="req" style="color:var(--red)">*</span></h3><p class="help">Tick at least one, or write one under Other.</p><div class="boxes" id="sr"></div><div class="f"><label for="srOther">Other</label><input type="text" id="srOther"></div></div>
 <div class="part" style="margin-top:14px"><h3 style="color:var(--navy)">V. Overall closing-the-loop decision <span class="req" style="color:var(--red)">*</span></h3><div class="boxes" id="cd"></div><div class="hint" id="cdHint"></div></div>
 </section>
 
@@ -95,8 +95,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js?v=202612011920"></script>
-<script src="assets/streams.js?v=202612011920"></script>
+<script src="assets/docxfill.js?v=202612012128"></script>
+<script src="assets/streams.js?v=202612012128"></script>
 <script>
 (function(){
 'use strict';
@@ -191,6 +191,7 @@ function problems(){var P=[],W=[];
   if(st.acts.some(function(a){return !a.status||!a.dec;}))P.push(['II: choose the status and the decision of every action.','s4']);
   if(st.acts.some(function(a){return a.status==='Completed'&&!String(a.ev||'').trim();}))P.push(['II: a completed action needs its evidence or location.','s4']);
   if(!String(st.t.next||'').trim())P.push(['III: write the lessons learned and recommendations for the next cycle.','s5']);
+  if(!st.sr.length&&!String(st.t.srOther||'').trim())P.push(['IV: tick at least one stream supervisor recommendation, or write one under Other.','s5']);
   if(!st.cd)P.push(['V: choose the overall closing-the-loop decision.','s5']);
   return {P:P,W:W};}
 function checks(){if(!st)return;var r=problems(),ul=$('checks');ul.innerHTML='';
