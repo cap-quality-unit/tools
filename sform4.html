@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612012128">
-<link rel="stylesheet" href="assets/streams.css?v=202612012128">
+<link rel="stylesheet" href="assets/gen.css?v=202612012223">
+<link rel="stylesheet" href="assets/streams.css?v=202612012223">
 </head>
 <body>
 <header id="top">
@@ -95,8 +95,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js?v=202612012128"></script>
-<script src="assets/streams.js?v=202612012128"></script>
+<script src="assets/docxfill.js?v=202612012223"></script>
+<script src="assets/streams.js?v=202612012223"></script>
 <script>
 (function(){
 'use strict';
@@ -161,6 +161,7 @@ function loadF3(files0){var errs=[],n=0;
 function loadCR(files0){var errs=[],n=0,hit=0;
   SR.expand(files0).then(function(files){files=files.filter(function(f){return /\.docx$/i.test(f.name);});return Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
     docs.forEach(function(x){if(!x)return;
+      if(x.gen&&x.type==='Form5')return;
       if(!x.gen||(x.type!=='CourseReport'&&x.type!=='FEReport')){errs.push(x.name+' is not a Course Report made with the generator.');return;}
       var code=x.stamp[2],sem=x.stamp[3],sec=x.stamp[4],Dt=x.tables.filter(function(t){return t[0]&&t[0][0]==='Action'&&/Percentage/.test(t[0][1]||'');})[0]||[];n++;
       st.acts.forEach(function(a){if(a.code!==code||sem<=a.sem)return;var best=null,bs=0;
@@ -176,7 +177,7 @@ function suggestCD(){var A=st.acts;if(!A.length||A.some(function(a){return !a.st
 
 function render(){var box=$('acts');box.innerHTML='';
   if(!st.acts.length){box.innerHTML='<div class="note" style="margin:0">Load the two Form 3 files in step 2; their actions appear here.</div>';return;}
-  var t=document.createElement('table');t.innerHTML='<tr><th style="width:7%">Sem.</th><th style="width:14%">Course · area</th><th>Improvement action</th><th style="width:14%">Responsible</th><th style="width:12%">Status</th><th style="width:22%">Evidence / location</th><th style="width:11%">Decision</th></tr>';
+  var t=document.createElement('table');t.innerHTML='<tr><th style="width:7%">Sem.</th><th style="width:14%">Course · area</th><th>Improvement action</th><th style="width:14%">Responsible</th><th style="width:14%">Status</th><th style="width:19%">Evidence / location</th><th style="width:12%">Decision</th></tr>';
   st.acts.forEach(function(a){var tr=document.createElement('tr');
     [a.sem,a.code+(a.area?' · '+a.area:''),a.act,a.resp].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
     [['status',STS],['ev',null],['dec',DEC]].forEach(function(k){var td=document.createElement('td'),el;
