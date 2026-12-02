@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612030016">
-<link rel="stylesheet" href="assets/streams.css?v=202612030016">
-<link rel="stylesheet" href="assets/header.css?v=202612030016">
+<link rel="stylesheet" href="assets/gen.css?v=202612030059">
+<link rel="stylesheet" href="assets/streams.css?v=202612030059">
+<link rel="stylesheet" href="assets/header.css?v=202612030059">
 </head>
 <body>
 <header id="top">
@@ -106,9 +106,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612030016"></script>
-<script src="assets/docxfill.js?v=202612030016"></script>
-<script src="assets/streams.js?v=202612030016"></script>
+<script src="assets/vendor/jszip.min.js?v=202612030059"></script>
+<script src="assets/docxfill.js?v=202612030059"></script>
+<script src="assets/streams.js?v=202612030059"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -234,12 +234,16 @@ function restore(sem){var me=FORMS.filter(function(x){var d=x.data;return d&&d.p
   if(full&&(!st.savedAt||full.data.at>st.savedAt)){var o=full.data.st;['rows','plan','t','qu','who','rdate','made','extra'].forEach(function(k){if(o[k]!==undefined)st[k]=o[k];});
     st.savedAt=full.data.at;got.plan=!!(o.plan&&o.plan.length);note.push('Form '+(full.type==='StreamForm1'?'1':'3')+' of '+nice(full.data.at.slice(0,10)));
     if(st.who){WHO=st.who;$('who').value=st.who;}if(st.rdate){RDATE=st.rdate;$('rdate').value=st.rdate;}fields();}
+  Object.keys(st.rows).forEach(function(k){delete st.rows[k].f2Folder;});
   me.filter(function(x){return x.data.kind==='dqu_sem_f2';}).forEach(function(x){var d=x.data,r=st.rows[d.code];
     if(!r||!r.f2At||(d.row.ok2&&!r.ok2)||(d.at>(st.savedAt||''))){st.rows[d.code]=d.row;if(!d.row.f2At)st.rows[d.code].f2At=d.at.slice(0,10);note.push('Form 2 of '+d.code);}
     var rr=st.rows[d.code];if(rr){var stt=d.row.ok2?'closed':'open';if(!rr.f2Folder||d.at>rr.f2Folder.at)rr.f2Folder={at:d.at,st:stt};}});
   CUR.courses.forEach(function(c){if(!st.rows[c.code])st.rows[c.code]={v:'',nt:false,remark:'',rev:'',fx:[],man:{},inst:'',mail:'',ok2:false};});
   got.note=note.length?'Your review was restored from the forms in the folder ('+note.join(', ')+').':'';return got;}
-function useSem(sem){open(sem);var restored=restore(sem);var pkg=PKG,docs=DOCS,map={};
+function useSem(sem){open(sem);
+  /* the folder is the record of what was sent: forget the Form 2 files seen in an earlier load */
+  Object.keys(st.rows).forEach(function(k){delete st.rows[k].f2Folder;});
+  var restored=restore(sem);var pkg=PKG,docs=DOCS,map={};
   CUR.courses.forEach(function(c){map[c.code]=SR.pkgStatus(pkg,CUR.pp,c,CUR.sem);});
   Object.keys(st.rows).forEach(function(k){st.rows[k].man={};});
   st.comp=map;st.compAt=iso(new Date());
@@ -318,7 +322,7 @@ function renderSend(){var box=$('send'),f2=CUR.courses.filter(function(c){return
   if(!f2.length){box.innerHTML='';box.className='send';return;}
   var many=f2.length>1;
   box.className='send on';box.innerHTML='<div class="sh"><span class="sn sn-sm">✉</span><div><b>Form 2 · correction requests</b><span>For '+f2.map(function(c){return c.code;}).join(', ')+'. Sent to the instructor by email.</span></div></div>'+
-    '<ol class="steps"><li><b>Normally nothing to do here:</b> press <b>Make the forms</b> in step 4. Form 2 is made with Forms 1 and 3, and all go in one submission. Each Form 2 reaches its instructor by email.</li><li><b>To send it earlier</b>, before the stream report is ready: press the button below, then upload the file alone in the submission form. Step 4 will not send it again.</li><li>The instructor corrects the files and submits the complete set again; you receive an email. Load the semester folder again in step 1, check the files and tick <b>Corrections received and checked</b>. The closed Form 2 is then made in step 4.</li></ol>'+
+    '<ol class="steps"><li><b>Normally nothing to do here:</b> press <b>Make the forms</b> in step 4. Form 2 is made with Forms 1 and 3, and all go in one submission. Each Form 2 reaches its instructor by email.</li><li><b>To send it earlier</b>, before the stream report is ready: press the button below, then upload the file alone in the submission form. Before step 4, load the semester folder again: a Form 2 that is already in the folder is not made again.</li><li>The instructor corrects the files and submits the complete set again; you receive an email. Load the semester folder again in step 1, check the files and tick <b>Corrections received and checked</b>. The closed Form 2 is then made in step 4.</li></ol>'+
     '<div class="outs"><button class="btn btn-gold btn-sm" type="button" id="f2Btn">Send Form 2 now (optional)</button></div><div class="hint" id="f2Hint"></div>';
   $('f2Btn').addEventListener('click',makeF2);}
 
@@ -380,7 +384,7 @@ function problems(){var P1=[],P2=[],P3=[],W=[];
   CUR.courses.forEach(function(c){courseProblems(c,P2);var r=st.rows[c.code];
     var miss=LAMPS.filter(function(k){return val(c.code,k[0])===false;});
     if(!r.nt&&r.v==='ok'&&miss.length)W.push([c.code+' has no remarks, but files are missing ('+miss.map(function(k){return k[1];}).join(', ')+').','c_'+c.code]);
-    if(needsF2(r)&&!r.ok2)W.push([c.code+': Form 2 is still open. Tick “Corrections received and checked” when the corrected files arrive; until then Form 1 shows it as open.','c_'+c.code]);});
+    if(needsF2(r)&&!r.ok2)W.push([c.code+': Form 2 is open. This is normal: it is made with the forms and sent to the instructor. Later, when the corrected files arrive, tick “Corrections received and checked”.','c_'+c.code]);});
   [['t_STR','Strengths'],['t_WEAK','Weaknesses and areas for improvement'],['t_OPP','Opportunities for improvement']].forEach(function(x){if(!String(st.t[x[0]]||'').trim())P3.push(['Write the '+x[1].toLowerCase()+'.','s3']);});
   var on=st.plan.filter(function(p){return p.on;});if(!on.length)P3.push(['Keep or add at least one improvement action.','plan']);
   if(on.some(function(p){return !String(p.act||'').trim()||!String(p.resp||'').trim();}))P3.push(['Every improvement action used needs the action and the responsible.','plan']);
@@ -453,17 +457,17 @@ function makeF2(){var btn=$('f2Btn');if(btn.dataset.bad){toast('Complete the For
 function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();toast('Please complete the items marked in red first.');return;}
   var btn=$('genBtn');btn.disabled=true;btn.textContent='Making the forms…';var out=[];
   /* the Form 2 files not sent yet, or closed since they were sent: each goes to its instructor by email */
-  var f2=CUR.courses.filter(function(c){var r=st.rows[c.code];return needsF2(r)&&(r.f2Made||(r.f2At?'open':''))!==(closedOn(r)?'closed':'open');});
+  var f2=CUR.courses.filter(function(c){var r=st.rows[c.code];return needsF2(r)&&!(r.f2Folder&&r.f2Folder.st===(closedOn(r)?'closed':'open'));});
   form1().then(function(b){out.push([fname('Form1'),b]);return form3();}).then(function(b){out.push([fname('Form3'),b]);
     return f2.reduce(function(p,c){return p.then(function(){var r=st.rows[c.code];if(!r.ok2&&!r.f2At)r.f2At=iso(new Date());return form2(c).then(function(x){r.f2Made=closedOn(r)?'closed':'open';out.push([fname('Form2',c.code+(closedOn(r)?'_Closed':'')),x]);});});},Promise.resolve());})
   .then(function(){st.made=iso(new Date());save();checks();render();
-    var n=out.length,w=n===2?'both files':'all '+n+' files',inF=[],loc=[];CUR.courses.forEach(function(c){var r=st.rows[c.code];if(!needsF2(r)||f2.indexOf(c)>=0)return;var now=closedOn(r)?'closed':'open';if(r.f2Folder&&r.f2Folder.st===now)inF.push(c.code+' ('+nice(r.f2Folder.at.slice(0,10))+')');else loc.push(c.code);});
-    showDone($('done'),'The forms are ready.','Check them in Word, then upload '+w+' in one submission of the submission form.'+(f2.length?' Each Form 2 reaches its course instructor by email.':'')+(inF.length?' Form 2 of '+inF.join(', ')+' is already in the semester folder: it was sent then, so it is not made again.':'')+(loc.length?' Form 2 of '+loc.join(', ')+' was made earlier on this page but is not in the semester folder yet; if you did not submit it, press Send Form 2 now in step 2.':'')+(n>10?' The form takes up to 10 files at a time: submit the rest in a second submission.':''),out);toast(n+' files made.');})
+    var n=out.length,w=n===2?'both files':'all '+n+' files',inF=[];CUR.courses.forEach(function(c){var r=st.rows[c.code];if(needsF2(r)&&f2.indexOf(c)<0&&r.f2Folder)inF.push(c.code+' ('+nice(r.f2Folder.at.slice(0,10))+')');});
+    showDone($('done'),'The forms are ready.','Check them in Word, then upload '+w+' in one submission of the submission form.'+(f2.length?' Each Form 2 reaches its course instructor by email.':'')+(inF.length?' Form 2 of '+inF.join(', ')+' is already in the semester folder: it was sent then, so it is not made again.':'')+(n>10?' The form takes up to 10 files at a time: submit the rest in a second submission.':''),out);toast(n+' files made.');})
   .catch(function(e){toast('The forms could not be made: '+e.message);console.error(e);})
   .then(function(){btn.disabled=false;btn.textContent='Make the forms';});}
 })();
 
 </script>
-<script src="assets/update.js?v=202612030016"></script>
+<script src="assets/update.js?v=202612030059"></script>
 </body>
 </html>

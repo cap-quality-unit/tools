@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612030016">
-<link rel="stylesheet" href="assets/streams.css?v=202612030016">
-<link rel="stylesheet" href="assets/header.css?v=202612030016">
+<link rel="stylesheet" href="assets/gen.css?v=202612030059">
+<link rel="stylesheet" href="assets/streams.css?v=202612030059">
+<link rel="stylesheet" href="assets/header.css?v=202612030059">
 </head>
 <body>
 <header id="top">
@@ -103,9 +103,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612030016"></script>
-<script src="assets/docxfill.js?v=202612030016"></script>
-<script src="assets/streams.js?v=202612030016"></script>
+<script src="assets/vendor/jszip.min.js?v=202612030059"></script>
+<script src="assets/docxfill.js?v=202612030059"></script>
+<script src="assets/streams.js?v=202612030059"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -129,10 +129,11 @@ function sems(){if(CUR.year==='TEST')return ['TEST','TEST-'];var y=CUR.year.slic
 /* the follow-up year of the actions of a semester review: x2 → the next year, x1 → its own year */
 function fuYear(sem){if(sem==='TEST')return 'TEST';var y=+sem.slice(0,2);return '14'+(sem.slice(2)==='2'?y+1:y);}
 /* a Form 3 made before the site (Word template, no stamp): its semester is in the file name, e.g. FORM 3 - 471.docx */
-function oldF3(x){if(x.gen)return null;var m=/FORM\s*3\s*-\s*(\d{3})\b/i.exec(x.name);if(!m)return null;
-  var t0=x.tables[0]||[],no=null;t0.forEach(function(r){if(/^Stream Number/i.test(r[0]||'')){var n=/^\s*(\d+)/.exec(r[1]||'');if(n)no=+n[1];}});
-  var T=x.tables.some(function(t){return t[0]&&t[0][0]==='Course'&&/Improvement Action/.test(t[0][2]||'');});
-  return T&&no===CUR.stream.no?m[1]:null;}
+function actTable(x){return x.tables.filter(function(t){return t[0]&&t[0][0]==='Course'&&/Improvement Action/.test(t[0][2]||'');})[0]||null;}
+function nActs(x){if(x.data&&x.data.st&&x.data.st.plan)return x.data.st.plan.filter(function(p){return p.on;}).length;var T=actTable(x);return T?T.slice(1).filter(function(r){return String(r[2]||'').trim();}).length:0;}
+function oldF3(x){if(x.gen)return null;var m=/FORM[\s_-]*3\D*?(\d{3})(?!\d)/i.exec(x.name);if(!m||!actTable(x))return null;
+  var no=null;(x.tables[0]||[]).forEach(function(r){if(/^Stream Number/i.test(r[0]||'')){var n=/(\d+)/.exec(r[1]||'');if(n)no=+n[1];}});
+  return no===null||no===CUR.stream.no?m[1]:null;}
 function nextSem(s){return s.slice(2)==='1'?s.slice(0,2)+'2':String(+s.slice(0,2)+1)+'1';}
 function semState(sem){try{return JSON.parse(localStorage.getItem('dqu_sem|'+CUR.pp+'|'+CUR.stream.no+'|'+sem)||'null');}catch(e){return null;}}
 function ticked(cell,list){var m=null;list.forEach(function(l){if(new RegExp('☒\\s*'+l.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(cell))m=l;});return m;}
@@ -185,7 +186,9 @@ function loadYear(files0){if(!CUR){msg('f3Msg','bad','Choose your program, plan 
     return Promise.all([Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});})),SR.readReviewDocs(files)]);}).then(function(res){
     var F3=[];res[0].forEach(function(x){if(!x)return;if(x.gen&&x.type==='StreamForm3'&&x.stamp[2]===SR.PLAN[CUR.pp]&&+x.stamp[3]===CUR.stream.no){x.sem=x.stamp[4];F3.push(x);return;}var o=oldF3(x);if(o){x.sem=o;F3.push(x);}});
     /* one Form 3 per semester: the newest */
-    var by={};F3.forEach(function(x){var b=by[x.sem],at=x.data&&x.data.at||'';if(!b||at>(b.data&&b.data.at||''))by[x.sem]=x;});F3=Object.keys(by).map(function(k){return by[k];});
+    /* one Form 3 per semester: a blank one is left out; a Form 3 made on the site comes first (the newest), then the one with the most actions */
+    F3=F3.filter(function(x){x.n=nActs(x);return x.n>0;});
+    var by={};F3.forEach(function(x){var b=by[x.sem];if(!b){by[x.sem]=x;return;}var xa=x.data&&x.data.at||'',ba=b.data&&b.data.at||'';if(xa!==ba?xa>ba:x.n>b.n)by[x.sem]=x;});F3=Object.keys(by).map(function(k){return by[k];});
     if(!F3.length)throw new Error('No Form 3 of '+esc(SR.streamLabel(CUR.stream))+' was found. Load the two year folders under <b>'+esc(SR.folderOf(CUR.pp,CUR.stream.no))+'</b> (see the steps above).');
     var years=[];F3.forEach(function(x){var y=fuYear(x.sem);if(years.indexOf(y)<0)years.push(y);});
     var reps=res[1].recs.filter(function(r){return r.kind==='Report';});
@@ -210,7 +213,7 @@ function takeF3(x){var sem=x.sem||x.stamp[4];
   if(x.data&&x.data.kind==='dqu_sem'&&x.data.st&&x.data.st.plan){var old0={};st.acts.forEach(function(a){old0[key(a)]=a;});st.acts=st.acts.filter(function(a){return a.sem!==sem;});var seen0={};
     x.data.st.plan.filter(function(p){return p.on;}).forEach(function(p){var a={sem:sem,code:p.course,area:p.area||'',obs:p.obs,act:p.act,resp:p.resp,ind:p.ind,due:p.tgt,status:'',ev:'',dec:'',auto:''},k=key(a);if(seen0[k])return;seen0[k]=1;st.acts.push(old0[k]||a);});
     st.f3[sem]=x.name;return;}
-  var T=x.tables.filter(function(t){return t[0]&&t[0][0]==='Course'&&/Improvement Action/.test(t[0][2]||'');})[0]||[],old={};
+  var T=actTable(x)||[],old={};
   st.acts.forEach(function(a){old[key(a)]=a;});st.acts=st.acts.filter(function(a){return a.sem!==sem;});
   T.slice(1).forEach(function(row){if(!String(row[2]||'').trim())return;var m=/^(\S+)(?:\s·\s(.*))?$/.exec(String(row[0]).trim())||[];
     var a={sem:sem,code:m[1]||row[0],area:m[2]||'',obs:row[1],act:row[2],resp:row[3],ind:row[4],due:row[5],status:'',ev:'',dec:'',auto:''};if(st.acts.some(function(b){return key(b)===key(a);}))return;st.acts.push(old[key(a)]||a);});
@@ -316,6 +319,6 @@ function unit(files){var errs=[],rows=[['Academic year','Program and plan','Stre
 })();
 
 </script>
-<script src="assets/update.js?v=202612030016"></script>
+<script src="assets/update.js?v=202612030059"></script>
 </body>
 </html>
