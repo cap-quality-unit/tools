@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612021411">
-<link rel="stylesheet" href="assets/streams.css?v=202612021411">
-<link rel="stylesheet" href="assets/header.css?v=202612021411">
+<link rel="stylesheet" href="assets/gen.css?v=202612021508">
+<link rel="stylesheet" href="assets/streams.css?v=202612021508">
+<link rel="stylesheet" href="assets/header.css?v=202612021508">
 </head>
 <body>
 <header id="top">
@@ -107,8 +107,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js?v=202612021411"></script>
-<script src="assets/streams.js?v=202612021411"></script>
+<script src="assets/docxfill.js?v=202612021508"></script>
+<script src="assets/streams.js?v=202612021508"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -132,7 +132,9 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function members(){if(!CUR)return [];var s=CUR.stream;return [s.supervisor].concat(s.reviewers).filter(Boolean);}
 function needsF2(r){return !r.nt&&(r.v==='minor'||r.v==='major');}
 function nextSem(s){return s.slice(2)==='1'?s.slice(0,2)+'2':String(+s.slice(0,2)+1)+'1';}
-function instOf(c){var r=st.rows[c.code];return String(r.inst||c.instText||'').trim();}
+/* the instructor: the reviewer's edit, else the streams file, else the Course Report (or Form 5) of the folder */
+function repInst(c){var n=[];(st&&st.recs||[]).forEach(function(x){if(x.code===c.code&&x.inst&&n.indexOf(x.inst)<0)n.push(x.inst);});return n.join('; ');}
+function instOf(c){var r=st.rows[c.code];return String(r.inst||c.instText||repInst(c)||'').trim();}
 function taughtCourses(){return CUR.courses.filter(function(c){return !st.rows[c.code].nt;});}
 
 SR.load().then(function(d){D=d;
@@ -234,14 +236,14 @@ function render(){var box=$('courses');box.innerHTML='';
   if(!CUR.courses.length){box.innerHTML='<div class="note">The streams file lists no course of this stream in semester '+CUR.sem+', and the folder has none. If a course was taught, add it from the list below.</div>';extraBox(box);renderSend();return;}
   CUR.courses.forEach(function(c){var r=st.rows[c.code],d=document.createElement('div');d.className='crs'+(r.nt?' nt':'');d.id='c_'+c.code;
     d.innerHTML='<div class="hd"><span class="cd"></span><span class="tt"></span><span class="in"></span><span class="cl"></span><label class="ntsw"><input type="checkbox"> Not taught this semester</label></div>'+
-      '<div class="bd"><div class="f" style="max-width:520px;margin-bottom:6px"><label style="font-size:13px">Instructor(s), from the streams file; edit if needed <span class="req">*</span></label><input type="text" class="inst"></div>'+
+      '<div class="bd"><div class="f" style="max-width:520px;margin-bottom:6px"><label style="font-size:13px">Instructor(s), from the streams file or the Course Report; edit if needed <span class="req">*</span></label><input type="text" class="inst"></div>'+
       '<div class="qh">Files submitted <b>· required</b><span class="qs"></span></div><div class="files"></div><div class="miss" hidden></div>'+
       '<div class="qh">Result of your review <b>· required</b></div><div class="verd"></div><textarea class="rem" placeholder="Remark: what you checked or found (optional)"></textarea><div class="fx" hidden></div></div>';
     d.querySelector('.cd').textContent=c.code;d.querySelector('.tt').textContent=c.title;d.querySelector('.in').textContent=instOf(c);
-    var ii=d.querySelector('.inst');ii.value=r.inst||c.instText;ii.addEventListener('input',function(){r.inst=ii.value.trim()===c.instText?'':ii.value;d.querySelector('.in').textContent=ii.value;saveSoon();checks();});
+    var ii=d.querySelector('.inst'),dflt=c.instText||repInst(c);ii.value=r.inst||dflt;ii.addEventListener('input',function(){r.inst=ii.value.trim()===dflt?'':ii.value;d.querySelector('.in').textContent=ii.value;saveSoon();checks();});
     var nt=d.querySelector('.ntsw input');nt.checked=!!r.nt;nt.addEventListener('change',function(){r.nt=nt.checked;save();applyArrivals();render();renderNums();checks();});
     if(r.nt){box.appendChild(d);return;}
-    if(needsF2(r))d.querySelector('.cl').outerHTML=r.ok2?'<span class="closed">Form 2 · closed</span>':'<span class="open">Form 2 · open</span>';
+    if(needsF2(r))d.querySelector('.cl').outerHTML=r.ok2?'<span class="closed">Form 2 · closed</span>':(r.arrived?'<span class="closed">Files resubmitted on '+nice(r.arrived)+'</span>':'<span class="open">Form 2 · open</span>');
     d.querySelector('.qs').textContent=st.comp?'From the review folder. Change an answer only if you know better.':'Load the review folder in step 1 to fill these in.';
     var L=d.querySelector('.files');LAMPS.forEach(function(k){var v=val(c.code,k[0]),row=document.createElement('div');row.className='fi'+(v===null?' unk':'');row.innerHTML='<span class="fn"></span>';row.querySelector('.fn').textContent=k[1];
       [['Yes',true],['No',false]].forEach(function(o){var l=document.createElement('label');l.className=o[1]?'yes':'no';l.innerHTML='<input type="radio"><span></span>';var inp=l.querySelector('input');inp.name='f_'+c.code+'_'+k[0];inp.checked=v===o[1];l.querySelector('span').textContent=o[0];
@@ -278,7 +280,7 @@ function form2Box(d,c,r){var fx=d.querySelector('.fx');fx.hidden=false;
   ms.addEventListener('change',function(){r.guess=false;mh.textContent='';if(ms.value==='*'){mi.hidden=false;r.mail=mi.value.trim();mi.focus();}else{mi.hidden=true;r.mail=ms.value;}save();checks();});
   mi.addEventListener('input',function(){r.mail=mi.value.trim();saveSoon();checks();});
   var ok=fx.querySelector('.ok2 input'),em=fx.querySelector('.ok2 em');ok.checked=!!r.ok2;
-  em.textContent=r.arrived?'The review folder shows files resubmitted on '+nice(r.arrived)+'. Check them, then tick.':'Tick after the instructor has resubmitted the corrected files and you have checked them.';
+  em.textContent=r.arrived?'Files resubmitted on '+nice(r.arrived)+' (from the review folder). Check them, then tick.':'Tick after the instructor has resubmitted the corrected files and you have checked them.';
   ok.addEventListener('change',function(){r.ok2=ok.checked;r.okAt=ok.checked?iso(new Date()):'';save();render();checks();});}
 function extraBox(box){var L=SR.notListed(D,CUR.pp,CUR.stream,CUR.sem);if(!L.length)return;var ex=SR.extras(CUR.pp,CUR.stream.no,CUR.sem);
   var d=document.createElement('div');d.className='extra';d.innerHTML='<div class="qh">Other courses of this stream <span class="qs">The streams file does not list these courses for semester '+CUR.sem+'. If one of them was taught, tick it to add it to the review.</span></div><div class="exl"></div>';
@@ -290,8 +292,8 @@ function renderSend(){var box=$('send'),f2=CUR.courses.filter(function(c){return
   if(!f2.length){box.innerHTML='';box.className='send';return;}
   var many=f2.length>1;
   box.className='send on';box.innerHTML='<div class="sh"><span class="sn sn-sm">✉</span><div><b>Send the correction requests now</b><span>For '+f2.map(function(c){return c.code;}).join(', ')+'. You do not need to wait for the stream report.</span></div></div>'+
-    '<ol class="steps"><li>Press <b>Make the Form 2 file'+(many?'s':'')+'</b>: '+(many?'one Word file per course downloads':'a Word file downloads')+'.</li><li>Press <b>Open the submission form ↗</b>.</li><li>Upload the Form 2 file'+(many?'s':'')+' that downloaded and press <b>Submit</b>. Each Form 2 reaches its course instructor by email directly, with what to correct.</li><li>The instructor does not reply: he or she resubmits the corrected files through the course-files form. Then load the folder <b>Inputs</b> again in step 1, check the files, and tick <b>Corrections received and checked</b> in the course.</li></ol>'+
-    '<div class="outs"><button class="btn btn-gold btn-sm" type="button" id="f2Btn">Make the Form 2 file'+(f2.length>1?'s':'')+'</button><a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="'+SR.SUBMIT+'">Open the submission form ↗</a></div><div class="hint" id="f2Hint"></div>';
+    '<ol class="steps"><li>Press <b>Make the Form 2 file'+(many?'s':'')+'</b>: '+(many?'one Word file per course downloads':'a Word file downloads')+'.</li><li>Press <b>Open the submission form ↗</b>: it appears under the button once the file is made.</li><li>Upload the Form 2 file'+(many?'s':'')+' that downloaded and press <b>Submit</b>. Each Form 2 reaches its course instructor by email directly, with what to correct.</li><li>The instructor does not reply: he or she resubmits the corrected files through the course-files form, and the new files reach the folder <b>Inputs</b> by themselves. Load the folder <b>Inputs</b> again in step 1: the course then shows <b>Files resubmitted on</b> and the date. Check the files, and tick <b>Corrections received and checked</b>.</li></ol>'+
+    '<div class="outs"><button class="btn btn-gold btn-sm" type="button" id="f2Btn">Make the Form 2 file'+(f2.length>1?'s':'')+'</button></div><div class="hint" id="f2Hint"></div>';
   $('f2Btn').addEventListener('click',makeF2);}
 
 /* ---------- step 3: the stream report (Form 3) ---------- */
@@ -306,7 +308,7 @@ function renderNums(){var n=counts(),box=$('nums');box.innerHTML='';
 function buildPlan(){var own=st.plan.filter(function(p){return p.own;}),keep={};st.plan.forEach(function(p){keep[p.course+'|'+p.act]=p;});var out=[];
   taughtCourses().forEach(function(c){var f5=recsOf('Form5',c.code),rep=recsOf('Report',c.code),rows=[];
     if(f5.length){(f5[0].sec==='MF'?[f5[0]]:f5).forEach(function(x){x.acts.forEach(function(a){rows.push({obs:a[0],act:a[1],area:a[3]});});});}
-    else if(rep.length){(rep[0].sec==='MF'?[rep[0]]:rep).forEach(function(x){x.F.forEach(function(a){rows.push({obs:a[0],act:a[1],area:''});});});}
+    if(!rows.length&&rep.length){(rep[0].sec==='MF'?[rep[0]]:rep).forEach(function(x){x.F.forEach(function(a){rows.push({obs:a[0],act:a[1],area:''});});});}
     rows.forEach(function(r){var old=keep[c.code+'|'+r.act];out.push(old&&!old.own?old:{on:true,course:c.code,area:r.area,obs:r.obs,act:r.act,resp:instOf(c)+' (course instructor)',ind:'Action implemented and reported in section D of the next Course Report',tgt:'Next offering (from '+nextSem(CUR.sem)+')'});});});
   st.plan=out.concat(own);}
 function autoText(force){var S=[],Wk=[],O={};

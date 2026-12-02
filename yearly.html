@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612021411">
-<link rel="stylesheet" href="assets/streams.css?v=202612021411">
-<link rel="stylesheet" href="assets/header.css?v=202612021411">
+<link rel="stylesheet" href="assets/gen.css?v=202612021508">
+<link rel="stylesheet" href="assets/streams.css?v=202612021508">
+<link rel="stylesheet" href="assets/header.css?v=202612021508">
 </head>
 <body>
 <header id="top">
@@ -104,8 +104,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js?v=202612021411"></script>
-<script src="assets/streams.js?v=202612021411"></script>
+<script src="assets/docxfill.js?v=202612021508"></script>
+<script src="assets/streams.js?v=202612021508"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -178,7 +178,7 @@ function loadYear(files0){if(!CUR){msg('f3Msg','bad','Choose your program, plan 
     function use(y){openYear(y);var n=0;F3.filter(function(x){return SR.yearOf(x.stamp[4])===y;}).forEach(function(x){takeF3(x);n++;});
       var seen={};later.forEach(function(r){seen[r.name]=1;});reps.forEach(function(r){if(!seen[r.name]){seen[r.name]=1;later.push(r);}});
       st.acts.sort(function(a,b){return a.sem<b.sem?-1:(a.sem>b.sem?1:0);});var h=suggest(false);save();renderSrc();render();checks();suggestCD();
-      msg('f3Msg','ok','<b>Academic year '+esc(y==='TEST'?'TEST (trial)':y+' AH')+':</b> '+n+' Form 3 file'+(n===1?'':'s')+' and '+reps.length+' Course Report'+(reps.length===1?'':'s')+' read; the status of '+h+' action'+(h===1?' was':'s were')+' suggested.');}
+      msg('f3Msg','ok','<b>Academic year '+esc(y==='TEST'?'TEST (trial)':y+' AH')+':</b> '+n+' Form 3 file'+(n===1?'':'s')+' and '+reps.length+' Course Report'+(reps.length===1?'':'s')+' read; the status of '+h+' action'+(h===1?'':'s')+' was suggested.');}
     if(years.length===1){use(years[0]);return;}
     years.sort();var m=$('f3Msg');m.hidden=false;m.className='msg warn';m.innerHTML='These files hold more than one academic year. Choose the year you are following up: ';
     years.forEach(function(y){var b=document.createElement('button');b.type='button';b.className='btn btn-line btn-sm';b.style.margin='4px 6px';b.textContent=y;b.addEventListener('click',function(){use(y);});m.appendChild(b);});

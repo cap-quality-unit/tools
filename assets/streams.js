@@ -155,6 +155,7 @@
     }).then(function (r) {
       var title = (DQU.parse(r[0]).getElementsByTagNameNS('http://purl.org/dc/elements/1.1/', 'title')[0] || {}).textContent || '';
       var stamp = title.split('|').map(function (s) { return s.trim(); });
+      var creator = (DQU.parse(r[0]).getElementsByTagNameNS('http://purl.org/dc/elements/1.1/', 'creator')[0] || {}).textContent || '';
       var root = DQU.parse(r[1]).documentElement;
       var tables = DQU.els(root, 'tbl').map(function (t) { return kids(t, 'tr').map(function (tr) { return kids(tr, 'tc').map(cellText); }); });
       var boxes = {};
@@ -165,7 +166,7 @@
         (boxes[key] = boxes[key] || []).push(on);
       });
       var pars = DQU.els(root, 'p').filter(function (p) { return !DQU.closest(p.parentNode, 'tbl'); }).map(function (p) { return DQU.text(p).trim(); });
-      return { name: file.name, stamp: stamp, gen: stamp[0] === DQU.STAMP, type: stamp[1] || '', tables: tables, boxes: boxes, pars: pars };
+      return { name: file.name, creator: creator.trim(), stamp: stamp, gen: stamp[0] === DQU.STAMP, type: stamp[1] || '', tables: tables, boxes: boxes, pars: pars };
     });
   }
   /* text between two headings (paragraphs) */
@@ -312,7 +313,9 @@
     }).then(function (docs) {
       docs.forEach(function (x) {
         if (!x || !x.gen || ['CourseReport', 'FEReport', 'Form5'].indexOf(x.type) < 0) return;
-        var rec = { kind: x.type === 'Form5' ? 'Form5' : 'Report', code: x.stamp[2], sem: x.stamp[3], sec: x.stamp[4] || '', name: x.name };
+        /* the semester of the folder (the file name the flow gave) wins over the semester inside the file: a trial submission keeps TEST */
+        var nm = NAME_RE.exec(x.name);
+        var rec = { kind: x.type === 'Form5' ? 'Form5' : 'Report', code: x.stamp[2], sem: nm ? nm[2] : x.stamp[3], sec: x.stamp[4] || '', name: x.name, inst: x.creator || '' };
         if (rec.kind === 'Report') {
           rec.clo = []; rec.F = []; rec.D = [];
           x.tables.forEach(function (t) {
@@ -323,6 +326,8 @@
         } else {
           rec.acts = []; rec.good = between(x.pars, /^III\. Good Practice/i, /^IV\./).filter(function (p) { return !/^One practice from this offering/.test(p); }).join(' ');
           x.tables.forEach(function (t) { if (t[0] && t[0][0] === 'Recommendation' && /Area/.test(t[0][3] || '')) t.slice(1).forEach(function (row) { if (String(row[0] || '').trim() && !/^No improvement actions are needed/.test(row[0])) rec.acts.push([row[0], row[1] || '', row[2] || '', row[3] || '']); }); });
+          /* the earlier Form 5 layout (before 1 December 2026): Improvement Action, Justification, Indicator, Priority, Target */
+          if (!rec.acts.length) x.tables.forEach(function (t) { if (t[0] && t[0][0] === 'Improvement Action' && /Justification/.test(t[0][1] || '')) t.slice(1).forEach(function (row) { if (String(row[0] || '').trim()) rec.acts.push([row[1] || '', row[0], row[2] || '', '']); }); });
           rec.ov = Object.keys(x.boxes).filter(function (k) { return /^CB:OV:/.test(k) && x.boxes[k].some(Boolean); }).map(function (k) { return k.slice(6); });
         }
         recs.push(rec);
