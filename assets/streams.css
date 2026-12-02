@@ -188,3 +188,7 @@ section.locked{opacity:.55}section.locked .help,section.locked ol.steps{opacity:
 .f2m .mailSel{min-width:340px;max-width:100%}.f2m .mail{margin-top:8px}.mhint{display:block;font-size:13px;color:#B9770E;margin-top:4px}.mhint:empty{display:none}
 .lastsub{font-size:13px;color:#4A5568;margin:-2px 0 8px}.lastsub b{color:#0E7C7B}
 .srcnote{margin-top:6px;font-size:12.5px;color:#B9770E}.srcnote.ok{color:#0E7C7B}
+/* Form 2: where it goes */
+.mto{font-size:15px;color:var(--ink,#2B2B2B);margin:4px 0 8px}
+.mto .lnk{background:none;border:0;color:#0E7C7B;text-decoration:underline;cursor:pointer;font:inherit;padding:0 4px}
+.mto[hidden],.mbox[hidden]{display:none}

@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612022334">
-<link rel="stylesheet" href="assets/streams.css?v=202612022334">
-<link rel="stylesheet" href="assets/header.css?v=202612022334">
+<link rel="stylesheet" href="assets/gen.css?v=202612030003">
+<link rel="stylesheet" href="assets/streams.css?v=202612030003">
+<link rel="stylesheet" href="assets/header.css?v=202612030003">
 </head>
 <body>
 <header id="top">
@@ -106,9 +106,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612022334"></script>
-<script src="assets/docxfill.js?v=202612022334"></script>
-<script src="assets/streams.js?v=202612022334"></script>
+<script src="assets/vendor/jszip.min.js?v=202612030003"></script>
+<script src="assets/docxfill.js?v=202612030003"></script>
+<script src="assets/streams.js?v=202612030003"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -235,7 +235,8 @@ function restore(sem){var me=FORMS.filter(function(x){var d=x.data;return d&&d.p
     st.savedAt=full.data.at;got.plan=!!(o.plan&&o.plan.length);note.push('Form '+(full.type==='StreamForm1'?'1':'3')+' of '+nice(full.data.at.slice(0,10)));
     if(st.who){WHO=st.who;$('who').value=st.who;}if(st.rdate){RDATE=st.rdate;$('rdate').value=st.rdate;}fields();}
   me.filter(function(x){return x.data.kind==='dqu_sem_f2';}).forEach(function(x){var d=x.data,r=st.rows[d.code];
-    if(!r||!r.f2At||(d.row.ok2&&!r.ok2)||(d.at>(st.savedAt||''))){st.rows[d.code]=d.row;if(!d.row.f2At)st.rows[d.code].f2At=d.at.slice(0,10);note.push('Form 2 of '+d.code);}});
+    if(!r||!r.f2At||(d.row.ok2&&!r.ok2)||(d.at>(st.savedAt||''))){st.rows[d.code]=d.row;if(!d.row.f2At)st.rows[d.code].f2At=d.at.slice(0,10);note.push('Form 2 of '+d.code);}
+    var rr=st.rows[d.code];if(rr){var stt=d.row.ok2?'closed':'open';if(!rr.f2Folder||d.at>rr.f2Folder.at)rr.f2Folder={at:d.at,st:stt};}});
   CUR.courses.forEach(function(c){if(!st.rows[c.code])st.rows[c.code]={v:'',nt:false,remark:'',rev:'',fx:[],man:{},inst:'',mail:'',ok2:false};});
   got.note=note.length?'Your review was restored from the forms in the folder ('+note.join(', ')+').':'';return got;}
 function useSem(sem){open(sem);var restored=restore(sem);var pkg=PKG,docs=DOCS,map={};
@@ -282,7 +283,7 @@ function form2Box(d,c,r){var fx=d.querySelector('.fx');fx.hidden=false;
   fx.innerHTML='<div class="f2h"><b>Form 2 · correction request to the instructor</b><span>Sent to the instructor by email when you submit it.</span></div>'+
     '<table><tr><th style="width:20%">Component</th><th>Finding</th><th>Corrective action required</th><th style="width:14%">Due (optional)</th><th style="width:40px"></th></tr></table>'+
     '<button type="button" class="btn btn-line btn-sm addf" style="margin-top:8px">+ Add a finding</button>'+
-    '<div class="f2m"><div class="f"><label>Instructor\'s email: Form 2 is sent to it <span class="req">*</span></label><select class="mailSel"></select><input type="email" class="mail" placeholder="name@qu.edu.sa" hidden><span class="mhint"></span></div>'+
+    '<div class="f2m"><div class="mto"><span></span> <button type="button" class="lnk mchg">Change</button></div><div class="f mbox"><label>Instructor\'s email <span class="req">*</span></label><select class="mailSel"></select><input type="email" class="mail" placeholder="name@qu.edu.sa" hidden><span class="mhint"></span></div>'+
     '<label class="ok2"><input type="checkbox"><span><b>Corrections received and checked</b><em></em></span></label></div>';
   var t=fx.querySelector('table');r.fx.forEach(function(x,i){var tr=document.createElement('tr');
     var s2=document.createElement('select');[''].concat(COMPS).forEach(function(o){var e=document.createElement('option');e.value=o;e.textContent=o||'Choose…';s2.appendChild(e);});s2.value=x.comp||'';s2.addEventListener('change',function(){x.comp=s2.value;save();checks();});
@@ -296,7 +297,10 @@ function form2Box(d,c,r){var fx=d.querySelector('.fx');fx.hidden=false;
   [['','Choose…']].concat(FACL.map(function(f){return [f.email,f.name+' — '+f.email];}),[['*','Another email (type it)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];ms.appendChild(e);});
   var inList=FACL.some(function(f){return f.email===r.mail;});
   if(r.mail&&!inList){ms.value='*';mi.hidden=false;mi.value=r.mail;}else ms.value=r.mail||'';
-  mh.textContent=r.guess&&inList?'Suggested from the instructor\'s name. Check it.':'';
+  mh.textContent=r.mail?'':'The email of '+instOf(c)+' was not found in the faculty list: choose it.';
+  var mt=fx.querySelector('.mto'),mb=fx.querySelector('.mbox'),open1=false;
+  function showTo(){var f=FACL.filter(function(x){return x.email===r.mail;})[0];mt.hidden=!r.mail||open1;mb.hidden=!!r.mail&&!open1;mt.querySelector('span').innerHTML='Form 2 goes by email to <b></b>';mt.querySelector('b').textContent=f?f.name+' ('+r.mail+')':r.mail;}
+  mt.querySelector('.mchg').addEventListener('click',function(){open1=true;showTo();ms.focus();});showTo();
   ms.addEventListener('change',function(){r.guess=false;mh.textContent='';if(ms.value==='*'){mi.hidden=false;r.mail=mi.value.trim();mi.focus();}else{mi.hidden=true;r.mail=ms.value;}save();checks();});
   mi.addEventListener('input',function(){r.mail=mi.value.trim();saveSoon();checks();});
   var ok=fx.querySelector('.ok2 input'),em=fx.querySelector('.ok2 em');ok.checked=!!r.ok2;
@@ -451,13 +455,13 @@ function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();to
   form1().then(function(b){out.push([fname('Form1'),b]);return form3();}).then(function(b){out.push([fname('Form3'),b]);
     return f2.reduce(function(p,c){return p.then(function(){var r=st.rows[c.code];if(!r.ok2&&!r.f2At)r.f2At=iso(new Date());return form2(c).then(function(x){r.f2Made=closedOn(r)?'closed':'open';out.push([fname('Form2',c.code+(closedOn(r)?'_Closed':'')),x]);});});},Promise.resolve());})
   .then(function(){st.made=iso(new Date());save();checks();render();
-    var n=out.length,w=n===2?'both files':'all '+n+' files',prev=CUR.courses.filter(function(c){return needsF2(st.rows[c.code])&&f2.indexOf(c)<0;}).map(function(c){return c.code;});
-    showDone($('done'),'The forms are ready.','Check them in Word, then upload '+w+' in one submission of the submission form.'+(f2.length?' Each Form 2 reaches its course instructor by email.':'')+(prev.length?' Form 2 of '+prev.join(', ')+' was made before and is not made again; if it was not submitted, press Send Form 2 now in step 2.':'')+(n>10?' The form takes up to 10 files at a time: submit the rest in a second submission.':''),out);toast(n+' files made.');})
+    var n=out.length,w=n===2?'both files':'all '+n+' files',inF=[],loc=[];CUR.courses.forEach(function(c){var r=st.rows[c.code];if(!needsF2(r)||f2.indexOf(c)>=0)return;var now=closedOn(r)?'closed':'open';if(r.f2Folder&&r.f2Folder.st===now)inF.push(c.code+' ('+nice(r.f2Folder.at.slice(0,10))+')');else loc.push(c.code);});
+    showDone($('done'),'The forms are ready.','Check them in Word, then upload '+w+' in one submission of the submission form.'+(f2.length?' Each Form 2 reaches its course instructor by email.':'')+(inF.length?' Form 2 of '+inF.join(', ')+' is already in the semester folder: it was sent then, so it is not made again.':'')+(loc.length?' Form 2 of '+loc.join(', ')+' was made earlier on this page but is not in the semester folder yet; if you did not submit it, press Send Form 2 now in step 2.':'')+(n>10?' The form takes up to 10 files at a time: submit the rest in a second submission.':''),out);toast(n+' files made.');})
   .catch(function(e){toast('The forms could not be made: '+e.message);console.error(e);})
   .then(function(){btn.disabled=false;btn.textContent='Make the forms';});}
 })();
 
 </script>
-<script src="assets/update.js?v=202612022334"></script>
+<script src="assets/update.js?v=202612030003"></script>
 </body>
 </html>
