@@ -11,19 +11,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/gen.css">
+<link rel="stylesheet" href="assets/header.css">
 </head>
 <body>
 
 <header id="top">
-<div class="wrap bar">
-<a href="index.html" aria-label="Course Files home"><img class="logo" src="assets/lockup.png" alt="Architecture Department – Qassim University, College of Architecture and Planning"></a>
-<nav class="menu" aria-label="Main menu">
+<div class="hA1"><div class="wrap in"><a href="index.html" aria-label="Home"><img class="l1" src="assets/logo-qu.png" alt="Qassim University – College of Architecture and Planning"></a><span class="sep s1"></span><img class="l2" src="assets/logo-cap.png" alt="CAP – College of Architecture and Planning"><span class="sep s2"></span><img class="l3" src="assets/logo-dqu.png" alt="CAP Quality Unit"></div></div>
+<div class="hA2"><div class="wrap in"><a class="unit" href="index.html"><svg width="44" height="15" viewBox="0 0 44 15" aria-hidden="true"><polygon points="0.0,0 8.8,0 4.4,5.6" fill="#C9A227"/><polygon points="0.0,13 8.8,13 4.4,7.4" fill="#E2CB8C"/><polygon points="8.8,0 17.6,0 13.200000000000001,5.6" fill="#C9A227"/><polygon points="8.8,13 17.6,13 13.200000000000001,7.4" fill="#E2CB8C"/><polygon points="17.6,0 26.400000000000002,0 22.0,5.6" fill="#C9A227"/><polygon points="17.6,13 26.400000000000002,13 22.0,7.4" fill="#E2CB8C"/><polygon points="26.400000000000002,0 35.2,0 30.800000000000004,5.6" fill="#C9A227"/><polygon points="26.400000000000002,13 35.2,13 30.800000000000004,7.4" fill="#E2CB8C"/><polygon points="35.2,0 44.0,0 39.6,5.6" fill="#C9A227"/><polygon points="35.2,13 44.0,13 39.6,7.4" fill="#E2CB8C"/></svg><span>DEVELOPMENT AND QUALITY UNIT</span></a><nav class="menu" aria-label="Main menu">
 <a href="index.html#steps">How it works</a>
 <a href="index.html#files">What you will submit</a>
 <a href="index.html#tools">Generators</a>
-<img class="capicon" src="assets/cap-icon.png" alt="CAP Quality Unit">
-</nav>
-</div>
+</nav></div></div>
 <div class="stripe" aria-hidden="true"><i style="background:#C6C6C6"></i><i style="background:#9D9D9C"></i><i style="background:#069297"></i><i style="background:#C56917"></i><i style="background:#212B59"></i><i style="background:#9B2524"></i><i style="background:#5B6B8C"></i></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
@@ -127,6 +125,14 @@
 <div class="f" style="margin-top:16px"><label for="projText">Project program text <span class="opt">(optional if you add images)</span></label><textarea id="projText" rows="4" style="min-height:90px"></textarea></div>
 </section>
 
+<section class="card rv" id="s8" data-title="Signed samples">
+<header><span class="sn" id="sn8">8</span><h2>Samples of signed student acknowledgements</h2></header>
+<p class="help" id="signsHelp">Three photos of pages signed by students on the first day.</p>
+<div class="drop" id="dropSigns" tabindex="0" role="button"><b>Add 3 photos</b> – click here or drop files<br><small>JPG or PNG · one signed page per photo · exactly three</small></div>
+<input type="file" id="fileSigns" accept="image/*" multiple hidden>
+<div class="thumbs" id="thumbSigns"></div>
+</section>
+
 <section class="card rv" id="sGen" data-title="Generate">
 <header><span class="sn" style="background:var(--gold);color:var(--navy-deep)">✓</span><h2>Check and generate</h2></header>
 <p class="help">Everything below must be green before the file is made. Click an item to go to it.</p>
@@ -154,7 +160,7 @@
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var C=null, KEY='', IKEY='', st=null, imgs={sched:[],proj:[]}, studio=false, planC=false, interior=false;
+var C=null, KEY='', IKEY='', st=null, imgs={sched:[],proj:[],signs:[]}, studio=false, planC=false, interior=false;
 var GROUPS=[['K','1','Knowledge and understanding'],['S','2','Skills'],['V','3','Values, autonomy and responsibility']];
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},2600);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
@@ -210,7 +216,9 @@ function init(){
     el.addEventListener('change',function(){st[id]=el.value;saveSoon();checks();});
   });
   semHint();
-  renderClos(); renderTasks(); setupImages('Sched','sched'); if(studio) setupImages('Proj','proj');
+  renderClos(); renderTasks(); setupImages('Sched','sched'); if(studio) setupImages('Proj','proj'); setupImages('Signs','signs');
+  $('sn8').textContent=studio?'8':'7';
+  $('signsHelp').innerHTML=studio?'Required: three photos of the pledge of the <b>Studio Executive Rules</b> (Appendix B of the FDM), each signed by a student on the first day. They appear at the end of the FDM as Appendix C. Keep the signed pledges of all students.':'Required: three photos of the <b>student acknowledgement</b> in the Student AI Guide (Appendix A of the FDM), each signed by a student on the first day. They appear at the end of the FDM as Appendix B. Keep the signed acknowledgements of all students.';
   buildRail(); motion(); checks();
   $('addTask').addEventListener('click',function(){st.tasks.push({t:'',wk:'',w:'',c:[],ai:'',dec:''});renderTasks();save();var l=$('tasks').lastElementChild;if(l)l.querySelector('input').focus();});
   $('genBtn').addEventListener('click',generate);
@@ -368,6 +376,7 @@ function problems(){
   if(!C.fe)need('refs','Enter at least one reference.','s5');
   if(!imgs.sched.length&&!String($('schedText').value).trim())P.push(['Add the timetable (images or a note).','s6',null]);
   if(studio&&!imgs.proj.length&&!String($('projText').value).trim())P.push(['Add the project program (images or text).','s7',null]);
+  if(imgs.signs.length!==3)P.push(['Add exactly 3 photos of signed student acknowledgements (now '+imgs.signs.length+').','s8',null]);
   return {P:P,W:W};
 }
 function checks(){
@@ -460,6 +469,11 @@ function generate(){
       }
       block('{{P:SCHEDULE}}',imgs.sched,st.schedText);
       if(studio) block('{{P:PROJECT}}',imgs.proj,st.projText);
+      // three signed samples: side by side when upright, one under another when landscape
+      (function(){var model=DQU.closest(DQU.tokenT(root,'{{P:SIGNS}}'),'p'),wide=imgs.signs.some(function(im){return im.w>im.h;}),ps=imgs.signs.map(function(im){return wide?pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,4300000,2450000):pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,1950000,2750000);});
+        if(wide){DQU.replacePar(root,'{{P:SIGNS}}',ps);return;}
+        var p0=ps[0];ps.slice(1).forEach(function(p){var sp=doc.createElementNS(DQU.W,'w:r'),t=doc.createElementNS(DQU.W,'w:t');t.setAttribute('xml:space','preserve');t.textContent='   ';sp.appendChild(t);p0.appendChild(sp);[].slice.call(p.childNodes).forEach(function(n){if(n.localName==='r')p0.appendChild(n);});});
+        DQU.replacePar(root,'{{P:SIGNS}}',[p0]);})();
       var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
       DQU.justifyAll(doc,r[2]); zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
       // running header
@@ -482,5 +496,6 @@ function generate(){
 })();
 </script>
 <script src="assets/watch.js"></script>
+<script>(function(){var h=document.getElementById('top');function f(){h.classList.toggle('scrolled',window.scrollY>60);}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

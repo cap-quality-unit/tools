@@ -1,0 +1,30 @@
+/* Site header (option A, 2 Dec 2026): the three logos of the presentations, then the navigation bar. */
+header#top{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 4px 18px rgba(27,46,75,.10);backdrop-filter:none}
+.hA1{background:#fff;overflow:hidden;max-height:112px;transition:max-height .35s ease}
+.hA1 .in{display:flex;align-items:center;justify-content:space-between;height:112px;gap:20px}
+.hA1 a{display:block;line-height:0}
+.hA1 img{display:block;width:auto}
+.hA1 .l1{height:86px}.hA1 .l2{height:72px}.hA1 .l3{height:74px;border-radius:8px}
+.hA1 .sep{flex:0 0 1px;height:58px;background:#D0D7E1}
+.hA2{background:#233A5E;border-bottom:3px solid #C9A227}
+.hA2 .in{display:flex;align-items:center;justify-content:space-between;height:54px;gap:16px}
+.hA2 .unit{color:#DDE6F0;font-size:13px;font-weight:700;letter-spacing:.07em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.hA2 .unit svg{flex:0 0 auto}
+.hA2 .menu{display:flex;align-items:center;gap:0;height:54px}
+.hA2 .menu a{color:#fff;font-weight:600;font-size:15px;padding:0 14px;height:54px;display:flex;align-items:center;text-decoration:none;position:relative}
+.hA2 .menu a::after{content:"";position:absolute;left:14px;right:14px;bottom:-3px;height:3px;background:#E2CB8C;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.hA2 .menu a:hover::after,.hA2 .menu a.on::after{transform:scaleX(1)}
+.hA2 .menu a.on{color:#E2CB8C}
+header.scrolled .hA1{max-height:0}
+@media (max-width:900px){
+ .hA1 .in{height:84px}.hA1{max-height:84px}.hA1 .l1{height:62px}.hA1 .l3{height:54px}.hA1 .l2,.hA1 .sep.s2{display:none}
+ .hA2 .unit span{display:none}
+ .hA2 .menu a{padding:0 10px;font-size:14px}
+}
+section[id]{scroll-margin-top:84px}
+.hA2 .burger span{background:#fff}
+@media (max-width:860px){
+ .hA2 .menu{height:auto}
+ .hA2 .menu.open a,.hA2 #menu a{color:#233A5E;height:auto;padding:14px 8px}
+ .hA2 #menu a::after{bottom:6px}
+}

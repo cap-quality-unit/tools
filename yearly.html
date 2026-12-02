@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#233A5E">
+<title>Yearly follow-up · Stream reviews · Development and Quality Unit</title>
+<link rel="icon" href="assets/cap-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/gen.css?v=202612021157">
+<link rel="stylesheet" href="assets/streams.css?v=202612021157">
+<link rel="stylesheet" href="assets/header.css?v=202612021157">
+</head>
+<body>
+<header id="top">
+<div class="hA1"><div class="wrap in"><a href="index.html" aria-label="Home"><img class="l1" src="assets/logo-qu.png" alt="Qassim University – College of Architecture and Planning"></a><span class="sep s1"></span><img class="l2" src="assets/logo-cap.png" alt="CAP – College of Architecture and Planning"><span class="sep s2"></span><img class="l3" src="assets/logo-dqu.png" alt="CAP Quality Unit"></div></div>
+<div class="hA2"><div class="wrap in"><a class="unit" href="index.html"><svg width="44" height="15" viewBox="0 0 44 15" aria-hidden="true"><polygon points="0.0,0 8.8,0 4.4,5.6" fill="#C9A227"/><polygon points="0.0,13 8.8,13 4.4,7.4" fill="#E2CB8C"/><polygon points="8.8,0 17.6,0 13.200000000000001,5.6" fill="#C9A227"/><polygon points="8.8,13 17.6,13 13.200000000000001,7.4" fill="#E2CB8C"/><polygon points="17.6,0 26.400000000000002,0 22.0,5.6" fill="#C9A227"/><polygon points="17.6,13 26.400000000000002,13 22.0,7.4" fill="#E2CB8C"/><polygon points="26.400000000000002,0 35.2,0 30.800000000000004,5.6" fill="#C9A227"/><polygon points="26.400000000000002,13 35.2,13 30.800000000000004,7.4" fill="#E2CB8C"/><polygon points="35.2,0 44.0,0 39.6,5.6" fill="#C9A227"/><polygon points="35.2,13 44.0,13 39.6,7.4" fill="#E2CB8C"/></svg><span>DEVELOPMENT AND QUALITY UNIT</span></a><nav class="menu" aria-label="Main menu">
+<a href="index.html">Course files</a>
+<a href="streams.html" class="on">Stream reviews</a>
+</nav></div></div>
+<div class="stripe" aria-hidden="true"><i style="background:#C6C6C6"></i><i style="background:#9D9D9C"></i><i style="background:#069297"></i><i style="background:#C56917"></i><i style="background:#212B59"></i><i style="background:#9B2524"></i><i style="background:#5B6B8C"></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+<main>
+<section class="ghero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="streams.html">Stream reviews</a><span>›</span><span>Yearly follow-up</span></nav>
+<h1 style="margin-top:14px">Yearly follow-up <span style="color:var(--teal)">·</span> Form 4</h1>
+<div class="goldrule" aria-hidden="true"></div>
+<p class="lead">Once a year, after the review of the second semester: the actions of your two semester reviews, the status of each one, and the closing-the-loop decision.</p>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
+</div>
+</section>
+<div class="wrap" style="padding-bottom:40px">
+<nav class="stepper" id="stepper" aria-label="Steps of the yearly follow-up">
+<a href="#s1"><i>1</i><span>Actions of the year</span></a>
+<a href="#s2"><i>2</i><span>Status of each action</span></a>
+<a href="#s3"><i>3</i><span>Lessons and decision</span></a>
+<a href="#s4"><i>4</i><span>Make and submit</span></a>
+</nav>
+
+<section class="card rv in" id="s0">
+<header><span class="sn sn-ic" aria-hidden="true">&#9673;</span><h2>Your stream and year</h2></header>
+<div id="chooser"></div>
+<div class="grid3" style="margin-top:18px"><div class="f"><label for="rdate">Follow-up date <span class="req">*</span></label><input type="date" id="rdate"></div></div>
+</section>
+
+<section class="card rv in" id="s1">
+<header><span class="sn">1</span><h2>Actions of the year</h2></header>
+<p class="help">The improvement actions of your two semester reviews of this year are taken from this device. If a semester review was made on another device, load its Form 3 file instead.</p>
+<div class="srcs" id="srcs"></div>
+<input type="file" id="f3Pick" accept=".docx,.zip" multiple hidden>
+<div class="msg" id="f3Msg" hidden></div>
+</section>
+
+<section class="card rv in" id="s2">
+<header><span class="sn">2</span><h2>Status of each action</h2></header>
+<p class="help">The next Course Report of each course says, in its section D, how far each action was achieved. The status and the decision are suggested from it; check each one and choose the rest. Evidence is needed for a completed action.</p>
+<div class="srcs" id="crSrc"></div>
+<input type="file" id="crPick" accept=".docx,.zip" multiple hidden>
+<div class="msg" id="crMsg" hidden></div>
+<div class="ap" id="acts"></div>
+</section>
+
+<section class="card rv in" id="s3">
+<header><span class="sn">3</span><h2>Lessons and decision</h2></header>
+<div class="f"><label for="next">Lessons learned and recommendations for the next cycle <span class="req">*</span></label><textarea id="next" rows="4" placeholder="Each line becomes one paragraph."></textarea></div>
+<div class="part"><h3>Stream supervisor recommendations <span class="req">*</span></h3><p class="help">Tick at least one, or write one under Other.</p><div class="boxes" id="sr"></div><div class="f" style="margin-top:10px"><label for="srOther">Other</label><input type="text" id="srOther"></div></div>
+<div class="part"><h3>Overall closing-the-loop decision <span class="req">*</span></h3><div class="boxes" id="cd"></div><div class="hint" id="cdHint"></div></div>
+</section>
+
+<section class="card rv in" id="s4">
+<header><span class="sn">4</span><h2>Make and submit</h2></header>
+<ul class="checks" id="checks"></ul>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center">
+<button class="btn btn-gold" type="button" id="genBtn">Make Form 4</button>
+<button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this stream and year</button>
+</div>
+<div class="done" id="done"></div>
+</section>
+
+<section class="card rv in" id="sUnit" style="margin-top:28px;border-top:6px solid var(--gold)">
+<header><span class="sn sn-ic" style="background:var(--navy)">&#9638;</span><h2>For the Development and Quality Unit: all streams in one Excel file</h2></header>
+<p class="help">Choose the Form 4 files of all streams and plans of a year. One Excel file is made with every improvement action, its course, area, status and decision, ready to sort and filter.</p>
+<button class="btn btn-navy" type="button" id="unitBtn">Choose the Form 4 files and make the Excel file</button><input type="file" id="unitPick" accept=".docx,.zip" multiple hidden>
+<div class="msg" id="unitMsg" hidden style="margin-top:14px"></div>
+</section>
+</div>
+</main>
+<footer>
+<div style="font-weight:700;font-size:15px">Development and Quality Unit · College of Architecture and Planning · Qassim University</div>
+<div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/vendor/jszip.min.js"></script>
+<script src="assets/docxfill.js?v=202612021157"></script>
+<script src="assets/streams.js?v=202612021157"></script>
+<script>(function(){var h=document.getElementById('top');function f(){h.classList.toggle('scrolled',window.scrollY>60);}window.addEventListener('scroll',f,{passive:true});f();})();</script>
+<script>
+(function(){
+'use strict';
+/* Yearly follow-up (Form 4): the actions of the two semester reviews of the year, their status and the closing-the-loop decision. */
+var $=function(id){return document.getElementById(id);};
+var D=null,CUR=null,KEY='',st=null,later=[];
+var SRB=['Continue current practices','Revise assessment methods','Revise course specifications','Enhance assessment tools','Increase faculty training','Improve documentation and archiving','Escalate required support to the Quality Unit'];
+var CD=['All actions closed with verified impact.','Partially closed; follow-up required.','Not closed; revised plan required.'];
+var STS=['Completed','In Progress','Not Started'],DEC=['Close','Continue','Revise'];
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},3200);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var saveSoon=(function(){var h;return function(){clearTimeout(h);h=setTimeout(save,400);};})();
+function iso(d){return d.toISOString().slice(0,10);}
+function nice(isoD){if(!isoD)return '';var p=isoD.split('-'),M=['January','February','March','April','May','June','July','August','September','October','November','December'];return (+p[2])+' '+M[+p[1]-1]+' '+p[0];}
+function msg(id,kind,html){var m=$(id);m.hidden=false;m.className='msg '+kind;m.innerHTML=html;}
+function sems(){var y=CUR.year.slice(2);return [y+'1',y+'2'];}
+function nextSem(s){return s.slice(2)==='1'?s.slice(0,2)+'2':String(+s.slice(0,2)+1)+'1';}
+function semState(sem){try{return JSON.parse(localStorage.getItem('dqu_sem|'+CUR.pp+'|'+CUR.stream.no+'|'+sem)||'null');}catch(e){return null;}}
+function ticked(cell,list){var m=null;list.forEach(function(l){if(new RegExp('☒\\s*'+l.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(cell))m=l;});return m;}
+function key(a){return a.sem+'|'+a.code+'|'+a.act;}
+
+SR.load().then(function(d){D=d;
+  SR.chooser($('chooser'),D,'year',function(c){CUR={pp:c.pp,stream:c.stream,year:c.year};open();});
+  $('rdate').addEventListener('change',function(){st.rdate=$('rdate').value;save();checks();});
+  $('f3Pick').addEventListener('change',function(){var fs=[].slice.call($('f3Pick').files);$('f3Pick').value='';loadF3(fs);});
+  $('crPick').addEventListener('change',function(){var fs=[].slice.call($('crPick').files);$('crPick').value='';SR.readReviewDocs(fs).then(function(r){var reps=r.recs.filter(function(x){return x.kind==='Report';});later=later.concat(reps);var n=suggest(true);save();render();checks();suggestCD();
+    msg('crMsg',reps.length?'ok':'bad',reps.length?reps.length+' Course Report'+(reps.length===1?'':'s')+' read; the status of '+n+' action'+(n===1?'':'s')+' was suggested. Check each one.':'No Course Report was found in these files.');});});
+  ['next','srOther'].forEach(function(id){$(id).addEventListener('input',function(){st.t[id]=$(id).value;saveSoon();checks();});});
+  $('genBtn').addEventListener('click',generate);
+  $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything entered for this stream and year on this device?')){try{localStorage.removeItem(KEY);}catch(e){}open();}});
+  $('unitBtn').addEventListener('click',function(){$('unitPick').click();});
+  $('unitPick').addEventListener('change',function(){var fs=[].slice.call($('unitPick').files);$('unitPick').value='';unit(fs);});
+}).catch(function(e){console.error(e);$('chooser').innerHTML='<div class="msg bad">The page could not start. Press <b>Ctrl + F5</b> (Mac: Cmd + Shift + R) to load the latest version of the site.</div>';});
+
+function open(){
+  KEY='dqu_y|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.year;
+  try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
+  if(!st)st={rdate:iso(new Date()),f3:{},acts:[],t:{},sr:[],cd:''};
+  $('rdate').value=st.rdate;$('next').value=st.t.next||'';$('srOther').value=st.t.srOther||'';
+  ['f3Msg','crMsg'].forEach(function(i){$(i).hidden=true;});$('done').classList.remove('on');
+  /* the later Course Reports kept on this device: the review folders of the semesters after the actions */
+  later=[];var seen={};[sems()[1],nextSem(sems()[1])].forEach(function(s){var x=semState(s);if(x&&x.recs)x.recs.forEach(function(r){if(r.kind==='Report'&&!seen[r.name]){seen[r.name]=1;later.push(r);}});});
+  collect();suggest(false);
+  boxes($('sr'),SRB,false);boxes($('cd'),CD,true);renderSrc();render();checks();suggestCD();}
+function collect(){var old={};st.acts.forEach(function(a){old[key(a)]=a;});var out=[];
+  sems().forEach(function(s){var x=semState(s),plan=x&&x.plan?x.plan.filter(function(p){return p.on;}):null;
+    if(plan&&plan.length){st.f3[s]='device';plan.forEach(function(p){var a={sem:s,code:p.course,area:p.area||'',obs:p.obs,act:p.act,resp:p.resp,ind:p.ind,due:p.tgt,status:'',ev:'',dec:'',auto:''};var o=old[key(a)];out.push(o||a);});}
+    else if(st.f3[s]&&st.f3[s]!=='device')st.acts.filter(function(a){return a.sem===s;}).forEach(function(a){out.push(a);});
+    else delete st.f3[s];});
+  st.acts=out.sort(function(a,b){return a.sem<b.sem?-1:(a.sem>b.sem?1:0);});save();}
+function suggest(force){var hit=0;
+  st.acts.forEach(function(a){if(a.status&&!force&&a.status!==''&&a.auto!==a.ev)return;var best=null,bs=0,src=null;
+    later.forEach(function(r){if(r.code!==a.code||r.sem<=a.sem)return;r.D.forEach(function(row){var s=SR.similar(a.act,row[0]);if(s>bs){bs=s;best=row;src=r;}});});
+    if(best&&bs>=0.35){var p=SR.num(best[1]);if(p==null)return;hit++;
+      a.status=p>=100?'Completed':(p>0?'In Progress':'Not Started');a.dec=p>=100?'Close':(p>0?'Continue':'Revise');
+      a.ev='Course Report '+src.sem+(src.sec?' ('+src.sec+')':'')+', section D: '+p+'%'+(String(best[2]||'').trim()?' – '+String(best[2]).trim():'');a.auto=a.ev;}});
+  return hit;}
+function renderSrc(){var box=$('srcs');box.innerHTML='';
+  sems().forEach(function(s){var d=document.createElement('div'),n=st.acts.filter(function(a){return a.sem===s;}).length,src=st.f3[s];d.className='src'+(src?' ok':'');
+    d.innerHTML='<span class="si">'+(src?'✓':'!')+'</span><div><b>'+SR.semName(s)+'</b><span class="tx"></span></div>';
+    d.querySelector('.tx').textContent=src==='device'?n+' action'+(n===1?'':'s')+', from your semester review on this device.':(src?n+' action'+(n===1?'':'s')+', from '+src+'.':'Not found on this device.');
+    var b=document.createElement('button');b.type='button';b.className='btn btn-line btn-sm';b.textContent=src?'Load its Form 3 instead':'Load its Form 3 file';b.addEventListener('click',function(){$('f3Pick').click();});d.appendChild(b);box.appendChild(d);});
+  var c=$('crSrc');c.innerHTML='';var d2=document.createElement('div');d2.className='src'+(later.length?' ok':'');
+  d2.innerHTML='<span class="si">'+(later.length?'✓':'!')+'</span><div><b>The next Course Reports</b><span class="tx"></span></div>';
+  d2.querySelector('.tx').textContent=later.length?later.length+' Course Report'+(later.length===1?'':'s')+' from the later review folders on this device.':'None on this device yet. Load the review folder (.zip) of the semester after the actions, or choose the statuses yourself.';
+  var b2=document.createElement('button');b2.type='button';b2.className='btn btn-line btn-sm';b2.textContent='Load a later review folder';b2.addEventListener('click',function(){$('crPick').click();});d2.appendChild(b2);c.appendChild(d2);}
+function boxes(el,list,one){el.innerHTML='';list.forEach(function(lab){var l=document.createElement('label'),i=document.createElement('input');i.type=one?'radio':'checkbox';i.name=one?'b_cd':'b_sr';
+  i.checked=one?st.cd===lab:st.sr.indexOf(lab)>=0;i.addEventListener('change',function(){if(one)st.cd=lab;else{st.sr=st.sr.filter(function(x){return x!==lab;});if(i.checked)st.sr.push(lab);}save();checks();});l.appendChild(i);l.appendChild(document.createTextNode(lab));el.appendChild(l);});}
+
+/* ---------- a Form 3 file, when the semester review was made on another device ---------- */
+function loadF3(files0){var errs=[],n=0;
+  SR.expand(files0).then(function(files){files=files.filter(function(f){return /\.docx$/i.test(f.name);});return Promise.all(files.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
+    docs.forEach(function(x){if(!x)return;
+      if(!x.gen||x.type!=='StreamForm3'){errs.push(x.name+' is not a Form 3 made on the semester review page.');return;}
+      if(x.stamp[2]!==SR.PLAN[CUR.pp]||+x.stamp[3]!==CUR.stream.no){errs.push(x.name+' is for another stream.');return;}
+      var sem=x.stamp[4];if(sems().indexOf(sem)<0){errs.push(x.name+' is for semester '+sem+', not '+CUR.year+' AH.');return;}
+      var T=x.tables.filter(function(t){return t[0]&&t[0][0]==='Course'&&/Improvement Action/.test(t[0][2]||'');})[0]||[];
+      st.acts=st.acts.filter(function(a){return a.sem!==sem;});
+      T.slice(1).forEach(function(row){if(!String(row[2]||'').trim())return;var m=/^(\S+)(?:\s·\s(.*))?$/.exec(String(row[0]).trim())||[];
+        st.acts.push({sem:sem,code:m[1]||row[0],area:m[2]||'',obs:row[1],act:row[2],resp:row[3],ind:row[4],due:row[5],status:'',ev:'',dec:'',auto:''});});
+      st.f3[sem]=x.name;n++;});
+    st.acts.sort(function(a,b){return a.sem<b.sem?-1:(a.sem>b.sem?1:0);});suggest(false);save();renderSrc();render();checks();
+    msg('f3Msg',errs.length?'warn':'ok',n+' Form 3 file'+(n===1?'':'s')+' read.'+(errs.length?' Not used: '+errs.join(' '):''));});}
+function suggestCD(){var A=st.acts;if(!A.length||A.some(function(a){return !a.status;}))return;
+  var s=A.every(function(a){return a.dec==='Close';})?CD[0]:(A.some(function(a){return a.dec==='Close'||a.status==='In Progress';})?CD[1]:CD[2]);
+  if(!st.cd){st.cd=s;boxes($('cd'),CD,true);save();}$('cdHint').textContent='Suggested from the statuses: '+s;}
+
+function render(){var box=$('acts');box.innerHTML='';
+  if(!st.acts.length){box.innerHTML='<div class="note" style="margin:0">No action yet: the actions of the year appear here from step 1.</div>';return;}
+  var t=document.createElement('table');t.innerHTML='<tr><th style="width:7%">Sem.</th><th style="width:14%">Course · area</th><th>Improvement action</th><th style="width:14%">Responsible</th><th style="width:14%">Status</th><th style="width:19%">Evidence / location</th><th style="width:12%">Decision</th></tr>';
+  st.acts.forEach(function(a){var tr=document.createElement('tr');
+    [a.sem,a.code+(a.area?' · '+a.area:''),a.act,a.resp].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+    [['status',STS],['ev',null],['dec',DEC]].forEach(function(k){var td=document.createElement('td'),el;
+      if(k[1]){el=document.createElement('select');[''].concat(k[1]).forEach(function(o){var e=document.createElement('option');e.value=o;e.textContent=o||'Choose…';el.appendChild(e);});el.value=a[k[0]]||'';el.addEventListener('change',function(){a[k[0]]=el.value;save();checks();suggestCD();});}
+      else{el=document.createElement('textarea');el.value=a.ev||'';el.placeholder='Where the evidence is';el.addEventListener('input',function(){a.ev=el.value;saveSoon();checks();});}
+      td.appendChild(el);tr.appendChild(td);});t.appendChild(tr);});box.appendChild(t);}
+
+function problems(){var P=[],W=[];
+  if(!st.rdate)P.push(['Enter the follow-up date.','s0']);
+  if(!st.acts.length)P.push(['There is no action of this year yet: make the semester reviews first, or load their Form 3 files.','s1']);
+  sems().forEach(function(s){if(st.acts.length&&!st.f3[s])W.push(['No action found for semester '+s+'.','s1']);});
+  if(st.acts.some(function(a){return !a.status||!a.dec;}))P.push(['Choose the status and the decision of every action.','s2']);
+  if(st.acts.some(function(a){return a.status==='Completed'&&!String(a.ev||'').trim();}))P.push(['A completed action needs its evidence or location.','s2']);
+  if(!String(st.t.next||'').trim())P.push(['Write the lessons learned and recommendations for the next cycle.','next']);
+  if(!st.sr.length&&!String(st.t.srOther||'').trim())P.push(['Tick at least one stream supervisor recommendation, or write one under Other.','sr']);
+  if(!st.cd)P.push(['Choose the overall closing-the-loop decision.','cd']);
+  return {P:P,W:W};}
+function checks(){if(!st)return;var r=problems(),ul=$('checks');ul.innerHTML='';
+  if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can make Form 4.';ul.appendChild(li);}
+  r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView({block:'center'});});li.appendChild(a);ul.appendChild(li);});
+  var A=st.acts,done=[A.length>0,A.length>0&&!A.some(function(a){return !a.status||!a.dec||(a.status==='Completed'&&!String(a.ev||'').trim());}),!!String(st.t.next||'').trim()&&(st.sr.length||!!String(st.t.srOther||'').trim())&&!!st.cd,!!st.made];
+  [].forEach.call($('stepper').querySelectorAll('a'),function(a,i){a.classList.toggle('ok',!!done[i]);});
+  return r;}
+function generate(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();toast('Please complete the items marked in red first.');return;}
+  var btn=$('genBtn');btn.disabled=true;btn.textContent='Making Form 4…';var s=CUR.stream,name='Form4_S'+SR.two(s.no)+'_'+SR.PLAN[CUR.pp]+'_'+CUR.year+'.docx';
+  SR.make('stream_form4.docx',function(root){
+    [SR.streamLabel(s),s.supervisor,SR.dept(CUR.pp)+' / '+SR.programText(CUR.pp),'Semesters '+sems().join(' and ')+' ('+CUR.year+' AH)',SR.semName(DQU.semesterNow())+' · '+DQU.academicYear(DQU.semesterNow()),nice(st.rdate)].forEach(function(v,i){DQU.setToken(root,'{{CV:'+i+'}}',v);});
+    DQU.cloneRows(root,'{{R:FU:0}}',st.acts,function(row,a){[a.code+(a.area?' · '+a.area:'')+' — '+a.act,a.resp,a.due||'',null,a.ev||''].forEach(function(v,j){if(v!==null)DQU.setToken(row,'{{R:FU:'+j+'}}',String(v).replace(/\s*\n\s*/g,' ').trim());});
+      SR.boxesIn(row,'ST',function(l){return l===a.status;});SR.boxesIn(row,'DE',function(l){return l===a.dec;});});
+    SR.fillLines(root,'NEXT',st.t.next);
+    var other=String(st.t.srOther||'').trim();SR.boxes(root,'SR',function(l){return l==='Other'?!!other:st.sr.indexOf(l)>=0;});DQU.setToken(root,'{{T:SROTHER}}',other);
+    SR.boxes(root,'CD',[st.cd]);
+    [s.supervisor+' / '+nice(st.rdate),'','',''].forEach(function(v,i){DQU.setToken(root,'{{SG:'+i+'}}',v);});
+  },['StreamForm4',SR.PLAN[CUR.pp],String(s.no),CUR.year],'Form 4 – '+SR.streamLabel(s)+' – '+CUR.pp+' – '+CUR.year,s.supervisor)
+  .then(function(b){DQU.download(b,name);st.made=iso(new Date());save();checks();var d=$('done');
+    d.innerHTML='<b style="color:var(--navy)">Form 4 is ready.</b> Check it in Word, then upload it in the submission form.<div class="outs"><button class="btn btn-line btn-sm" type="button">⬇ </button></div><div class="outs sub"><a class="btn btn-navy" target="_blank" rel="noopener" href="'+SR.SUBMIT+'">Open the submission form ↗</a></div>';
+    var bt=d.querySelector('.outs button');bt.textContent='⬇ '+name;bt.addEventListener('click',function(){DQU.download(b,name);});d.classList.add('on');toast('Downloaded '+name+'.');})
+  .catch(function(e){toast('Form 4 could not be made: '+e.message);console.error(e);}).then(function(){btn.disabled=false;btn.textContent='Make Form 4';});}
+
+/* ---------- the unit's summary of all streams ---------- */
+function unit(files){var errs=[],rows=[['Academic year','Program and plan','Stream','Course','Area of improvement','Improvement action','Responsible','Status','Evidence / location','Decision','Form 4 file']],n=0,PP={};
+  Object.keys(SR.PLAN).forEach(function(k){PP[SR.PLAN[k]]=k;});
+  SR.expand(files).then(function(fs){fs=fs.filter(function(f){return /\.docx$/i.test(f.name);});return Promise.all(fs.map(function(f){return SR.readDocx(f).then(function(x){return x;},function(e){errs.push(e.message);return null;});}));}).then(function(docs){
+    docs.forEach(function(x){if(!x)return;if(!x.gen||x.type!=='StreamForm4'){errs.push(x.name+' is not a Form 4 made on this page.');return;}n++;
+      var pp=PP[x.stamp[2]]||x.stamp[2],st0=SR.findStream(D,pp,x.stamp[3]),lab=st0?SR.streamLabel(st0):'Stream '+x.stamp[3];
+      var T=x.tables.filter(function(t){return t[0]&&t[0][0]==='Improvement Action';})[0]||[];
+      T.slice(1).forEach(function(r){var m=/^(\S+)(?:\s·\s(.+?))?\s—\s([\s\S]*)$/.exec(r[0])||[null,'','',r[0]];
+        rows.push([x.stamp[4],pp,lab,m[1],m[2]||'',m[3],r[1],ticked(r[3],STS)||'',r[4],ticked(r[5],DEC)||'',x.name]);});});
+    if(rows.length<2){msg('unitMsg','bad','No action was found. '+errs.join(' '));return;}
+    var y=rows[1][0],name='Stream_Actions_'+y+'.xlsx';
+    SR.xlsx('Actions '+y,rows,[10,30,34,11,24,60,26,13,40,11,30]).then(function(b){DQU.download(b,name);
+      msg('unitMsg',errs.length?'warn':'ok',name+' made from '+n+' Form 4 file'+(n===1?'':'s')+': '+(rows.length-1)+' actions.'+(errs.length?' Not used: '+errs.join(' '):''));});});}
+})();
+
+</script>
+</body>
+</html>

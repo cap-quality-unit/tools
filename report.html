@@ -78,19 +78,17 @@
 .figs .add:hover,.figs .add.drag{border-color:var(--teal);background:var(--teal-tint);color:var(--teal)}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
+<link rel="stylesheet" href="assets/header.css">
 </head>
 <body>
 
 <header id="top">
-<div class="wrap bar">
-<a href="index.html" aria-label="Course Files home"><img class="logo" src="assets/lockup.png" alt="Architecture Department – Qassim University, College of Architecture and Planning"></a>
-<nav class="menu" aria-label="Main menu">
+<div class="hA1"><div class="wrap in"><a href="index.html" aria-label="Home"><img class="l1" src="assets/logo-qu.png" alt="Qassim University – College of Architecture and Planning"></a><span class="sep s1"></span><img class="l2" src="assets/logo-cap.png" alt="CAP – College of Architecture and Planning"><span class="sep s2"></span><img class="l3" src="assets/logo-dqu.png" alt="CAP Quality Unit"></div></div>
+<div class="hA2"><div class="wrap in"><a class="unit" href="index.html"><svg width="44" height="15" viewBox="0 0 44 15" aria-hidden="true"><polygon points="0.0,0 8.8,0 4.4,5.6" fill="#C9A227"/><polygon points="0.0,13 8.8,13 4.4,7.4" fill="#E2CB8C"/><polygon points="8.8,0 17.6,0 13.200000000000001,5.6" fill="#C9A227"/><polygon points="8.8,13 17.6,13 13.200000000000001,7.4" fill="#E2CB8C"/><polygon points="17.6,0 26.400000000000002,0 22.0,5.6" fill="#C9A227"/><polygon points="17.6,13 26.400000000000002,13 22.0,7.4" fill="#E2CB8C"/><polygon points="26.400000000000002,0 35.2,0 30.800000000000004,5.6" fill="#C9A227"/><polygon points="26.400000000000002,13 35.2,13 30.800000000000004,7.4" fill="#E2CB8C"/><polygon points="35.2,0 44.0,0 39.6,5.6" fill="#C9A227"/><polygon points="35.2,13 44.0,13 39.6,7.4" fill="#E2CB8C"/></svg><span>DEVELOPMENT AND QUALITY UNIT</span></a><nav class="menu" aria-label="Main menu">
 <a href="index.html#steps">How it works</a>
 <a href="index.html#files">What you will submit</a>
 <a href="index.html#tools">Generators</a>
-<img class="capicon" src="assets/cap-icon.png" alt="CAP Quality Unit">
-</nav>
-</div>
+</nav></div></div>
 <div class="stripe" aria-hidden="true"><i style="background:#C6C6C6"></i><i style="background:#9D9D9C"></i><i style="background:#069297"></i><i style="background:#C56917"></i><i style="background:#212B59"></i><i style="background:#9B2524"></i><i style="background:#5B6B8C"></i></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
@@ -695,5 +693,6 @@ function generate(){
 })();
 </script>
 <script src="assets/watch.js"></script>
+<script>(function(){var h=document.getElementById('top');function f(){h.classList.toggle('scrolled',window.scrollY>60);}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

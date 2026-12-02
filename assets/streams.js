@@ -257,6 +257,40 @@
   }
 
 
+
+  /* ---------- reading a review folder ---------- */
+  function num(v) { var n = parseFloat(String(v || '').replace('%', '').replace(',', '.')); return isNaN(n) ? null : n; }
+  /* reads the Course Reports and Form 5 files of a review folder: CLO results, section F, section D, Form 5 actions */
+  function readReviewDocs(files0) {
+    var errs = [], recs = [];
+    return expand(files0).then(function (files) {
+      files = files.filter(function (f) { return /\.docx$/i.test(f.name); });
+      return Promise.all(files.map(function (f) { return readDocx(f).then(function (x) { return x; }, function (e) { errs.push(e.message); return null; }); }));
+    }).then(function (docs) {
+      docs.forEach(function (x) {
+        if (!x || !x.gen || ['CourseReport', 'FEReport', 'Form5'].indexOf(x.type) < 0) return;
+        var rec = { kind: x.type === 'Form5' ? 'Form5' : 'Report', code: x.stamp[2], sem: x.stamp[3], sec: x.stamp[4] || '', name: x.name };
+        if (rec.kind === 'Report') {
+          rec.clo = []; rec.F = []; rec.D = [];
+          x.tables.forEach(function (t) {
+            t.forEach(function (row) { if (row.length >= 7 && /^[123]\.\d{1,2}$/.test(row[0])) { var a = num(row[5]); if (a != null) rec.clo.push([row[0], a]); } });
+            if (t[0] && /^Recommendations?$/i.test(t[0][0]) && /^Actions?$/i.test(t[0][1] || '')) t.forEach(function (row) { if (!/^Recommendations?$/i.test(row[0]) && String(row[0] || row[1] || '').trim() && !/^No improvement actions are needed/.test(row[0])) rec.F.push([row[0], row[1] || '', row[2] || '']); });
+            if (t[0] && t[0][0] === 'Action' && /Percentage/.test(t[0][1] || '')) t.slice(1).forEach(function (row) { if (String(row[0] || '').trim()) rec.D.push([row[0], row[1] || '', row[2] || '']); });
+          });
+        } else {
+          rec.acts = []; rec.good = between(x.pars, /^III\. Good Practice/i, /^IV\./).filter(function (p) { return !/^One practice from this offering/.test(p); }).join(' ');
+          x.tables.forEach(function (t) { if (t[0] && t[0][0] === 'Recommendation' && /Area/.test(t[0][3] || '')) t.slice(1).forEach(function (row) { if (String(row[0] || '').trim() && !/^No improvement actions are needed/.test(row[0])) rec.acts.push([row[0], row[1] || '', row[2] || '', row[3] || '']); }); });
+          rec.ov = Object.keys(x.boxes).filter(function (k) { return /^CB:OV:/.test(k) && x.boxes[k].some(Boolean); }).map(function (k) { return k.slice(6); });
+        }
+        recs.push(rec);
+      });
+      return { recs: recs, errs: errs };
+    });
+  }
+  function emails() { try { return JSON.parse(localStorage.getItem('dqu_emails') || '{}'); } catch (e) { return {}; } }
+  function setEmail(name, mail) { var m = emails(); m[name] = mail; try { localStorage.setItem('dqu_emails', JSON.stringify(m)); } catch (e) { } }
+  var SUBMIT = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=pk2wwoeEzEGIA5AyEEinckvXZXjHA-xPhmQnbGfj9h1UOTZLVTJSOExYNk9ZRUc5SEpaR1IxRTkwRy4u';
+
   /* files chosen by the user: a .zip (for example a OneDrive folder downloaded as one file) is opened and its Word/CSV/Excel files are used */
   function expand(files) {
     return Promise.all([].slice.call(files).map(function (f) {
@@ -315,6 +349,7 @@
     PLAN: PLAN, AREAS: AREAS, TARGET: TARGET, load: load, two: two, streamLabel: streamLabel, programText: programText, dept: dept, isOther: isOther,
     semName: semName, prevSem: prevSem, semOptions: semOptions, yearOf: yearOf, offered: offered, taught: taught, notListed: notListed, extras: extras, setExtras: setExtras, choice: choice, setChoice: setChoice, findStream: findStream,
     readList: readList, completeness: completeness, readDocx: readDocx, between: between, boxes: boxes, boxesIn: boxesIn, rowBoxes: rowBoxes, fillLines: fillLines,
-    make: make, xlsx: xlsx, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; }
+    make: make, xlsx: xlsx, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; },
+    readReviewDocs: readReviewDocs, emails: emails, setEmail: setEmail, SUBMIT: SUBMIT, num: num
   };
 })(window);
