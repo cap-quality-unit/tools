@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css">
-<link rel="stylesheet" href="assets/header.css">
+<link rel="stylesheet" href="assets/gen.css?v=202612022228">
+<link rel="stylesheet" href="assets/header.css?v=202612022228">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
 <p class="lead">Fill in the sections below, then generate the Word file. The approved template is chosen from your course, and everything taken from the course specification is filled in for you. What you type stays in your browser; nothing is sent anywhere.</p>
 <p class="lead" style="font-size:16px"><b>When to make this file:</b> at the end of the semester, with the other course files, so that it carries the semester being submitted. On the first day, present the course with your own presentation and have the students sign the printed acknowledgement; photos of the signed pages are added here (section on signed samples).</p>
 <p><a class="wbtn" id="watchBtn" href="#" data-video="fdm" data-title="First Day Materials (FDM)"><i>▶</i>Watch how (video)</a></p>
-<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries and images are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your entries travel with your file</b><p>What you enter is kept in this browser, and also inside every Word file you make. On another device, in a later semester, or from a colleague's file of the same course: press <b>Load entries from a file</b> at the top of the generator. Photos are not carried.</p><p>The site loads its latest version by itself; if a page looks out of date, close its tab and open it again.</p></div></div>
 <div class="coursebar" id="coursebar" hidden>
 <span class="ct" id="cbTitle"></span>
 <span class="meta" id="cbMeta"></span>
@@ -156,8 +156,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js"></script>
+<script src="assets/vendor/jszip.min.js?v=202612022228"></script>
+<script src="assets/docxfill.js?v=202612022228"></script>
 <script>
 (function(){
 'use strict';
@@ -180,7 +180,7 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
   C=pick(d);
   if(!C){$('nocourse').hidden=false;return;}
   studio=C.fdm==='Studio'; planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp);
-  KEY='dqu_fdm|'+C.pp+'|'+C.code; IKEY='dqu_fimg|'+C.pp+'|'+C.code+'|';
+  KEY='dqu_fdm|'+C.pp+'|'+C.code; IKEY='dqu_fimg|'+C.pp+'|'+C.code+'|'; DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY});
   init();
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
@@ -489,7 +489,7 @@ function generate(){
         zip.file(f,x);});})).then(function(){
         var tag=[DQU.STAMP,'FDM',C.code,sem,sec==='Female'?'F':'M'].join(' | ');
         zip.file('docProps/core.xml',DQU.coreXml(tag,'First Day Materials – '+C.code+' '+C.title,[DQU.STAMP,'FDM',C.code,sem,sec==='Female'?'F':'M'].join(';'),st.instructor.trim()));
-        return DQU.finish(zip);
+        return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st});
       });
     });
   }).then(function(blob){
@@ -501,7 +501,7 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js"></script>
+<script src="assets/watch.js?v=202612022228"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

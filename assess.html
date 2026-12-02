@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css">
+<link rel="stylesheet" href="assets/gen.css?v=202612022228">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -42,7 +42,7 @@
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:760px){.workcard .wb{grid-template-columns:1fr}.wplan .task .row1{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css">
+<link rel="stylesheet" href="assets/header.css?v=202612022228">
 </head>
 <body>
 
@@ -65,7 +65,7 @@
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead">One page makes both files. Enter the assessment plan once, then add the images for every work: the Assessment Record takes the evaluation forms or model answers, and Student Work Samples takes the students' work. Everything stays in your browser, images included, so you can come back and continue at any time.</p>
 <p><a class="wbtn" id="watchBtn" href="#" data-video="assess" data-title="Assessment Record · Student Work Samples"><i>▶</i>Watch how (video)</a></p>
-<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries and images are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your entries travel with your file</b><p>What you enter is kept in this browser, and also inside every Word file you make. On another device, in a later semester, or from a colleague's file of the same course: press <b>Load entries from a file</b> at the top of the generator. Photos are not carried.</p><p>The site loads its latest version by itself; if a page looks out of date, close its tab and open it again.</p></div></div>
 <div class="coursebar" id="coursebar" hidden>
 <span class="ct" id="cbTitle"></span>
 <span class="meta" id="cbMeta"></span>
@@ -145,8 +145,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js"></script>
+<script src="assets/vendor/jszip.min.js?v=202612022228"></script>
+<script src="assets/docxfill.js?v=202612022228"></script>
 <script>
 (function(){
 'use strict';
@@ -183,7 +183,7 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
   C=pick(d); if(!C){$('nocourse').hidden=false;return;}
   planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp);
   kind=C.fe?'fe':(C.type==='Theoretical'?'theo':'studio');
-  KEY='dqu_assess|'+C.pp+'|'+C.code; IKEY='dqu_img|'+C.pp+'|'+C.code+'|';
+  KEY='dqu_assess|'+C.pp+'|'+C.code; IKEY='dqu_img|'+C.pp+'|'+C.code+'|'; DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY});
   init();
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
@@ -460,7 +460,7 @@ function build(tplUrl,fill,stampType,title){
         zip.file(f,x.split('[Course Code]').join(DQU.esc(C.code)).split('[Course Title]').join(DQU.esc(C.title)).split('[Semester]').join(DQU.esc(sem)).split('[Male / Female]').join(DQU.esc(sec)));});}))
       .then(function(){var s=sec==='Female'?'F':'M';
         zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,stampType,C.code,sem,s].join(' | '),title+' – '+C.code+' '+C.title,[DQU.STAMP,stampType,C.code,sem,s].join(';'),'Course instructor'));
-        return DQU.finish(zip);});
+        return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st});});
     });
   });
 }
@@ -507,7 +507,7 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js"></script>
+<script src="assets/watch.js?v=202612022228"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

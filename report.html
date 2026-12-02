@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css">
+<link rel="stylesheet" href="assets/gen.css?v=202612022228">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -78,7 +78,7 @@
 .figs .add:hover,.figs .add.drag{border-color:var(--teal);background:var(--teal-tint);color:var(--teal)}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css">
+<link rel="stylesheet" href="assets/header.css?v=202612022228">
 </head>
 <body>
 
@@ -101,7 +101,7 @@
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead" id="lead">The official form of the Education and Training Evaluation Commission, filled for you and not changed in any way. The course data and the CLOs with their related PLO codes come from the approved specification and are fixed; you add the results and comments. Everything stays in your browser, so you can come back and continue at any time.</p>
 <p><a class="wbtn" id="watchBtn" href="#" data-video="report" data-title="Course Report (TP-154)"><i>▶</i>Watch how (video)</a></p>
-<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries and images are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your entries travel with your file</b><p>What you enter is kept in this browser, and also inside every Word file you make. On another device, in a later semester, or from a colleague's file of the same course: press <b>Load entries from a file</b> at the top of the generator. Photos are not carried.</p><p>The site loads its latest version by itself; if a page looks out of date, close its tab and open it again.</p></div></div>
 <div class="coursebar" id="coursebar" hidden>
 <span class="ct" id="cbTitle"></span>
 <span class="meta" id="cbMeta"></span>
@@ -226,8 +226,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js"></script>
+<script src="assets/vendor/jszip.min.js?v=202612022228"></script>
+<script src="assets/docxfill.js?v=202612022228"></script>
 <script>
 (function(){
 'use strict';
@@ -267,7 +267,7 @@ function pick(d){
 fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   C=pick(d); if(!C){$('nocourse').hidden=false;return;}
   planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp); FE=!!C.fe;
-  KEY='dqu_rep|'+C.pp+'|'+C.code; IKEY='dqu_rimg|'+C.pp+'|'+C.code+'|';
+  KEY='dqu_rep|'+C.pp+'|'+C.code; IKEY='dqu_rimg|'+C.pp+'|'+C.code+'|'; DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY});
   init();
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
@@ -679,7 +679,7 @@ function generate(){
       DQU.justifyAll(doc,res[2]); zip.file('word/document.xml',DQU.serialize(doc));pkg.close();
       var sc=st.section==='Combined'?'MF':(st.section==='Female'?'F':'M'),type=FE?'FEReport':'CourseReport';
       zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,type,C.code,sem,sc].join(' | '),(FE?'Field Experience Report – ':'Course Report – ')+C.code+' '+C.title+' – '+(st.section==='Combined'?'Combined (M & F)':st.section+' section'),[DQU.STAMP,type,C.code,sem,sc].join(';'),st.instructor.trim()));
-      return DQU.finish(zip);
+      return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st});
     });
   }).then(function(blob){
     var name=C.code+(st.section==='Combined'?'_CourseReport_MF.docx':'_CourseReport.docx');
@@ -692,7 +692,7 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js"></script>
+<script src="assets/watch.js?v=202612022228"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

@@ -190,8 +190,68 @@
       return zip;
     });
   }
-  function finish(zip) {
-    return lock(zip).then(function () {
+
+  /* ---------- the entries carried inside each file (a custom XML part, kept by Word) ----------
+     Every file made on this site holds what was entered for it, so it can be loaded again on any
+     device, in a later semester, or by a colleague who teaches the same course. */
+  var DATA_NS = 'urn:dqu:data:v1';
+  function b64enc(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function b64dec(s) { return decodeURIComponent(escape(atob(s))); }
+  function attachData(zip, data) {
+    if (!data) return Promise.resolve(zip);
+    var n = 1; while (zip.file('customXml/item' + n + '.xml')) n++;
+    var payload = b64enc(JSON.stringify(data));
+    zip.file('customXml/item' + n + '.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><dqu xmlns="' + DATA_NS + '" v="1">' + payload + '</dqu>');
+    zip.file('customXml/itemProps' + n + '.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ds:datastoreItem ds:itemID="{7E1D7C1A-5C2B-4E59-9A11-0D9F3B6C2A' + (10 + n) + '}" xmlns:ds="http://schemas.openxmlformats.org/officeDocument/2006/customXml"><ds:schemaRefs><ds:schemaRef ds:uri="' + DATA_NS + '"/></ds:schemaRefs></ds:datastoreItem>');
+    zip.file('customXml/_rels/item' + n + '.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXmlProps" Target="itemProps' + n + '.xml"/></Relationships>');
+    return Promise.all([zip.file('[Content_Types].xml').async('string'), zip.file('word/_rels/document.xml.rels').async('string')]).then(function (r) {
+      var ct = r[0], rel = r[1];
+      if (ct.indexOf('Extension="xml"') < 0) ct = ct.replace('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">', '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/>');
+      ct = ct.replace('</Types>', '<Override PartName="/customXml/itemProps' + n + '.xml" ContentType="application/vnd.openxmlformats-officedocument.customXmlProperties+xml"/></Types>');
+      rel = rel.replace('</Relationships>', '<Relationship Id="rIdDqu' + n + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml" Target="../customXml/item' + n + '.xml"/></Relationships>');
+      zip.file('[Content_Types].xml', ct); zip.file('word/_rels/document.xml.rels', rel);
+      return zip;
+    });
+  }
+  /* the entries of a .docx made on this site, or null for a file made before 3 December 2026 or elsewhere */
+  function readData(fileOrZip) {
+    var p = fileOrZip && fileOrZip.file ? Promise.resolve(fileOrZip) : JSZip.loadAsync(fileOrZip);
+    return p.then(function (zip) {
+      var items = Object.keys(zip.files).filter(function (k) { return /^customXml\/item\d+\.xml$/.test(k); });
+      return Promise.all(items.map(function (k) { return zip.file(k).async('string'); })).then(function (xs) {
+        for (var i = 0; i < xs.length; i++) if (xs[i].indexOf(DATA_NS) >= 0) {
+          var m = /<dqu[^>]*>([^<]*)<\/dqu>/.exec(xs[i]);
+          if (m) { try { return JSON.parse(b64dec(m[1].trim())); } catch (e) { return null; } }
+        }
+        return null;
+      });
+    });
+  }
+  /* the card "Start from a file made before": kind is the page (dqu_fdm, dqu_rep…), key the browser key of this course */
+  function prefill(o) {
+    var at = document.querySelector(o.before || '#s1'); if (!at) return;
+    var box = document.createElement('div'); box.className = 'prefill';
+    box.innerHTML = '<div class="pf-ic" aria-hidden="true">&#8634;</div><div class="pf-tx"><b>Start from a file made before</b><span>Load the entries of a Word file made on this site for <b>' + esc(o.code) + '</b>: your file of a previous semester, a file from another device, or the file of a colleague who taught the course. You then review and update them. Photos are not carried; add them again.</span><div class="pf-msg" hidden></div></div>' +
+      '<div class="pf-bt"><button type="button" class="btn btn-line">Load entries from a file</button><input type="file" accept=".docx" hidden></div>';
+    at.parentNode.insertBefore(box, at);
+    var inp = box.querySelector('input'), msg = box.querySelector('.pf-msg');
+    function say(cls, t) { msg.hidden = false; msg.className = 'pf-msg ' + cls; msg.innerHTML = t; }
+    box.querySelector('button').addEventListener('click', function () { inp.click(); });
+    inp.addEventListener('change', function () {
+      var f = inp.files[0]; inp.value = ''; if (!f) return;
+      readData(f).then(function (d) {
+        if (!d || !d.st) { say('bad', 'This file holds no saved entries. Only files made on this site from 3 December 2026 can be loaded.'); return; }
+        if (d.kind !== o.kind) { say('bad', 'This file was made by another generator (' + esc(d.label || d.kind) + '). Choose a file made on this page.'); return; }
+        if (d.code !== o.code) { say('bad', 'This file is for ' + esc(d.code) + '. Choose a file of ' + esc(o.code) + '.'); return; }
+        if (!confirm('Replace what is entered on this page for ' + o.code + ' with the entries of this file (' + (d.sem || '') + ')?')) return;
+        var st = o.adapt ? o.adapt(d.st, d) : d.st;
+        try { localStorage.setItem(o.key, JSON.stringify(st)); } catch (e) { say('bad', 'The entries could not be saved in this browser.'); return; }
+        location.reload();
+      }, function () { say('bad', 'The file could not be read. Choose a Word file (.docx) made on this site.'); });
+    });
+  }
+  function finish(zip, data) {
+    return attachData(zip, data).then(lock).then(function () {
       return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
     });
   }
@@ -309,7 +369,7 @@
   global.DQU = {
     W: W, STAMP: STAMP, parse: parse, serialize: serialize, els: els, text: text, closest: closest, esc: esc,
     tokenT: tokenT, setToken: setToken, replacePar: replacePar, textParagraphs: textParagraphs, cloneRows: cloneRows,
-    Package: Package, table: table, noteBox: noteBox, rowFill: rowFill, coreXml: coreXml, lock: lock, finish: finish, readImage: readImage, download: download,
+    Package: Package, table: table, noteBox: noteBox, rowFill: rowFill, coreXml: coreXml, lock: lock, finish: finish, readData: readData, attachData: attachData, prefill: prefill, readImage: readImage, download: download,
     IDB: IDB, weekText: weekText, justifyAll: justifyAll,
     semesterNow: semesterNow, nextSemester: nextSemester, academicYear: academicYear
   };

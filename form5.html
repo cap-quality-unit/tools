@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css">
+<link rel="stylesheet" href="assets/gen.css?v=202612022228">
 <style>
 .part{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
 .part:first-of-type{border-top:0;padding-top:0;margin-top:0}
@@ -46,7 +46,7 @@
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:760px){.xrow .top,.xrow .two{grid-template-columns:1fr 1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css">
+<link rel="stylesheet" href="assets/header.css?v=202612022228">
 </head>
 <body>
 
@@ -69,7 +69,7 @@
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead">Form 5 now holds only what your Course Report does not. The course data are fixed, and the improvement actions come from section F of your Course Report, so nothing is typed twice. You only choose the area of each action, write one good practice and choose the overall recommendation. Everything stays in your browser, so you can come back and continue at any time.</p>
 <p><a class="wbtn" id="watchBtn" href="#" data-video="form5" data-title="Form 5"><i>▶</i>Watch how (video)</a></p>
-<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries and images are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your entries travel with your file</b><p>What you enter is kept in this browser, and also inside every Word file you make. On another device, in a later semester, or from a colleague's file of the same course: press <b>Load entries from a file</b> at the top of the generator. Photos are not carried.</p><p>The site loads its latest version by itself; if a page looks out of date, close its tab and open it again.</p></div></div>
 <div class="coursebar" id="coursebar" hidden>
 <span class="ct" id="cbTitle"></span>
 <span class="meta" id="cbMeta"></span>
@@ -149,8 +149,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js"></script>
+<script src="assets/vendor/jszip.min.js?v=202612022228"></script>
+<script src="assets/docxfill.js?v=202612022228"></script>
 <script>
 (function(){
 'use strict';
@@ -177,7 +177,7 @@ function pick(d){var q=new URLSearchParams(location.search),want=null;
   if(!want)return null;return d.courses.filter(function(c){return (!want[0]||c.pp===want[0])&&(!want[1]||c.g===want[1])&&c.code===want[2];})[0]||null;}
 fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   C=pick(d);if(!C){$('nocourse').hidden=false;return;}
-  planC=/Plan C$/.test(C.pp);interior=/^Interior/.test(C.pp);KEY='dqu_f5v2|'+C.pp+'|'+C.code;init();
+  planC=/Plan C$/.test(C.pp);interior=/^Interior/.test(C.pp);KEY='dqu_f5v2|'+C.pp+'|'+C.code;DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY});init();
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
 /* ---------- section F of the Course Report ---------- */
@@ -319,7 +319,7 @@ function generate(){
       DQU.justifyAll(doc,res[1]);zip.file('word/document.xml',DQU.serialize(doc));
       var sc=st.section==='Combined'?'MF':(st.section==='Female'?'F':'M');
       zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,'Form5',C.code,sem,sc].join(' | '),'Form 5 – '+C.code+' '+C.title+' – '+(st.section==='Combined'?'Combined (M & F)':st.section+' section'),[DQU.STAMP,'Form5',C.code,sem,sc].join(';'),nm));
-      return DQU.finish(zip);
+      return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st});
     });
   }).then(function(blob){
     var name=C.code+(st.section==='Combined'?'_Form5_MF.docx':'_Form5.docx');DQU.download(blob,name);var d=$('done');
@@ -330,7 +330,7 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js"></script>
+<script src="assets/watch.js?v=202612022228"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

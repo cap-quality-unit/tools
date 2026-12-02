@@ -151,7 +151,7 @@
     return JSZip.loadAsync(file).then(function (zip) {
       var core = zip.file('docProps/core.xml'), doc = zip.file('word/document.xml');
       if (!core || !doc) throw new Error(file.name + ' is not a Word file made by the generators.');
-      return Promise.all([core.async('string'), doc.async('string')]);
+      return Promise.all([core.async('string'), doc.async('string'), DQU.readData(zip)]);
     }).then(function (r) {
       var title = (DQU.parse(r[0]).getElementsByTagNameNS('http://purl.org/dc/elements/1.1/', 'title')[0] || {}).textContent || '';
       var stamp = title.split('|').map(function (s) { return s.trim(); });
@@ -166,7 +166,7 @@
         (boxes[key] = boxes[key] || []).push(on);
       });
       var pars = DQU.els(root, 'p').filter(function (p) { return !DQU.closest(p.parentNode, 'tbl'); }).map(function (p) { return DQU.text(p).trim(); });
-      return { name: file.name, creator: creator.trim(), stamp: stamp, gen: stamp[0] === DQU.STAMP, type: stamp[1] || '', tables: tables, boxes: boxes, pars: pars };
+      return { name: file.name, data: r[2] || null, creator: creator.trim(), stamp: stamp, gen: stamp[0] === DQU.STAMP, type: stamp[1] || '', tables: tables, boxes: boxes, pars: pars };
     });
   }
   /* text between two headings (paragraphs) */
@@ -195,7 +195,7 @@
     if (!/^\{\{T:/.test(DQU.text(p).trim())) { DQU.setToken(root, '{{T:' + key + '}}', L.join(' ')); return; }
     DQU.replacePar(root, '{{T:' + key + '}}', L.map(function (line) { var q = p.cloneNode(true), tt = DQU.tokenT(q, '{{T:' + key + '}}'); tt.textContent = line; tt.setAttribute('xml:space', 'preserve'); return q; }));
   }
-  function make(tpl, fill, stamp, subject, author) {
+  function make(tpl, fill, stamp, subject, author, data) {
     return fetch('assets/templates/' + tpl, { cache: 'no-cache' }).then(function (x) { if (!x.ok) throw new Error('The template could not be downloaded.'); return x.arrayBuffer(); })
       .then(function (b) { return JSZip.loadAsync(b); }).then(function (zip) {
         return Promise.all([zip.file('word/document.xml').async('string'), zip.file('word/styles.xml').async('string')]).then(function (res) {
@@ -204,7 +204,7 @@
           var left = DQU.text(root).match(/\{\{[A-Z0-9:]+\}\}/g); if (left) throw new Error('Unfilled template fields: ' + left.join(', '));
           DQU.justifyAll(doc, res[1]); zip.file('word/document.xml', DQU.serialize(doc));
           zip.file('docProps/core.xml', DQU.coreXml([DQU.STAMP].concat(stamp).join(' | '), subject, [DQU.STAMP].concat(stamp).join(';'), author || 'Development and Quality Unit'));
-          return DQU.finish(zip);
+          return DQU.finish(zip, data);
         });
       });
   }
@@ -302,6 +302,14 @@
     var last = w[w.length - 1].replace(/^(al|el)/, ''), hits = list.filter(function (f) { var u = f.email.split('@')[0].toLowerCase().replace(/[^a-z]/g, ''); return u.indexOf(last) >= 0; });
     return hits.length === 1 ? hits[0].email : '';
   }
+
+  /* the review forms (Forms 1 to 4) in loaded files, with the entries saved inside them */
+  function readForms(files) {
+    return expand(files).then(function (fs) {
+      fs = fs.filter(function (f) { return /\.docx$/i.test(f.name) && !NAME_RE.test(f.name); });
+      return Promise.all(fs.map(function (f) { return readDocx(f).then(function (x) { return x.gen && /^StreamForm[1-4]$/.test(x.type) ? x : null; }, function () { return null; }); }));
+    }).then(function (xs) { return xs.filter(Boolean); });
+  }
   /* ---------- reading a review folder ---------- */
   function num(v) { var n = parseFloat(String(v || '').replace('%', '').replace(',', '.')); return isNaN(n) ? null : n; }
   /* reads the Course Reports and Form 5 files of a review folder: CLO results, section F, section D, Form 5 actions */
@@ -397,7 +405,7 @@
     PLAN: PLAN, AREAS: AREAS, TARGET: TARGET, load: load, two: two, streamLabel: streamLabel, programText: programText, dept: dept, isOther: isOther,
     semName: semName, prevSem: prevSem, semOptions: semOptions, yearOf: yearOf, offered: offered, taught: taught, notListed: notListed, extras: extras, setExtras: setExtras, choice: choice, setChoice: setChoice, findStream: findStream,
     readList: readList, completeness: completeness, readDocx: readDocx, between: between, boxes: boxes, boxesIn: boxesIn, rowBoxes: rowBoxes, fillLines: fillLines,
-    make: make, xlsx: xlsx, pick: pick, folderOf: folderOf, faculty: faculty, guessMail: guessMail, ay: ay, yearPath: yearPath, dueSem: dueSem, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; },
+    make: make, xlsx: xlsx, readForms: readForms, pick: pick, folderOf: folderOf, faculty: faculty, guessMail: guessMail, ay: ay, yearPath: yearPath, dueSem: dueSem, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; },
     readReviewDocs: readReviewDocs, emails: emails, setEmail: setEmail, SUBMIT: SUBMIT, num: num
   };
 })(window);

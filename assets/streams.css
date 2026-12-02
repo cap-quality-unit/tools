@@ -187,3 +187,4 @@ ol.steps{margin:6px 0 16px;padding-left:22px;line-height:1.65;font-size:15px}ol.
 section.locked{opacity:.55}section.locked .help,section.locked ol.steps{opacity:1}
 .f2m .mailSel{min-width:340px;max-width:100%}.f2m .mail{margin-top:8px}.mhint{display:block;font-size:13px;color:#B9770E;margin-top:4px}.mhint:empty{display:none}
 .lastsub{font-size:13px;color:#4A5568;margin:-2px 0 8px}.lastsub b{color:#0E7C7B}
+.srcnote{margin-top:6px;font-size:12.5px;color:#B9770E}.srcnote.ok{color:#0E7C7B}
