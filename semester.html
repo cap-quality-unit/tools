@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612021508">
-<link rel="stylesheet" href="assets/streams.css?v=202612021508">
-<link rel="stylesheet" href="assets/header.css?v=202612021508">
+<link rel="stylesheet" href="assets/gen.css?v=202612021637">
+<link rel="stylesheet" href="assets/streams.css?v=202612021637">
+<link rel="stylesheet" href="assets/header.css?v=202612021637">
 </head>
 <body>
 <header id="top">
@@ -107,14 +107,15 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js?v=202612021508"></script>
-<script src="assets/streams.js?v=202612021508"></script>
+<script src="assets/docxfill.js?v=202612021637"></script>
+<script src="assets/streams.js?v=202612021637"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
 'use strict';
 /* Semester review: one page for Forms 1, 2 and 3 of a stream and semester. */
 var $=function(id){return document.getElementById(id);};
+var TITLES={};fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){(d.courses||[]).forEach(function(c){TITLES[c.pp+'|'+c.code]=c.title;});},function(){});
 var D=null,CUR=null,KEY='',st=null,PKG=null,DOCS=null,FACL=[],WHO='',RDATE='';
 var LAMPS=[['spec','Course specification'],['fdm','First Day Materials'],['report','Course Report'],['assess','Assessment files'],['form5','Form 5']];
 var COMPS=['Course specification','First Day Materials (FDM)','Course Report','Assessment Record','Student Work Samples','Course CLO Assessment (Excel)','Form 5','Extra files','Other'];
@@ -131,7 +132,7 @@ function msg(id,kind,html){var m=$(id);m.hidden=false;m.className='msg '+kind;m.
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function members(){if(!CUR)return [];var s=CUR.stream;return [s.supervisor].concat(s.reviewers).filter(Boolean);}
 function needsF2(r){return !r.nt&&(r.v==='minor'||r.v==='major');}
-function nextSem(s){return s.slice(2)==='1'?s.slice(0,2)+'2':String(+s.slice(0,2)+1)+'1';}
+function nextSem(s){if(s==='TEST')return 'TEST';return s.slice(2)==='1'?s.slice(0,2)+'2':String(+s.slice(0,2)+1)+'1';}
 /* the instructor: the reviewer's edit, else the streams file, else the Course Report (or Form 5) of the folder */
 function repInst(c){var n=[];(st&&st.recs||[]).forEach(function(x){if(x.code===c.code&&x.inst&&n.indexOf(x.inst)<0)n.push(x.inst);});return n.join('; ');}
 function instOf(c){var r=st.rows[c.code];return String(r.inst||c.instText||repInst(c)||'').trim();}
@@ -151,7 +152,7 @@ SR.load().then(function(d){D=d;
   $('rdate').addEventListener('change',function(){RDATE=$('rdate').value;if(!st)return;st.rdate=RDATE;save();applyArrivals();render();checks();});
   $('who').addEventListener('change',function(){WHO=$('who').value;if(!st)return;st.who=WHO;save();checks();});
   $('refill').addEventListener('click',function(){if(confirm('Replace the three texts with the text from the files? Your edits in them will be lost.'))autoText(true);});
-  $('addAct').addEventListener('click',function(){st.plan.push({on:true,course:'Stream',area:'',obs:'',act:'',resp:CUR.stream.supervisor,ind:'',tgt:'Next offering (from '+nextSem(CUR.sem)+')',own:true});save();renderPlan();checks();});
+  $('addAct').addEventListener('click',function(){st.plan.push({on:true,course:'Stream',area:'',obs:'',act:'',resp:CUR.stream.supervisor,ind:'',tgt:CUR.sem==='TEST'?'Next offering':'Next offering (from '+nextSem(CUR.sem)+')',own:true});save();renderPlan();checks();});
   ['t_STR','t_WEAK','t_OPP','major','quOther','pri'].forEach(function(id){$(id).addEventListener('input',function(){if(!st)return;st.t[id]=$(id).value;saveSoon();checks();});});
   $('overall').addEventListener('change',function(){if(!st)return;st.t.overall=$('overall').value;save();checks();});
   $('genBtn').addEventListener('click',makeFinal);
@@ -309,15 +310,19 @@ function buildPlan(){var own=st.plan.filter(function(p){return p.own;}),keep={};
   taughtCourses().forEach(function(c){var f5=recsOf('Form5',c.code),rep=recsOf('Report',c.code),rows=[];
     if(f5.length){(f5[0].sec==='MF'?[f5[0]]:f5).forEach(function(x){x.acts.forEach(function(a){rows.push({obs:a[0],act:a[1],area:a[3]});});});}
     if(!rows.length&&rep.length){(rep[0].sec==='MF'?[rep[0]]:rep).forEach(function(x){x.F.forEach(function(a){rows.push({obs:a[0],act:a[1],area:''});});});}
-    rows.forEach(function(r){var old=keep[c.code+'|'+r.act];out.push(old&&!old.own?old:{on:true,course:c.code,area:r.area,obs:r.obs,act:r.act,resp:instOf(c)+' (course instructor)',ind:'Action implemented and reported in section D of the next Course Report',tgt:'Next offering (from '+nextSem(CUR.sem)+')'});});});
+    rows.forEach(function(r){var old=keep[c.code+'|'+r.act];out.push(old&&!old.own?old:{on:true,course:c.code,area:r.area,obs:r.obs,act:r.act,resp:instOf(c)+' (course instructor)',ind:'Action implemented and reported in section D of the next Course Report',tgt:CUR.sem==='TEST'?'Next offering':'Next offering (from '+nextSem(CUR.sem)+')'});});});
   st.plan=out.concat(own);}
 function autoText(force){var S=[],Wk=[],O={};
   taughtCourses().forEach(function(c){recsOf('Form5',c.code).forEach(function(x){if(x.good)S.push(c.code+': '+x.good);if(x.ov.indexOf('Significant improvements required')>=0)Wk.push(c.code+': the instructor recommends significant improvements (Form 5).');});
     var low=[],all=[],reps=recsOf('Report',c.code);reps.forEach(function(x){x.clo.forEach(function(k){all.push(k);if(k[1]<SR.TARGET)low.push('CLO '+k[0]+' at '+k[1]+'%'+(reps.length>1?' ('+x.sec+')':''));});});
     if(low.length)Wk.push(c.code+': '+low.join(', ')+' (target '+SR.TARGET+'%).');else if(all.length)S.push(c.code+': all CLOs met the '+SR.TARGET+'% target.');
     if(st.rows[c.code].v==='major')Wk.push(c.code+': major correction of the course file (Form 2).');});
-  st.plan.forEach(function(p){if(!p.own&&p.area)(O[p.area]=O[p.area]||[]).push(p.course);});
-  var Op=Object.keys(O).map(function(a){var u=O[a].filter(function(x,i){return O[a].indexOf(x)===i;});return a+': '+O[a].length+' action'+(O[a].length===1?'':'s')+' ('+u.join(', ')+').';});
+  /* each course, then its points: the observations (weaknesses) and the actions (opportunities) of its Course Report and Form 5 */
+  var Op=[];taughtCourses().forEach(function(c){var mine=st.plan.filter(function(p){return !p.own&&p.course===c.code;}),t=TITLES[CUR.pp+'|'+c.code]||'',head=c.code+(t?' – '+t:'')+':';
+    var ob=mine.map(function(p){return String(p.obs||'').trim();}).filter(function(x,i,a){return x&&a.indexOf(x)===i;});
+    if(ob.length){Wk.push(head);ob.forEach(function(x){Wk.push('• '+x);});}
+    var ac=mine.filter(function(p){return String(p.act||'').trim();});
+    var al=ac.map(function(p){return '• '+String(p.act).trim()+(p.area?' ('+p.area+')':'');}).filter(function(x,i,a){return a.indexOf(x)===i;});if(al.length){Op.push(head);al.forEach(function(x){Op.push(x);});}});
   [['t_STR',S],['t_WEAK',Wk],['t_OPP',Op]].forEach(function(x){if(force||!String(st.t[x[0]]||'').trim()){st.t[x[0]]=x[1].join('\n');$(x[0]).value=st.t[x[0]];}});save();checks();}
 function renderPlan(){var box=$('plan');box.innerHTML='';
   if(!st.plan.length){box.innerHTML='<div class="note" style="margin:0">The actions of the Form 5 files appear here once the review folder is loaded in step 1.</div>';return;}
@@ -394,7 +399,7 @@ function form2(c){var b=base(),r=st.rows[c.code],fx=r.fx.filter(function(x){retu
     SR.boxes(root,'REC',function(l){return (r.v==='minor'&&/^Minor/.test(l))||(r.v==='major'&&/^Major/.test(l))||(cl&&/^Corrections have been completed/.test(l));});
     SR.fillLines(root,'RESP',cl?'The corrected files were resubmitted through the course-files website and checked by the reviewer on '+nice(cl)+'.':'No written reply is needed on this form. Correct the files listed above with the generators on the course-files website, then resubmit them through the course-files submission form; the stream reviewer checks them.');
     [cl?r.rev+' – verified':'','The course folder in the course-files system',cl?'Closed':'Open',cl?r.rev+' / '+nice(cl):r.rev+' / '+nice(st.rdate),cl?'Resubmitted and checked on '+nice(cl):''].forEach(function(v,i){DQU.setToken(root,'{{VC:'+i+'}}',v);});
-  },['StreamForm2',SR.PLAN[CUR.pp],String(CUR.stream.no),CUR.sem,c.code,r.mail||''],'Form 2 – '+c.code+' – '+CUR.sem,r.rev);}
+  },['StreamForm2',SR.PLAN[CUR.pp],String(CUR.stream.no),CUR.sem,c.code,cl?'closed':(r.mail||'')],'Form 2 – '+c.code+' – '+CUR.sem,r.rev);}
 function form3(){var s=CUR.stream,n=counts();
   return SR.make('stream_form3.docx',function(root){
     [SR.streamLabel(s),s.supervisor,SR.dept(CUR.pp),SR.programText(CUR.pp),SR.ay(CUR.sem),SR.semName(CUR.sem),nice(st.rdate)].forEach(function(v,i){DQU.setToken(root,'{{CV:'+i+'}}',v);});
@@ -411,7 +416,7 @@ function showDone(box,title,note,out){box.innerHTML='<b style="color:var(--navy)
   box.classList.add('on');out.forEach(function(x,i){setTimeout(function(){DQU.download(x[1],x[0]);},i*700);});}
 function makeF2(){var btn=$('f2Btn');if(btn.dataset.bad){toast('Complete the Form 2 items written under the button first.');return;}
   var f2=CUR.courses.filter(function(c){return needsF2(st.rows[c.code]);}),out=[];btn.disabled=true;btn.textContent='Making…';
-  f2.reduce(function(p,c){return p.then(function(){return form2(c).then(function(b){out.push([fname('Form2',c.code),b]);});});},Promise.resolve())
+  f2.reduce(function(p,c){return p.then(function(){return form2(c).then(function(b){out.push([fname('Form2',c.code+(closedOn(st.rows[c.code])?'_Closed':'')),b]);});});},Promise.resolve())
   .then(function(){var d=document.createElement('div');d.className='done on';$('f2Hint').textContent='';$('send').appendChild(d);
     showDone(d,'Ready.','Upload '+(out.length>1?'these files':'this file')+' in the submission form; each instructor receives the Form 2 by email.',out);toast(out.length+' Form 2 file'+(out.length===1?'':'s')+' made.');})
   .catch(function(e){toast('Form 2 could not be made: '+e.message);console.error(e);})

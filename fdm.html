@@ -33,7 +33,7 @@
 <h1 style="margin-top:14px">First Day Materials <span style="color:var(--teal)">(FDM)</span></h1>
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead">Fill in the sections below, then generate the Word file. The approved template is chosen from your course, and everything taken from the course specification is filled in for you. What you type stays in your browser; nothing is sent anywhere.</p>
-<p class="lead" style="font-size:16px"><b>When to make this file:</b> at the end of the semester, with the other course files, so that it carries the semester being submitted. On the first day, present the course with your own presentation and have the students sign the printed acknowledgement; its photos are added here (section on signed samples).</p>
+<p class="lead" style="font-size:16px"><b>When to make this file:</b> at the end of the semester, with the other course files, so that it carries the semester being submitted. On the first day, present the course with your own presentation and have the students sign the printed acknowledgement; photos of the signed pages are added here (section on signed samples).</p>
 <p><a class="wbtn" id="watchBtn" href="#" data-video="fdm" data-title="First Day Materials (FDM)"><i>▶</i>Watch how (video)</a></p>
 <div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries and images are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
 <div class="coursebar" id="coursebar" hidden>
@@ -130,7 +130,7 @@
 <header><span class="sn" id="sn8">8</span><h2>Samples of signed student acknowledgements</h2></header>
 <p class="help" id="signsHelp">Three photos of pages signed by students on the first day.</p>
 <p style="margin:6px 0 14px"><a class="btn btn-line btn-sm" id="printLink" href="assets/print/Student_Acknowledgement_Theory.pdf" target="_blank" rel="noopener">⬇ Download the page to print for the first day (PDF)</a></p>
-<div class="drop" id="dropSigns" tabindex="0" role="button"><b>Add 3 photos</b> – click here or drop files<br><small>JPG or PNG · one signed page per photo · exactly three</small></div>
+<div class="drop" id="dropSigns" tabindex="0" role="button"><b>Add the photos</b> – click here or drop files<br><small>JPG or PNG · one signed page per photo · at least three</small></div>
 <input type="file" id="fileSigns" accept="image/*" multiple hidden>
 <div class="thumbs" id="thumbSigns"></div>
 </section>
@@ -222,7 +222,7 @@ function init(){
   $('sn8').textContent=studio?'8':'7';
   $('printLink').href=studio?'assets/print/Studio_Rules_Pledge.pdf':'assets/print/Student_Acknowledgement_Theory.pdf';
   $('printLink').textContent=studio?'⬇ Download the pledge pages to print for the first day (PDF)':'⬇ Download the acknowledgement page to print for the first day (PDF)';
-  $('signsHelp').innerHTML=studio?'Required: three photos of the pledge of the <b>Studio Executive Rules</b> (Appendix B of the FDM), each signed by a student. <b>How it works:</b> on the first day, present your course with your own presentation, print the pledge pages, and have every student sign them; keep the signed pledges of all students. Make this file at the end of the semester, with the other course files, and add three photos of signed pledges here. They appear at the end of the FDM as Appendix C.':'Required: three photos of the <b>student acknowledgement</b> in the Student AI Guide (Appendix A of the FDM), each signed by a student. <b>How it works:</b> on the first day, present your course with your own presentation, print the acknowledgement page, and have every student sign it; keep the signed pages of all students. Make this file at the end of the semester, with the other course files, and add three photos of signed pages here. They appear at the end of the FDM as Appendix B.';
+  $('signsHelp').innerHTML=studio?'Required: at least three photos of the pledge of the <b>Studio Executive Rules</b> (Appendix B of the FDM), signed by students; the pledge has two pages, so add both pages of each student. <b>How it works:</b> on the first day, present your course with your own presentation, print the pledge pages, and have every student sign them; keep the signed pledges of all students. Make this file at the end of the semester, with the other course files, and add the photos of the signed pledges of at least three students here. They appear at the end of the FDM as Appendix C.':'Required: at least three photos of the <b>student acknowledgement</b> in the Student AI Guide (Appendix A of the FDM), each signed by a student. <b>How it works:</b> on the first day, present your course with your own presentation, print the acknowledgement page, and have every student sign it; keep the signed pages of all students. Make this file at the end of the semester, with the other course files, and add photos of at least three signed pages here. They appear at the end of the FDM as Appendix B.';
   buildRail(); motion(); checks();
   $('addTask').addEventListener('click',function(){st.tasks.push({t:'',wk:'',w:'',c:[],ai:'',dec:''});renderTasks();save();var l=$('tasks').lastElementChild;if(l)l.querySelector('input').focus();});
   $('genBtn').addEventListener('click',generate);
@@ -380,7 +380,8 @@ function problems(){
   if(!C.fe)need('refs','Enter at least one reference.','s5');
   if(!imgs.sched.length&&!String($('schedText').value).trim())P.push(['Add the timetable (images or a note).','s6',null]);
   if(studio&&!imgs.proj.length&&!String($('projText').value).trim())P.push(['Add the project program (images or text).','s7',null]);
-  if(imgs.signs.length!==3)P.push(['Add exactly 3 photos of signed student acknowledgements (now '+imgs.signs.length+').','s8',null]);
+  if(imgs.signs.length<3)P.push(['Add at least 3 photos of signed student pages (now '+imgs.signs.length+').','s8',null]);
+  else if(imgs.signs.length>12)P.push(['Add no more than 12 photos of signed student pages (now '+imgs.signs.length+'), to keep the file small.','s8',null]);
   return {P:P,W:W};
 }
 function checks(){
@@ -476,8 +477,9 @@ function generate(){
       // three signed samples: side by side when upright, one under another when landscape
       (function(){var model=DQU.closest(DQU.tokenT(root,'{{P:SIGNS}}'),'p'),wide=imgs.signs.some(function(im){return im.w>im.h;}),ps=imgs.signs.map(function(im){return wide?pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,4300000,2450000):pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,1950000,2750000);});
         if(wide){DQU.replacePar(root,'{{P:SIGNS}}',ps);return;}
-        var p0=ps[0];ps.slice(1).forEach(function(p){var sp=doc.createElementNS(DQU.W,'w:r'),t=doc.createElementNS(DQU.W,'w:t');t.setAttribute('xml:space','preserve');t.textContent='   ';sp.appendChild(t);p0.appendChild(sp);[].slice.call(p.childNodes).forEach(function(n){if(n.localName==='r')p0.appendChild(n);});});
-        DQU.replacePar(root,'{{P:SIGNS}}',[p0]);})();
+        /* upright photos: three side by side in each row */
+        var rows=[];for(var i=0;i<ps.length;i+=3){var p0=ps[i];ps.slice(i+1,i+3).forEach(function(p){var sp=doc.createElementNS(DQU.W,'w:r'),t=doc.createElementNS(DQU.W,'w:t');t.setAttribute('xml:space','preserve');t.textContent='   ';sp.appendChild(t);p0.appendChild(sp);[].slice.call(p.childNodes).forEach(function(n){if(n.localName==='r')p0.appendChild(n);});});rows.push(p0);}
+        DQU.replacePar(root,'{{P:SIGNS}}',rows);})();
       var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
       DQU.justifyAll(doc,r[2]); zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
       // running header
