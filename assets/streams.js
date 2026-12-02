@@ -17,10 +17,14 @@
   function programText(pp) { return pp.replace(' / ', ' – '); }
   function dept(pp) { return /^Interior/.test(pp) ? 'Interior Design' : 'Architecture'; }
   function isOther(code) { return OTHER.some(function (p) { return code.indexOf(p) === 0 && /\d/.test(code.charAt(p.length)); }); }
-  function semName(s) { return s + ' (' + (s.slice(2) === '1' ? 'First' : 'Second') + ' semester)'; }
+  function semName(s) { if (s === 'TEST') return 'TEST (trial)'; return s + ' (' + (s.slice(2) === '1' ? 'First' : 'Second') + ' semester)'; }
+  function ay(s) { return s === 'TEST' ? 'TEST (trial)' : DQU.academicYear(s); }
+  function yearPath(s) { return s === 'TEST' ? 'TEST' : '14' + s.slice(0, 2) + ' › ' + s; }
+  /* guidance only: the semester whose files are normally reviewed now (January–June: the first semester; July–December: the second) */
+  function dueSem() { var d = new Date(), h = String(d.getFullYear() - 579).slice(2); return h + (d.getMonth() + 1 >= 7 ? '2' : '1'); }
   function prevSem(s) { return s.slice(2) === '2' ? s.slice(0, 2) + '1' : String(+s.slice(0, 2) - 1) + '2'; }
   function semOptions() { var now = DQU.semesterNow(), out = [], s = now; for (var i = 0; i < 5; i++) { s = prevSem(s); out.push(s); } return [now].concat(out); }
-  function yearOf(s) { return '14' + s.slice(0, 2); }
+  function yearOf(s) { return s === 'TEST' ? 'TEST' : '14' + s.slice(0, 2); }
   /* the courses of a stream offered in a semester (by the Streams workbook), other colleges' courses left out */
   function offered(D, pp, st, sem) {
     var out = [];
@@ -258,6 +262,45 @@
 
 
 
+
+  /* the stream chooser: nothing is chosen when the page opens; the semester or year comes from the files loaded */
+  var FOLDER = { 'ArchB': '01 Architecture Plan (B)', 'ArchC': '02 Architecture (M&F) Plan (C)', 'IntA': '03 Interior Design Plan (A)', 'IntB': '04 Interior Design Plan (B)' };
+  function folderOf(pp, no) { return 'Stream Reviews › Stream ' + two(no) + ' › ' + FOLDER[PLAN[pp]]; }
+  function pick(box, D, onChange) {
+    box.innerHTML = '<div class="pick two"><div class="f"><label for="cPP">Program and plan <span class="req">*</span></label><select id="cPP"><option value="">Choose…</option></select></div>' +
+      '<div class="f"><label for="cST">Stream <span class="req">*</span></label><select id="cST" disabled><option value="">Choose the program and plan first</option></select></div></div>' +
+      '<div class="team" id="cTeam"></div>';
+    var pp = box.querySelector('#cPP'), st = box.querySelector('#cST'), team = box.querySelector('#cTeam');
+    D.plans.forEach(function (p) { var o = document.createElement('option'); o.value = p.pp; o.textContent = p.pp; pp.appendChild(o); });
+    function fillStreams() {
+      st.innerHTML = '';
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = pp.value ? 'Choose…' : 'Choose the program and plan first'; st.appendChild(o0);
+      st.disabled = !pp.value; if (!pp.value) return;
+      var plan = D.plans.filter(function (p) { return p.pp === pp.value; })[0];
+      plan.streams.forEach(function (s) { var o = document.createElement('option'); o.value = s.no; o.textContent = streamLabel(s) + (s.courses.length ? '' : ' (no courses)'); st.appendChild(o); });
+    }
+    function changed() {
+      team.innerHTML = '';
+      if (!pp.value || !st.value) { onChange(null); return; }
+      var s = findStream(D, pp.value, st.value);
+      var a = document.createElement('span'); a.className = 'sv'; a.textContent = 'Supervisor: ' + (s.supervisor || '–'); team.appendChild(a);
+      s.reviewers.forEach(function (r) { var b = document.createElement('span'); b.textContent = r; team.appendChild(b); });
+      onChange({ pp: pp.value, stream: s });
+    }
+    pp.value = ''; fillStreams();
+    pp.addEventListener('change', function () { fillStreams(); changed(); });
+    st.addEventListener('change', changed);
+  }
+  /* the faculty emails (from the Faculty tab of the course catalog) */
+  var FAC = null;
+  function faculty() { if (FAC) return Promise.resolve(FAC); return fetch('faculty.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { FAC = d; return d; }, function () { FAC = []; return FAC; }); }
+  /* the email whose user part holds the instructor's family name, when only one does */
+  function guessMail(name, list) {
+    var w = String(name || '').toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z]+/).filter(function (x) { return x.length >= 4 && ['prof', 'abdulaziz', 'ahmed', 'mohammed', 'muhammad'].indexOf(x) < 0; });
+    if (!w.length) return '';
+    var last = w[w.length - 1].replace(/^(al|el)/, ''), hits = list.filter(function (f) { var u = f.email.split('@')[0].toLowerCase().replace(/[^a-z]/g, ''); return u.indexOf(last) >= 0; });
+    return hits.length === 1 ? hits[0].email : '';
+  }
   /* ---------- reading a review folder ---------- */
   function num(v) { var n = parseFloat(String(v || '').replace('%', '').replace(',', '.')); return isNaN(n) ? null : n; }
   /* reads the Course Reports and Form 5 files of a review folder: CLO results, section F, section D, Form 5 actions */
@@ -349,7 +392,7 @@
     PLAN: PLAN, AREAS: AREAS, TARGET: TARGET, load: load, two: two, streamLabel: streamLabel, programText: programText, dept: dept, isOther: isOther,
     semName: semName, prevSem: prevSem, semOptions: semOptions, yearOf: yearOf, offered: offered, taught: taught, notListed: notListed, extras: extras, setExtras: setExtras, choice: choice, setChoice: setChoice, findStream: findStream,
     readList: readList, completeness: completeness, readDocx: readDocx, between: between, boxes: boxes, boxesIn: boxesIn, rowBoxes: rowBoxes, fillLines: fillLines,
-    make: make, xlsx: xlsx, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; },
+    make: make, xlsx: xlsx, pick: pick, folderOf: folderOf, faculty: faculty, guessMail: guessMail, ay: ay, yearPath: yearPath, dueSem: dueSem, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; },
     readReviewDocs: readReviewDocs, emails: emails, setEmail: setEmail, SUBMIT: SUBMIT, num: num
   };
 })(window);

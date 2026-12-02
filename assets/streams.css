@@ -172,3 +172,17 @@ details.merge summary{cursor:pointer;color:var(--navy);font-weight:700}
 .part .help{margin-left:0}
 .drop>div:not(.dz-ic):not(.dz-bt){text-align:left}
 .stepper{top:66px}
+/* v3 (2 Dec 2026): blank choosers, guidance from the files, numbered steps */
+.path{cursor:default}.path:hover{transform:none;box-shadow:0 2.42px 4.2px rgba(0,0,0,.12)}
+.path .go:hover,.subbar .go:hover{filter:brightness(1.06);box-shadow:0 6px 16px rgba(201,162,39,.35)}
+.pick.two{grid-template-columns:1fr 1fr}
+.guide{background:#E9EEF5;border-left:5px solid var(--navy);border-radius:8px;padding:14px 18px;margin:4px 0 14px;font-size:15px;line-height:1.6;color:#1F2937}
+.guide:empty{display:none}
+.guide b{color:var(--navy)}.guide span{display:block;color:#4A5568;font-size:14.5px}
+.guide .path{display:block;font-family:Consolas,Menlo,monospace;font-size:14px;background:#fff;border:1px solid #D0D7E1;border-radius:6px;padding:6px 10px;margin:8px 0 2px;color:#1B2E4B;box-shadow:none}
+.guide .now{margin-top:10px;padding-top:8px;border-top:1px dashed #C3CCDA;color:#1F2937}
+ol.steps{margin:6px 0 16px;padding-left:22px;line-height:1.65;font-size:15px}ol.steps li{margin:3px 0;padding-left:4px}ol.steps li::marker{font-weight:800;color:var(--navy)}
+.send ol.steps{margin:12px 0 14px}
+.saved{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:#4A5568}.saved:empty{display:none}
+section.locked{opacity:.55}section.locked .help,section.locked ol.steps{opacity:1}
+.f2m .mailSel{min-width:340px;max-width:100%}.f2m .mail{margin-top:8px}.mhint{display:block;font-size:13px;color:#B9770E;margin-top:4px}.mhint:empty{display:none}

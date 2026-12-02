@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612021157">
-<link rel="stylesheet" href="assets/streams.css?v=202612021157">
-<link rel="stylesheet" href="assets/header.css?v=202612021157">
+<link rel="stylesheet" href="assets/gen.css?v=202612021411">
+<link rel="stylesheet" href="assets/streams.css?v=202612021411">
+<link rel="stylesheet" href="assets/header.css?v=202612021411">
 </head>
 <body>
 <header id="top">
@@ -35,31 +35,28 @@
 </div>
 </section>
 <div class="wrap" style="padding-bottom:40px">
-<div class="pickcard" id="s1">
-<div id="chooser"></div>
-</div>
-<div class="devnote hubnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
+<div class="devnote hubnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your files · latest version</b><p>The pages work from the files you load: the review folder, or the year folder. While you work, your entries are also kept in this browser, so a review can be continued on the same device; this is a help, not the basis.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version.</p></div></div>
 
 <h2 class="hsec">Your year at a glance</h2>
-<p class="hlead">The pages open on the work that is due now. A late review breaks nothing: you can always choose another semester.</p>
+<p class="hlead">A guide to the usual timing, not a rule: the pages work at any time of the year, and each page takes the semester or the year from the files you load.</p>
 <div class="year" id="year"></div>
 
 <h2 class="hsec">Choose your task</h2>
-<p class="hlead">Two pages. Everything the system already knows is filled for you.</p>
+<p class="hlead">Two pages. Everything the system already knows is filled for you. Each opens in a new tab.</p>
 <div class="paths">
-<a class="path" href="semester.html"><span class="tag">EVERY SEMESTER</span><h3>Semester review</h3><p class="sub">One page, four steps, saved on this device as you go.</p>
-<ul class="psteps"><li><span class="n">1</span><div><b>Load the review folder</b><span>Download the folder Inputs of your stream as one .zip file and load it, once.</span></div></li>
+<div class="path"><span class="tag">EVERY SEMESTER</span><h3>Semester review</h3><p class="sub">Forms 1, 2 and 3: one page, four steps.</p>
+<ul class="psteps"><li><span class="n">1</span><div><b>Load the review folder</b><span>Download the folder Inputs of your stream and semester as one .zip file and load it. The semester is read from it.</span></div></li>
 <li><span class="n">2</span><div><b>Check each course</b><span>The five files are already answered; give the result, and a correction when needed.</span></div></li>
 <li><span class="n">3</span><div><b>Write the stream report</b><span>Strengths, weaknesses and the action plan are filled from the Course Reports and Form 5 files.</span></div></li>
 <li><span class="n">4</span><div><b>Make and submit</b><span>Forms 1 and 3 in one click. Each Form 2 goes to its instructor by email.</span></div></li></ul>
 <div class="outf"><span>Form 1</span><span>Form 2 · per course</span><span>Form 3</span></div>
-<span class="go">Start the semester review →</span></a>
-<a class="path y" href="yearly.html"><span class="tag">ONCE A YEAR</span><h3>Yearly follow-up</h3><p class="sub">Form 4, from the two semester reviews of the year.</p>
-<ul class="psteps"><li><span class="n">1</span><div><b>Actions of the year</b><span>Taken from your two semester reviews on this device.</span></div></li>
-<li><span class="n">2</span><div><b>Status of each action</b><span>Suggested from the next Course Reports; you confirm.</span></div></li>
+<a class="go" href="semester.html" target="_blank" rel="noopener">Start the semester review ↗</a></div>
+<div class="path y"><span class="tag">ONCE A YEAR</span><h3>Yearly follow-up</h3><p class="sub">Form 4, from the two semester reviews of the year.</p>
+<ul class="psteps"><li><span class="n">1</span><div><b>Load the year folder</b><span>It holds the Form 3 of both semesters. The year is read from it.</span></div></li>
+<li><span class="n">2</span><div><b>Status of each action</b><span>Suggested from the later Course Reports; you confirm.</span></div></li>
 <li><span class="n">3</span><div><b>Lessons and decision</b><span>Then make Form 4 and submit it.</span></div></li></ul>
 <div class="outf"><span>Form 4</span></div>
-<span class="go">Start the yearly follow-up →</span></a>
+<a class="go" href="yearly.html" target="_blank" rel="noopener">Start the yearly follow-up ↗</a></div>
 </div>
 
 <div class="subbar" id="s3"><div><h3>Submit your review forms</h3><p>Upload the Word files made on these pages. Each one is saved in its stream, semester or year folder, each Form 2 is emailed to its instructor, and you receive a confirmation email.</p></div><a class="go" id="submitBtn" href="#" target="_blank" rel="noopener">Open the submission form ↗</a></div>
@@ -72,24 +69,19 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js?v=202612021157"></script>
-<script src="assets/streams.js?v=202612021157"></script>
-<script>(function(){var h=document.getElementById('top');function f(){h.classList.toggle('scrolled',window.scrollY>60);}window.addEventListener('scroll',f,{passive:true});f();})();</script>
+<script src="assets/docxfill.js?v=202612021411"></script>
+<script src="assets/streams.js?v=202612021411"></script>
+<script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
 'use strict';
-function semNext(s){return s.slice(2)==='1'?s.slice(0,2)+'2':String(+s.slice(0,2)+1)+'1';}
-SR.load().then(function(D){
-  SR.chooser(document.getElementById('chooser'),D,'sem',function(){});
-  document.getElementById('submitBtn').href=SR.SUBMIT;
-  var now=DQU.semesterNow(),s1=now.slice(2)==='1'?now:SR.prevSem(now),s2=semNext(s1),m=new Date().getMonth()+1;
-  var on=m<=3?1:(m<=10?2:3);
-  var Y=[['JANUARY','Course files · '+s1,'The instructors submit; each Course Report and Form 5 reaches your review folder.'],
-         ['BY MARCH','Semester review · '+s1,'Check the courses and write the stream report.'],
-         ['OCTOBER','Semester review · '+s2,'After the summer break, the same page for the second semester.'],
-         ['AFTER THE OCTOBER REVIEW','Yearly follow-up · '+SR.yearOf(s1)+' AH','Form 4: the status of every action of the year, and the closing-the-loop decision.']];
-  var box=document.getElementById('year');Y.forEach(function(y,i){var d=document.createElement('div');d.className='yc'+(i===on?' now':'');d.innerHTML='<div class="m"></div><h4></h4><p></p>';d.querySelector('.m').textContent=y[0];d.querySelector('h4').textContent=y[1];d.querySelector('p').textContent=y[2];box.appendChild(d);});
-}).catch(function(e){console.error(e);document.getElementById('chooser').innerHTML='<div class="msg bad">The page could not start. Press <b>Ctrl + F5</b> (Mac: Cmd + Shift + R) to load the latest version of the site.</div>';});
+/* the home page: a guide to the usual timing (no semester numbers: each page reads them from the files) */
+document.getElementById('submitBtn').href=SR.SUBMIT;
+var Y=[['JANUARY','Course files of the first semester','The instructors submit; each Course Report and Form 5 reaches the folder Inputs of the stream.'],
+       ['JANUARY TO MARCH','Semester review of the first semester','Load that folder Inputs, check the courses and write the stream report (Forms 1, 2 and 3).'],
+       ['OCTOBER','Semester review of the second semester','After the summer break: the same page, with the folder Inputs of the second semester.'],
+       ['AFTER THE OCTOBER REVIEW','Yearly follow-up of the year','Form 4: the status of every action of the year, and the closing-the-loop decision.']];
+var box=document.getElementById('year');Y.forEach(function(y){var d=document.createElement('div');d.className='yc';d.innerHTML='<div class="m"></div><h4></h4><p></p>';d.querySelector('.m').textContent=y[0];d.querySelector('h4').textContent=y[1];d.querySelector('p').textContent=y[2];box.appendChild(d);});
 })();
 
 </script>

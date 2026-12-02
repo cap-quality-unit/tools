@@ -421,7 +421,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
   var hdr=$('top'), prog=$('progress'), totop=$('totop'), ticking=false;
   function onScroll(){
     var st=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
-    hdr.classList.toggle('scrolled',st>40);
+    if(!hdr.classList.contains('scrolled')){if(st>160&&max>320)hdr.classList.add('scrolled');}else if(st<4){hdr.classList.remove('scrolled');}
     prog.style.transform='scaleX('+(max>0?Math.min(st/max,1):0)+')';
     totop.classList.toggle('on',st>700);
     ticking=false;
@@ -519,9 +519,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
   sC.addEventListener('change',show);
   fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
     D=d; uniq(d.courses.map(function(c){return c.pp;})).forEach(function(v){opt(sPP,v,v);});
-    var s=load('dqu_course').split('|');
-    if(s.length===3&&d.courses.some(function(c){return c.pp===s[0]&&c.g===s[1]&&c.code===s[2];})){
-      sPP.value=s[0];fillGroups();sG.value=s[1];fillCourses();sC.value=s[2];show();} else after(null);
+    after(null);
   }).catch(function(){$('empty').textContent='The course list could not be loaded. Please refresh the page.';});
 })();
 </script>

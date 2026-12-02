@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612021157">
-<link rel="stylesheet" href="assets/streams.css?v=202612021157">
-<link rel="stylesheet" href="assets/header.css?v=202612021157">
+<link rel="stylesheet" href="assets/gen.css?v=202612021411">
+<link rel="stylesheet" href="assets/streams.css?v=202612021411">
+<link rel="stylesheet" href="assets/header.css?v=202612021411">
 </head>
 <body>
 <header id="top">
@@ -31,7 +31,7 @@
 <h1 style="margin-top:14px">Semester review <span style="color:var(--teal)">·</span> Forms 1, 2 and 3</h1>
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead">One page for the review of a semester: load the review folder of your stream once, check each course, write the stream report, then make and submit the forms.</p>
-<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your files · latest version</b><p>The pages work from the files you load: the review folder, or the year folder. While you work, your entries are also kept in this browser, so a review can be continued on the same device; this is a help, not the basis.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version.</p></div></div>
 </div>
 </section>
 <div class="wrap" style="padding-bottom:40px">
@@ -44,33 +44,38 @@
 
 <section class="card rv in" id="s0">
 <header><span class="sn sn-ic" aria-hidden="true">&#9673;</span><h2>Your stream</h2></header>
+<ol class="steps"><li>Choose the program and plan.</li><li>Choose your stream: its supervisor and members appear.</li><li>Choose your name under <b>I am</b>. The review date is today; change it if needed.</li></ol>
 <div id="chooser"></div>
 <div class="grid3" style="margin-top:18px">
-<div class="f"><label for="who">I am <span class="req">*</span></label><select id="who"></select></div>
+<div class="f"><label for="who">I am <span class="req">*</span></label><select id="who" disabled><option value="">Choose the stream first</option></select></div>
 <div class="f"><label for="rdate">Review date <span class="req">*</span></label><input type="date" id="rdate"></div>
 </div>
 </section>
 
 <section class="card rv in" id="s1">
 <header><span class="sn">1</span><h2>Load the review folder</h2></header>
-<p class="help">When the instructors submit their course files, two things reach your stream's review folder by themselves: a copy of each <b>Course Report</b> and <b>Form 5</b>, and, in the folder <b>Other files</b>, a small dated note for each of their other files (course specification, First Day Materials, assessment files). So the review folder tells the system which of the five files each course has submitted.</p>
-<ol class="steps"><li>Press <b>Open the review folder</b>, then open your stream, your plan and the semester.</li><li>Download the folder <b>Inputs</b>: OneDrive gives it as one .zip file.</li><li>Press <b>Load the review folder</b> and choose that .zip file. You load it once; this device keeps it for every step below.</li></ol>
+<p class="help">When the instructors submit their course files, two things reach the folder <b>Inputs</b> of your stream and semester by themselves: a copy of each <b>Course Report</b> and <b>Form 5</b>, and, in its folder <b>Other files</b>, a small dated note for each of their other files. You do not choose the semester: the page reads it from the files you load.</p>
+<div class="guide" id="g1"><b>Choose your stream at the top first.</b></div>
+<ol class="steps" id="st1"></ol>
 <div class="drop" id="drop"><div class="dz-ic" aria-hidden="true">&#8681;</div><div><b>Load the review folder</b><span>Choose the .zip file of the folder Inputs, or drop it here.</span></div>
 <div class="dz-bt"><a class="btn btn-line btn-sm" id="rootBtn" href="#" target="_blank" rel="noopener">Open the review folder</a><button class="btn btn-gold" type="button" id="pkgBtn">Load the review folder</button></div>
 <input type="file" id="pkgPick" accept=".zip" multiple hidden></div>
 <div class="msg" id="pkgMsg" hidden></div>
+<div class="saved" id="saved"></div>
 </section>
 
 <section class="card rv in" id="s2">
 <header><span class="sn">2</span><h2>Check each course</h2></header>
-<p class="help">For each course: the five files come from the review folder; give the result of your review. A minor or major correction prepares a Form 2 for the instructor. A course that was not taught this semester: switch on <b>Not taught this semester</b>.</p>
+<div class="guide" id="g2"></div>
+<ol class="steps"><li>Check the five files of each course: they are filled from the review folder. Change an answer only if you know better.</li><li>Choose the result of your review and the reviewer.</li><li>For a <b>Minor correction</b> or a <b>Major correction</b>: write the finding and the corrective action, and choose the instructor's email. This is Form 2.</li><li>A course that was not taught in this semester: switch on <b>Not taught this semester</b>.</li></ol>
 <div id="courses"></div>
 <div class="send" id="send"></div>
 </section>
 
 <section class="card rv in" id="s3">
 <header><span class="sn">3</span><h2>Write the stream report</h2></header>
-<p class="help">This is Form 3. The figures, the texts and the action plan below are filled from step 2 and from the Course Reports and Form 5 files of the review folder. Read them, shorten or edit them, then add your judgement.</p>
+<div class="guide" id="g3"></div>
+<ol class="steps"><li>Read the figures and the three texts: they are filled from step 2 and from the Course Reports and Form 5 files. Shorten or edit them.</li><li>In the improvement action plan, untick an action to leave it out, or press <b>+ Add a stream action</b>.</li><li>Write the major observations and choose the overall stream evaluation.</li><li>Tick at least one recommendation to the Development and Quality Unit.</li></ol>
 <div class="grid4" id="nums"></div>
 <div class="part" style="margin-top:18px"><div class="ph"><h3>Strengths <span class="req">*</span></h3><button class="btn btn-line btn-sm" type="button" id="refill">Fill the three texts again from the files</button></div><textarea id="t_STR" rows="4"></textarea></div>
 <div class="part"><h3>Weaknesses and areas for improvement <span class="req">*</span></h3><textarea id="t_WEAK" rows="4"></textarea></div>
@@ -86,7 +91,7 @@
 
 <section class="card rv in" id="s4">
 <header><span class="sn">4</span><h2>Make and submit</h2></header>
-<p class="help">When every item below is green, make Form 1 (the review of the courses) and Form 3 (the stream report), then submit them through the submission form.</p>
+<ol class="steps"><li>Make every item in the list below green: press an item to go to it.</li><li>Press <b>Make Forms 1 and 3</b>: two Word files download (Form 1, the review of the courses, and Form 3, the stream report).</li><li>Press <b>Open the submission form ↗</b>.</li><li>Upload the two files in the form and press <b>Submit</b>. Each file is saved in the folder of your stream and semester, and you receive a confirmation email.</li></ol>
 <ul class="checks" id="checks"></ul>
 <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center">
 <button class="btn btn-gold" type="button" id="genBtn">Make Forms 1 and 3</button>
@@ -102,15 +107,15 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js?v=202612021157"></script>
-<script src="assets/streams.js?v=202612021157"></script>
-<script>(function(){var h=document.getElementById('top');function f(){h.classList.toggle('scrolled',window.scrollY>60);}window.addEventListener('scroll',f,{passive:true});f();})();</script>
+<script src="assets/docxfill.js?v=202612021411"></script>
+<script src="assets/streams.js?v=202612021411"></script>
+<script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
 'use strict';
 /* Semester review: one page for Forms 1, 2 and 3 of a stream and semester. */
 var $=function(id){return document.getElementById(id);};
-var D=null,CUR=null,KEY='',st=null;
+var D=null,CUR=null,KEY='',st=null,PKG=null,DOCS=null,FACL=[],WHO='',RDATE='';
 var LAMPS=[['spec','Course specification'],['fdm','First Day Materials'],['report','Course Report'],['assess','Assessment files'],['form5','Form 5']];
 var COMPS=['Course specification','First Day Materials (FDM)','Course Report','Assessment Record','Student Work Samples','Course CLO Assessment (Excel)','Form 5','Extra files','Other'];
 var VERD=[['ok','No remarks'],['minor','Minor correction'],['major','Major correction']];
@@ -124,7 +129,7 @@ function iso(d){return d.toISOString().slice(0,10);}
 function nice(isoD){if(!isoD)return '';var p=isoD.split('-'),M=['January','February','March','April','May','June','July','August','September','October','November','December'];return (+p[2])+' '+M[+p[1]-1]+' '+p[0];}
 function msg(id,kind,html){var m=$(id);m.hidden=false;m.className='msg '+kind;m.innerHTML=html;}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function members(){var s=CUR.stream;return [s.supervisor].concat(s.reviewers).filter(Boolean);}
+function members(){if(!CUR)return [];var s=CUR.stream;return [s.supervisor].concat(s.reviewers).filter(Boolean);}
 function needsF2(r){return !r.nt&&(r.v==='minor'||r.v==='major');}
 function nextSem(s){return s.slice(2)==='1'?s.slice(0,2)+'2':String(+s.slice(0,2)+1)+'1';}
 function instOf(c){var r=st.rows[c.code];return String(r.inst||c.instText||'').trim();}
@@ -132,55 +137,93 @@ function taughtCourses(){return CUR.courses.filter(function(c){return !st.rows[c
 
 SR.load().then(function(d){D=d;
   var root=SR.REVIEW_ROOT();if(root)$('rootBtn').href=root;
-  SR.chooser($('chooser'),D,'sem',function(c){CUR=c;open();});
+  SR.faculty().then(function(f){FACL=f;if(st)render();});
+  RDATE=iso(new Date());$('rdate').value=RDATE;
+  SR.pick($('chooser'),D,function(c){CUR=c?{pp:c.pp,stream:c.stream,sem:'',courses:[]}:null;start();});
+  start();
   $('pkgBtn').addEventListener('click',function(){$('pkgPick').click();});
   $('pkgPick').addEventListener('change',function(){var fs=[].slice.call($('pkgPick').files);$('pkgPick').value='';if(fs.length)loadPkg(fs);});
   var dz=$('drop');['dragenter','dragover'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.add('over');});});
   ['dragleave','drop'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.remove('over');});});
   dz.addEventListener('drop',function(ev){var fs=[].slice.call(ev.dataTransfer.files||[]);if(fs.length)loadPkg(fs);});
-  $('rdate').addEventListener('change',function(){st.rdate=$('rdate').value;save();applyArrivals();render();checks();});
-  $('who').addEventListener('change',function(){st.who=$('who').value;try{localStorage.setItem('dqu_reviewer',st.who);}catch(e){}save();checks();});
+  $('rdate').addEventListener('change',function(){RDATE=$('rdate').value;if(!st)return;st.rdate=RDATE;save();applyArrivals();render();checks();});
+  $('who').addEventListener('change',function(){WHO=$('who').value;if(!st)return;st.who=WHO;save();checks();});
   $('refill').addEventListener('click',function(){if(confirm('Replace the three texts with the text from the files? Your edits in them will be lost.'))autoText(true);});
   $('addAct').addEventListener('click',function(){st.plan.push({on:true,course:'Stream',area:'',obs:'',act:'',resp:CUR.stream.supervisor,ind:'',tgt:'Next offering (from '+nextSem(CUR.sem)+')',own:true});save();renderPlan();checks();});
-  ['t_STR','t_WEAK','t_OPP','major','quOther','pri'].forEach(function(id){$(id).addEventListener('input',function(){st.t[id]=$(id).value;saveSoon();checks();});});
-  $('overall').addEventListener('change',function(){st.t.overall=$('overall').value;save();checks();});
+  ['t_STR','t_WEAK','t_OPP','major','quOther','pri'].forEach(function(id){$(id).addEventListener('input',function(){if(!st)return;st.t[id]=$(id).value;saveSoon();checks();});});
+  $('overall').addEventListener('change',function(){if(!st)return;st.t.overall=$('overall').value;save();checks();});
   $('genBtn').addEventListener('click',makeFinal);
-  $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything entered for this stream and semester on this device? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){}open();}});
+  $('clearBtn').addEventListener('click',function(){if(!st)return;if(confirm('Clear everything entered for this stream and semester on this device? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){}start();}});
   window.addEventListener('scroll',stepperOn,{passive:true});
 }).catch(function(e){console.error(e);$('chooser').innerHTML='<div class="msg bad">The page could not start. Press <b>Ctrl + F5</b> (Mac: Cmd + Shift + R) to load the latest version of the site.</div>';});
 
-function open(){
-  KEY='dqu_sem|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.sem;
+/* the page before a review folder is loaded: nothing to review yet */
+function start(){st=null;KEY='';PKG=null;DOCS=null;if(CUR){CUR.sem='';CUR.courses=[];}
+  var w=$('who');w.innerHTML='';var o0=document.createElement('option');o0.value='';o0.textContent=CUR?'Choose…':'Choose the stream first';w.appendChild(o0);
+  members().forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;w.appendChild(o);});w.disabled=!CUR;if(members().indexOf(WHO)<0)WHO='';w.value=WHO;
+  $('pkgMsg').hidden=true;$('done').classList.remove('on');$('done').innerHTML='';
+  guide();lock(true);saved();
+  $('courses').innerHTML='<div class="note">'+(CUR?'Load the review folder in step 1: the courses of the semester appear here.':'Choose your stream at the top, then load the review folder in step 1.')+'</div>';
+  $('send').innerHTML='';$('send').className='send';$('nums').innerHTML='';
+  $('plan').innerHTML='<div class="note" style="margin:0">The actions of the Form 5 files appear here once the review folder is loaded in step 1.</div>';
+  ['t_STR','t_WEAK','t_OPP','major','quOther','pri'].forEach(function(id){$(id).value='';});$('overall').value='';$('qu').innerHTML='';
+  var ul=$('checks');ul.innerHTML='';[CUR?null:['Choose your program, plan and stream.','s0'],['Load the review folder of the semester you are reviewing.','s1']].forEach(function(p){if(!p)return;var li=document.createElement('li');li.className='bad';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){$(p[1]).scrollIntoView({block:'center'});});li.appendChild(a);ul.appendChild(li);});
+  [].forEach.call($('stepper').querySelectorAll('a'),function(a){a.classList.remove('ok');});}
+/* a review already started on this device (an alternative: the review folder is the normal way) */
+function saved(){var box=$('saved');box.innerHTML='';if(!CUR)return;var pre='dqu_sem|'+CUR.pp+'|'+CUR.stream.no+'|',list=[];
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(pre)===0){var x=JSON.parse(localStorage.getItem(k)||'null');if(x&&x.comp)list.push([k.slice(pre.length),x]);}}}catch(e){}
+  if(!list.length)return;list.sort(function(a,b){return a[0]<b[0]?1:-1;});
+  box.innerHTML='<span>Or continue a review started on this device:</span>';
+  list.forEach(function(l){var b=document.createElement('button');b.type='button';b.className='btn btn-line btn-sm';b.textContent=SR.semName(l[0])+' · folder loaded on '+nice(l[1].compAt);b.addEventListener('click',function(){PKG=null;DOCS=null;open(l[0]);pkgSummary();});box.appendChild(b);});}
+function lock(on){['s2','s3','s4'].forEach(function(id){var e=$(id);e.classList.toggle('locked',on);[].forEach.call(e.querySelectorAll('input,textarea,select,button'),function(x){x.disabled=on;});});}
+/* the guidance: which folder to load, and what the loaded folder is */
+function guide(){var g=$('g1'),L=$('st1'),M=['January','February','March','April','May','June','July','August','September','October','November','December'],now=new Date();
+  if(!CUR){g.innerHTML='<b>Choose your stream at the top first.</b> The exact folder to load then appears here.';L.innerHTML='';['g2','g3'].forEach(function(i){$(i).innerHTML='';});return;}
+  var f=SR.folderOf(CUR.pp,CUR.stream.no),due=SR.dueSem(),y=SR.yearOf(due);
+  if(CUR.sem){g.innerHTML='<b>You are reviewing the course files of semester '+esc(SR.semName(CUR.sem))+'</b>, read from the files you loaded. To review another semester, load the folder <b>Inputs</b> of that semester.';}
+  else g.innerHTML='<b>Load the folder Inputs of the semester you are reviewing.</b> On the Unit\'s OneDrive:<div class="path">'+esc(f)+' › 14<i>yy</i> › <i>yy</i>1 › Inputs</div><span>First-semester files: reviewed in January to March.</span><div class="path">'+esc(f)+' › 14<i>yy</i> › <i>yy</i>2 › Inputs</div><span>Second-semester files: reviewed in October.</span><span class="now">Now ('+M[now.getMonth()]+' '+now.getFullYear()+'), this is normally: <b>'+esc(f)+' › '+esc(SR.yearPath(due))+' › Inputs</b>. This is a guide only: the page reviews the semester of the files you load.</span>';
+  L.innerHTML='<li>Press <b>Open the review folder</b>: the Unit\'s folder <b>Stream Reviews</b> opens in a new tab.</li><li>Open <b>Stream '+SR.two(CUR.stream.no)+'</b>, then <b>'+esc(f.split(' › ').pop())+'</b>, then the year, then the semester.</li><li>Tick the folder <b>Inputs</b> and press <b>Download</b>: OneDrive gives one .zip file.</li><li>Press <b>Load the review folder</b> and choose that .zip file.</li>';
+  var tag=CUR.sem?'<b>Semester '+esc(SR.semName(CUR.sem))+'</b> · '+esc(SR.streamLabel(CUR.stream))+' · '+esc(CUR.pp):'';$('g2').innerHTML=tag;$('g3').innerHTML=tag;}
+function open(sem){
+  CUR.sem=sem;KEY='dqu_sem|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.sem;
   try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
-  var me='';try{me=localStorage.getItem('dqu_reviewer')||'';}catch(e){}
-  if(!st)st={rdate:iso(new Date()),who:me,rows:{},comp:null,compAt:'',recs:[],plan:[],t:{},qu:[],made:''};
-  $('rdate').value=st.rdate;
-  var w=$('who');w.innerHTML='';members().forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;w.appendChild(o);});
-  if(members().indexOf(st.who)<0)st.who=members().indexOf(me)>=0?me:(members()[0]||'');w.value=st.who;
+  if(!st)st={rdate:RDATE||iso(new Date()),who:WHO,rows:{},comp:null,compAt:'',recs:[],plan:[],t:{},qu:[],made:''};
+  if(WHO)st.who=WHO;else WHO=st.who;if(members().indexOf(st.who)<0){st.who='';WHO='';}$('who').value=st.who;
+  if(RDATE)st.rdate=RDATE;$('rdate').value=st.rdate;
   CUR.courses=SR.taught(D,CUR.pp,CUR.stream,CUR.sem);
+  /* courses of the stream that have files in the folder but are not listed for this semester in the streams file */
+  if(PKG){var have=CUR.courses.map(function(c){return c.code;});SR.notListed(D,CUR.pp,CUR.stream,CUR.sem).forEach(function(c){if(have.indexOf(c.code)<0&&(PKG.items[c.code]||[]).some(function(x){return x.sem===sem;}))CUR.courses.push(c);});}
+  lock(false);guide();
   CUR.courses.forEach(function(c){if(!st.rows[c.code])st.rows[c.code]={v:'',nt:false,remark:'',rev:'',fx:[],man:{},inst:'',mail:'',ok2:false};});
   ['t_STR','t_WEAK','t_OPP','major','quOther','pri'].forEach(function(id){$(id).value=st.t[id]||'';});$('overall').value=st.t.overall||'';
   var q=$('qu');q.innerHTML='';QU.forEach(function(lab){var l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=st.qu.indexOf(lab)>=0;i.addEventListener('change',function(){st.qu=st.qu.filter(function(x){return x!==lab;});if(i.checked)st.qu.push(lab);save();checks();});l.appendChild(i);l.appendChild(document.createTextNode(lab));q.appendChild(l);});
-  $('pkgMsg').hidden=true;$('done').classList.remove('on');$('done').innerHTML='';
-  if(st.comp)pkgSummary();
+  $('done').classList.remove('on');$('done').innerHTML='';
   applyArrivals();render();renderNums();renderPlan();checks();
 }
 
 /* ---------- step 1: the review folder ---------- */
 function loadPkg(files){
+  if(!CUR){msg('pkgMsg','bad','Choose your program, plan and stream at the top first.');return;}
   msg('pkgMsg','ok','Reading the review folder…');
   Promise.all([SR.readPackage(files),SR.readReviewDocs(files)]).then(function(res){var pkg=res[0],docs=res[1];
-    if(!pkg.n)throw new Error('No review file was found. Choose the .zip file of the folder <b>Inputs</b> of this stream and semester. Forms 1, 2 and 3 are not loaded here: they are made on this page.');
-    var map={},found=0;CUR.courses.forEach(function(c){map[c.code]=SR.pkgStatus(pkg,CUR.pp,c,CUR.sem);if((pkg.items[c.code]||[]).some(function(x){return x.sem===CUR.sem;}))found++;});
-    if(!found){var other=[];Object.keys(pkg.items).forEach(function(k){pkg.items[k].forEach(function(x){if(other.indexOf(x.sem)<0)other.push(x.sem);});});
-      throw new Error('This review folder has no course of this stream in semester '+CUR.sem+(other.length?' (it is for semester '+other.join(', ')+')':'')+'. Check the stream and the semester chosen at the top.');}
-    Object.keys(st.rows).forEach(function(k){st.rows[k].man={};});
-    st.comp=map;st.compAt=iso(new Date());
-    st.recs=docs.recs.filter(function(x){return x.sem===CUR.sem&&CUR.courses.some(function(c){return c.code===x.code;});});
-    applyArrivals();buildPlan();autoText(false);save();pkgSummary();render();renderNums();renderPlan();checks();
+    if(!pkg.n)throw new Error('No review file was found. Choose the .zip file of the folder <b>Inputs</b>. Forms 1, 2 and 3 are not loaded here: they are made on this page.');
+    var codes=CUR.stream.courses.map(function(c){return c.code;}),found=[];
+    codes.forEach(function(k){(pkg.items[k]||[]).forEach(function(x){if(found.indexOf(x.sem)<0)found.push(x.sem);});});
+    if(!found.length){var other=Object.keys(pkg.items).slice(0,4);
+      throw new Error('This folder has no file of a course of '+esc(SR.streamLabel(CUR.stream))+(other.length?' (it has files of '+other.join(', ')+')':'')+'. Check the stream chosen at the top, and load the folder <b>Inputs</b> under <b>'+esc(SR.folderOf(CUR.pp,CUR.stream.no))+'</b>.');}
+    PKG=pkg;DOCS=docs;
+    if(found.length===1){useSem(found[0]);return;}
+    found.sort();var m=$('pkgMsg');m.hidden=false;m.className='msg warn';m.innerHTML='This folder has the files of more than one semester. Choose the semester you are reviewing: ';
+    found.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn btn-line btn-sm';b.style.margin='4px 6px';b.textContent=SR.semName(x);b.addEventListener('click',function(){useSem(x);});m.appendChild(b);});
   }).catch(function(e){msg('pkgMsg','bad',e.message||'The review folder could not be read.');});}
+function useSem(sem){open(sem);var pkg=PKG,docs=DOCS,map={};
+  CUR.courses.forEach(function(c){map[c.code]=SR.pkgStatus(pkg,CUR.pp,c,CUR.sem);});
+  Object.keys(st.rows).forEach(function(k){st.rows[k].man={};});
+  st.comp=map;st.compAt=iso(new Date());
+  st.recs=docs.recs.filter(function(x){return x.sem===CUR.sem&&CUR.courses.some(function(c){return c.code===x.code;});});
+  applyArrivals();buildPlan();autoText(false);save();pkgSummary();render();renderNums();renderPlan();checks();}
 function pkgSummary(){var n=CUR.courses.filter(function(c){var x=st.comp[c.code];return x&&x.miss[0]!=='No file submitted';}).length;
-  msg('pkgMsg','ok','<b>Review folder loaded on '+nice(st.compAt)+'.</b> '+n+' of the '+CUR.courses.length+' courses have submitted files; '+st.recs.length+' Course Reports and Form 5 files were read. This device keeps it. After instructors resubmit corrections, load the folder again.');}
+  msg('pkgMsg','ok','<b>Semester '+esc(SR.semName(CUR.sem))+': review folder loaded on '+nice(st.compAt)+'.</b> '+n+' of the '+CUR.courses.length+' courses have submitted files; '+st.recs.length+' Course Reports and Form 5 files were read. After instructors resubmit corrections, load the folder again.');}
 function comp(code){return st.comp?(st.comp[code]||null):null;}
 function val(code,k){var c=comp(code),m=st.rows[code].man;if(m&&k in m)return m[k];return c?c[k]:null;}
 function applyArrivals(){if(!st)return;Object.keys(st.rows).forEach(function(code){var r=st.rows[code],c=st.comp&&st.comp[code];r.arrived='';if(needsF2(r)&&c&&c.last&&st.rdate&&c.last>st.rdate)r.arrived=c.last;});}
@@ -188,7 +231,7 @@ function closedOn(r){return r.ok2?(r.arrived||r.okAt||st.rdate):'';}
 
 /* ---------- step 2: the courses ---------- */
 function render(){var box=$('courses');box.innerHTML='';
-  if(!CUR.courses.length){box.innerHTML='<div class="note">The streams file lists no course of this stream in semester '+CUR.sem+'. If a course was taught, add it from the list below; otherwise choose another semester or stream.</div>';extraBox(box);renderSend();return;}
+  if(!CUR.courses.length){box.innerHTML='<div class="note">The streams file lists no course of this stream in semester '+CUR.sem+', and the folder has none. If a course was taught, add it from the list below.</div>';extraBox(box);renderSend();return;}
   CUR.courses.forEach(function(c){var r=st.rows[c.code],d=document.createElement('div');d.className='crs'+(r.nt?' nt':'');d.id='c_'+c.code;
     d.innerHTML='<div class="hd"><span class="cd"></span><span class="tt"></span><span class="in"></span><span class="cl"></span><label class="ntsw"><input type="checkbox"> Not taught this semester</label></div>'+
       '<div class="bd"><div class="f" style="max-width:520px;margin-bottom:6px"><label style="font-size:13px">Instructor(s), from the streams file; edit if needed <span class="req">*</span></label><input type="text" class="inst"></div>'+
@@ -213,11 +256,11 @@ function render(){var box=$('courses');box.innerHTML='';
     box.appendChild(d);});
   extraBox(box);renderSend();}
 function form2Box(d,c,r){var fx=d.querySelector('.fx');fx.hidden=false;
-  if(!r.mail){var known=SR.emails()[instOf(c)];if(known)r.mail=known;}
+  
   fx.innerHTML='<div class="f2h"><b>Form 2 · correction request to the instructor</b><span>Sent to the instructor by email when you submit it.</span></div>'+
     '<table><tr><th style="width:20%">Component</th><th>Finding</th><th>Corrective action required</th><th style="width:14%">Due (optional)</th><th style="width:40px"></th></tr></table>'+
     '<button type="button" class="btn btn-line btn-sm addf" style="margin-top:8px">+ Add a finding</button>'+
-    '<div class="f2m"><div class="f"><label>Instructor\'s university email <span class="req">*</span></label><input type="email" class="mail" placeholder="name@qu.edu.sa"></div>'+
+    '<div class="f2m"><div class="f"><label>Instructor\'s email: Form 2 is sent to it <span class="req">*</span></label><select class="mailSel"></select><input type="email" class="mail" placeholder="name@qu.edu.sa" hidden><span class="mhint"></span></div>'+
     '<label class="ok2"><input type="checkbox"><span><b>Corrections received and checked</b><em></em></span></label></div>';
   var t=fx.querySelector('table');r.fx.forEach(function(x,i){var tr=document.createElement('tr');
     var s2=document.createElement('select');[''].concat(COMPS).forEach(function(o){var e=document.createElement('option');e.value=o;e.textContent=o||'Choose…';s2.appendChild(e);});s2.value=x.comp||'';s2.addEventListener('change',function(){x.comp=s2.value;save();checks();});
@@ -226,19 +269,28 @@ function form2Box(d,c,r){var fx=d.querySelector('.fx');fx.hidden=false;
     var td3=document.createElement('td'),i3=document.createElement('input');i3.type='text';i3.placeholder='e.g. 2 weeks';i3.value=x.due||'';i3.addEventListener('input',function(){x.due=i3.value;saveSoon();});td3.appendChild(i3);tr.appendChild(td3);
     var td4=document.createElement('td');td4.innerHTML='<button type="button" class="ib del" aria-label="Remove finding">✕</button>';td4.querySelector('button').addEventListener('click',function(){r.fx.splice(i,1);save();render();checks();});tr.appendChild(td4);t.appendChild(tr);});
   fx.querySelector('.addf').addEventListener('click',function(){r.fx.push({comp:'',f:'',a:'',due:''});save();render();checks();});
-  var mi=fx.querySelector('.mail');mi.value=r.mail||'';mi.addEventListener('input',function(){r.mail=mi.value.trim();if(MAIL.test(r.mail))SR.setEmail(instOf(c),r.mail);saveSoon();checks();});
+  var ms=fx.querySelector('.mailSel'),mi=fx.querySelector('.mail'),mh=fx.querySelector('.mhint');
+  if(!r.mail&&FACL.length){var g=SR.guessMail(instOf(c),FACL);if(g){r.mail=g;r.guess=true;}}
+  [['','Choose…']].concat(FACL.map(function(f){return [f.email,f.name+' — '+f.email];}),[['*','Another email (type it)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];ms.appendChild(e);});
+  var inList=FACL.some(function(f){return f.email===r.mail;});
+  if(r.mail&&!inList){ms.value='*';mi.hidden=false;mi.value=r.mail;}else ms.value=r.mail||'';
+  mh.textContent=r.guess&&inList?'Suggested from the instructor\'s name. Check it.':'';
+  ms.addEventListener('change',function(){r.guess=false;mh.textContent='';if(ms.value==='*'){mi.hidden=false;r.mail=mi.value.trim();mi.focus();}else{mi.hidden=true;r.mail=ms.value;}save();checks();});
+  mi.addEventListener('input',function(){r.mail=mi.value.trim();saveSoon();checks();});
   var ok=fx.querySelector('.ok2 input'),em=fx.querySelector('.ok2 em');ok.checked=!!r.ok2;
   em.textContent=r.arrived?'The review folder shows files resubmitted on '+nice(r.arrived)+'. Check them, then tick.':'Tick after the instructor has resubmitted the corrected files and you have checked them.';
   ok.addEventListener('change',function(){r.ok2=ok.checked;r.okAt=ok.checked?iso(new Date()):'';save();render();checks();});}
 function extraBox(box){var L=SR.notListed(D,CUR.pp,CUR.stream,CUR.sem);if(!L.length)return;var ex=SR.extras(CUR.pp,CUR.stream.no,CUR.sem);
   var d=document.createElement('div');d.className='extra';d.innerHTML='<div class="qh">Other courses of this stream <span class="qs">The streams file does not list these courses for semester '+CUR.sem+'. If one of them was taught, tick it to add it to the review.</span></div><div class="exl"></div>';
   var l=d.querySelector('.exl');L.forEach(function(c){var lab=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=ex.indexOf(c.code)>=0;
-    i.addEventListener('change',function(){var e=SR.extras(CUR.pp,CUR.stream.no,CUR.sem).filter(function(x){return x!==c.code;});if(i.checked)e.push(c.code);SR.setExtras(CUR.pp,CUR.stream.no,CUR.sem,e);open();});
+    i.addEventListener('change',function(){var e=SR.extras(CUR.pp,CUR.stream.no,CUR.sem).filter(function(x){return x!==c.code;});if(i.checked)e.push(c.code);SR.setExtras(CUR.pp,CUR.stream.no,CUR.sem,e);if(PKG)useSem(CUR.sem);else open(CUR.sem);});
     lab.appendChild(i);lab.appendChild(document.createTextNode(' '+c.code+' '+c.title+' · taught this semester'));l.appendChild(lab);});
   box.appendChild(d);}
 function renderSend(){var box=$('send'),f2=CUR.courses.filter(function(c){return needsF2(st.rows[c.code]);});
   if(!f2.length){box.innerHTML='';box.className='send';return;}
-  box.className='send on';box.innerHTML='<div class="sh"><span class="sn sn-sm">✉</span><div><b>Send the correction requests now</b><span>Make the Form 2 file'+(f2.length>1?'s':'')+' ('+f2.map(function(c){return c.code;}).join(', ')+') and submit '+(f2.length>1?'them':'it')+'. Each instructor receives the Form 2 by email with what to correct; their answer is to resubmit the corrected files as usual. You do not need to wait for the stream report.</span></div></div>'+
+  var many=f2.length>1;
+  box.className='send on';box.innerHTML='<div class="sh"><span class="sn sn-sm">✉</span><div><b>Send the correction requests now</b><span>For '+f2.map(function(c){return c.code;}).join(', ')+'. You do not need to wait for the stream report.</span></div></div>'+
+    '<ol class="steps"><li>Press <b>Make the Form 2 file'+(many?'s':'')+'</b>: '+(many?'one Word file per course downloads':'a Word file downloads')+'.</li><li>Press <b>Open the submission form ↗</b>.</li><li>Upload the Form 2 file'+(many?'s':'')+' that downloaded and press <b>Submit</b>. Each Form 2 reaches its course instructor by email directly, with what to correct.</li><li>The instructor does not reply: he or she resubmits the corrected files through the course-files form. Then load the folder <b>Inputs</b> again in step 1, check the files, and tick <b>Corrections received and checked</b> in the course.</li></ol>'+
     '<div class="outs"><button class="btn btn-gold btn-sm" type="button" id="f2Btn">Make the Form 2 file'+(f2.length>1?'s':'')+'</button><a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="'+SR.SUBMIT+'">Open the submission form ↗</a></div><div class="hint" id="f2Hint"></div>';
   $('f2Btn').addEventListener('click',makeF2);}
 
@@ -303,7 +355,7 @@ function problems(){var P1=[],P2=[],P3=[],W=[];
   if(!st.t.overall)P3.push(['Choose the overall stream evaluation.','overall']);
   if(!st.qu.length&&!String(st.t.quOther||'').trim())P3.push(['Tick at least one recommendation to the Development and Quality Unit, or write one under Other.','qu']);
   return {P1:P1,P2:P2,P3:P3,P:P1.concat(P2,P3),W:W};}
-function checks(){if(!st)return;var r=problems(),ul=$('checks');ul.innerHTML='';
+function checks(){if(!st||!CUR)return;var r=problems(),ul=$('checks');ul.innerHTML='';
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can make Forms 1 and 3.';ul.appendChild(li);}
   r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView({block:'center'});});li.appendChild(a);ul.appendChild(li);});
   var done=[!r.P1.length,!r.P1.length&&!r.P2.length,!r.P3.length&&!!st.comp,!!st.made];
@@ -318,7 +370,7 @@ function remarkText(c){var r=st.rows[c.code];if(r.nt)return 'Not taught in semes
   if(needsF2(r))t+=r.ok2?' Corrections received and checked ('+nice(closedOn(r))+').':' Form 2 open: awaiting the corrected files.';
   var cc=comp(c.code);if(cc&&cc.miss.length&&!r.ok2)t+=' Not in the review folder: '+cc.miss.join(', ')+'.';
   return t+(r.rev?' (Reviewed by '+r.rev+')':'');}
-function base(){var s=CUR.stream;return {label:SR.streamLabel(s),sup:s.supervisor,prog:SR.programText(CUR.pp),dept:SR.dept(CUR.pp),ay:DQU.academicYear(CUR.sem),sem:SR.semName(CUR.sem)};}
+function base(){var s=CUR.stream;return {label:SR.streamLabel(s),sup:s.supervisor,prog:SR.programText(CUR.pp),dept:SR.dept(CUR.pp),ay:SR.ay(CUR.sem),sem:SR.semName(CUR.sem)};}
 function fname(kind,code){return kind+'_S'+SR.two(CUR.stream.no)+'_'+SR.PLAN[CUR.pp]+'_'+CUR.sem+(code?'_'+code:'')+'.docx';}
 function form1(){var b=base(),revs=[];taughtCourses().forEach(function(c){var r=st.rows[c.code];if(r.rev&&revs.indexOf(r.rev)<0)revs.push(r.rev);});
   var anyMajor=false,anyMinor=false,allOk=true,f2=false;
@@ -343,7 +395,7 @@ function form2(c){var b=base(),r=st.rows[c.code],fx=r.fx.filter(function(x){retu
   },['StreamForm2',SR.PLAN[CUR.pp],String(CUR.stream.no),CUR.sem,c.code,r.mail||''],'Form 2 – '+c.code+' – '+CUR.sem,r.rev);}
 function form3(){var s=CUR.stream,n=counts();
   return SR.make('stream_form3.docx',function(root){
-    [SR.streamLabel(s),s.supervisor,SR.dept(CUR.pp),SR.programText(CUR.pp),DQU.academicYear(CUR.sem),SR.semName(CUR.sem),nice(st.rdate)].forEach(function(v,i){DQU.setToken(root,'{{CV:'+i+'}}',v);});
+    [SR.streamLabel(s),s.supervisor,SR.dept(CUR.pp),SR.programText(CUR.pp),SR.ay(CUR.sem),SR.semName(CUR.sem),nice(st.rdate)].forEach(function(v,i){DQU.setToken(root,'{{CV:'+i+'}}',v);});
     [n.codes.length+(n.codes.length?' ('+n.codes.join(', ')+')':''),n.comp.length+' of '+n.codes.length,n.imp.length+(n.imp.length?' ('+n.imp.join(', ')+')':''),' — '+n.f5+' of '+n.all+' Form (5) reports received',String(st.t.major).trim(),st.t.overall].forEach(function(v,i){DQU.setToken(root,'{{SM:'+i+'}}',v);});
     SR.boxes(root,'F5',[n.f5===n.all?'Yes':'No']);
     SR.fillLines(root,'STR',st.t.t_STR);SR.fillLines(root,'WEAK',st.t.t_WEAK);SR.fillLines(root,'OPP',st.t.t_OPP);

@@ -33,6 +33,7 @@
 <h1 style="margin-top:14px">First Day Materials <span style="color:var(--teal)">(FDM)</span></h1>
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead">Fill in the sections below, then generate the Word file. The approved template is chosen from your course, and everything taken from the course specification is filled in for you. What you type stays in your browser; nothing is sent anywhere.</p>
+<p class="lead" style="font-size:16px"><b>When to make this file:</b> at the end of the semester, with the other course files, so that it carries the semester being submitted. On the first day, present the course with your own presentation and have the students sign the printed acknowledgement; its photos are added here (section on signed samples).</p>
 <p><a class="wbtn" id="watchBtn" href="#" data-video="fdm" data-title="First Day Materials (FDM)"><i>▶</i>Watch how (video)</a></p>
 <div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Same device · latest version</b><p>Your entries and images are saved in this browser on this device. Continue on the <b>same device and browser</b> to find them again.</p><p>After the site is updated, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> (Mac: <kbd>&#8984; Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>) to load the latest version. Your saved entries stay.</p></div></div>
 <div class="coursebar" id="coursebar" hidden>
@@ -170,7 +171,7 @@ var saveSoon=(function(){var h;return function(){clearTimeout(h);h=setTimeout(sa
 function pick(d){
   var q=new URLSearchParams(location.search), want=null;
   if(q.get('c')) want=[q.get('pp'),q.get('g'),q.get('c')];
-  else { try{ var s=(localStorage.getItem('dqu_course')||'').split('|'); if(s.length===3) want=s; }catch(e){} }
+  
   if(!want) return null;
   return d.courses.filter(function(c){return (!want[0]||c.pp===want[0])&&(!want[1]||c.g===want[1])&&c.code===want[2];})[0]||null;
 }
@@ -218,7 +219,7 @@ function init(){
   semHint();
   renderClos(); renderTasks(); setupImages('Sched','sched'); if(studio) setupImages('Proj','proj'); setupImages('Signs','signs');
   $('sn8').textContent=studio?'8':'7';
-  $('signsHelp').innerHTML=studio?'Required: three photos of the pledge of the <b>Studio Executive Rules</b> (Appendix B of the FDM), each signed by a student on the first day. They appear at the end of the FDM as Appendix C. Keep the signed pledges of all students.':'Required: three photos of the <b>student acknowledgement</b> in the Student AI Guide (Appendix A of the FDM), each signed by a student on the first day. They appear at the end of the FDM as Appendix B. Keep the signed acknowledgements of all students.';
+  $('signsHelp').innerHTML=studio?'Required: three photos of the pledge of the <b>Studio Executive Rules</b> (Appendix B of the FDM), each signed by a student. <b>How it works:</b> on the first day, present your course with your own presentation, print the pledge pages, and have every student sign them; keep the signed pledges of all students. Make this file at the end of the semester, with the other course files, and add three photos of signed pledges here. They appear at the end of the FDM as Appendix C.':'Required: three photos of the <b>student acknowledgement</b> in the Student AI Guide (Appendix A of the FDM), each signed by a student. <b>How it works:</b> on the first day, present your course with your own presentation, print the acknowledgement page, and have every student sign it; keep the signed pages of all students. Make this file at the end of the semester, with the other course files, and add three photos of signed pages here. They appear at the end of the FDM as Appendix B.';
   buildRail(); motion(); checks();
   $('addTask').addEventListener('click',function(){st.tasks.push({t:'',wk:'',w:'',c:[],ai:'',dec:''});renderTasks();save();var l=$('tasks').lastElementChild;if(l)l.querySelector('input').focus();});
   $('genBtn').addEventListener('click',generate);
@@ -496,6 +497,6 @@ function generate(){
 })();
 </script>
 <script src="assets/watch.js"></script>
-<script>(function(){var h=document.getElementById('top');function f(){h.classList.toggle('scrolled',window.scrollY>60);}window.addEventListener('scroll',f,{passive:true});f();})();</script>
+<script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>

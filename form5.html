@@ -173,7 +173,7 @@ function cleanCell(s){return String(s||'').replace(/\t/g,' ').replace(/\s*\n\s*/
 function hasAr(s){return /[؀-ۿ]/.test(String(s||''));}
 
 function pick(d){var q=new URLSearchParams(location.search),want=null;
-  if(q.get('c'))want=[q.get('pp'),q.get('g'),q.get('c')];else{try{var s=(localStorage.getItem('dqu_course')||'').split('|');if(s.length===3)want=s;}catch(e){}}
+  if(q.get('c'))want=[q.get('pp'),q.get('g'),q.get('c')];
   if(!want)return null;return d.courses.filter(function(c){return (!want[0]||c.pp===want[0])&&(!want[1]||c.g===want[1])&&c.code===want[2];})[0]||null;}
 fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   C=pick(d);if(!C){$('nocourse').hidden=false;return;}
@@ -331,6 +331,6 @@ function generate(){
 })();
 </script>
 <script src="assets/watch.js"></script>
-<script>(function(){var h=document.getElementById('top');function f(){h.classList.toggle('scrolled',window.scrollY>60);}window.addEventListener('scroll',f,{passive:true});f();})();</script>
+<script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>
