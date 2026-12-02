@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612021637">
-<link rel="stylesheet" href="assets/streams.css?v=202612021637">
-<link rel="stylesheet" href="assets/header.css?v=202612021637">
+<link rel="stylesheet" href="assets/gen.css?v=202612022048">
+<link rel="stylesheet" href="assets/streams.css?v=202612022048">
+<link rel="stylesheet" href="assets/header.css?v=202612022048">
 </head>
 <body>
 <header id="top">
@@ -107,8 +107,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="assets/docxfill.js?v=202612021637"></script>
-<script src="assets/streams.js?v=202612021637"></script>
+<script src="assets/docxfill.js?v=202612022048"></script>
+<script src="assets/streams.js?v=202612022048"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -238,7 +238,7 @@ function render(){var box=$('courses');box.innerHTML='';
   CUR.courses.forEach(function(c){var r=st.rows[c.code],d=document.createElement('div');d.className='crs'+(r.nt?' nt':'');d.id='c_'+c.code;
     d.innerHTML='<div class="hd"><span class="cd"></span><span class="tt"></span><span class="in"></span><span class="cl"></span><label class="ntsw"><input type="checkbox"> Not taught this semester</label></div>'+
       '<div class="bd"><div class="f" style="max-width:520px;margin-bottom:6px"><label style="font-size:13px">Instructor(s), from the streams file or the Course Report; edit if needed <span class="req">*</span></label><input type="text" class="inst"></div>'+
-      '<div class="qh">Files submitted <b>· required</b><span class="qs"></span></div><div class="files"></div><div class="miss" hidden></div>'+
+      '<div class="qh">Files submitted <b>· required</b><span class="qs"></span></div>'+(st.comp&&st.comp[c.code]&&st.comp[c.code].last?'<div class="lastsub">Last submitted on <b>'+nice(st.comp[c.code].last)+'</b>, from the dates of the files in the review folder.</div>':'')+'<div class="files"></div><div class="miss" hidden></div>'+
       '<div class="qh">Result of your review <b>· required</b></div><div class="verd"></div><textarea class="rem" placeholder="Remark: what you checked or found (optional)"></textarea><div class="fx" hidden></div></div>';
     d.querySelector('.cd').textContent=c.code;d.querySelector('.tt').textContent=c.title;d.querySelector('.in').textContent=instOf(c);
     var ii=d.querySelector('.inst'),dflt=c.instText||repInst(c);ii.value=r.inst||dflt;ii.addEventListener('input',function(){r.inst=ii.value.trim()===dflt?'':ii.value;d.querySelector('.in').textContent=ii.value;saveSoon();checks();});
@@ -293,7 +293,7 @@ function renderSend(){var box=$('send'),f2=CUR.courses.filter(function(c){return
   if(!f2.length){box.innerHTML='';box.className='send';return;}
   var many=f2.length>1;
   box.className='send on';box.innerHTML='<div class="sh"><span class="sn sn-sm">✉</span><div><b>Send the correction requests now</b><span>For '+f2.map(function(c){return c.code;}).join(', ')+'. You do not need to wait for the stream report.</span></div></div>'+
-    '<ol class="steps"><li>Press <b>Make the Form 2 file'+(many?'s':'')+'</b>: '+(many?'one Word file per course downloads':'a Word file downloads')+'.</li><li>Press <b>Open the submission form ↗</b>: it appears under the button once the file is made.</li><li>Upload the Form 2 file'+(many?'s':'')+' that downloaded and press <b>Submit</b>. Each Form 2 reaches its course instructor by email directly, with what to correct.</li><li>The instructor does not reply: he or she resubmits the corrected files through the course-files form, and the new files reach the folder <b>Inputs</b> by themselves. Load the folder <b>Inputs</b> again in step 1: the course then shows <b>Files resubmitted on</b> and the date. Check the files, and tick <b>Corrections received and checked</b>.</li></ol>'+
+    '<ol class="steps"><li>Press <b>Make the Form 2 file'+(many?'s':'')+'</b>: '+(many?'one Word file per course downloads':'a Word file downloads')+'.</li><li>Press <b>Open the submission form ↗</b>: it appears under the button once the file is made.</li><li>Upload the Form 2 file'+(many?'s':'')+' that downloaded and press <b>Submit</b>. Each Form 2 reaches its course instructor by email directly, with what to correct.</li><li>The instructor does not reply: he or she submits the complete set of course files again through the course-files form, and the new files reach the folder <b>Inputs</b> by themselves. You receive an email that the files were resubmitted.</li><li>Load the folder <b>Inputs</b> again in step 1: the course shows <b>Last submitted on</b> and the new date. Check the files, tick <b>Corrections received and checked</b>, then make the closed Form 2 and submit it.</li></ol>'+
     '<div class="outs"><button class="btn btn-gold btn-sm" type="button" id="f2Btn">Make the Form 2 file'+(f2.length>1?'s':'')+'</button></div><div class="hint" id="f2Hint"></div>';
   $('f2Btn').addEventListener('click',makeF2);}
 

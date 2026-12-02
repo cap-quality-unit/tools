@@ -242,6 +242,23 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
  *,*::before,*::after{transition:none!important;animation:none!important}
  .js .rv{opacity:1;transform:none}
 }
+
+/* stream-review band (2 Dec 2026) */
+.srband{background:var(--navy);color:#fff;border-radius:14px;padding:30px 32px 32px;margin:30px 0 10px;box-shadow:0 10px 30px rgba(35,58,94,.22);position:relative;overflow:hidden}
+.srband:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--clay,#A0522D) 0 25%,var(--teal-deep,#0E7C7B) 25% 50%,#1B2E4B 50% 75%,var(--gold) 75%)}
+.srhead h2{font-size:28px;margin:6px 0 8px;color:#fff;line-height:1.25}.srhead p{color:#DDE6F0;font-size:16px;max-width:820px;margin:0}
+.sreye{color:var(--gold);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.srtri{display:block;width:84px;height:14px;margin-bottom:10px;background:repeating-linear-gradient(90deg,var(--gold) 0 12px,transparent 12px 14px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.9}
+.srcols{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:22px}
+.srcol{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:20px 22px}
+.srcol h3{color:var(--gold);font-size:17px;margin:0 0 12px}
+.srsteps{list-style:none;margin:0;padding:0}.srsteps li{display:flex;gap:12px;margin:0 0 14px}.srsteps li:last-child{margin:0}
+.srsteps li>span{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#1B2E4B;font-weight:800;display:flex;align-items:center;justify-content:center}
+.srsteps b{display:block;color:#fff;font-size:15.5px;margin-bottom:2px}.srsteps div{color:#DDE6F0;font-size:14.5px;line-height:1.55}
+.srgo p,.srgo li{color:#DDE6F0;font-size:15px;line-height:1.6}.srgo ul{margin:6px 0 18px;padding-left:20px}.srgo li b{color:#fff}
+.srbtn{display:inline-block;background:var(--gold);color:#1B2E4B;font-weight:800;padding:13px 20px;border-radius:8px;text-decoration:none;font-size:15.5px}
+.srbtn:hover{filter:brightness(1.06);box-shadow:0 6px 16px rgba(201,162,39,.4)}
+@media(max-width:820px){.srcols{grid-template-columns:1fr}.srband{padding:24px 20px 26px}.srhead h2{font-size:23px}}
 </style>
 <link rel="stylesheet" href="assets/header.css">
 </head>
@@ -394,8 +411,20 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <p>This site is for the teaching staff of the College of Architecture and Planning. Please do not share the link. Submission requires signing in with your university email.</p>
 <p>Allowed upload period: first-semester files from 1 January to 14 June, second-semester files from 15 June to 31 December. Generate your files in the same period in which you upload them.</p>
 <p>Generated files open read-only. To change a file, go back to its generator, edit your entries and generate the file again.</p></div>
-<div class="note rv" style="border-left-color:var(--teal);background:#fff"><b style="color:var(--navy);font-size:17px">Stream supervisors and members</b>
-<p>The review of the course files of each stream (Forms 1 to 4) has its own pages: <a href="streams.html" target="_blank" rel="noopener" title="Opens in a new tab"><b>Stream reviews</b></a>.</p></div>
+<div class="srband rv">
+<div class="srhead"><span class="srtri" aria-hidden="true"></span><span class="sreye">After you submit</span><h2>Your files go to the stream review</h2><p>Each course belongs to a stream. The stream supervisor and members review the course files of the semester, write the stream report, and follow up the improvement actions of the year.</p></div>
+<div class="srcols">
+<div class="srcol"><h3>For every instructor</h3>
+<ol class="srsteps">
+<li><span>1</span><div><b>Nothing extra to send</b>A copy of your Course Report and Form 5 reaches your stream's review folder by itself when you submit.</div></li>
+<li><span>2</span><div><b>If a correction is needed</b>You receive Form 2 by email from the Unit's account, listing exactly what to correct.</div></li>
+<li><span>3</span><div><b>No written reply</b>Correct the file, then submit the complete set of your course files again through the same form. The new files replace the old ones, and your reviewer is informed.</div></li>
+</ol></div>
+<div class="srcol srgo"><h3>For stream supervisors and members</h3>
+<p>Two pages make the review forms from the files of your stream:</p>
+<ul><li><b>Semester review</b> · Forms 1, 2 and 3, every semester</li><li><b>Yearly follow-up</b> · Form 4, once a year</li></ul>
+<a class="srbtn" href="streams.html" target="_blank" rel="noopener">Open the stream-review pages ↗</a></div>
+</div></div>
 </div>
 </section>
 </main>
