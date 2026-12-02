@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612030003">
-<link rel="stylesheet" href="assets/streams.css?v=202612030003">
-<link rel="stylesheet" href="assets/header.css?v=202612030003">
+<link rel="stylesheet" href="assets/gen.css?v=202612030016">
+<link rel="stylesheet" href="assets/streams.css?v=202612030016">
+<link rel="stylesheet" href="assets/header.css?v=202612030016">
 </head>
 <body>
 <header id="top">
@@ -51,8 +51,8 @@
 <li><span class="n">4</span><div><b>Make and submit</b><span>Forms 1 and 3 in one click. Each Form 2 goes to its instructor by email.</span></div></li></ul>
 <div class="outf"><span>Form 1</span><span>Form 2 · per course</span><span>Form 3</span></div>
 <a class="go" href="semester.html" target="_blank" rel="noopener">Start the semester review ↗</a></div>
-<div class="path y"><span class="tag">ONCE A YEAR</span><h3>Yearly follow-up</h3><p class="sub">Form 4, from the two semester reviews of the year.</p>
-<ul class="psteps"><li><span class="n">1</span><div><b>Load the year folder</b><span>It holds the Form 3 of both semesters. The year is read from it.</span></div></li>
+<div class="path y"><span class="tag">ONCE A YEAR</span><h3>Yearly follow-up</h3><p class="sub">Form 4, from two semester reviews: the first semester of the year and the second semester before it.</p>
+<ul class="psteps"><li><span class="n">1</span><div><b>Load the two year folders</b><span>They hold the two Form 3 files and the Course Reports. The year is read from them.</span></div></li>
 <li><span class="n">2</span><div><b>Status of each action</b><span>Suggested from the later Course Reports; you confirm.</span></div></li>
 <li><span class="n">3</span><div><b>Lessons and decision</b><span>Then make Form 4 and submit it.</span></div></li></ul>
 <div class="outf"><span>Form 4</span></div>
@@ -60,7 +60,7 @@
 </div>
 
 <div class="subbar" id="s3"><div><h3>Submit your review forms</h3><p>Upload the Word files made on these pages. Each one is saved in its stream, semester or year folder, each Form 2 is emailed to its instructor, and you receive a confirmation email.</p></div><a class="go" id="submitBtn" href="#" target="_blank" rel="noopener">Open the submission form ↗</a></div>
-<script src="assets/watch.js?v=202612030003"></script>
+<script src="assets/watch.js?v=202612030016"></script>
 </div>
 </main>
 <footer>
@@ -68,9 +68,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612030003"></script>
-<script src="assets/docxfill.js?v=202612030003"></script>
-<script src="assets/streams.js?v=202612030003"></script>
+<script src="assets/vendor/jszip.min.js?v=202612030016"></script>
+<script src="assets/docxfill.js?v=202612030016"></script>
+<script src="assets/streams.js?v=202612030016"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -78,13 +78,13 @@
 /* the home page: a guide to the usual timing (no semester numbers: each page reads them from the files) */
 document.getElementById('submitBtn').href=SR.SUBMIT;
 var Y=[['JANUARY','Course files of the first semester','The instructors submit; each Course Report and Form 5 reaches the folder Inputs of the stream.'],
-       ['JANUARY TO MARCH','Semester review of the first semester','Load that folder Inputs, check the courses and write the stream report (Forms 1, 2 and 3).'],
-       ['OCTOBER','Semester review of the second semester','After the summer break: the same page, with the folder Inputs of the second semester.'],
-       ['AFTER THE OCTOBER REVIEW','Yearly follow-up of the year','Form 4: the status of every action of the year, and the closing-the-loop decision.']];
+       ['JANUARY TO MARCH','Semester review of the first semester','Load the folder of that semester, check the courses and write the stream report (Forms 1, 2 and 3).'],
+       ['OCTOBER','Semester review of the second semester','After the summer break: the same page, with the folder of the second semester.'],
+       ['AFTER THE OCTOBER REVIEW','Yearly follow-up of the year','Form 4: the status of the actions of the first semester and of the second semester before it, read from the Course Reports of the year, and the closing-the-loop decision.']];
 var box=document.getElementById('year');Y.forEach(function(y){var d=document.createElement('div');d.className='yc';d.innerHTML='<div class="m"></div><h4></h4><p></p>';d.querySelector('.m').textContent=y[0];d.querySelector('h4').textContent=y[1];d.querySelector('p').textContent=y[2];box.appendChild(d);});
 })();
 
 </script>
-<script src="assets/update.js?v=202612030003"></script>
+<script src="assets/update.js?v=202612030016"></script>
 </body>
 </html>

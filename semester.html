@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612030003">
-<link rel="stylesheet" href="assets/streams.css?v=202612030003">
-<link rel="stylesheet" href="assets/header.css?v=202612030003">
+<link rel="stylesheet" href="assets/gen.css?v=202612030016">
+<link rel="stylesheet" href="assets/streams.css?v=202612030016">
+<link rel="stylesheet" href="assets/header.css?v=202612030016">
 </head>
 <body>
 <header id="top">
@@ -106,9 +106,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612030003"></script>
-<script src="assets/docxfill.js?v=202612030003"></script>
-<script src="assets/streams.js?v=202612030003"></script>
+<script src="assets/vendor/jszip.min.js?v=202612030016"></script>
+<script src="assets/docxfill.js?v=202612030016"></script>
+<script src="assets/streams.js?v=202612030016"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -122,7 +122,7 @@ var COMPS=['Course specification','First Day Materials (FDM)','Course Report','A
 var VERD=[['ok','No remarks'],['minor','Minor correction'],['major','Major correction']];
 var QU=['Standardized CLO assessment and analysis templates','Centralized digital repository and evidence taxonomy','Faculty workshops on course reports, CLO assessment, and KPIs','Unified rubrics for comparable studio/theory courses','National and international benchmarking support','Periodic dashboards for CLOs, KPIs, and action-plan status','Peer review and good-practice sharing within the stream','Resource, software, laboratory, studio, or external-review support'];
 var EVID='Corrected file resubmitted through the course-files website (the new file replaces the old one).';
-var MAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+var MAIL=/^[^@\s;]+@[^@\s;]+\.[^@\s;]+(;[^@\s;]+@[^@\s;]+\.[^@\s;]+)*$/;
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},3200);}
 function save(){if(st)st.savedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 var saveSoon=(function(){var h;return function(){clearTimeout(h);h=setTimeout(save,400);};})();
@@ -293,16 +293,18 @@ function form2Box(d,c,r){var fx=d.querySelector('.fx');fx.hidden=false;
     var td4=document.createElement('td');td4.innerHTML='<button type="button" class="ib del" aria-label="Remove finding">✕</button>';td4.querySelector('button').addEventListener('click',function(){r.fx.splice(i,1);save();render();checks();});tr.appendChild(td4);t.appendChild(tr);});
   fx.querySelector('.addf').addEventListener('click',function(){r.fx.push({comp:'',f:'',a:'',due:''});save();render();checks();});
   var ms=fx.querySelector('.mailSel'),mi=fx.querySelector('.mail'),mh=fx.querySelector('.mhint');
-  if(!r.mail&&FACL.length){var g=SR.guessMail(instOf(c),FACL);if(g){r.mail=g;r.guess=true;}}
+  /* who receives Form 2: the instructor(s) who submitted the files (from the folder); else a guess from the name; the reviewer can change it */
+  var fm=PKG?SR.pkgMails(PKG,c.code,CUR.sem):[];if(fm.length&&r.mailSrc!=='set'){r.mail=fm.join(';');r.mailSrc='folder';}
+  if(!r.mail&&FACL.length){var g=SR.guessMail(instOf(c),FACL);if(g){r.mail=g;r.mailSrc='guess';}}
   [['','Choose…']].concat(FACL.map(function(f){return [f.email,f.name+' — '+f.email];}),[['*','Another email (type it)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];ms.appendChild(e);});
   var inList=FACL.some(function(f){return f.email===r.mail;});
   if(r.mail&&!inList){ms.value='*';mi.hidden=false;mi.value=r.mail;}else ms.value=r.mail||'';
   mh.textContent=r.mail?'':'The email of '+instOf(c)+' was not found in the faculty list: choose it.';
   var mt=fx.querySelector('.mto'),mb=fx.querySelector('.mbox'),open1=false;
-  function showTo(){var f=FACL.filter(function(x){return x.email===r.mail;})[0];mt.hidden=!r.mail||open1;mb.hidden=!!r.mail&&!open1;mt.querySelector('span').innerHTML='Form 2 goes by email to <b></b>';mt.querySelector('b').textContent=f?f.name+' ('+r.mail+')':r.mail;}
+  function showTo(){var f=FACL.filter(function(x){return x.email===r.mail;})[0];mt.hidden=!r.mail||open1;mb.hidden=!!r.mail&&!open1;mt.querySelector('span').innerHTML='Form 2 goes by email to <b></b> <i></i>';mt.querySelector('b').textContent=f?f.name+' ('+r.mail+')':r.mail.split(';').join(', ');mt.querySelector('i').textContent=r.mailSrc==='folder'?(r.mail.indexOf(';')>0?'(the instructors who submitted the files)':'(the instructor who submitted the files)'):(r.mailSrc==='guess'?'(guessed from the name: check it)':'');}
   mt.querySelector('.mchg').addEventListener('click',function(){open1=true;showTo();ms.focus();});showTo();
-  ms.addEventListener('change',function(){r.guess=false;mh.textContent='';if(ms.value==='*'){mi.hidden=false;r.mail=mi.value.trim();mi.focus();}else{mi.hidden=true;r.mail=ms.value;}save();checks();});
-  mi.addEventListener('input',function(){r.mail=mi.value.trim();saveSoon();checks();});
+  ms.addEventListener('change',function(){r.guess=false;r.mailSrc='set';mh.textContent='';if(ms.value==='*'){mi.hidden=false;r.mail=mi.value.trim();mi.focus();}else{mi.hidden=true;r.mail=ms.value;}save();checks();});
+  mi.addEventListener('input',function(){r.mailSrc='set';r.mail=mi.value.trim();saveSoon();checks();});
   var ok=fx.querySelector('.ok2 input'),em=fx.querySelector('.ok2 em');ok.checked=!!r.ok2;
   em.textContent=r.arrived?'Files resubmitted on '+nice(r.arrived)+' (from the review folder). Check them, then tick.':'Tick after the instructor has resubmitted the corrected files and you have checked them.';
   ok.addEventListener('change',function(){r.ok2=ok.checked;r.okAt=ok.checked?iso(new Date()):'';save();render();checks();});}
@@ -462,6 +464,6 @@ function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();to
 })();
 
 </script>
-<script src="assets/update.js?v=202612030003"></script>
+<script src="assets/update.js?v=202612030016"></script>
 </body>
 </html>

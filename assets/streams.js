@@ -382,11 +382,15 @@
         var it = { code: m[1], sem: m[2], sec: m[3] || '', label: m[4], date: f.lastModified ? new Date(f.lastModified).toISOString().slice(0, 10) : '' };
         pkg.n++; (pkg.items[it.code] = pkg.items[it.code] || []).push(it);
         if (m[5] === 'docx') pkg.docs.push(f);
+        /* <code>_<sem>_<sec>_Instructor.txt: the university email of the instructor who submitted the files (written by the course-files flow) */
+        if (m[5] === 'txt' && it.label === 'Instructor') return f.text().then(function (t) { var e = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.exec(t); if (e) it.mail = e[0].toLowerCase(); });
         if (m[5] === 'txt') return f.text().then(function (t) { var d = /(\d{4}-\d{2}-\d{2})/.exec(t); if (d) it.date = d[1]; });
         return null;
       })).then(function () { return pkg; });
     });
   }
+  /* the emails of the instructors who submitted the files of a course in a semester (one per section) */
+  function pkgMails(pkg, code, sem) { var out = []; ((pkg && pkg.items[code]) || []).forEach(function (x) { if (x.sem === sem && x.mail && out.indexOf(x.mail) < 0) out.push(x.mail); }); return out; }
   function pkgStatus(pkg, pp, course, sem) {
     var items = (pkg.items[course.code] || []).filter(function (x) { return x.sem === sem; });
     var secs = /Plan C$/.test(pp) ? (course.secs === 'MF' ? ['M', 'F'] : [course.secs]) : [/^Interior/.test(pp) ? 'F' : 'M'];
@@ -409,7 +413,7 @@
     PLAN: PLAN, AREAS: AREAS, TARGET: TARGET, load: load, two: two, streamLabel: streamLabel, programText: programText, dept: dept, isOther: isOther,
     semName: semName, prevSem: prevSem, semOptions: semOptions, yearOf: yearOf, offered: offered, taught: taught, notListed: notListed, extras: extras, setExtras: setExtras, choice: choice, setChoice: setChoice, findStream: findStream,
     readList: readList, completeness: completeness, readDocx: readDocx, between: between, boxes: boxes, boxesIn: boxesIn, rowBoxes: rowBoxes, fillLines: fillLines,
-    make: make, xlsx: xlsx, readForms: readForms, pick: pick, tabGet: tabGet, tabSet: tabSet, preset: preset, folderOf: folderOf, faculty: faculty, guessMail: guessMail, ay: ay, yearPath: yearPath, dueSem: dueSem, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; },
+    make: make, xlsx: xlsx, readForms: readForms, pick: pick, tabGet: tabGet, tabSet: tabSet, preset: preset, folderOf: folderOf, faculty: faculty, guessMail: guessMail, ay: ay, yearPath: yearPath, dueSem: dueSem, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, pkgMails: pkgMails, pkgMails: pkgMails, REVIEW_ROOT: function () { return REVIEW_ROOT; },
     readReviewDocs: readReviewDocs, emails: emails, setEmail: setEmail, SUBMIT: SUBMIT, num: num
   };
 })(window);
