@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612022228">
-<link rel="stylesheet" href="assets/streams.css?v=202612022228">
-<link rel="stylesheet" href="assets/header.css?v=202612022228">
+<link rel="stylesheet" href="assets/gen.css?v=202612022259">
+<link rel="stylesheet" href="assets/streams.css?v=202612022259">
+<link rel="stylesheet" href="assets/header.css?v=202612022259">
 </head>
 <body>
 <header id="top">
@@ -31,7 +31,7 @@
 <h1 style="margin-top:14px">Semester review <span style="color:var(--teal)">·</span> Forms 1, 2 and 3</h1>
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead">One page for the review of a semester: load the review folder of your stream once, check each course, write the stream report, then make and submit the forms.</p>
-<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your files · latest version</b><p>The pages work from the files you load: the review folder, or the year folder. While you work, your entries are also kept in this browser, so a review can be continued on the same device; this is a help, not the basis.</p><p>The site loads its latest version by itself; if a page looks out of date, close its tab and open it again.</p></div></div>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your files · latest version</b><p>The pages work from the files you load: the review folder, or the year folder. While you work, your entries are also kept in this browser, so a review can be continued on the same device; this is a help, not the basis.</p><p>When the site is updated, a bar appears at the bottom of the page: press <b>Update now</b>. What you entered is kept.</p></div></div>
 </div>
 </section>
 <div class="wrap" style="padding-bottom:40px">
@@ -106,9 +106,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612022228"></script>
-<script src="assets/docxfill.js?v=202612022228"></script>
-<script src="assets/streams.js?v=202612022228"></script>
+<script src="assets/vendor/jszip.min.js?v=202612022259"></script>
+<script src="assets/docxfill.js?v=202612022259"></script>
+<script src="assets/streams.js?v=202612022259"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -142,6 +142,7 @@ SR.load().then(function(d){D=d;
   var root=SR.REVIEW_ROOT();if(root)$('rootBtn').href=root;
   SR.faculty().then(function(f){FACL=f;if(st)render();});
   RDATE=iso(new Date());$('rdate').value=RDATE;
+  var T=SR.tabGet('sem');
   SR.pick($('chooser'),D,function(c){CUR=c?{pp:c.pp,stream:c.stream,sem:'',courses:[]}:null;start();});
   start();
   $('pkgBtn').addEventListener('click',function(){$('pkgPick').click();});
@@ -157,15 +158,17 @@ SR.load().then(function(d){D=d;
   $('overall').addEventListener('change',function(){if(!st)return;st.t.overall=$('overall').value;save();checks();});
   $('genBtn').addEventListener('click',makeFinal);
   $('clearBtn').addEventListener('click',function(){if(!st)return;if(confirm('Clear everything entered for this stream and semester on this device? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){}start();}});
+  /* after a refresh, reopen the work of this tab */
+  if(T){SR.preset(T.pp,T.no);var x=null;try{x=T.sem&&JSON.parse(localStorage.getItem('dqu_sem|'+T.pp+'|'+T.no+'|'+T.sem)||'null');}catch(e){}if(CUR&&x&&x.comp){PKG=null;DOCS=null;open(T.sem);pkgSummary();}}
   window.addEventListener('scroll',stepperOn,{passive:true});
-}).catch(function(e){console.error(e);$('chooser').innerHTML='<div class="msg bad">The page could not start. Press <b>Ctrl + F5</b> (Mac: Cmd + Shift + R) to load the latest version of the site.</div>';});
+}).catch(function(e){console.error(e);$('chooser').innerHTML='<div class="msg bad">The page could not start. Close this tab and open the page again from the home page of the site.</div>';});
 
 /* the page before a review folder is loaded: nothing to review yet */
 function start(){st=null;KEY='';PKG=null;DOCS=null;if(CUR){CUR.sem='';CUR.courses=[];}
   var w=$('who');w.innerHTML='';var o0=document.createElement('option');o0.value='';o0.textContent=CUR?'Choose…':'Choose the stream first';w.appendChild(o0);
   members().forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;w.appendChild(o);});w.disabled=!CUR;if(members().indexOf(WHO)<0)WHO='';w.value=WHO;
   $('pkgMsg').hidden=true;$('done').classList.remove('on');$('done').innerHTML='';
-  guide();lock(true);saved();
+  guide();lock(true);saved();SR.tabSet('sem',CUR?{pp:CUR.pp,no:CUR.stream.no}:null);
   $('courses').innerHTML='<div class="note">'+(CUR?'Load the review folder in step 1: the courses of the semester appear here.':'Choose your stream at the top, then load the review folder in step 1.')+'</div>';
   $('send').innerHTML='';$('send').className='send';$('nums').innerHTML='';
   $('plan').innerHTML='<div class="note" style="margin:0">The actions of the Form 5 files appear here once the review folder is loaded in step 1.</div>';
@@ -188,7 +191,7 @@ function guide(){var g=$('g1'),L=$('st1'),M=['January','February','March','April
   L.innerHTML='<li>Press <b>Open the review folder</b>: the Unit\'s folder <b>Stream Reviews</b> opens in a new tab.</li><li>Open <b>Stream '+SR.two(CUR.stream.no)+'</b>, then <b>'+esc(f.split(' › ').pop())+'</b>, then the year.</li><li>Tick the folder of the semester (for example <b>'+esc(due.slice(-3)==='TEST'?'TEST':due)+'</b>) and press <b>Download</b>: OneDrive gives one .zip file.</li><li>Press <b>Load the review folder</b> and choose that .zip file. Load it again whenever you come back, on any device: what was submitted is read back.</li>';
   var tag=CUR.sem?'<b>Semester '+esc(SR.semName(CUR.sem))+'</b> · '+esc(SR.streamLabel(CUR.stream))+' · '+esc(CUR.pp):'';$('g2').innerHTML=tag;$('g3').innerHTML=tag;}
 function open(sem){
-  CUR.sem=sem;KEY='dqu_sem|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.sem;
+  CUR.sem=sem;KEY='dqu_sem|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.sem;SR.tabSet('sem',{pp:CUR.pp,no:CUR.stream.no,sem:sem});
   try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
   if(!st)st={rdate:RDATE||iso(new Date()),who:WHO,rows:{},comp:null,compAt:'',recs:[],plan:[],t:{},qu:[],made:''};
   if(WHO)st.who=WHO;else WHO=st.who;if(members().indexOf(st.who)<0){st.who='';WHO='';}$('who').value=st.who;
@@ -448,5 +451,6 @@ function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();to
 })();
 
 </script>
+<script src="assets/update.js?v=202612022259"></script>
 </body>
 </html>

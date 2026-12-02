@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612022228">
-<link rel="stylesheet" href="assets/streams.css?v=202612022228">
-<link rel="stylesheet" href="assets/header.css?v=202612022228">
+<link rel="stylesheet" href="assets/gen.css?v=202612022259">
+<link rel="stylesheet" href="assets/streams.css?v=202612022259">
+<link rel="stylesheet" href="assets/header.css?v=202612022259">
 </head>
 <body>
 <header id="top">
@@ -31,7 +31,7 @@
 <h1 style="margin-top:14px">Yearly follow-up <span style="color:var(--teal)">·</span> Form 4</h1>
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead">Once a year, after the review of the second semester: the actions of your two semester reviews, the status of each one, and the closing-the-loop decision.</p>
-<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your files · latest version</b><p>The pages work from the files you load: the review folder, or the year folder. While you work, your entries are also kept in this browser, so a review can be continued on the same device; this is a help, not the basis.</p><p>The site loads its latest version by itself; if a page looks out of date, close its tab and open it again.</p></div></div>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your files · latest version</b><p>The pages work from the files you load: the review folder, or the year folder. While you work, your entries are also kept in this browser, so a review can be continued on the same device; this is a help, not the basis.</p><p>When the site is updated, a bar appears at the bottom of the page: press <b>Update now</b>. What you entered is kept.</p></div></div>
 </div>
 </section>
 <div class="wrap" style="padding-bottom:40px">
@@ -64,7 +64,7 @@
 <section class="card rv in" id="s2">
 <header><span class="sn">2</span><h2>Status of each action</h2></header>
 <div class="guide" id="g2"></div>
-<ol class="steps"><li>Each Course Report has a section D: the instructor reports there how far the actions of the previous offering were done. When the later Course Report of a course mentions an action, its status, its evidence and a decision are filled for you; the line under the action says so.</li><li>For every other action, choose the status and the decision yourself.</li><li>For a <b>Completed</b> action, write where the evidence is.</li></ol>
+<ol class="steps"><li>Every Course Report has two tables. Section D says what was done of the actions planned in the previous report. Section F plans the actions for the next offering.</li><li><b>Example:</b> the 481 Course Report plans in section F what will be done in 482. The 482 Course Report says in section D what was done of them. So the statuses of the 481 actions are read from the 482 Course Reports, which are in the year folder.</li><li>The actions of 482 are reported in section D of the 491 Course Reports, in the next year. If they are ready, load the Inputs folder of 491 with the button below. If not, choose the status yourself.</li><li>When a status is read from a report, the line under the action names the report. For every other action, choose the status and the decision yourself.</li><li>For a <b>Completed</b> action, write where the evidence is.</li></ol>
 <div class="srcs" id="crSrc"></div>
 <input type="file" id="crPick" accept=".docx,.zip" multiple hidden>
 <div class="msg" id="crMsg" hidden></div>
@@ -103,9 +103,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612022228"></script>
-<script src="assets/docxfill.js?v=202612022228"></script>
-<script src="assets/streams.js?v=202612022228"></script>
+<script src="assets/vendor/jszip.min.js?v=202612022259"></script>
+<script src="assets/docxfill.js?v=202612022259"></script>
+<script src="assets/streams.js?v=202612022259"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -132,6 +132,7 @@ function key(a){return a.sem+'|'+a.code+'|'+a.act;}
 SR.load().then(function(d){D=d;
   var root=SR.REVIEW_ROOT();if(root)$('rootBtn').href=root;
   RDATE=iso(new Date());$('rdate').value=RDATE;
+  var T=SR.tabGet('year');
   SR.pick($('chooser'),D,function(c){CUR=c?{pp:c.pp,stream:c.stream,year:''}:null;start();});
   start();
   $('rdate').addEventListener('change',function(){RDATE=$('rdate').value;if(!st)return;st.rdate=RDATE;save();checks();});
@@ -147,7 +148,9 @@ SR.load().then(function(d){D=d;
   $('clearBtn').addEventListener('click',function(){if(!st)return;if(confirm('Clear everything entered for this stream and year on this device?')){try{localStorage.removeItem(KEY);}catch(e){}start();}});
   $('unitBtn').addEventListener('click',function(){$('unitPick').click();});
   $('unitPick').addEventListener('change',function(){var fs=[].slice.call($('unitPick').files);$('unitPick').value='';unit(fs);});
-}).catch(function(e){console.error(e);$('chooser').innerHTML='<div class="msg bad">The page could not start. Press <b>Ctrl + F5</b> (Mac: Cmd + Shift + R) to load the latest version of the site.</div>';});
+  /* after a refresh, reopen the work of this tab */
+  if(T){SR.preset(T.pp,T.no);if(CUR&&T.year&&localStorage.getItem('dqu_y|'+T.pp+'|'+T.no+'|'+T.year))openYear(T.year,false);}
+}).catch(function(e){console.error(e);$('chooser').innerHTML='<div class="msg bad">The page could not start. Close this tab and open the page again from the home page of the site.</div>';});
 
 /* the year that is normally followed up now (guide only): after the October review, the year that has just ended */
 function dueYear(){var d=new Date(),h=d.getFullYear()-579;return String(d.getMonth()+1>=10?h:h-1);}
@@ -155,7 +158,7 @@ function start(){st=null;KEY='';later=[];if(CUR)CUR.year='';
   ['f3Msg','crMsg'].forEach(function(i){$(i).hidden=true;});$('done').classList.remove('on');$('done').innerHTML='';
   $('srcs').innerHTML='';$('crSrc').innerHTML='';$('acts').innerHTML='<div class="note" style="margin:0">'+(CUR?'Load the year folder in step 1: the actions of the year appear here.':'Choose your stream at the top, then load the year folder in step 1.')+'</div>';
   $('next').value='';$('srOther').value='';$('sr').innerHTML='';$('cd').innerHTML='';$('cdHint').textContent='';
-  guide();lock(true);saved();
+  guide();lock(true);saved();SR.tabSet('year',CUR?{pp:CUR.pp,no:CUR.stream.no}:null);
   var ul=$('checks');ul.innerHTML='';[CUR?null:['Choose your program, plan and stream.','s0'],['Load the year folder of your stream.','s1']].forEach(function(p){if(!p)return;var li=document.createElement('li');li.className='bad';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){$(p[1]).scrollIntoView({block:'center'});});li.appendChild(a);ul.appendChild(li);});
   [].forEach.call($('stepper').querySelectorAll('a'),function(a){a.classList.remove('ok');});}
 function lock(on){['s2','s3','s4'].forEach(function(id){var e=$(id);e.classList.toggle('locked',on);[].forEach.call(e.querySelectorAll('input,textarea,select,button'),function(x){x.disabled=on;});});}
@@ -198,7 +201,7 @@ function takeF3(x){var sem=x.stamp[4];
   T.slice(1).forEach(function(row){if(!String(row[2]||'').trim())return;var m=/^(\S+)(?:\s·\s(.*))?$/.exec(String(row[0]).trim())||[];
     var a={sem:sem,code:m[1]||row[0],area:m[2]||'',obs:row[1],act:row[2],resp:row[3],ind:row[4],due:row[5],status:'',ev:'',dec:'',auto:''};if(st.acts.some(function(b){return key(b)===key(a);}))return;st.acts.push(old[key(a)]||a);});
   st.f3[sem]=x.name;}
-function openYear(y,dev){CUR.year=y;KEY='dqu_y|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.year;
+function openYear(y,dev){CUR.year=y;KEY='dqu_y|'+CUR.pp+'|'+CUR.stream.no+'|'+CUR.year;SR.tabSet('year',{pp:CUR.pp,no:CUR.stream.no,year:y});
   try{st=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){st=null;}
   if(!st)st={rdate:RDATE||iso(new Date()),f3:{},acts:[],t:{},sr:[],cd:''};
   if(RDATE)st.rdate=RDATE;$('rdate').value=st.rdate;$('next').value=st.t.next||'';$('srOther').value=st.t.srOther||'';
@@ -299,5 +302,6 @@ function unit(files){var errs=[],rows=[['Academic year','Program and plan','Stre
 })();
 
 </script>
+<script src="assets/update.js?v=202612022259"></script>
 </body>
 </html>

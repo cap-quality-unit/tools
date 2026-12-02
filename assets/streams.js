@@ -53,6 +53,10 @@
     var ex = extras(pp, st.no, sem);
     return offered(D, pp, st, sem).concat(notListed(D, pp, st, sem).filter(function (c) { return ex.indexOf(c.code) >= 0; }));
   }
+  /* the work open in this tab, kept only until the tab is closed: a refresh reopens it */
+  function tabGet(k) { try { return JSON.parse(sessionStorage.getItem('dqu_tab|' + k) || 'null'); } catch (e) { return null; } }
+  function tabSet(k, v) { try { if (v) sessionStorage.setItem('dqu_tab|' + k, JSON.stringify(v)); else sessionStorage.removeItem('dqu_tab|' + k); } catch (e) { } }
+  function preset(pp, no) { var a = document.getElementById('cPP'), b = document.getElementById('cST'); if (!a || !b) return; a.value = pp; if (a.value !== pp) return; a.dispatchEvent(new Event('change')); b.value = String(no); if (b.value !== String(no)) return; b.dispatchEvent(new Event('change')); }
   function choice() { try { return JSON.parse(localStorage.getItem('dqu_stream') || 'null'); } catch (e) { return null; } }
   function setChoice(c) { try { localStorage.setItem('dqu_stream', JSON.stringify(c)); } catch (e) { } }
   function findStream(D, pp, no) { var p = D.plans.filter(function (x) { return x.pp === pp; })[0]; return p ? p.streams.filter(function (s) { return s.no === +no; })[0] : null; }
@@ -405,7 +409,7 @@
     PLAN: PLAN, AREAS: AREAS, TARGET: TARGET, load: load, two: two, streamLabel: streamLabel, programText: programText, dept: dept, isOther: isOther,
     semName: semName, prevSem: prevSem, semOptions: semOptions, yearOf: yearOf, offered: offered, taught: taught, notListed: notListed, extras: extras, setExtras: setExtras, choice: choice, setChoice: setChoice, findStream: findStream,
     readList: readList, completeness: completeness, readDocx: readDocx, between: between, boxes: boxes, boxesIn: boxesIn, rowBoxes: rowBoxes, fillLines: fillLines,
-    make: make, xlsx: xlsx, readForms: readForms, pick: pick, folderOf: folderOf, faculty: faculty, guessMail: guessMail, ay: ay, yearPath: yearPath, dueSem: dueSem, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; },
+    make: make, xlsx: xlsx, readForms: readForms, pick: pick, tabGet: tabGet, tabSet: tabSet, preset: preset, folderOf: folderOf, faculty: faculty, guessMail: guessMail, ay: ay, yearPath: yearPath, dueSem: dueSem, similar: similar, today: today, chooser: chooser, expand: expand, readPackage: readPackage, pkgStatus: pkgStatus, REVIEW_ROOT: function () { return REVIEW_ROOT; },
     readReviewDocs: readReviewDocs, emails: emails, setEmail: setEmail, SUBMIT: SUBMIT, num: num
   };
 })(window);
