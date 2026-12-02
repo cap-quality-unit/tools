@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612022259">
-<link rel="stylesheet" href="assets/streams.css?v=202612022259">
-<link rel="stylesheet" href="assets/header.css?v=202612022259">
+<link rel="stylesheet" href="assets/gen.css?v=202612022330">
+<link rel="stylesheet" href="assets/streams.css?v=202612022330">
+<link rel="stylesheet" href="assets/header.css?v=202612022330">
 </head>
 <body>
 <header id="top">
@@ -106,9 +106,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612022259"></script>
-<script src="assets/docxfill.js?v=202612022259"></script>
-<script src="assets/streams.js?v=202612022259"></script>
+<script src="assets/vendor/jszip.min.js?v=202612022330"></script>
+<script src="assets/docxfill.js?v=202612022330"></script>
+<script src="assets/streams.js?v=202612022330"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -198,6 +198,8 @@ function open(sem){
   if(RDATE)st.rdate=RDATE;$('rdate').value=st.rdate;
   CUR.courses=SR.taught(D,CUR.pp,CUR.stream,CUR.sem);
   /* courses of the stream that have files in the folder but are not listed for this semester in the streams file */
+  /* reopened without the folder (refresh, or a review started on this device): keep the courses the folder had */
+  if(!PKG&&st.comp){var had=CUR.courses.map(function(c){return c.code;});SR.notListed(D,CUR.pp,CUR.stream,CUR.sem).forEach(function(c){if(had.indexOf(c.code)<0&&st.comp[c.code])CUR.courses.push(c);});}
   if(PKG){var have=CUR.courses.map(function(c){return c.code;});SR.notListed(D,CUR.pp,CUR.stream,CUR.sem).forEach(function(c){if(have.indexOf(c.code)<0&&(PKG.items[c.code]||[]).some(function(x){return x.sem===sem;}))CUR.courses.push(c);});}
   lock(false);guide();
   CUR.courses.forEach(function(c){if(!st.rows[c.code])st.rows[c.code]={v:'',nt:false,remark:'',rev:'',fx:[],man:{},inst:'',mail:'',ok2:false};});
@@ -451,6 +453,6 @@ function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();to
 })();
 
 </script>
-<script src="assets/update.js?v=202612022259"></script>
+<script src="assets/update.js?v=202612022330"></script>
 </body>
 </html>
