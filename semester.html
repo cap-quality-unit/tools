@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612022330">
-<link rel="stylesheet" href="assets/streams.css?v=202612022330">
-<link rel="stylesheet" href="assets/header.css?v=202612022330">
+<link rel="stylesheet" href="assets/gen.css?v=202612022334">
+<link rel="stylesheet" href="assets/streams.css?v=202612022334">
+<link rel="stylesheet" href="assets/header.css?v=202612022334">
 </head>
 <body>
 <header id="top">
@@ -91,10 +91,10 @@
 
 <section class="card rv in" id="s4">
 <header><span class="sn">4</span><h2>Make and submit</h2></header>
-<ol class="steps"><li>Make every item in the list below green: press an item to go to it.</li><li>Press <b>Make Forms 1 and 3</b>: two Word files download (Form 1, the review of the courses, and Form 3, the stream report).</li><li>Press <b>Open the submission form ↗</b>.</li><li>Upload the two files in the form and press <b>Submit</b>. Each file is saved in the folder of your stream and semester, and you receive a confirmation email.</li></ol>
+<ol class="steps"><li>Make every item in the list below green: press an item to go to it.</li><li>Press <b>Make the forms</b>: Form 1 (the review of the courses), Form 3 (the stream report) and every Form 2 not sent yet download as Word files.</li><li>Press <b>Open the submission form ↗</b>.</li><li>Upload all the files in one submission and press <b>Submit</b>. Each file is saved in the folder of your stream and semester, each Form 2 reaches its course instructor by email, and you receive a confirmation email.</li></ol>
 <ul class="checks" id="checks"></ul>
 <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center">
-<button class="btn btn-gold" type="button" id="genBtn">Make Forms 1 and 3</button>
+<button class="btn btn-gold" type="button" id="genBtn">Make the forms</button>
 <button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this stream and semester</button>
 </div>
 <div class="done" id="done"></div>
@@ -106,9 +106,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612022330"></script>
-<script src="assets/docxfill.js?v=202612022330"></script>
-<script src="assets/streams.js?v=202612022330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612022334"></script>
+<script src="assets/docxfill.js?v=202612022334"></script>
+<script src="assets/streams.js?v=202612022334"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -311,9 +311,9 @@ function extraBox(box){var L=SR.notListed(D,CUR.pp,CUR.stream,CUR.sem);if(!L.len
 function renderSend(){var box=$('send'),f2=CUR.courses.filter(function(c){return needsF2(st.rows[c.code]);});
   if(!f2.length){box.innerHTML='';box.className='send';return;}
   var many=f2.length>1;
-  box.className='send on';box.innerHTML='<div class="sh"><span class="sn sn-sm">✉</span><div><b>Send the correction requests now</b><span>For '+f2.map(function(c){return c.code;}).join(', ')+'. You do not need to wait for the stream report.</span></div></div>'+
-    '<ol class="steps"><li>Press <b>Make the Form 2 file'+(many?'s':'')+'</b>: '+(many?'one Word file per course downloads':'a Word file downloads')+'.</li><li>Press <b>Open the submission form ↗</b>: it appears under the button once the file is made.</li><li>Upload the Form 2 file'+(many?'s':'')+' that downloaded and press <b>Submit</b>. Each Form 2 reaches its course instructor by email directly, with what to correct.</li><li>The instructor does not reply: he or she submits the complete set of course files again through the course-files form, and the new files reach the folder <b>Inputs</b> by themselves. You receive an email that the files were resubmitted.</li><li>Load the semester folder again in step 1: the course shows <b>Last submitted on</b> and the new date. Check the files, tick <b>Corrections received and checked</b>, then make the closed Form 2 and submit it.</li></ol>'+
-    '<div class="outs"><button class="btn btn-gold btn-sm" type="button" id="f2Btn">Make the Form 2 file'+(f2.length>1?'s':'')+'</button></div><div class="hint" id="f2Hint"></div>';
+  box.className='send on';box.innerHTML='<div class="sh"><span class="sn sn-sm">✉</span><div><b>Form 2 · correction requests</b><span>For '+f2.map(function(c){return c.code;}).join(', ')+'. Sent to the instructor by email.</span></div></div>'+
+    '<ol class="steps"><li><b>Normally nothing to do here:</b> press <b>Make the forms</b> in step 4. Form 2 is made with Forms 1 and 3, and all go in one submission. Each Form 2 reaches its instructor by email.</li><li><b>To send it earlier</b>, before the stream report is ready: press the button below, then upload the file alone in the submission form. Step 4 will not send it again.</li><li>The instructor corrects the files and submits the complete set again; you receive an email. Load the semester folder again in step 1, check the files and tick <b>Corrections received and checked</b>. The closed Form 2 is then made in step 4.</li></ol>'+
+    '<div class="outs"><button class="btn btn-gold btn-sm" type="button" id="f2Btn">Send Form 2 now (optional)</button></div><div class="hint" id="f2Hint"></div>';
   $('f2Btn').addEventListener('click',makeF2);}
 
 /* ---------- step 3: the stream report (Form 3) ---------- */
@@ -383,7 +383,7 @@ function problems(){var P1=[],P2=[],P3=[],W=[];
   if(!st.qu.length&&!String(st.t.quOther||'').trim())P3.push(['Tick at least one recommendation to the Development and Quality Unit, or write one under Other.','qu']);
   return {P1:P1,P2:P2,P3:P3,P:P1.concat(P2,P3),W:W};}
 function checks(){if(!st||!CUR)return;var r=problems(),ul=$('checks');ul.innerHTML='';
-  if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can make Forms 1 and 3.';ul.appendChild(li);}
+  if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can make the forms.';ul.appendChild(li);}
   r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView({block:'center'});});li.appendChild(a);ul.appendChild(li);});
   var done=[!r.P1.length,!r.P1.length&&!r.P2.length,!r.P3.length&&!!st.comp,!!st.made];
   [].forEach.call($('stepper').querySelectorAll('a'),function(a,i){a.classList.toggle('ok',done[i]);});
@@ -438,21 +438,26 @@ function showDone(box,title,note,out){box.innerHTML='<b style="color:var(--navy)
   box.classList.add('on');out.forEach(function(x,i){setTimeout(function(){DQU.download(x[1],x[0]);},i*700);});}
 function makeF2(){var btn=$('f2Btn');if(btn.dataset.bad){toast('Complete the Form 2 items written under the button first.');return;}
   var f2=CUR.courses.filter(function(c){return needsF2(st.rows[c.code]);}),out=[];btn.disabled=true;btn.textContent='Making…';
-  f2.forEach(function(c){var r=st.rows[c.code];if(!r.ok2&&!r.f2At)r.f2At=iso(new Date());});save();
+  f2.forEach(function(c){var r=st.rows[c.code];if(!r.ok2&&!r.f2At)r.f2At=iso(new Date());r.f2Made=closedOn(r)?'closed':'open';});save();
   f2.reduce(function(p,c){return p.then(function(){return form2(c).then(function(b){out.push([fname('Form2',c.code+(closedOn(st.rows[c.code])?'_Closed':'')),b]);});});},Promise.resolve())
   .then(function(){var d=document.createElement('div');d.className='done on';$('f2Hint').textContent='';$('send').appendChild(d);
     showDone(d,'Ready.','Upload '+(out.length>1?'these files':'this file')+' in the submission form; each instructor receives the Form 2 by email.',out);toast(out.length+' Form 2 file'+(out.length===1?'':'s')+' made.');})
   .catch(function(e){toast('Form 2 could not be made: '+e.message);console.error(e);})
-  .then(function(){btn.disabled=false;btn.textContent='Make the Form 2 file'+(f2.length>1?'s':'');});}
+  .then(function(){btn.disabled=false;btn.textContent='Send Form 2 now (optional)';});}
 function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();toast('Please complete the items marked in red first.');return;}
   var btn=$('genBtn');btn.disabled=true;btn.textContent='Making the forms…';var out=[];
-  form1().then(function(b){out.push([fname('Form1'),b]);return form3();}).then(function(b){out.push([fname('Form3'),b]);st.made=iso(new Date());save();checks();
-    showDone($('done'),'Forms 1 and 3 are ready.','Check them in Word, then upload both files in the submission form.',out);toast('Forms 1 and 3 made.');})
+  /* the Form 2 files not sent yet, or closed since they were sent: each goes to its instructor by email */
+  var f2=CUR.courses.filter(function(c){var r=st.rows[c.code];return needsF2(r)&&(r.f2Made||(r.f2At?'open':''))!==(closedOn(r)?'closed':'open');});
+  form1().then(function(b){out.push([fname('Form1'),b]);return form3();}).then(function(b){out.push([fname('Form3'),b]);
+    return f2.reduce(function(p,c){return p.then(function(){var r=st.rows[c.code];if(!r.ok2&&!r.f2At)r.f2At=iso(new Date());return form2(c).then(function(x){r.f2Made=closedOn(r)?'closed':'open';out.push([fname('Form2',c.code+(closedOn(r)?'_Closed':'')),x]);});});},Promise.resolve());})
+  .then(function(){st.made=iso(new Date());save();checks();render();
+    var n=out.length,w=n===2?'both files':'all '+n+' files',prev=CUR.courses.filter(function(c){return needsF2(st.rows[c.code])&&f2.indexOf(c)<0;}).map(function(c){return c.code;});
+    showDone($('done'),'The forms are ready.','Check them in Word, then upload '+w+' in one submission of the submission form.'+(f2.length?' Each Form 2 reaches its course instructor by email.':'')+(prev.length?' Form 2 of '+prev.join(', ')+' was made before and is not made again; if it was not submitted, press Send Form 2 now in step 2.':'')+(n>10?' The form takes up to 10 files at a time: submit the rest in a second submission.':''),out);toast(n+' files made.');})
   .catch(function(e){toast('The forms could not be made: '+e.message);console.error(e);})
-  .then(function(){btn.disabled=false;btn.textContent='Make Forms 1 and 3';});}
+  .then(function(){btn.disabled=false;btn.textContent='Make the forms';});}
 })();
 
 </script>
-<script src="assets/update.js?v=202612022330"></script>
+<script src="assets/update.js?v=202612022334"></script>
 </body>
 </html>
