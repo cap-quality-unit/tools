@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612070400">
+<link rel="stylesheet" href="assets/gen.css?v=202612070500">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -51,7 +51,7 @@
 .opt{font-size:13px;font-weight:600;color:var(--text-2)}
 .size{margin-top:10px;font-size:14px;color:var(--text-2)}.size b{color:var(--navy)}.size.warn b{color:var(--red)}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612070400">
+<link rel="stylesheet" href="assets/header.css?v=202612070500">
 </head>
 <body>
 
@@ -163,8 +163,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612070400"></script>
-<script src="assets/docxfill.js?v=202612070400"></script>
+<script src="assets/vendor/jszip.min.js?v=202612070500"></script>
+<script src="assets/docxfill.js?v=202612070500"></script>
 <script>
 (function(){
 'use strict';
@@ -274,7 +274,7 @@ function readFdm(file){
     if(p[0]!==DQU.STAMP||p[1]!=='FDM') throw new Error('This file was not made by the FDM generator, so its plan cannot be read. Choose the file you downloaded from the FDM generator (named like '+C.code+'_FDM.docx).');
     if(p[2]!==C.code) throw new Error('This FDM is for '+p[2]+', not '+C.code+'. Nothing was changed.');
     var T=tables(DQU.parse(r[1]).documentElement), cover={};
-    var tc=T.filter(function(t){return t[0]&&t[0][0]==='Course Title';})[0];
+    var tc=T.filter(function(t){return (function(f){return f.indexOf('Course Code')>=0&&f.indexOf('Course Title')>=0;})([].concat.apply([],t));})[0];
     if(!tc) throw new Error('The course table of this FDM could not be found. Nothing was changed.');
     tc.forEach(function(row){for(var i=0;i+1<row.length;i+=2)cover[row[i]]=row[i+1];});
     var wantProg=C.pp.replace(' / ',' – ');
@@ -509,7 +509,7 @@ function build(tplUrl,fill,stampType,title){
     var pkg=new DQU.Package(zip), sem=DQU.semesterNow(), sec=st.section;
     return Promise.all([zip.file('word/document.xml').async('string'),pkg.open(),zip.file('word/styles.xml').async('string')]).then(function(r){
       var doc=DQU.parse(r[0]), root=doc.documentElement;
-      var v={TITLE:C.title,CODE:C.code,PROGRAM:C.pp.replace(' / ',' – '),SECTION:sec,SEMESTER:sem};
+      var v={DEPT:/^Interior/.test(C.pp)?'Interior Design':'Architecture',TITLE:C.title,CODE:C.code,PROGRAM:C.pp.replace(' / ',' – '),SECTION:sec,SEMESTER:sem};
       Object.keys(v).forEach(function(k){if(!DQU.setToken(root,'{{'+k+'}}',v[k]))throw new Error('Template field missing: '+k);});
       // models
       var M={}; ['H1','H2','BODY','CAP'].forEach(function(k){var t=DQU.tokenT(root,'{{M:'+k+'}}');if(t){M[k]=DQU.closest(t,'p');}});
@@ -594,9 +594,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612070400"></script>
+<script src="assets/watch.js?v=202612070500"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612070400"></script>
-<script src="assets/update.js?v=202612070400"></script>
+<script src="assets/a11y.js?v=202612070500"></script>
+<script src="assets/update.js?v=202612070500"></script>
 </body>
 </html>

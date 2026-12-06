@@ -317,6 +317,12 @@
       });
     });
   }
+  /* Word for Mac rebuilds the contents when the file opens and gives every entry the direction of its section: a section
+     set right to left (w:bidi in sectPr) showed the contents reversed with Hindi digits, and updating did not help.
+     Tested by the owner on his Mac (6 Dec 2026): the same file with the section direction removed shows them correctly. */
+  function sectLtr(doc) {
+    els(doc, 'sectPr').forEach(function (sp) { kidsOf(sp).filter(function (q) { return q.localName === 'bidi'; }).forEach(function (b) { sp.removeChild(b); }); });
+  }
   function lockContent(zip) {
     var f = zip.file('word/document.xml');
     if (!f) return Promise.resolve(false);
@@ -324,7 +330,7 @@
       if (!/<w:instrText[^>]*>\s*TOC\s/.test(x)) return false;
       var doc = parse(rootW15(x)), body = els(doc, 'body')[0];
       if (!kidsOf(body).some(isToc)) return false;
-      tocLtr(doc); lockChildren(doc, body);
+      tocLtr(doc); sectLtr(doc); lockChildren(doc, body);
       zip.file('word/document.xml', serialize(doc));
       return Promise.all(Object.keys(zip.files).filter(function (n) { return /^word\/(header|footer)\d*\.xml$/.test(n); }).map(function (n) {
         return zip.file(n).async('string').then(function (h) { var d2 = parse(rootW15(h)); lockChildren(d2, d2.documentElement); zip.file(n, serialize(d2)); });
@@ -516,6 +522,9 @@
       var si = info[sid] || {};
       if (si.skip || /^(Heading|TOC|Title|Caption)/.test(sid) || (ppr && els(ppr, 'outlineLvl').length)) return;
       if (!text(p).trim()) return;
+      // narrow table cells (names, short values) stay as they are: justifying a wrapped line there opens wide gaps (6 Dec 2026)
+      var tc = closest(p, 'tc'), tw = tc ? els(tc, 'tcW')[0] : null;
+      if (tw && (tw.getAttributeNS(W, 'type') || tw.getAttribute('w:type')) === 'dxa' && +(tw.getAttributeNS(W, 'w') || tw.getAttribute('w:w')) < 3200) return;
       // lines ended by a manual line break would be stretched across the page, and check-box lines are lists: leave them as they are
       if (els(p, 'br').some(function (b) { var t = b.getAttributeNS(W, 'type') || b.getAttribute('w:type'); return !t || t === 'textWrapping'; })) return;
       if (els(p, 'sdt').some(function (s) { return s.getElementsByTagNameNS('http://schemas.microsoft.com/office/word/2010/wordml', 'checkbox').length; })) return;
