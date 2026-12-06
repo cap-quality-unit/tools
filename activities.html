@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061900">
+<link rel="stylesheet" href="assets/gen.css?v=202612062000">
 <style>
 .slot{background:#fff;border:1px solid var(--line);padding:10px 12px;margin-bottom:10px}
 .slot.need{border-color:#E7B4AE;box-shadow:inset 4px 0 0 var(--red)}
@@ -37,7 +37,7 @@
 .size.warn b{color:var(--red)}
 @media (max-width:760px){.act .g2{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061900">
+<link rel="stylesheet" href="assets/header.css?v=202612062000">
 </head>
 <body>
 
@@ -126,14 +126,14 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061900"></script>
-<script src="assets/docxfill.js?v=202612061900"></script>
+<script src="assets/vendor/jszip.min.js?v=202612062000"></script>
+<script src="assets/docxfill.js?v=202612062000"></script>
 <script>
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var C=null, KEY='', IKEY='', st=null, imgs={}, planC=false, interior=false;
-var LIMIT=10*1024*1024, SAFE=9.2*1024*1024; // the submission form takes one Word file of up to 10 MB
+// size limits: DQU.SIZE (the submission flow reads every file; 6 Dec 2026)
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},2800);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 var saveSoon=(function(){var h;return function(){clearTimeout(h);h=setTimeout(save,400);};})();
@@ -205,8 +205,9 @@ function render(){var box=$('acts');box.innerHTML='';$('addAct').hidden=!!st.non
     slot(d,a.id,'Photos of the activity (at least one)');box.appendChild(d);});
   size();}
 function bytes(){var n=0;if(st.none)return 0;st.acts.forEach(function(a){(imgs[a.id]||[]).forEach(function(im){n+=im.bytes.length||im.bytes.byteLength||0;});});return n;}
-function size(){var n=bytes(),el=$('size');if(st.none||!n){el.textContent='';return;}el.className='size'+(n>SAFE?' warn':'');
-  el.innerHTML='Photos in the file: <b>'+(n/1048576).toFixed(1)+' MB</b> of about 9 MB that the submission form allows (photos are reduced automatically).';}
+function count(){var n=0;if(st.none)return 0;st.acts.forEach(function(a){n+=(imgs[a.id]||[]).length;});return n;}
+function size(){var n=bytes(),el=$('size');if(st.none||!n){el.textContent='';return;}el.className='size'+(n/1048576>DQU.SIZE.warnMB||count()>DQU.SIZE.maxPhotos?' warn':'');
+  el.innerHTML='Photos in the file: <b>'+(n/1048576).toFixed(1)+' MB, '+count()+' photos</b> (reduced automatically). The file can hold up to '+DQU.SIZE.maxMB+' MB and '+DQU.SIZE.maxPhotos+' photos.';}
 /* ---------- checks ---------- */
 function problems(){var P=[],W=[];
   if(planC&&!st.section)P.push(['Choose the section (Male or Female).','s1','section']);
@@ -214,7 +215,7 @@ function problems(){var P=[],W=[];
     if(!st.acts.length)P.push(['Add at least one activity, or tick “This course had no student activities this semester”.','s2',null]);
     st.acts.forEach(function(a,i){var m=[];if(!String(a.name||'').trim())m.push('the name');if(!a.date)m.push('the date');if(!String(a.desc||'').trim())m.push('the description');if(!(imgs[a.id]||[]).length)m.push('at least one photo');
       if(m.length)P.push(['Activity '+(i+1)+': enter '+(m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0])+'.','s2',null]);});
-    if(bytes()>SAFE)P.push(['The photos are too large for the submission form ('+(bytes()/1048576).toFixed(1)+' MB). Remove some photos.','s2',null]);
+    var c=DQU.sizeCheck('the Student Activities file',bytes(),count());c.P.forEach(function(x){P.push([x,'s2',null]);});c.W.forEach(function(x){W.push([x,'s2',null]);});
     if(st.acts.some(function(a){return hasAr(a.name)||hasAr(a.desc);}))W.push(['Arabic text was found in an activity. The course files are written in English.','s2',null]);}
   return {P:P,W:W};}
 function checks(){var r=problems(),ul=$('checks');ul.innerHTML='';
@@ -290,7 +291,7 @@ function generate(){
         return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:sem,at:new Date().toISOString(),st:st});});
     });
   }).then(function(blob){
-    if(blob.size>LIMIT)toast('The file is '+(blob.size/1048576).toFixed(1)+' MB, more than the 10 MB the form allows. Remove some photos and generate again.');
+    if(blob.size>DQU.SIZE.maxMB*1048576)toast('The file is '+(blob.size/1048576).toFixed(1)+' MB, more than the '+DQU.SIZE.maxMB+' MB the submission system can check. Remove some photos and generate again.');
     var name=C.code+'_Activities.docx'; DQU.download(blob,name);
     var d=$('done'); d.innerHTML='<b style="color:var(--navy)">Your file is ready: '+DQU.esc(name)+' ('+(blob.size/1048576).toFixed(1)+' MB)</b><br>Check it in Word (choose Yes if Word asks to update the fields), then upload it as <b>Student Activities</b> when you submit your course files.';
     d.classList.add('on'); toast('Downloaded '+name);
@@ -299,10 +300,10 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061900"></script>
+<script src="assets/watch.js?v=202612062000"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612061900"></script>
-<script src="assets/update.js?v=202612061900"></script>
+<script src="assets/a11y.js?v=202612062000"></script>
+<script src="assets/update.js?v=202612062000"></script>
 </body>
 </html>
 

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061900">
+<link rel="stylesheet" href="assets/gen.css?v=202612062000">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -41,9 +41,9 @@
 .fdmmsg.bad{background:#FDECEA;border-color:#E7B4AE;color:#8E1F14}
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:760px){.workcard .wb{grid-template-columns:1fr}.wplan .task .row1{grid-template-columns:1fr}}
-.size{margin-top:10px;font-size:14px;color:var(--text-2)}.size b{color:var(--navy)}
+.size{margin-top:10px;font-size:14px;color:var(--text-2)}.size b{color:var(--navy)}.size.warn b{color:var(--red)}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061900">
+<link rel="stylesheet" href="assets/header.css?v=202612062000">
 </head>
 <body>
 
@@ -153,8 +153,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061900"></script>
-<script src="assets/docxfill.js?v=202612061900"></script>
+<script src="assets/vendor/jszip.min.js?v=202612062000"></script>
+<script src="assets/docxfill.js?v=202612062000"></script>
 <script>
 (function(){
 'use strict';
@@ -413,13 +413,15 @@ function problems(){
     if(miss.length)P.push(['Work '+(i+1)+': add '+miss.join('; ')+'.','s4',null]);});
   var codes=cloCodes(), used={}; st.works.forEach(function(w){w.c.forEach(function(c){used[c]=1;});});
   var un=codes.filter(function(c){return !used[c];}); if(st.works.length&&un.length)W.push(['Not measured by any work: CLO '+un.join(', ')+'. Check this is intended.','s2',null]);
+  var o=photoBytes();[['the Assessment Record',o.r,o.nr],['the Student Work Samples',o.s,o.ns]].forEach(function(x){var c=DQU.sizeCheck(x[0],x[1],x[2]);c.P.forEach(function(t){P.push([t,'s4',null]);});c.W.forEach(function(t){W.push([t,'s4',null]);});});
   return {P:P,W:W};
 }
 /* the photos that go into each file (UX review 6 Dec 2026): shown before generating, so a very large file is noticed early */
-function photoBytes(){var o={r:0,s:0};function add(k,f){(imgs[k]||[]).forEach(function(im){o[f]+=im.bytes.length||im.bytes.byteLength||0;});}
+function photoBytes(){var o={r:0,s:0,nr:0,ns:0};function add(k,f){(imgs[k]||[]).forEach(function(im){o[f]+=im.bytes.length||im.bytes.byteLength||0;o['n'+f]++;});}
   add('grades','r');st.works.forEach(function(w){slotsOf(w).forEach(function(x){add(x[0],x[2]==='Assessment Record'?'r':'s');});});return o;}
 function sizeNote(){var el=$('size');if(!el)return;var o=photoBytes();if(!o.r&&!o.s){el.innerHTML='';return;}
-  el.innerHTML='Photos in the files (reduced automatically): Assessment Record <b>'+(o.r/1048576).toFixed(1)+' MB</b> · Student Work Samples <b>'+(o.s/1048576).toFixed(1)+' MB</b>.';}
+  el.className='size'+(o.r/1048576>DQU.SIZE.warnMB||o.s/1048576>DQU.SIZE.warnMB||o.nr>DQU.SIZE.maxPhotos||o.ns>DQU.SIZE.maxPhotos?' warn':'');
+  el.innerHTML='Photos in the files (reduced automatically): Assessment Record <b>'+(o.r/1048576).toFixed(1)+' MB, '+o.nr+' photos</b> · Student Work Samples <b>'+(o.s/1048576).toFixed(1)+' MB, '+o.ns+' photos</b>. Each file can hold up to '+DQU.SIZE.maxMB+' MB and '+DQU.SIZE.maxPhotos+' photos.';}
 function checks(){
   var r=problems(), ul=$('checks'); ul.innerHTML='';sizeNote();
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate the files.';ul.appendChild(li);}
@@ -521,9 +523,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061900"></script>
+<script src="assets/watch.js?v=202612062000"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612061900"></script>
-<script src="assets/update.js?v=202612061900"></script>
+<script src="assets/a11y.js?v=202612062000"></script>
+<script src="assets/update.js?v=202612062000"></script>
 </body>
 </html>

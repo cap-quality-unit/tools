@@ -202,7 +202,7 @@
 {
 "code": "CE262",
 "inst": {
-"471": "Dr. Mohammed AlFozan (4 Students)",
+"471": "Dr. Mohammed AlFozan",
 "472": "Dr. Arshad Gamal",
 "481": "Dr. Raed AlSalhy"
 }
@@ -477,7 +477,7 @@
 "code": "PPP450",
 "inst": {
 "471": "Dr. AbdelAziz Alshareef",
-"472": "Dr. AbdelAziz Alshareef (2 Students)",
+"472": "Dr. AbdelAziz Alshareef",
 "481": "Dr. AbdelAziz Alshareef"
 }
 }
@@ -503,7 +503,7 @@
 "inst": {
 "471": "Dr. Bashar Ragheb Ouda",
 "472": "Dr. Mohammed Maazy Alsahly",
-"481": "Dr. ???????"
+"481": ""
 }
 },
 {
@@ -828,7 +828,7 @@
 "inst": {
 "472:M": "Dr. Essam AlOrfaag",
 "472:F": "Dr. Iman ABDELMOOTY",
-"481:M": "Dr. ???????"
+"481:M": ""
 }
 },
 {
@@ -998,7 +998,7 @@
 "471:M": "Dr. Abdel Gabar Gholam Hussein",
 "472:M": "Dr. Bashar Ragheb Ouda",
 "472:F": "Dr. Kifaya Ali Muhammad al-Rabdi",
-"481:M": "Dr. …............",
+"481:M": "",
 "481:F": "Dr. Maha AlKhalaf"
 }
 },
@@ -1018,7 +1018,7 @@
 "471:F": "Dr. Anfal Abdulrahman Ibrahim Al-Suhaibani + Dr. Abdullah Muhammad Suleiman Al-Salem + Dr. Anas AlsaGheir",
 "472:M": "Dr. Ahmed Rasheed Hussein",
 "472:F": "Dr. Shaima Fayez Muhammad Al-Fayez",
-"481:M": "Dr. …............ / Dr. …............"
+"481:M": ""
 }
 },
 {
@@ -1404,8 +1404,8 @@
 {
 "code": "ENG161",
 "inst": {
-"471": "XXXXX Borhan Naranbi Shodahri XXXXX",
-"472": "XXXXX Borhan Naranbi Shodahri XXXXX"
+"471": "Borhan Naranbi Shodahri",
+"472": "Borhan Naranbi Shodahri"
 }
 },
 {
@@ -1785,7 +1785,7 @@
 "code": "PHYS1301",
 "inst": {
 "472": "Dr. Iman ABDELMOOTY + Dr. Ameera ZIN ALABEDEEN",
-"481": "Dr. ???????"
+"481": ""
 }
 },
 {

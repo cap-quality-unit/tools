@@ -241,6 +241,17 @@
     tocP.parentNode.removeChild(tocP);
     return heads.length;
   }
+  /* Size of a generated Word file (6 Dec 2026). The submission flow opens every file to read its stamp with the OneDrive
+     action "Extract archive to folder", which takes at most 50 MB and 100 files inside (a Word file is a zip; every photo is one
+     file inside). The upload questions of the Form are set to 100 MB, so the flow is the real limit. */
+  var SIZE = { warnMB: 40, maxMB: 48, maxPhotos: 70 };
+  function sizeCheck(label, bytes, photos) {
+    var mb = bytes / 1048576, P = [], W = [];
+    if (mb > SIZE.maxMB) P.push('The photos of ' + label + ' are ' + mb.toFixed(1) + ' MB; the file must stay under ' + SIZE.maxMB + ' MB so the submission system can check it. Remove some photos.');
+    else if (mb > SIZE.warnMB) W.push('The photos of ' + label + ' are ' + mb.toFixed(1) + ' MB, close to the limit of ' + SIZE.maxMB + ' MB. Keep only the photos that are needed.');
+    if (photos > SIZE.maxPhotos) P.push(label + ' has ' + photos + ' photos; at most ' + SIZE.maxPhotos + ' can go in one file so the submission system can check it. Remove some photos.');
+    return { P: P, W: W };
+  }
   /* Word is asked to update the fields (the contents page numbers) when a file with contents opens. */
   /* Files with a contents page (6 Dec 2026, second change): no document protection. Every part of the body except the
      contents is put in a locked content control (sdtContentLocked, frame hidden), and so are the headers and footers.
@@ -525,7 +536,7 @@
   function weekText(w) { w = String(w || '').trim(); return /^week/i.test(w) ? 'Week' + w.slice(4) : 'Week ' + w; }
 
   global.DQU = {
-    W: W, STAMP: STAMP, parse: parse, serialize: serialize, fillToc: fillToc, els: els, text: text, closest: closest, esc: esc,
+    W: W, STAMP: STAMP, parse: parse, serialize: serialize, fillToc: fillToc, SIZE: SIZE, sizeCheck: sizeCheck, els: els, text: text, closest: closest, esc: esc,
     tokenT: tokenT, setToken: setToken, replacePar: replacePar, textParagraphs: textParagraphs, cloneRows: cloneRows,
     Package: Package, table: table, noteBox: noteBox, rowFill: rowFill, coreXml: coreXml, lock: lock, finish: finish, readData: readData, attachData: attachData, prefill: prefill, readImage: readImage, download: download,
     IDB: IDB, weekText: weekText, justifyAll: justifyAll,
