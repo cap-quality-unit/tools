@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612070600">
+<link rel="stylesheet" href="assets/gen.css?v=202612070700">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -104,7 +104,7 @@
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612070600">
+<link rel="stylesheet" href="assets/header.css?v=202612070700">
 </head>
 <body>
 
@@ -194,7 +194,7 @@
 
 <section class="card rv" id="s3" data-title="Learning outcomes">
 <header><span class="sn">3</span><h2 id="s3h">Course learning outcomes</h2></header>
-<p class="help" id="s3help">Section B. The CLOs and their related PLO codes come from the approved specification and are fixed. The assessment methods come from your assessment plan; check them. The target is the Department's single target of 75% for every CLO. Enter the actual level of each CLO from your CLO Excel file.</p>
+<p class="help" id="s3help">Section B. The CLOs and their related PLO codes come from the approved specification and are fixed. The assessment methods come from your assessment plan; check them. The target is the Department's single target of 75% for every CLO. The actual level of each CLO is not typed: it is calculated from the students' marks you enter in section 5 (G2) and appears here by itself.</p>
 <div class="fdmload" id="fdmLoad">
 <div><b id="planSrcT">Assessment plan</b><span id="planSrc"></span></div>
 <button class="btn btn-navy btn-sm" type="button" id="fdmBtn">Load the plan from my FDM or Assessment Record file</button>
@@ -258,9 +258,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612070600"></script>
-<script src="assets/docxfill.js?v=202612070600"></script>
-<script src="assets/cloengine.js?v=202612070600"></script>
+<script src="assets/vendor/jszip.min.js?v=202612070700"></script>
+<script src="assets/docxfill.js?v=202612070700"></script>
+<script src="assets/cloengine.js?v=202612070700"></script>
 <script>
 (function(){
 'use strict';
@@ -370,6 +370,7 @@ function init(){
     $('s3h').textContent='Field experience learning outcomes'; $('planH').textContent='D. Field experience improvement plan';
     $('s4').dataset.title='Challenges and plan'; $('s4h').textContent='Difficulties, improvement plan and approval';
     $('s4help').textContent='Sections C, D and E of the TP-156 form.';
+    $('s3help').textContent=$('s3help').textContent.replace('(G2)','(F2)');
     $('s5').dataset.title='Direct and indirect CLOs'; $('s5h').textContent='Direct and indirect CLOs assessment';
     $('s5help').textContent='Section F of the training report. The matrix is made from your assessment plan, the CLO assessment from the marks you enter, and the rubric and the comparison from the results and the indirect scores entered in part 4.';$('g4ind').appendChild($('indBox'));$('g4help').textContent='Enter the indirect assessment of every CLO (out of 5) from the student survey and the link to the responses; the comparison is made for you (direct assessment = actual level ÷ 20). Your comment under it is optional.';
   } else $('s4help').textContent='Sections C to F of the TP-154 form. Where a table has nothing to report, tick the box under it instead of leaving it empty.';
@@ -509,6 +510,11 @@ function renderClos(keepEdit){
   var box=$('clos');box.innerHTML='';var L=cloList();
   if(!L.length){box.innerHTML='<div class="hint">The CLOs appear here once they are entered.</div>';}
   var groups=[['1','Knowledge and understanding'],['2','Skills'],['3','Values, autonomy and responsibility']];
+  /* the actual levels come from G2 (section 5), which is lower on the page: say so where they are missing (6 Dec 2026) */
+  var G2=FE?'F2':'G2', miss=L.filter(function(c){return numv(st.act[c.c])==null;});
+  if(L.length&&miss.length){var nb=document.createElement('div');nb.className='fdmmsg ok';nb.style.margin='0 0 14px';
+    nb.innerHTML='<b>The actual levels are still empty.</b> They are calculated from the marks: in section 5 ('+G2+', CLO assessment) enter the assessment items, then the students and their marks. When the marks are complete, the actual level of every CLO appears here by itself. ';
+    var go=document.createElement('a');go.href='#caBox';go.textContent='Go to '+G2+' →';go.style.fontWeight='700';go.addEventListener('click',function(e){e.preventDefault();$('caBox').scrollIntoView({behavior:'smooth',block:'start'});});nb.appendChild(go);box.appendChild(nb);}
   groups.forEach(function(G){var list=L.filter(function(c){return c.c.charAt(0)===G[0];});
     var h=document.createElement('div');h.className='grph';h.textContent=G[0]+'. '+G[1];box.appendChild(h);
     if(!list.length){var e=document.createElement('div');e.className='hint';e.style.marginTop='0';e.textContent='No CLO in this domain (the report keeps one empty row).';box.appendChild(e);return;}
@@ -517,10 +523,11 @@ function renderClos(keepEdit){
       var d=document.createElement('div');d.className='clor';d.dataset.code=c.c;
       d.innerHTML='<div class="top"><div class="cd"></div><div class="tx"></div><div class="pl"></div></div><div class="bot">'+
         '<div><div class="mini">Assessment methods</div><input type="text" data-k="m"></div><div><div class="mini">Target</div><div class="tg">75%</div></div>'+
-        '<div><div class="mini">Actual level (%) · from G2</div><input type="text" data-k="a" readonly placeholder="from G2" title="The Real Average of this CLO in the CLO assessment (G2)"></div><div><div class="mini">Comment</div><select data-k="cs" aria-label="Comment"></select></div></div>'+
+        '<div><div class="mini">Actual level (%) · from '+G2+'</div><input type="text" data-k="a" readonly placeholder="from the marks" title="The Real Average of this CLO in the CLO assessment ('+G2+'). Click to go to '+G2+'." style="cursor:pointer"></div><div><div class="mini">Comment</div><select data-k="cs" aria-label="Comment"></select></div></div>'+
         '<textarea data-k="c" rows="2" placeholder="Write your comment on the result of this CLO." style="margin-top:10px;min-height:58px" hidden></textarea>';
       d.querySelector('.cd').textContent=c.c; d.querySelector('.tx').textContent=c.t; d.querySelector('.pl').textContent=c.p||'–';
       var im=d.querySelector('[data-k=m]'),ia=d.querySelector('[data-k=a]'),ic=d.querySelector('[data-k=c]'),cs=d.querySelector('[data-k=cs]');
+      ia.addEventListener('click',function(){$('caBox').scrollIntoView({behavior:'smooth',block:'start'});});
       im.value=st.meth[c.c]||''; ia.value=numv(st.act[c.c])==null?'':fmt2(numv(st.act[c.c]))+'%'; ic.value=st.com[c.c]||'';
       /* comment: a plain list (no typing filter), the choices follow the result; “Write my own comment” opens a box */
       function fillCs(){var v=numv(st.act[c.c]),cur=String(st.com[c.c]||''),opts=commentOptions(v),own=cur&&opts.indexOf(cur)<0;
@@ -1100,9 +1107,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612070600"></script>
+<script src="assets/watch.js?v=202612070700"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612070600"></script>
-<script src="assets/update.js?v=202612070600"></script>
+<script src="assets/a11y.js?v=202612070700"></script>
+<script src="assets/update.js?v=202612070700"></script>
 </body>
 </html>
