@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#233A5E">
+<title>Student Activities generator · Course Files · Development and Quality Unit</title>
+<link rel="icon" href="assets/cap-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/gen.css?v=202612061330">
+<style>
+.slot{background:#fff;border:1px solid var(--line);padding:10px 12px;margin-bottom:10px}
+.slot.need{border-color:#E7B4AE;box-shadow:inset 4px 0 0 var(--red)}
+.slot.ok{box-shadow:inset 4px 0 0 var(--teal)}
+.slot .sl{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.slot .sl span{font-weight:700;color:var(--navy);font-size:14px}
+.slot .sl button{font:inherit;font-size:13px;font-weight:700;border:1px dashed #9AA7BA;background:#fff;color:var(--navy);padding:6px 10px;cursor:pointer}
+.slot .sl button:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-tint)}
+.slot.drag{background:var(--teal-tint)}
+.slot .th{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.slot .th div{position:relative;width:78px;height:62px;border:1px solid var(--line)}
+.slot .th img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .th button{position:absolute;top:2px;right:2px;width:20px;height:20px;border:0;background:rgba(27,46,75,.85);color:#fff;font-size:11px;cursor:pointer;padding:0}
+.act{border:1px solid var(--line);background:#FAFBFD;padding:16px 18px;margin-bottom:14px}
+.act .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.act .top b{color:var(--navy);font-size:16px}
+.act .g2{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px}
+.act textarea{min-height:90px}
+.act .tools{display:flex;gap:6px}
+.none{display:flex;gap:10px;align-items:center;margin:4px 0 16px;font-weight:700;color:var(--navy);font-size:15.5px;cursor:pointer}
+.none input{width:19px;height:19px}
+.size{margin-top:10px;font-size:14px;color:var(--text-2)}
+.size b{color:var(--navy)}
+.size.warn b{color:var(--red)}
+@media (max-width:760px){.act .g2{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="assets/header.css?v=202612061330">
+</head>
+<body>
+
+<header id="top">
+<div class="hA1"><div class="wrap in"><a href="index.html" aria-label="Home"><img class="l1" src="assets/logo-qu.png" alt="Qassim University – College of Architecture and Planning"></a><span class="sep s1"></span><img class="l2" src="assets/logo-cap.png" alt="CAP – College of Architecture and Planning"><span class="sep s2"></span><img class="l3" src="assets/logo-dqu.png" alt="CAP Quality Unit"></div></div>
+<div class="hA2"><div class="wrap in"><a class="unit" href="index.html"><svg width="44" height="15" viewBox="0 0 44 15" aria-hidden="true"><polygon points="0.0,0 8.8,0 4.4,5.6" fill="#C9A227"/><polygon points="0.0,13 8.8,13 4.4,7.4" fill="#E2CB8C"/><polygon points="8.8,0 17.6,0 13.200000000000001,5.6" fill="#C9A227"/><polygon points="8.8,13 17.6,13 13.200000000000001,7.4" fill="#E2CB8C"/><polygon points="17.6,0 26.400000000000002,0 22.0,5.6" fill="#C9A227"/><polygon points="17.6,13 26.400000000000002,13 22.0,7.4" fill="#E2CB8C"/><polygon points="26.400000000000002,0 35.2,0 30.800000000000004,5.6" fill="#C9A227"/><polygon points="26.400000000000002,13 35.2,13 30.800000000000004,7.4" fill="#E2CB8C"/><polygon points="35.2,0 44.0,0 39.6,5.6" fill="#C9A227"/><polygon points="35.2,13 44.0,13 39.6,7.4" fill="#E2CB8C"/></svg><span>DEVELOPMENT AND QUALITY UNIT</span></a><nav class="menu" aria-label="Main menu">
+<a href="index.html#steps">How it works</a>
+<a href="index.html#files">What you will submit</a>
+<a href="index.html#tools">Generators</a>
+</nav></div></div>
+<div class="stripe" aria-hidden="true"><i style="background:#C6C6C6"></i><i style="background:#9D9D9C"></i><i style="background:#069297"></i><i style="background:#C56917"></i><i style="background:#212B59"></i><i style="background:#9B2524"></i><i style="background:#5B6B8C"></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="ghero">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="index.html#tools">Generators</a><span>›</span><span>Student Activities</span></nav>
+<h1 style="margin-top:14px">Student Activities</h1>
+<div class="goldrule" aria-hidden="true"></div>
+<p class="lead">One file for the student activities of your course in the semester (visits, workshops, competitions, exhibitions, guest lectures and other activities): its name, date, a short description and photos of each activity. The file is required for every course: if the course had no student activity, tick the box and generate the file.</p>
+<div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your entries travel with your file</b><p>What you enter is kept in this browser, and also inside the Word file you make. On another device: press <b>Load entries from a file</b> at the top of the generator. Photos are not carried.</p><p>When the site is updated, a bar appears at the bottom of the page: press <b>Update now</b>. What you entered is kept.</p></div></div>
+<div class="coursebar" id="coursebar" hidden>
+<span class="ct" id="cbTitle"></span>
+<span class="meta" id="cbMeta"></span>
+<a href="index.html#course">Change course</a>
+</div>
+<div class="note" id="nocourse" hidden style="margin-top:24px">No course is chosen yet. Please <a href="index.html#course"><b>choose your course</b></a> first; this page then opens with it.</div>
+</div>
+</section>
+
+<div class="wrap layout" id="app" hidden>
+<aside class="rail" aria-label="Sections">
+<ol id="rail"></ol>
+<button class="btn btn-gold gen" type="button">Generate the file</button>
+</aside>
+
+<div id="form">
+
+<section class="card rv" id="s1" data-title="Course and section">
+<header><span class="sn">1</span><h2>Course and section</h2></header>
+<p class="help">These details fill the cover and the running header of the file.</p>
+<div class="subhead">From the course data <span class="lock">🔒 fixed</span></div>
+<div class="grid3">
+<div class="f"><label>Course</label><div class="ro" id="roCourse"></div></div>
+<div class="f"><label>Program and plan</label><div class="ro" id="roProgram"></div></div>
+<div class="f"><label>Semester</label><div class="ro locked" id="roSem"></div><div class="hint" id="semHint"></div></div>
+<div class="f"><label for="section">Section <span class="req">*</span></label><select id="section"></select></div>
+</div>
+</section>
+
+<section class="card rv" id="s2" data-title="Activities">
+<header><span class="sn">2</span><h2>Student activities</h2></header>
+<p class="help">Add every student activity of the course, in the order they took place: its name, date, a short description and its photos (at least one). If a file is too large to show as photos (a video, a booklet), put its link in the description. No other file is uploaded with the course files.</p>
+<label class="none"><input type="checkbox" id="noneBox"><span>This course had no student activities this semester.</span></label>
+<div id="acts"></div>
+<button class="btn btn-line btn-sm" type="button" id="addAct">+ Add an activity</button>
+<div class="size" id="size"></div>
+</section>
+
+<section class="card rv" id="sGen" data-title="Generate">
+<header><span class="sn" style="background:var(--gold);color:var(--navy-deep)">✓</span><h2>Check and generate</h2></header>
+<p class="help">Everything below must be green before the file is made. Click an item to go to it.</p>
+<ul class="checks" id="checks"></ul>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center">
+<button class="btn btn-gold" type="button" id="genBtn">Generate the file</button>
+<button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this course</button>
+</div>
+<div class="done" id="done"></div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer>
+<div style="font-weight:700;font-size:15px">Development and Quality Unit · College of Architecture and Planning · Qassim University</div>
+<div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="picker" accept="image/*" multiple hidden>
+
+<script src="assets/vendor/jszip.min.js?v=202612061330"></script>
+<script src="assets/docxfill.js?v=202612061330"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var C=null, KEY='', IKEY='', st=null, imgs={}, planC=false, interior=false;
+var LIMIT=10*1024*1024, SAFE=9.2*1024*1024; // the submission form takes one Word file of up to 10 MB
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},2800);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var saveSoon=(function(){var h;return function(){clearTimeout(h);h=setTimeout(save,400);};})();
+function uid(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function hasAr(s){return /[\u0600-\u06FF]/.test(String(s||''));}
+function lines(s){return String(s||'').replace(/\r/g,'').split('\n').map(function(x){return x.trim();}).filter(Boolean);}
+function pick(d){var q=new URLSearchParams(location.search);if(!q.get('c'))return null;var w=[q.get('pp'),q.get('g'),q.get('c')];
+  return d.courses.filter(function(c){return (!w[0]||c.pp===w[0])&&(!w[1]||c.g===w[1])&&c.code===w[2];})[0]||null;}
+fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+  C=pick(d); if(!C){$('nocourse').hidden=false;return;}
+  planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp);
+  KEY='dqu_act|'+C.pp+'|'+C.code; IKEY='dqu_aimg|'+C.pp+'|'+C.code+'|'; DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY});
+  init();
+}).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
+
+function init(){
+  $('coursebar').hidden=false; $('app').hidden=false;
+  $('cbTitle').textContent=C.code+' · '+C.title;
+  [C.pp,C.g,'Student Activities'].forEach(function(t,i){var s=document.createElement('span');s.className='chip'+(i===2?' gold':'');s.textContent=t;$('cbMeta').appendChild(s);});
+  $('roCourse').textContent=C.code+' '+C.title; $('roProgram').textContent=C.pp.replace(' / ',' – ');
+  $('roSem').textContent=DQU.semesterNow(); $('semHint').textContent='Set from today\'s date, as in the submission system · academic year '+DQU.academicYear(DQU.semesterNow());
+  var saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  st=saved||{section:'',none:false,acts:[]}; st.acts=st.acts||[];
+  if(saved) setTimeout(function(){toast('Your saved entries for '+C.code+' were restored.');},600);
+  var me={}; try{var f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');if(f&&f.section&&!st.section)st.section=f.section;}catch(e){}
+  (planC?[['','Choose…'],['Male','Male (M)'],['Female','Female (F)']]:[[interior?'Female':'Male',interior?'Female (F)':'Male (M)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];$('section').appendChild(e);});
+  if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
+  $('section').value=st.section||'';
+  $('section').addEventListener('change',function(){st.section=$('section').value;$('section').classList.remove('invalid');save();checks();});
+  $('noneBox').checked=!!st.none;
+  $('noneBox').addEventListener('change',function(){if($('noneBox').checked&&st.acts.some(function(a){return a.name||a.desc||(imgs[a.id]||[]).length;})&&!confirm('Tick “no student activities”? The activities you entered stay on the page but do not go into the file.')){$('noneBox').checked=false;return;}
+    st.none=$('noneBox').checked;render();save();checks();});
+  $('addAct').addEventListener('click',function(){st.acts.push({id:uid(),name:'',date:'',desc:''});st.none=false;$('noneBox').checked=false;render();save();checks();var l=$('acts').lastElementChild;if(l)l.querySelector('input').focus();});
+  $('genBtn').addEventListener('click',generate);
+  document.querySelector('.rail .gen').addEventListener('click',function(){$('sGen').scrollIntoView();});
+  $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+', photos included? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){} DQU.IDB.clearPrefix(IKEY).then(function(){location.reload();});}});
+  Promise.all(st.acts.map(function(a){return DQU.IDB.get(IKEY+a.id).then(function(v){if(v)imgs[a.id]=v;});})).then(function(){
+    if(!st.acts.length&&!st.none)st.acts.push({id:uid(),name:'',date:'',desc:''});
+    render(); buildRail(); motion(); checks();});
+}
+/* ---------- activities ---------- */
+var picking=null;
+$('picker').addEventListener('change',function(){var f=$('picker').files;if(picking&&f.length)addImages(picking.key,f,picking.box);$('picker').value='';});
+function addImages(key,files,box){var list=[].filter.call(files,function(f){return /^image\//.test(f.type);});
+  if(!list.length){toast('Please choose image files (JPG or PNG).');return;}
+  Promise.all(list.map(function(f){return DQU.readImage(f,1400).catch(function(e){toast(e.message);return null;});})).then(function(r){
+    imgs[key]=(imgs[key]||[]).concat(r.filter(Boolean));DQU.IDB.set(IKEY+key,imgs[key]);drawSlot(box,key);size();checks();});}
+function slot(container,key,label){var d=document.createElement('div');d.className='slot';d.dataset.key=key;
+  d.innerHTML='<div class="sl"><span></span><button type="button">+ Add photos</button></div><div class="th"></div>';d.querySelector('span').textContent=label;
+  d.querySelector('button').addEventListener('click',function(){picking={key:key,box:d};$('picker').click();});
+  ['dragenter','dragover'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.add('drag');});});
+  ['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.remove('drag');});});
+  d.addEventListener('drop',function(e){addImages(key,e.dataTransfer.files,d);});container.appendChild(d);drawSlot(d,key);return d;}
+function drawSlot(d,key){var th=d.querySelector('.th');th.innerHTML='';var L=imgs[key]||[];
+  L.forEach(function(im,i){var x=document.createElement('div');x.innerHTML='<img alt=""><button type="button" aria-label="Remove photo">✕</button>';x.querySelector('img').src=im.preview;x.title=im.name;
+    x.querySelector('button').addEventListener('click',function(){L.splice(i,1);imgs[key]=L;DQU.IDB.set(IKEY+key,L);drawSlot(d,key);size();checks();});th.appendChild(x);});
+  d.classList.toggle('ok',L.length>0);d.classList.toggle('need',L.length===0);}
+function render(){var box=$('acts');box.innerHTML='';$('addAct').hidden=!!st.none;box.hidden=!!st.none;
+  st.acts.forEach(function(a,i){var d=document.createElement('div');d.className='act';
+    d.innerHTML='<div class="top"><b>Activity '+(i+1)+'</b><div class="tools"><button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib del" data-a="del" aria-label="Remove activity">✕</button></div></div>'+
+      '<div class="g2"><div class="f"><label>Name of the activity <span class="req">*</span></label><input type="text" data-k="name" placeholder="e.g. Site visit to the King Abdulaziz Center"></div><div class="f"><label>Date <span class="req">*</span></label><input type="date" data-k="date"></div></div>'+
+      '<div class="f" style="margin-top:10px"><label>Short description <span class="req">*</span></label><textarea data-k="desc" placeholder="What the students did, and what the activity added to the course. You can add the link to a large file (video, booklet) on its own line."></textarea></div>';
+    [].forEach.call(d.querySelectorAll('[data-k]'),function(inp){var k=inp.dataset.k;inp.value=a[k]||'';inp.addEventListener('input',function(){a[k]=inp.value;inp.classList.remove('invalid');saveSoon();checks();});});
+    d.querySelector('.tools').addEventListener('click',function(e){var x=e.target.dataset.a;if(!x)return;
+      if(x==='del'){if((a.name||a.desc||(imgs[a.id]||[]).length)&&!confirm('Remove activity '+(i+1)+' and its photos?'))return;st.acts.splice(i,1);DQU.IDB.set(IKEY+a.id,[]);delete imgs[a.id];}
+      if(x==='up'&&i>0)st.acts.splice(i-1,0,st.acts.splice(i,1)[0]);
+      if(x==='down'&&i<st.acts.length-1)st.acts.splice(i+1,0,st.acts.splice(i,1)[0]);
+      render();save();size();checks();});
+    slot(d,a.id,'Photos of the activity (at least one)');box.appendChild(d);});
+  size();}
+function bytes(){var n=0;if(st.none)return 0;st.acts.forEach(function(a){(imgs[a.id]||[]).forEach(function(im){n+=im.bytes.length||im.bytes.byteLength||0;});});return n;}
+function size(){var n=bytes(),el=$('size');if(st.none||!n){el.textContent='';return;}el.className='size'+(n>SAFE?' warn':'');
+  el.innerHTML='Photos in the file: <b>'+(n/1048576).toFixed(1)+' MB</b> of about 9 MB that the submission form allows (photos are reduced automatically).';}
+/* ---------- checks ---------- */
+function problems(){var P=[],W=[];
+  if(planC&&!st.section)P.push(['Choose the section (Male or Female).','s1','section']);
+  if(!st.none){
+    if(!st.acts.length)P.push(['Add at least one activity, or tick “This course had no student activities this semester”.','s2',null]);
+    st.acts.forEach(function(a,i){var m=[];if(!String(a.name||'').trim())m.push('the name');if(!a.date)m.push('the date');if(!String(a.desc||'').trim())m.push('the description');if(!(imgs[a.id]||[]).length)m.push('at least one photo');
+      if(m.length)P.push(['Activity '+(i+1)+': enter '+(m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0])+'.','s2',null]);});
+    if(bytes()>SAFE)P.push(['The photos are too large for the submission form ('+(bytes()/1048576).toFixed(1)+' MB). Remove some photos.','s2',null]);
+    if(st.acts.some(function(a){return hasAr(a.name)||hasAr(a.desc);}))W.push(['Arabic text was found in an activity. The course files are written in English.','s2',null]);}
+  return {P:P,W:W};}
+function checks(){var r=problems(),ul=$('checks');ul.innerHTML='';
+  if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate the file.';ul.appendChild(li);}
+  r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView();if(p[2]&&$(p[2]))$(p[2]).classList.add('invalid');});li.appendChild(a);ul.appendChild(li);});
+  var bad={};r.P.forEach(function(p){bad[p[1]]=1;});
+  [].forEach.call(document.querySelectorAll('#rail a'),function(a){var id=a.getAttribute('href').slice(1);if(id!=='sGen')a.classList.toggle('ok',!bad[id]);});return r;}
+function buildRail(){var ol=$('rail');[].forEach.call(document.querySelectorAll('#form > section'),function(s,i){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;
+  a.innerHTML='<span class="rn"><span>'+(s.id==='sGen'?'✓':(i+1))+'</span></span><span class="rt"></span>';a.querySelector('.rt').textContent=s.dataset.title;li.appendChild(a);ol.appendChild(li);});}
+function motion(){var links=[].slice.call(document.querySelectorAll('#rail a'));
+  if('IntersectionObserver' in window){var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});});},{rootMargin:'-40% 0px -55% 0px'});
+    [].forEach.call(document.querySelectorAll('#form > section'),function(s){spy.observe(s);});
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target);}});},{threshold:.05});
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){rv.observe(el);});}
+  else [].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in');});
+  var prog=$('progress');if(prog)window.addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(m>0?Math.min(scrollY/m,1):0)+')';},{passive:true});}
+/* ---------- generate ---------- */
+var MAXW=6000000, MAXH=4600000;
+function niceDate(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return s||'';var M=['January','February','March','April','May','June','July','August','September','October','November','December'];return (+m[3])+' '+M[+m[2]-1]+' '+m[1];}
+function generate(){
+  var r=checks(); if(r.P.length){$('sGen').scrollIntoView();toast('Please complete the items marked in red first.');return;}
+  var btn=$('genBtn'); btn.disabled=true; btn.textContent='Making the file…';
+  fetch('assets/templates/activities.docx').then(function(x){if(!x.ok)throw new Error('The template could not be downloaded.');return x.arrayBuffer();})
+  .then(function(b){return JSZip.loadAsync(b);}).then(function(zip){
+    var pkg=new DQU.Package(zip), sem=DQU.semesterNow(), sec=st.section;
+    return Promise.all([zip.file('word/document.xml').async('string'),pkg.open(),zip.file('word/styles.xml').async('string')]).then(function(res){
+      var doc=DQU.parse(res[0]),root=doc.documentElement,WN=DQU.W;
+      var v={TITLE:C.title,CODE:C.code,PROGRAM:C.pp.replace(' / ',' – '),SECTION:sec,SEMESTER:sem};
+      Object.keys(v).forEach(function(k){if(!DQU.setToken(root,'{{'+k+'}}',v[k]))throw new Error('Template field missing: '+k);});
+      var M={};['H1','H2','BODY','CAP'].forEach(function(k){var t=DQU.tokenT(root,'{{M:'+k+'}}');if(t)M[k]=DQU.closest(t,'p');});
+      function pPr(p){var x=DQU.els(p,'pPr')[0];if(!x){x=doc.createElementNS(WN,'w:pPr');p.insertBefore(x,p.firstChild);}return x;}
+      function setKeep(p,on){var x=pPr(p),k=DQU.els(x,'keepNext')[0];if(on&&!k)x.insertBefore(doc.createElementNS(WN,'w:keepNext'),x.firstChild);if(!on&&k)x.removeChild(k);}
+      function center(p){var x=pPr(p),j=DQU.els(x,'jc')[0];if(!j){j=doc.createElementNS(WN,'w:jc');x.appendChild(j);}j.setAttributeNS(WN,'w:val','center');}
+      function par(key,text,keep){var p=M[key].cloneNode(true),t=DQU.tokenT(p,'{{M:'+key+'}}');t.textContent=text;t.setAttribute('xml:space','preserve');setKeep(p,!!keep);return p;}
+      var out=[],fig=0;
+      if(st.none){out.push(par('H1','No student activities',true));out.push(par('BODY','No student activities were held in '+C.code+' '+C.title+' in semester '+sem+' ('+(sec==='Female'?'female':'male')+' section).'));}
+      else st.acts.forEach(function(a,i){var n=i+1,list=imgs[a.id]||[];
+        out.push(par('H1','Activity '+n+': '+String(a.name).trim(),true));
+        out.push(par('BODY','Date: '+niceDate(a.date),true));
+        lines(a.desc).forEach(function(l){out.push(par('BODY',l,true));});
+        var f1=fig+1,f2=fig+list.length;
+        out.push(par('BODY',list.length>1?'The photos of the activity are shown in Figures '+f1+' to '+f2+'.':'The photo of the activity is shown in Figure '+f1+'.',true));
+        list.forEach(function(im,k){fig++;var p=pkg.imageParagraph(doc,M.BODY,im.bytes,'jpeg',im.w,im.h,MAXW,MAXH);setKeep(p,true);center(p);out.push(p);
+          out.push(par('CAP','Figure '+fig+': Activity '+n+' – '+String(a.name).trim()+(list.length>1?' ('+(k+1)+' of '+list.length+')':''),false));});});
+      DQU.replacePar(root,'{{P:WORKS}}',out);
+      Object.keys(M).forEach(function(k){M[k].parentNode.removeChild(M[k]);});
+      var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
+      DQU.justifyAll(doc,res[2]); zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
+      var heads=Object.keys(zip.files).filter(function(f){return /^word\/header\d+\.xml$/.test(f);});
+      return Promise.all(heads.map(function(f){return zip.file(f).async('string').then(function(x){
+        zip.file(f,x.split('[Course Code]').join(DQU.esc(C.code)).split('[Course Title]').join(DQU.esc(C.title)).split('[Semester]').join(DQU.esc(sem)).split('[Male / Female]').join(DQU.esc(sec)));});}))
+      .then(function(){var s=sec==='Female'?'F':'M';
+        zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,'Activities',C.code,sem,s].join(' | '),'Student Activities – '+C.code+' '+C.title,[DQU.STAMP,'Activities',C.code,sem,s].join(';'),'Course instructor'));
+        return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:sem,at:new Date().toISOString(),st:st});});
+    });
+  }).then(function(blob){
+    if(blob.size>LIMIT)toast('The file is '+(blob.size/1048576).toFixed(1)+' MB, more than the 10 MB the form allows. Remove some photos and generate again.');
+    var name=C.code+'_Activities.docx'; DQU.download(blob,name);
+    var d=$('done'); d.innerHTML='<b style="color:var(--navy)">Your file is ready: '+DQU.esc(name)+' ('+(blob.size/1048576).toFixed(1)+' MB)</b><br>Check it in Word (choose Yes if Word asks to update the fields), then upload it as <b>Student Activities</b> when you submit your course files.';
+    d.classList.add('on'); toast('Downloaded '+name);
+  }).catch(function(e){toast('The file could not be made: '+e.message);console.error(e);})
+  .then(function(){btn.disabled=false;btn.textContent='Generate the file';});
+}
+})();
+</script>
+<script src="assets/watch.js?v=202612061330"></script>
+<script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
+<script src="assets/update.js?v=202612061330"></script>
+</body>
+</html>
+

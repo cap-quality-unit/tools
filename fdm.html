@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061200">
-<link rel="stylesheet" href="assets/header.css?v=202612061200">
+<link rel="stylesheet" href="assets/gen.css?v=202612061330">
+<link rel="stylesheet" href="assets/header.css?v=202612061330">
 </head>
 <body>
 
@@ -110,10 +110,8 @@
 
 <section class="card rv" id="s6" data-title="Timetable">
 <header><span class="sn">6</span><h2>Course timetable (schedule)</h2></header>
-<p class="help">Section H. Add the timetable as one or more images (a screenshot or a photo of each page), and any short note. Images appear in the order you add them, at full page width.</p>
-<div class="drop" id="dropSched" tabindex="0" role="button"><b>Add images</b> – click here or drop files<br><small>JPG or PNG · large images are reduced automatically</small></div>
-<input type="file" id="fileSched" accept="image/*" multiple hidden>
-<div class="thumbs" id="thumbSched"></div>
+<p class="help">Section H. The same timetable for every course: choose the first day of the semester and the meeting days, and the weeks, days and dates (Gregorian and Hijri) are made for you. Write the Course Plan and Activities of each meeting; the Submissions come from Table 2 (section 4) and are changed there only. Tick Vacation for a holiday week.</p>
+<div id="schBox"></div>
 <div class="f" style="margin-top:16px"><label for="schedText">Note under the timetable <span class="opt">(optional)</span></label><textarea id="schedText" rows="3" style="min-height:80px"></textarea></div>
 </section>
 
@@ -156,8 +154,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612061200"></script>
-<script src="assets/docxfill.js?v=202612061200"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061330"></script>
+<script src="assets/docxfill.js?v=202612061330"></script>
 <script>
 (function(){
 'use strict';
@@ -218,7 +216,7 @@ function init(){
     el.addEventListener('change',function(){st[id]=el.value;saveSoon();checks();});
   });
   semHint();
-  renderClos(); renderTasks(); setupImages('Sched','sched'); if(studio) setupImages('Proj','proj'); setupImages('Signs','signs');
+  renderClos(); renderTasks(); schRender(); if(studio) setupImages('Proj','proj'); setupImages('Signs','signs');
   $('sn8').textContent=studio?'8':'7';
   $('printLink').href=studio?'assets/print/Studio_Rules_Pledge.pdf':'assets/print/Student_Acknowledgement_Theory.pdf';
   $('printLink').textContent=studio?'⬇ Download the pledge pages to print for the first day (PDF)':'⬇ Download the acknowledgement page to print for the first day (PDF)';
@@ -299,7 +297,7 @@ function renderTasks(){
       '<div><div class="mini">AI level</div><div class="seg ai" role="radiogroup" aria-label="AI level"></div></div>'+
       '<div><div class="mini">AI-use declaration</div><div class="seg" role="radiogroup" aria-label="AI-use declaration"></div></div></div></div>'+
       '<div class="tools"><button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib del" data-a="del" aria-label="Remove this task">✕</button></div>';
-    [].forEach.call(d.querySelectorAll('input[data-k]'),function(inp){var k=inp.dataset.k;inp.value=tk[k]||'';inp.addEventListener('input',function(){tk[k]=inp.value;inp.classList.remove('invalid');saveSoon();totals();matrix();checks();});});
+    [].forEach.call(d.querySelectorAll('input[data-k]'),function(inp){var k=inp.dataset.k;inp.value=tk[k]||'';inp.addEventListener('input',function(){tk[k]=inp.value;inp.classList.remove('invalid');saveSoon();totals();matrix();schTable();checks();});});
     var segA=d.querySelector('.seg.ai'), segD=d.querySelectorAll('.seg')[1];
     ['0','1','2'].forEach(function(v){segA.insertAdjacentHTML('beforeend','<label><input type="radio" name="ai'+i+'" value="'+v+'"'+(tk.ai===v?' checked':'')+'><span>'+v+'</span></label>');});
     ['Yes','No'].forEach(function(v){segD.insertAdjacentHTML('beforeend','<label><input type="radio" name="dec'+i+'" value="'+v+'"'+(tk.dec===v?' checked':'')+'><span>'+v+'</span></label>');});
@@ -312,7 +310,7 @@ function renderTasks(){
       renderTasks();save();checks();});
     box.appendChild(d);
   });
-  renderTaskChips(); totals(); matrix();
+  renderTaskChips(); totals(); matrix(); if(st.sch)schTable();
 }
 function renderTaskChips(){
   var codes=cloList().map(function(c){return c.code;});
@@ -378,7 +376,7 @@ function problems(){
     if(all.indexOf('mid')<0)W.push(['No midterm task found. Midterm and final exams are required in theoretical courses.','s4',null]);
     if(all.indexOf('final')<0)W.push(['No final exam task found. Midterm and final exams are required in theoretical courses.','s4',null]);}
   if(!C.fe)need('refs','Enter at least one reference.','s5');
-  if(!imgs.sched.length&&!String($('schedText').value).trim())P.push(['Add the timetable (images or a note).','s6',null]);
+  schProblems().forEach(function(t){P.push([t,'s6',null]);});
   if(studio&&!imgs.proj.length&&!String($('projText').value).trim())P.push(['Add the project program (images or text).','s7',null]);
   if(imgs.signs.length<3)P.push(['Add at least 3 photos of signed student pages (now '+imgs.signs.length+').','s8',null]);
   else if(imgs.signs.length>12)P.push(['Add no more than 12 photos of signed student pages (now '+imgs.signs.length+'), to keep the file small.','s8',null]);
@@ -418,6 +416,80 @@ function motion(){
 }
 
 /* ---------------- generate ---------------- */
+/* ---------- H. Course timetable: weeks, days and dates made from the first day; submissions from Table 2 (locked) ---------- */
+var DAYS=[['Sun','Sunday'],['Mon','Monday'],['Tue','Tuesday'],['Wed','Wednesday'],['Thu','Thursday']];
+var HIJ=null;try{HIJ=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'});}catch(e){}
+function pad2(n){return (n<10?'0':'')+n;}
+function gDate(d){return pad2(d.getUTCDate())+'/'+pad2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear();}
+function hDate(d){if(!HIJ)return '';var p={};HIJ.formatToParts(d).forEach(function(x){p[x.type]=x.value;});return p.day&&p.month&&p.year?p.day+'/'+p.month+'/'+p.year+' H':'';}
+function schInit(){st.sch=st.sch||{start:'',days:[],weeks:'18',rows:{},vac:{}};st.sch.rows=st.sch.rows||{};st.sch.vac=st.sch.vac||{};}
+/* the rows: one per meeting day of every week; week 1 starts on the Sunday of the first day's week */
+function schRows(){var S=st.sch,out=[];if(!S||!S.start||!S.days.length)return out;var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(S.start);if(!m)return out;
+  var first=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])),sun=new Date(first.getTime()-first.getUTCDay()*864e5),n=Math.max(1,Math.min(25,parseInt(S.weeks,10)||0));
+  for(var w=1;w<=n;w++)DAYS.forEach(function(D,di){if(S.days.indexOf(D[0])<0)return;var d=new Date(sun.getTime()+((w-1)*7+di)*864e5);if(d<first)return;out.push({w:w,day:D[0],dayL:D[1],d:d,key:w+'|'+D[0]});});
+  return out;}
+/* the week(s) of a task in Table 2: "7", "Week 7", "Weeks 1–3", "16-17" → the last week given */
+function taskWeek(wk){var ns=String(wk||'').match(/\d+/g);return ns?+ns[ns.length-1]:null;}
+function schSubs(rows){var byWeek={},lastRow={},miss=[];rows.forEach(function(r){lastRow[r.w]=r.key;});
+  st.tasks.forEach(function(t){if(!String(t.t||'').trim())return;var w=taskWeek(t.wk),txt=t.t.trim()+(num(t.w)>0?' – '+num(t.w)+'%':'');
+    if(w===null||!lastRow[w]||(st.sch.vac[w]!==undefined)){miss.push(t.t.trim());return;}(byWeek[lastRow[w]]=byWeek[lastRow[w]]||[]).push(txt);});
+  return {at:byWeek,miss:miss};}
+function schRender(){var box=$('schBox');if(!box)return;schInit();var S=st.sch;
+  var h='<div class="grid3"><div class="f"><label for="schStart">First day of the semester <span class="req">*</span></label><input type="date" id="schStart"></div>'+
+    '<div class="f"><label>Meeting days <span class="req">*</span></label><div class="chips" id="schDays"></div></div>'+
+    '<div class="f"><label for="schWeeks">Number of weeks <span class="req">*</span></label><input type="text" inputmode="numeric" id="schWeeks"></div></div>'+
+    '<div id="schTab"></div>';
+  box.innerHTML=h;$('schStart').value=S.start||'';$('schWeeks').value=S.weeks||'';
+  DAYS.forEach(function(D){var l=document.createElement('label');l.innerHTML='<input type="checkbox"><span></span>';l.children[1].textContent=D[1];var cb=l.children[0];cb.checked=S.days.indexOf(D[0])>=0;
+    cb.addEventListener('change',function(){S.days=DAYS.map(function(x){return x[0];}).filter(function(x){return x===D[0]?cb.checked:S.days.indexOf(x)>=0;});schTable();save();checks();});$('schDays').appendChild(l);});
+  $('schStart').addEventListener('change',function(){S.start=$('schStart').value;schTable();save();checks();});
+  $('schWeeks').addEventListener('input',function(){$('schWeeks').value=$('schWeeks').value.replace(/[^\d]/g,'');S.weeks=$('schWeeks').value;schTable();saveSoon();checks();});
+  schTable();}
+function schTable(){var el=$('schTab');if(!el)return;var S=st.sch,R=schRows();
+  if(!R.length){el.innerHTML='<div class="hint">Choose the first day of the semester and the meeting days; the weeks, days and dates (Gregorian and Hijri) are made for you.</div>';return;}
+  var sub=schSubs(R),h='<div class="cagrid"><table class="sch"><tr><th>Week</th><th>Day</th><th>Date</th><th>Course Plan</th><th>Activities</th><th>Submissions <span class="lock">🔒</span></th></tr>',prevW=0;
+  R.forEach(function(r){var first=r.w!==prevW,span=R.filter(function(x){return x.w===r.w;}).length,vac=S.vac[r.w]!==undefined;prevW=r.w;var v=S.rows[r.key]||{};
+    h+='<tr'+(vac?' class="vac"':'')+'>'+(first?'<td rowspan="'+span+'" class="wk">W'+r.w+'<label class="vk"><input type="checkbox" data-vac="'+r.w+'"'+(vac?' checked':'')+'> Vacation</label></td>':'')+
+      '<td>'+r.day+'</td><td class="dt">'+gDate(r.d)+'<small>'+hDate(r.d)+'</small></td>'+
+      (vac?(first?'<td colspan="3" rowspan="'+span+'"><input type="text" data-vn="'+r.w+'" placeholder="Name of the vacation (e.g. Eid Al-Fitr holiday)"></td>':'')
+          :'<td><textarea rows="2" data-k="p" data-r="'+r.key+'"></textarea></td><td><textarea rows="2" data-k="a" data-r="'+r.key+'"></textarea></td><td class="sub">'+DQU.esc((sub.at[r.key]||[]).join('\n'))+'</td>')+'</tr>';});
+  h+='</table></div>';
+  if(sub.miss.length)h+='<div class="fdmmsg bad" style="margin-top:10px">Not placed in the timetable (check its week in Table 2, or the week is a vacation): '+DQU.esc(sub.miss.join('; '))+'.</div>';
+  h+='<div class="hint">Submissions come from Table 2 (task, week and weight) and are changed there only. You can paste the Course Plan and Activities columns from Excel: click the first Course Plan box and paste.</div>';
+  el.innerHTML=h;
+  [].forEach.call(el.querySelectorAll('textarea[data-r]'),function(ta){var k=ta.dataset.r,f=ta.dataset.k,v=S.rows[k]||{};ta.value=v[f]||'';
+    ta.addEventListener('input',function(){S.rows[k]=S.rows[k]||{};S.rows[k][f]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});
+    ta.addEventListener('paste',function(e){var tx=(e.clipboardData||window.clipboardData).getData('text');if(!/[\t\n]/.test(tx.replace(/\r?\n$/,'')))return;e.preventDefault();
+      var lines=tx.replace(/\r/g,'').replace(/\n+$/,'').split('\n'),keys=R.filter(function(r){return S.vac[r.w]===undefined;}).map(function(r){return r.key;}),i0=keys.indexOf(k);
+      lines.forEach(function(line,j){var kk=keys[i0+j];if(!kk)return;var c=line.split('\t'),o=S.rows[kk]=S.rows[kk]||{};if(f==='p'){o.p=(c[0]||'').trim();if(c.length>1)o.a=(c[1]||'').trim();}else o.a=(c[0]||'').trim();});
+      save();schTable();checks();toast(lines.length+' row(s) pasted.');});});
+  [].forEach.call(el.querySelectorAll('[data-vac]'),function(cb){cb.addEventListener('change',function(){var w=cb.dataset.vac;if(cb.checked)S.vac[w]=S.vac[w]||'';else delete S.vac[w];save();schTable();checks();});});
+  [].forEach.call(el.querySelectorAll('[data-vn]'),function(inp){var w=inp.dataset.vn;inp.value=S.vac[w]||'';inp.addEventListener('input',function(){S.vac[w]=inp.value;saveSoon();checks();});});}
+function schProblems(){var P=[],S=st.sch||{};
+  if(!S.start)P.push('Timetable: choose the first day of the semester.');
+  if(!(S.days||[]).length)P.push('Timetable: choose the meeting days.');
+  if(!(parseInt(S.weeks,10)>0))P.push('Timetable: enter the number of weeks.');
+  else if(parseInt(S.weeks,10)>25)P.push('Timetable: the number of weeks cannot be more than 25.');
+  var R=schRows();if(R.length){var e=R.filter(function(r){return S.vac[r.w]===undefined&&!String((S.rows[r.key]||{}).p||'').trim();}).length;if(e)P.push('Timetable: '+e+' row(s) have no Course Plan (or tick Vacation for that week).');
+    var sub=schSubs(R);if(sub.miss.length)P.push('Timetable: these tasks of Table 2 have a week outside the timetable or in a vacation: '+sub.miss.join('; ')+'.');}
+  return P;}
+/* the timetable in Word */
+function schWord(doc){var S=st.sch,R=schRows(),sub=schSubs(R),W=[700,640,1360,2700,2300,2100],WN2=DQU.W;
+  var B='<w:top w:val="single" w:sz="4" w:color="BFC8D6"/><w:left w:val="single" w:sz="4" w:color="BFC8D6"/><w:bottom w:val="single" w:sz="4" w:color="BFC8D6"/><w:right w:val="single" w:sz="4" w:color="BFC8D6"/><w:insideH w:val="single" w:sz="4" w:color="BFC8D6"/><w:insideV w:val="single" w:sz="4" w:color="BFC8D6"/>';
+  function run(t,o){o=o||{};return '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+(o.b?'<w:b/>':'')+(o.i?'<w:i/>':'')+'<w:color w:val="'+(o.color||'2B2B2B')+'"/><w:sz w:val="'+(o.sz||16)+'"/><w:szCs w:val="'+(o.sz||16)+'"/></w:rPr><w:t xml:space="preserve">'+DQU.esc(t)+'</w:t></w:r>';}
+  function cell(w,linesArr,o){o=o||{};var ps=(linesArr.length?linesArr:['']).map(function(l,i){return '<w:p><w:pPr><w:bidi w:val="0"/><w:spacing w:before="0" w:after="0"/><w:jc w:val="'+(o.jc||'left')+'"/></w:pPr>'+run(l,i&&o.small?{sz:13,color:'5A6475'}:o)+'</w:p>';}).join('');
+    return '<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(o.span?'<w:gridSpan w:val="'+o.span+'"/>':'')+(o.vm?'<w:vMerge'+(o.vm==='r'?' w:val="restart"':'')+'/>':'')+'<w:shd w:val="clear" w:color="auto" w:fill="'+(o.fill||'FFFFFF')+'"/><w:vAlign w:val="center"/></w:tcPr>'+ps+'</w:tc>';}
+  var x='<w:tbl xmlns:w="'+WN2+'"><w:tblPr><w:bidiVisual w:val="0"/><w:tblW w:w="9800" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>'+B+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+W.map(function(w){return '<w:gridCol w:w="'+w+'"/>';}).join('')+'</w:tblGrid>';
+  var H={fill:'233A5E',color:'FFFFFF',b:true,jc:'center'};
+  x+='<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>'+['Week','Day','Date','Course Plan','Activities','Submissions'].map(function(t,i){return cell(W[i],[t],H);}).join('')+'</w:tr>';
+  var prevW=0,band=0;
+  R.forEach(function(r){var first=r.w!==prevW;if(first)band++;prevW=r.w;var vac=S.vac[r.w]!==undefined,f=band%2?'FFFFFF':'F2F5F9',v=S.rows[r.key]||{};
+    x+='<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(W[0],first?['W'+r.w]:[],{fill:'E9EEF5',b:true,jc:'center',color:'233A5E',vm:first?'r':'c'})+cell(W[1],[r.day],{fill:f,jc:'center'})+cell(W[2],[gDate(r.d),hDate(r.d)],{fill:f,jc:'center',small:true});
+    if(vac)x+=cell(W[3]+W[4]+W[5],[String(S.vac[r.w]||'').trim()||'Vacation'],{fill:'F2F2F2',i:true,b:true,jc:'center',span:3,color:'5A6475'});
+    else x+=cell(W[3],String(v.p||'').split('\n').map(function(s){return s.trim();}).filter(Boolean),{fill:f})+cell(W[4],String(v.a||'').split('\n').map(function(s){return s.trim();}).filter(Boolean),{fill:f})+cell(W[5],sub.at[r.key]||[],{fill:f,b:true,color:'0E7C7B',jc:'center'});
+    x+='</w:tr>';});
+  return doc.importNode(DQU.parse(x+'</w:tbl>').documentElement,true);}
+
 function generate(){
   var r=checks();
   if(r.P.length){$('sGen').scrollIntoView();toast('Please complete the items marked in red first.');return;}
@@ -463,7 +535,8 @@ function generate(){
       var nC=Math.max(L.length,1), colW=Math.max(430,Math.min(700,Math.floor(5200/nC))), taskW=9800-560-colW*nC;
       var widths=[560,Math.max(2400,taskW)].concat(L.map(function(){return colW;}));
       var mtab=DQU.table(doc,widths,rows,{leftCols:[1],tintCols:[0,1],boldCols:[0]});
-      var leg=DQU.textParagraphs(root,'{{P:MATRIX}}','✓ = the task assesses the CLO. CLO codes as in Table 1; tasks as in Table 2.');
+      var leg=DQU.textParagraphs(root,'{{P:MATRIX}}',' = the task assesses the CLO. CLO codes as in Table 1; tasks as in Table 2.');
+      if(leg[0]){var r0=DQU.els(leg[0],'r')[0],sr=DQU.parse('<w:r xmlns:w="'+DQU.W+'"><w:rPr><w:b/><w:color w:val="0E7C7B"/></w:rPr><w:sym w:font="Wingdings 2" w:char="F050"/></w:r>').documentElement;leg[0].insertBefore(doc.importNode(sr,true),r0||null);}
       DQU.replacePar(root,'{{P:MATRIX}}',[mtab].concat(leg));
       // images + notes
       function block(token,list,note){
@@ -472,7 +545,7 @@ function generate(){
         nodes=nodes.concat(DQU.textParagraphs(root,token,note||''));
         DQU.replacePar(root,token,nodes);
       }
-      block('{{P:SCHEDULE}}',imgs.sched,st.schedText);
+      DQU.replacePar(root,'{{P:SCHEDULE}}',[schWord(doc)].concat(DQU.textParagraphs(root,'{{P:SCHEDULE}}',st.schedText||'')));
       if(studio) block('{{P:PROJECT}}',imgs.proj,st.projText);
       // three signed samples: side by side when upright, one under another when landscape
       (function(){var model=DQU.closest(DQU.tokenT(root,'{{P:SIGNS}}'),'p'),wide=imgs.signs.some(function(im){return im.w>im.h;}),ps=imgs.signs.map(function(im){return wide?pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,4300000,2450000):pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,1950000,2750000);});
@@ -501,8 +574,8 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061200"></script>
+<script src="assets/watch.js?v=202612061330"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061200"></script>
+<script src="assets/update.js?v=202612061330"></script>
 </body>
 </html>

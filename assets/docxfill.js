@@ -138,7 +138,9 @@
         var bold = head || (opts.boldCols || [0]).indexOf(ci) >= 0 || cell === '✓';
         x += '<w:tc><w:tcPr><w:tcW w:w="' + widthsDxa[ci] + '" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="' + fill + '"/><w:vAlign w:val="center"/></w:tcPr>' +
           '<w:p><w:pPr><w:bidi w:val="0"/><w:spacing w:before="0" w:after="0"/><w:jc w:val="' + ((opts.leftCols || []).indexOf(ci) >= 0 && !head ? 'left' : 'center') + '"/></w:pPr>' +
-          '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' + (bold ? '<w:b/>' : '') + '<w:color w:val="' + color + '"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">' + esc(cell) + '</w:t></w:r></w:p></w:tc>';
+          (cell === '✓'
+            ? '<w:r><w:rPr><w:b/><w:color w:val="' + color + '"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:sym w:font="Wingdings 2" w:char="F050"/></w:r>' /* a check mark every Word shows (Arial has no ✓) */
+            : '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' + (bold ? '<w:b/>' : '') + '<w:color w:val="' + color + '"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">' + esc(cell) + '</w:t></w:r>') + '</w:p></w:tc>';
       });
       x += '</w:tr>';
     });
@@ -178,10 +180,34 @@
   var LOCK = '<w:documentProtection w:edit="readOnly" w:enforcement="1" w:cryptProviderType="rsaAES" w:cryptAlgorithmClass="hash" w:cryptAlgorithmType="typeAny" w:cryptAlgorithmSid="14" w:cryptSpinCount="100000" w:hash="Qpxs5agL/LLshEiqPUVr1u8L+nhvRxK2mpNI/0w4Avf4quisW/dXVMuoYRBZH+l9QqH3v3l+NL0N8M0zGRGe0A==" w:salt="28WQyi6GX6Xz6bocDjW3Wg=="/>';
   // settings.xml children that must come after w:documentProtection (ECMA-376 CT_Settings order)
   var AFTER_LOCK = ['autoFormatOverride', 'styleLockTheme', 'styleLockQFSet', 'defaultTabStop', 'autoHyphenation', 'characterSpacingControl', 'compat', 'rsids'];
+  /* The table of contents stays updatable in the locked file: its content control becomes an editable
+     region for everyone (permStart/permEnd), and Word is asked to update the fields when the file opens. */
+  function tocEditable(zip) {
+    var f = zip.file('word/document.xml');
+    if (!f) return Promise.resolve(false);
+    return f.async('string').then(function (d) {
+      var k = d.search(/<w:instrText[^>]*>\s*TOC\s/);
+      if (k < 0) return false;
+      var a = d.lastIndexOf('<w:sdtContent>', k), e = d.indexOf('</w:sdtContent>', k);
+      if (a < 0 || e < 0) return false;
+      if (d.slice(a, e).indexOf('<w:permStart') < 0) {
+        a += '<w:sdtContent>'.length;
+        d = d.slice(0, a) + '<w:permStart w:id="9001" w:edGrp="everyone"/>' + d.slice(a, e) + '<w:permEnd w:id="9001"/>' + d.slice(e);
+        zip.file('word/document.xml', d);
+      }
+      return true;
+    });
+  }
   function lock(zip) {
     var f = zip.file('word/settings.xml');
     if (!f) return Promise.resolve(zip);
-    return f.async('string').then(function (x) {
+    return tocEditable(zip).then(function (hasToc) { return f.async('string').then(function (x) {
+      if (hasToc && x.indexOf('<w:updateFields') < 0) {
+        var m = x.search(/<w:(hdrShapeDefaults|footnotePr|endnotePr|compat|docVars|rsids)\b/);
+        var u = '<w:updateFields w:val="true"/>';
+        x = m >= 0 ? x.slice(0, m) + u + x.slice(m) : x.replace('</w:settings>', u + '</w:settings>');
+      }
+      return x; }); }).then(function (x) {
       x = x.replace(/<w:documentProtection\b[^>]*\/>/g, '');
       var at = -1;
       AFTER_LOCK.forEach(function (t) { var i = x.indexOf('<w:' + t + ' '); if (i < 0) i = x.indexOf('<w:' + t + '>'); if (i < 0) i = x.indexOf('<w:' + t + '/'); if (i >= 0 && (at < 0 || i < at)) at = i; });

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061200">
+<link rel="stylesheet" href="assets/gen.css?v=202612061330">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -92,10 +92,11 @@
 .cares tr.s td{background:#F7F9FC;font-weight:600}.cares tr.s td:first-child,.cares tr.p td:first-child{text-align:left}
 .cares tr.real td{background:#FFF2CC;font-weight:800;color:var(--navy)}
 .cares tr.p td{background:#4C3D8E;color:#fff;font-weight:700}
+.cares.ind input{width:76px;padding:6px 4px;text-align:center}.cares td.lb{text-align:left;font-weight:700;color:var(--navy);background:var(--tint-navy)}
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061200">
+<link rel="stylesheet" href="assets/header.css?v=202612061330">
 </head>
 <body>
 
@@ -205,7 +206,7 @@
 <p class="help" id="s4help"></p>
 <div class="part" id="pTopics"><h3>C. Topics not covered</h3><div data-rows="TOPICS"></div></div>
 <div class="part" id="pPrev"><h3>D. Improvement actions from last offering</h3><div data-rows="PREV"></div></div>
-<div class="part" id="pEval"><h3>E. Overall student evaluation and comments <span class="req" style="color:var(--red)">*</span></h3><p class="help2">Add the screenshot(s) of the course evaluation survey results, each with an optional comment under it, and your overall comment at the end.</p><div data-fig="EVAL"></div><div data-box="EVAL"></div></div>
+<div class="part" id="pEval"><h3>E. Overall student evaluation and comments <span class="req" style="color:var(--red)">*</span></h3><p class="help2">The indirect assessment of every CLO from the student survey: the scores, the chart drawn from them and the link to the survey responses. Your overall comment under them is optional.</p><div id="indBox"></div><div class="f" style="margin-top:14px"><label>Overall comment (optional)</label><div data-box="EVAL"></div></div></div>
 <div class="part" id="pDiff" hidden><h3>C. Difficulties and challenges</h3><div data-rows="DIFF"></div></div>
 <div class="part"><h3 id="planH">F. Course improvement plan</h3><p class="help2">Every CLO below the 75% target needs an improvement action here.</p><div data-rows="PLAN"></div></div>
 <div class="part" id="pAppr" hidden><h3>E. Report approval</h3><p class="help2">Filled in as in the Department’s approved training report; change it to your council decision if it differs.</p>
@@ -214,11 +215,11 @@
 
 <section class="card rv" id="s5" data-title="CLO methodology">
 <header><span class="sn">5</span><h2 id="s5h">CLO assessment methodology</h2></header>
-<p class="help" id="s5help">Section G. The matrix is made from your assessment plan, and the CLO assessment from the marks you enter. For parts 3 and 4 you can add several images from your CLO Excel file, each with an optional comment under it.</p>
+<p class="help" id="s5help">Section G. The matrix is made from your assessment plan, the CLO assessment from the marks you enter, and the rubric and the comparison from the results and the indirect scores. Nothing needs an image.</p>
 <div class="part"><h3>1. CLO and assignment methods matrix</h3><div id="g1prev"></div><div data-fig="G1"></div></div>
 <div class="part"><h3>2. CLO assessment <span class="req" style="color:var(--red)">*</span></h3><p class="help2" id="caHelp"></p><div id="caBox"></div></div>
-<div class="part"><h3>3. CLO assessment rubric <span class="req" style="color:var(--red)">*</span></h3><div data-fig="G3"></div></div>
-<div class="part"><h3>4. CLO direct and indirect comparison results <span class="req" style="color:var(--red)">*</span></h3><p class="help2">Add the link to the indirect-assessment questionnaire responses in the comment under the image, if you have it.</p><div data-fig="G4"></div></div>
+<div class="part"><h3>3. CLO assessment rubric</h3><p class="help2">Made for you: the level of every CLO in the direct and the indirect assessment.</p><div id="g3prev"></div></div>
+<div class="part"><h3>4. CLO direct and indirect comparison results</h3><p class="help2" id="g4help">Made for you: direct assessment = the actual level of each CLO ÷ 20; indirect assessment = the scores of section E. Your comment under it is optional.</p><div id="g4ind"></div><div id="g4prev"></div><div class="f" style="margin-top:14px"><label>Comment (optional)</label><div data-box="G4"></div></div></div>
 </section>
 
 <section class="card rv" id="sGen" data-title="Generate">
@@ -243,9 +244,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061200"></script>
-<script src="assets/docxfill.js?v=202612061200"></script>
-<script src="assets/cloengine.js?v=202612061200"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061330"></script>
+<script src="assets/docxfill.js?v=202612061330"></script>
+<script src="assets/cloengine.js?v=202612061330"></script>
 <script>
 (function(){
 'use strict';
@@ -356,7 +357,7 @@ function init(){
     $('s4').dataset.title='Challenges and plan'; $('s4h').textContent='Difficulties, improvement plan and approval';
     $('s4help').textContent='Sections C, D and E of the TP-156 form.';
     $('s5').dataset.title='Direct and indirect CLOs'; $('s5h').textContent='Direct and indirect CLOs assessment';
-    $('s5help').textContent='Section F of the training report. The matrix is made from your assessment plan, and the CLO assessment from the marks you enter. For parts 3 and 4 you can add several images from your CLO Excel file, each with an optional comment under it.';
+    $('s5help').textContent='Section F of the training report. The matrix is made from your assessment plan, the CLO assessment from the marks you enter, and the rubric and the comparison from the results and the indirect scores entered in part 4.';$('g4ind').appendChild($('indBox'));$('g4help').textContent='Enter the indirect assessment of every CLO (out of 5) from the student survey and the link to the responses; the comparison is made for you (direct assessment = actual level ÷ 20). Your comment under it is optional.';
   } else $('s4help').textContent='Sections C to F of the TP-154 form. Where a table has nothing to report, tick the box under it instead of leaving it empty.';
   // section
   var secOpts=planC?[['','Choose…'],['Male','Male section'],['Female','Female section'],['Combined','Combined report (M & F) – course coordinator']]:[[interior?'Female':'Male',interior?'Female section':'Male section']];
@@ -364,7 +365,7 @@ function init(){
   if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
   $('section').value=st.section||'';
   $('secHint').textContent=planC?'Each section instructor makes the report of the section; the course coordinator also makes the combined report of both sections.':'';
-  $('section').addEventListener('change',function(){var old=st.section||'';st.caSaved=st.caSaved||{};st.caSaved[old]=st.ca||null;st.section=$('section').value;st.ca=st.caSaved[st.section]||null;caRender();renderClos(true);$('section').classList.remove('invalid');if(st.section==='Combined'&&!st.nsec){st.nsec='2';$('nsec').value='2';}save();checks();});
+  $('section').addEventListener('change',function(){var old=st.section||'';st.caSaved=st.caSaved||{};st.caSaved[old]=st.ca||null;st.section=$('section').value;st.ca=st.caSaved[st.section]||null;st.indSaved=st.indSaved||{};st.indSaved[old]={ind:st.ind,link:st.link};var sv=st.indSaved[st.section]||{};st.ind=sv.ind||{};st.link=sv.link||'';caRender();indRender();renderClos(true);$('section').classList.remove('invalid');if(st.section==='Combined'&&!st.nsec){st.nsec='2';$('nsec').value='2';}save();checks();});
   ['instructor','coord','fsup','floc','nsec','rdate'].forEach(function(id){var el=$(id);el.value=st[id]||'';el.addEventListener('input',function(){st[id]=el.value;el.classList.remove('invalid');saveSoon();
     if(id==='instructor'){try{var m=JSON.parse(localStorage.getItem('dqu_me')||'{}');m.instructor=el.value;localStorage.setItem('dqu_me',JSON.stringify(m));}catch(e){}}checks();});});
   if(!st.coord&&!FE){st.coord=st.instructor;$('coord').value=st.coord;}
@@ -424,7 +425,7 @@ function chartImage(){var cv=document.createElement('canvas');cv.width=1400;cv.h
 /* ---------- text boxes ---------- */
 function buildBox(el){var key=el.dataset.box;
   var ta=document.createElement('textarea');ta.rows=4;ta.value=st.box[key]||'';ta.id='box_'+key;
-  ta.placeholder=key==='GRADES'?'Your comment under the curve. Each line becomes one paragraph.':(key==='EVAL'?'Your overall comment (optional when you added images). Each line becomes one paragraph.':'Type here. Each line becomes one paragraph.');
+  ta.placeholder=key==='GRADES'?'Your comment under the curve. Each line becomes one paragraph.':(key==='EVAL'||key==='G4'?'Optional. Each line becomes one paragraph.':'Type here. Each line becomes one paragraph.');
   ta.addEventListener('input',function(){st.box[key]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});el.appendChild(ta);}
 
 /* ---------- figures: several images, each with an optional comment under it ---------- */
@@ -522,7 +523,8 @@ function renderClos(keepEdit){
       mark(); box.appendChild(d);});
   });
   save(); g1Preview();
-  if(!keepEdit&&$('caBox'))caRender();
+  if(!keepEdit&&$('caBox')){caRender();indRender();}
+  g34Preview();
 }
 function g1Preview(){var el=$('g1prev');if(!el)return;var M=matrixRows(planInfo());
   if(!M){el.innerHTML='<div class="hint" style="margin:0 0 6px">The matrix cannot be made from the plan, because the plan does not link every work to its CLOs. Load your FDM or Assessment Record file in section 3, or add an image of the matrix.</div>';return;}
@@ -660,15 +662,15 @@ function caLoadSections(files){
       var sec=d.st.section;if(sec!=='Male'&&sec!=='Female'){err=nm+' is not a section report (it is '+(sec||'without a section')+').';return;}
       if(by[sec]){err='Both files are '+sec.toLowerCase()+' section reports. Choose one male and one female report.';return;}
       var ca=d.st.ca;if(!ca||!ca.items||!ca.items.length||!(ca.students||[]).some(caFilled)){err=nm+' has no CLO assessment (G2). Make the section report with the new page first.';return;}
-      by[sec]={file:nm,sem:d.sem,ca:ca,ind:d.st.ind||null};});
+      by[sec]={file:nm,sem:d.sem,ca:ca,ind:d.st.ind||null,link:d.st.link||''};});
     if(!err&&(!by.Male||!by.Female))err='Choose one male and one female report.';
     if(!err&&by.Male.sem!==by.Female.sem)err='The two reports are of different semesters ('+by.Male.sem+' and '+by.Female.sem+').';
     if(!err&&!caSame(by.Male.ca.items,by.Female.ca.items))err='The assessment items of the two sections are not the same (name, max mark or CLOs). The combined table needs the same items in the same order; ask the instructors to make them identical.';
     if(err){caMsg('bad',err+' Nothing was changed.');return;}
     var sm=by.Male.ca.students.filter(caFilled),sf=by.Female.ca.students.filter(caFilled);
     st.ca={items:JSON.parse(JSON.stringify(by.Male.ca.items)),students:JSON.parse(JSON.stringify(sm.concat(sf))),
-      merged:{M:{file:by.Male.file,n:sm.length,sem:by.Male.sem,ind:by.Male.ind},F:{file:by.Female.file,n:sf.length,sem:by.Female.sem,ind:by.Female.ind}}};
-    save();caRender();renderClos(true);checks();
+      merged:{M:{file:by.Male.file,n:sm.length,sem:by.Male.sem,ind:by.Male.ind,link:by.Male.link},F:{file:by.Female.file,n:sf.length,sem:by.Female.sem,ind:by.Female.ind,link:by.Female.link}}};
+    save();caRender();indRender();renderClos(true);checks();
     caMsg('ok','Loaded: '+sm.length+' male and '+sf.length+' female students, '+st.ca.items.length+' items. The results below are calculated for all '+(sm.length+sf.length)+' students together.');
   });}
 /* the results table: the same as in the report and the left part of the CLO sheet */
@@ -693,7 +695,7 @@ function caShowResults(){var el=$('caRes');if(!el)return;var P=caProblems(),R=ca
   h+='<div class="hint">Real Average of each CLO = the actual level in section 3 (filled for you and locked).</div>';
   el.innerHTML=h;$('caXls')&&($('caXls').disabled=false);}
 function caSectionCode(){return st.section==='Combined'?'MF':(st.section==='Female'?'F':'M');}
-function caXlsxBlob(){var S=caStudents();var z=CLOE.buildXlsx(JSZip,{code:C.code,title:C.title,sem:DQU.semesterNow(),section:caSectionCode(),stamp:DQU.STAMP},
+function caXlsxBlob(){var S=caStudents();var z=CLOE.buildXlsx(JSZip,{code:C.code,title:C.title,sem:DQU.semesterNow(),section:caSectionCode(),stamp:DQU.STAMP,ind:st.ind||{},levels:function(v){return LEVELS[levelOf(v)][0];}},
     st.ca.items.map(function(it){return {n:it.n,max:CLOE.num(it.max),c:it.c};}),S,caCodes(),caPlos());
   return z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
 function caDownload(){if(caProblems().length){toast('Complete the CLO assessment first.');return;}
@@ -719,6 +721,102 @@ function caWordTable(doc,cw){var R=caResult(),M=caTableModel(R),n=M.cols.length,
   M.sums.forEach(function(r,si){var real=si===2,c=cell(r[0],{w:span(0,3),span:3,fill:'F2F2F2',b:true,jc:'left'});r.slice(1).forEach(function(t,i){c+=cell(t,{w:widths[3+i],fill:real?'FFF2CC':'FFFFFF',b:real});});x+='<w:tr><w:trPr><w:cantSplit/></w:trPr>'+c+'</w:tr>';});
   var c=cell('PLOs',Object.assign({},H,{w:span(0,3),span:3}));M.plo.slice(1).forEach(function(t,i){c+=cell(t,Object.assign({},H,{w:widths[3+i]}));});x+='<w:tr><w:trPr><w:cantSplit/></w:trPr>'+c+'</w:tr>';
   x+='</w:tbl>';return doc.importNode(DQU.parse(x).documentElement,true);}
+
+/* ---------- E (indirect assessment), G4 (direct and indirect comparison), G3 (rubric) ---------- */
+var LEVELS=[['Exceeds Expectation','Fully Satisfied',4.5],['Meets Expectation','Adequately Satisfied',3.5],['Developing Expectations','Somewhat Satisfied',2.5],['Below Expectations','Barely Satisfied',1.5],['Not Accepted','Not Satisfied',-1]]; // approved 6 Dec 2026
+function levelOf(v){if(v===null||v===undefined||!isFinite(v))return -1;var r=xround(v,2);for(var i=0;i<LEVELS.length;i++)if(r>=LEVELS[i][2])return i;return LEVELS.length-1;}
+function indVal(c){var v=numv(st.ind&&st.ind[c]);return v===null?null:v;}
+function dirVal(c){var v=numv(st.act[c]);return v===null?null:v/20;}
+function indOk(){return cloList().every(function(c){var v=indVal(c.c);return v!==null&&v>=0&&v<=5;});}
+function linkLines(){return lines(st.link).filter(function(l){return /^https?:\/\/\S+$/i.test(l);});}
+function indCombined(){var m=st.ca&&st.ca.merged;if(!m)return null;var a=m.M.ind||{},b=m.F.ind||{},o={},miss=[];
+  cloList().forEach(function(c){var x=numv(a[c.c]),y=numv(b[c.c]);if(x===null||y===null)miss.push(c.c);else o[c.c]=String((x+y)/2);});return {v:o,miss:miss};}
+function indProblems(){var P=[],L=cloList(),pre=FE?'F4':'E';
+  if(st.section==='Combined'){var ic=indCombined();if(!ic)P.push(pre+': load the two section reports in '+(FE?'F2':'G2')+'; the indirect scores are their average.');else if(ic.miss.length)P.push(pre+': the section reports have no indirect score for CLO '+ic.miss.join(', ')+'. Make the section reports again with the new page.');}
+  else{var miss=[],bad=[];L.forEach(function(c){var s=String(st.ind&&st.ind[c.c]||'').trim(),v=numv(s);if(s==='')miss.push(c.c);else if(v===null||v<0||v>5)bad.push(c.c);});
+    if(miss.length)P.push(pre+': enter the indirect assessment score (out of 5) of CLO '+miss.join(', ')+'.');
+    if(bad.length)P.push(pre+': the score of CLO '+bad.join(', ')+' must be a number from 0 to 5.');}
+  if(!linkLines().length)P.push(pre+': enter the link to the indirect-assessment questionnaire responses (starting with https://).');
+  else if(lines(st.link).length!==linkLines().length)P.push(pre+': each line of the questionnaire link box must be one link starting with https://.');
+  return P;}
+function indRender(){var box=$('indBox');if(!box||!st)return;st.ind=st.ind||{};var L=cloList(),comb=st.section==='Combined';
+  if(comb){var ic=indCombined();if(ic){st.ind=ic.v;var m=st.ca.merged;if(!String(st.link||'').trim()){var ls=[];[m.M.link,m.F.link].forEach(function(x){lines(x).forEach(function(l){if(ls.indexOf(l)<0)ls.push(l);});});st.link=ls.join('\n');}}}
+  var h='<div class="cagrid"><table class="cares ind"><tr><th>CLOs</th>'+L.map(function(c){return '<th>'+c.c+'</th>';}).join('')+'</tr>'+
+    '<tr><td class="lb">Indirect assessment (out of 5)</td>'+L.map(function(c){return '<td><input type="text" inputmode="decimal" data-c="'+c.c+'" aria-label="Score of CLO '+c.c+'"'+(comb?' readonly':'')+'></td>';}).join('')+'</tr>'+
+    '<tr class="w"><td class="lb">Percentage</td>'+L.map(function(c){return '<td data-p="'+c.c+'"></td>';}).join('')+'</tr></table></div>'+
+    (comb?'<div class="hint">Combined report: the average of the scores in the two section reports (locked).</div>':'<div class="hint">The CLOs come from section 3. Enter the score of each CLO from the student survey (out of 5); the percentage is the score × 20.</div>')+
+    '<div class="chartbox" style="margin-top:12px"><canvas id="indChart" width="1400" height="700" aria-label="Indirect assessment chart"></canvas></div>'+
+    '<div class="f" style="margin-top:6px"><label for="indLink">In-direct assessment questionnaire responses link <span class="req">*</span></label><textarea id="indLink" rows="2" placeholder="https://forms.cloud.microsoft/… (one link per line)"></textarea></div>';
+  box.innerHTML=h;
+  [].forEach.call(box.querySelectorAll('input[data-c]'),function(inp){var c=inp.dataset.c;inp.value=st.ind[c]==null?'':(comb?fmt2x(numv(st.ind[c])):st.ind[c]);
+    inp.addEventListener('input',function(){inp.value=inp.value.replace(/[^\d.,]/g,'');st.ind[c]=inp.value.replace(',','.');indShow();saveSoon();checks();});});
+  var lk=$('indLink');lk.value=st.link||'';lk.addEventListener('input',function(){st.link=lk.value;lk.classList.remove('invalid');saveSoon();checks();});
+  indShow();}
+function fmt2x(v){return v===null||v===undefined?'':xround(v,2).toFixed(2);}
+function indShow(){var L=cloList();[].forEach.call(document.querySelectorAll('#indBox [data-p]'),function(td){var v=indVal(td.dataset.p);td.textContent=v===null?'':fmt2x(v*20)+'%';});
+  [].forEach.call(document.querySelectorAll('#indBox input[data-c]'),function(inp){var s=inp.value.trim(),v=numv(s);inp.classList.toggle('invalid',s!==''&&(v===null||v<0||v>5));});
+  barChart($('indChart'),L.map(function(c){return c.c;}),[{name:'Indirect Assessment',color:'#5B9BD5',vals:L.map(function(c){return indVal(c.c);})}],'Indirect Assessment (out of 5)');
+  g34Preview();}
+/* bar chart drawn in the page and put in the report as an image; scale 0–5 */
+function barChart(cv,cats,series,title){if(!cv)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height,L=120,R=40,T=90,B=150,top=5;
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#262626';g.font='bold 34px Calibri, Carlito, Arial, sans-serif';g.textAlign='center';g.fillText(title,W/2,52);
+  g.font='26px Calibri, Carlito, Arial, sans-serif';g.strokeStyle='#D9D9D9';g.lineWidth=2;
+  for(var v=0;v<=top+1e-9;v+=0.5){var y=T+(H-T-B)*(1-v/top);g.beginPath();g.moveTo(L,y);g.lineTo(W-R,y);g.stroke();g.fillStyle='#404040';g.textAlign='right';g.fillText(v.toFixed(2),L-14,y+9);}
+  var n=Math.max(1,cats.length),gw=(W-L-R)/n,k=series.length,bw=Math.min(90,gw*0.7/k);
+  cats.forEach(function(c,i){var x0=L+gw*i+gw/2-bw*k/2;g.fillStyle='#404040';g.textAlign='center';g.font='26px Calibri, Carlito, Arial, sans-serif';g.fillText(c,L+gw*i+gw/2,H-B+40);
+    series.forEach(function(s,j){var v=s.vals[i];if(v===null||v===undefined||!isFinite(v))return;var vv=Math.max(0,Math.min(top,v)),y=T+(H-T-B)*(1-vv/top);g.fillStyle=s.color;g.fillRect(x0+bw*j,y,bw-6,H-B-y);
+      g.fillStyle='#262626';g.font='bold 22px Calibri, Carlito, Arial, sans-serif';g.fillText(xround(v,2).toFixed(2),x0+bw*j+(bw-6)/2,y-10);});});
+  var lx=W/2-series.length*170,ly=H-50;g.font='26px Calibri, Carlito, Arial, sans-serif';g.textAlign='left';
+  series.forEach(function(s,j){g.fillStyle=s.color;g.fillRect(lx+j*340,ly-20,26,26);g.fillStyle='#404040';g.fillText(s.name,lx+j*340+36,ly+2);});}
+function canvasPng(draw,w,h){var cv=document.createElement('canvas');cv.width=w;cv.height=h;draw(cv);
+  return new Promise(function(res){cv.toBlob(function(b){b.arrayBuffer().then(function(buf){res({w:w,h:h,bytes:new Uint8Array(buf)});});},'image/png');});}
+function g4Model(){var L=cloList();return L.map(function(c){var d=dirVal(c.c),i=indVal(c.c);return {c:c.c,d:d,i:i,ld:levelOf(d),li:levelOf(i)};});}
+function g34Preview(){var el4=$('g4prev'),el3=$('g3prev');if(!el4||!el3)return;var M=g4Model(),ready=M.length&&M.every(function(x){return x.d!==null&&x.i!==null;});
+  if(!ready){var t='<div class="hint" style="margin:0 0 6px">Made for you when the CLO assessment ('+(FE?'F2':'G2')+') and the indirect scores ('+(FE?'below':'section E')+') are complete.</div>';el4.innerHTML=t;el3.innerHTML=t;return;}
+  var h='<div class="cagrid"><table class="cares"><tr><th>CLOs</th>'+M.map(function(x){return '<th>'+x.c+'</th>';}).join('')+'</tr>'+
+    '<tr><td class="lb">Direct Assessment</td>'+M.map(function(x){return '<td>'+fmt2x(x.d)+'</td>';}).join('')+'</tr>'+
+    '<tr class="w"><td class="lb">Direct (%)</td>'+M.map(function(x){return '<td>'+fmt2x(x.d*20)+'%</td>';}).join('')+'</tr>'+
+    '<tr><td class="lb">Indirect Assessment</td>'+M.map(function(x){return '<td>'+fmt2x(x.i)+'</td>';}).join('')+'</tr>'+
+    '<tr class="w"><td class="lb">Indirect (%)</td>'+M.map(function(x){return '<td>'+fmt2x(x.i*20)+'%</td>';}).join('')+'</tr>'+
+    '<tr><td class="lb">Direct level</td>'+M.map(function(x){return '<td style="white-space:normal">'+LEVELS[x.ld][0]+'</td>';}).join('')+'</tr>'+
+    '<tr><td class="lb">Indirect level</td>'+M.map(function(x){return '<td style="white-space:normal">'+LEVELS[x.li][0]+'</td>';}).join('')+'</tr></table></div>'+
+    '<div class="chartbox" style="margin-top:12px"><canvas id="g4Chart" width="1400" height="700"></canvas></div>';
+  el4.innerHTML=h;barChart($('g4Chart'),M.map(function(x){return x.c;}),[{name:'Direct Assessment',color:'#A5A5A5',vals:M.map(function(x){return x.d;})},{name:'Indirect Assessment',color:'#5B9BD5',vals:M.map(function(x){return x.i;})}],'Direct and Indirect Assessment (out of 5)');
+  var r='<div class="hint" style="margin:0 0 6px">✓ : Direct Assessment &nbsp;&nbsp; ✗ : Indirect Assessment</div><div class="cagrid"><table class="cares"><tr><th>CLOs</th>'+M.map(function(x){return '<th>'+x.c+'</th>';}).join('')+'</tr>';
+  LEVELS.forEach(function(Lv,li){r+='<tr><td class="lb" style="white-space:normal">'+Lv[0]+' / '+Lv[1]+'</td>'+M.map(function(x){return '<td style="color:var(--teal);font-weight:800">'+(x.ld===li?'✓':'')+(x.li===li?' ✗':'')+'</td>';}).join('')+'</tr>';});
+  el3.innerHTML=r+'</table></div><div class="hint">Levels: 4.50–5.00, 3.50–4.49, 2.50–3.49, 1.50–2.49, below 1.50 (out of 5).</div>';}
+/* ---------- Word parts ---------- */
+function symRun(ch,color){return '<w:r><w:rPr><w:b/><w:color w:val="'+color+'"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:sym w:font="Wingdings 2" w:char="'+ch+'"/></w:r>';}
+function wTable(doc,widths,rows){ // rows: [{cells:[{t,fill,color,b,jc,span,runs}], header:bool}]
+  var tot=widths.reduce(function(a,b){return a+b;},0),B='<w:top w:val="single" w:sz="4" w:color="A6A6A6"/><w:left w:val="single" w:sz="4" w:color="A6A6A6"/><w:bottom w:val="single" w:sz="4" w:color="A6A6A6"/><w:right w:val="single" w:sz="4" w:color="A6A6A6"/><w:insideH w:val="single" w:sz="4" w:color="A6A6A6"/><w:insideV w:val="single" w:sz="4" w:color="A6A6A6"/>';
+  var x='<w:tbl xmlns:w="'+WN+'"><w:tblPr><w:bidiVisual w:val="0"/><w:tblW w:w="'+tot+'" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>'+B+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="50" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:right w:w="50" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+widths.map(function(w){return '<w:gridCol w:w="'+w+'"/>';}).join('')+'</w:tblGrid>';
+  rows.forEach(function(r){x+='<w:tr><w:trPr>'+(r.header?'<w:tblHeader/>':'')+'<w:cantSplit/></w:trPr>';var k=0;
+    r.cells.forEach(function(c){var sp=c.span||1,w=0;for(var i=k;i<k+sp;i++)w+=widths[i];k+=sp;
+      var run=c.runs!==undefined?c.runs:'<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+(c.b?'<w:b/><w:bCs/>':'')+'<w:color w:val="'+(c.color||'000000')+'"/><w:sz w:val="'+(c.sz||16)+'"/><w:szCs w:val="'+(c.sz||16)+'"/></w:rPr><w:t xml:space="preserve">'+DQU.esc(c.t||'')+'</w:t></w:r>';
+      x+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(sp>1?'<w:gridSpan w:val="'+sp+'"/>':'')+'<w:shd w:val="clear" w:color="auto" w:fill="'+(c.fill||'FFFFFF')+'"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:bidi w:val="0"/><w:spacing w:before="0" w:after="0"/><w:jc w:val="'+(c.jc||'center')+'"/></w:pPr>'+run+'</w:p></w:tc>';});
+    x+='</w:tr>';});
+  return doc.importNode(DQU.parse(x+'</w:tbl>').documentElement,true);}
+function colWidths(cw,first,n){var avail=cw-300,w=Math.max(520,Math.min(1100,Math.floor((avail-first)/Math.max(1,n))));return [Math.min(first,avail-w*n)].concat(Array(n).fill(w));}
+var HD={fill:'4C3D8E',color:'FFFFFF',b:true};
+function domRow(L){var cells=[Object.assign({t:'CLOs'},HD)],D=CLOE.domains(L.map(function(c){return c.c;}));D.forEach(function(x){if(x.codes.length)cells.push(Object.assign({t:x.name,span:x.codes.length},HD));});return {header:true,cells:cells};}
+function indWordTable(doc,cw){var L=cloList(),w=colWidths(cw,2600,L.length);
+  return wTable(doc,w,[domRow(L),{header:true,cells:[Object.assign({t:'Code'},HD)].concat(L.map(function(c){return Object.assign({t:c.c},HD);}))},
+    {cells:[{t:'Indirect Assessment (out of 5)',fill:'F2F2F2',b:true,jc:'left'}].concat(L.map(function(c){return {t:fmt2x(indVal(c.c))};}))},
+    {cells:[{t:'Percentage',fill:'F2F2F2',b:true,jc:'left'}].concat(L.map(function(c){return {t:fmt2x(indVal(c.c)*20)+'%'};}))}]);}
+function g4WordTable(doc,cw){var M=g4Model(),L=cloList(),w=colWidths(cw,2300,M.length);
+  function row(lbl,f,o){return {cells:[{t:lbl,fill:'F2F2F2',b:true,jc:'left'}].concat(M.map(function(x){return Object.assign({t:f(x)},o||{});}))};}
+  return wTable(doc,w,[domRow(L),{header:true,cells:[Object.assign({t:'Code'},HD)].concat(M.map(function(x){return Object.assign({t:x.c},HD);}))},
+    row('Direct Assessment',function(x){return fmt2x(x.d);},{b:true}),row('Direct Assessment (%)',function(x){return fmt2x(x.d*20)+'%';}),
+    row('Indirect Assessment',function(x){return fmt2x(x.i);},{b:true}),row('Indirect Assessment (%)',function(x){return fmt2x(x.i*20)+'%';}),
+    row('Direct level',function(x){return LEVELS[x.ld][0];},{sz:14}),row('Indirect level',function(x){return LEVELS[x.li][0];},{sz:14})]);}
+function g3WordTable(doc,cw){var M=g4Model(),L=cloList(),w=colWidths(cw,3200,M.length);
+  var rows=[domRow(L),{header:true,cells:[Object.assign({t:'Code'},HD)].concat(M.map(function(x){return Object.assign({t:x.c},HD);}))}];
+  var col=['00B050','00B050','4472C4','ED7D31','C00000'];
+  LEVELS.forEach(function(Lv,li){rows.push({cells:[{t:Lv[0]+' / '+Lv[1],color:col[li],b:true,jc:'left',sz:15,fill:'F2F2F2'}].concat(M.map(function(x){var r='';if(x.ld===li)r+=symRun('F050','00B050');if(x.ld===li&&x.li===li)r+='<w:r><w:t xml:space="preserve">  </w:t></w:r>';if(x.li===li)r+=symRun('F04F','2E75B6');return {runs:r};}))});});
+  return wTable(doc,w,rows);}
+function legendPar(doc,p){var q=p.cloneNode(true);var t=DQU.els(q,'r');t.forEach(function(r){r.parentNode.removeChild(r);});
+  var x=DQU.parse('<w:p xmlns:w="'+WN+'">'+symRun('F050','00B050')+'<w:r><w:rPr><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve"> : Direct Assessment          </w:t></w:r>'+symRun('F04F','2E75B6')+'<w:r><w:rPr><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve"> : Indirect Assessment</w:t></w:r></w:p>').documentElement;
+  [].slice.call(x.childNodes).forEach(function(n){q.appendChild(doc.importNode(n,true));});var ppr=DQU.els(q,'pPr')[0];if(ppr){var jc=DQU.els(ppr,'jc')[0];if(jc)jc.setAttributeNS(WN,'w:val','center');}return q;}
 
 /* ---------- load the plan from an FDM file ---------- */
 function msg(kind,text){var m=$('fdmMsg');m.hidden=false;m.className='fdmmsg '+kind;m.textContent=text;}
@@ -796,10 +894,9 @@ function problems(){
     if(!has&&!st.none[k])P.push(['“'+ROWS[k].cols[0]+'”: add a row, or tick “'+ROWS[k].none+'”','s4',null]);
     if(has&&(st.rows[k]||[]).some(function(r){return !String(r[0]).trim()&&r.some(function(x){return String(x).trim();});}))P.push(['“'+ROWS[k].cols[0]+'”: a row has no '+ROWS[k].cols[0].toLowerCase()+'.','s4',null]);});
   if(below.length&&st.none.PLAN)P.push(['CLO '+below.join(', ')+' is below the 75% target, so the improvement plan cannot be empty.','s4',null]);
-  if(!FE&&!boxFilled('EVAL'))P.push(['E: add the survey results (image) or write the overall student evaluation and comments.','s4','box_EVAL']);
+  indProblems().forEach(function(t){P.push([t,FE?'s5':'s4',null]);});
   var GL=FE?'F':'G';
   if(!matrixRows(planInfo())&&!figN('G1'))P.push([GL+'1: load your FDM file or Assessment Record (section 3) so the matrix can be made, or add an image of the matrix.','s5',null]);
-  ['G3','G4'].forEach(function(k,i){if(!figN(k))P.push([GL+(i+3)+': add the image(s) from your CLO Excel file.','s5',null]);});
   // warnings
   var ar=[];[['instructor','the instructor'],['coord','the coordinator'],['fsup','the field supervisor'],['floc','the location']].forEach(function(x){if(hasAr(st[x[0]]))ar.push(x[1]);});
   Object.keys(st.box).forEach(function(k){if(hasAr(st.box[k]))ar.push('a text box');});
@@ -841,7 +938,10 @@ function generate(){
   var btn=$('genBtn');btn.disabled=true;btn.textContent='Making the report…';
   var tpl=FE?'assets/templates/tp156.docx':'assets/templates/tp154.docx';
   var chart=null;
-  chartImage().then(function(c){chart=c;return fetch(tpl);}).then(function(x){if(!x.ok)throw new Error('The template could not be downloaded.');return x.arrayBuffer();})
+  var indPng=null,g4Png=null,L0=cloList(),M0=g4Model();
+  Promise.all([chartImage(),canvasPng(function(cv){barChart(cv,L0.map(function(c){return c.c;}),[{name:'Indirect Assessment',color:'#5B9BD5',vals:L0.map(function(c){return indVal(c.c);})}],'Indirect Assessment (out of 5)');},1400,700),
+    canvasPng(function(cv){barChart(cv,M0.map(function(x){return x.c;}),[{name:'Direct Assessment',color:'#A5A5A5',vals:M0.map(function(x){return x.d;})},{name:'Indirect Assessment',color:'#5B9BD5',vals:M0.map(function(x){return x.i;})}],'Direct and Indirect Assessment (out of 5)');},1400,700)])
+  .then(function(c){chart=c[0];indPng=c[1];g4Png=c[2];return fetch(tpl);}).then(function(x){if(!x.ok)throw new Error('The template could not be downloaded.');return x.arrayBuffer();})
   .then(function(b){return JSZip.loadAsync(b);}).then(function(zip){
     var pkg=new DQU.Package(zip);
     return Promise.all([zip.file('word/document.xml').async('string'),pkg.open(),zip.file('word/styles.xml').async('string')]).then(function(res){
@@ -882,8 +982,13 @@ function generate(){
           var tb=DQU.table(doc,[first,name].concat(M[0].slice(2).map(function(){return cwid;})),M,{leftCols:[1],tintCols:[0],boldCols:[0]});
           DQU.els(tb,'shd').forEach(function(s){var f=s.getAttributeNS(WN,'fill')||s.getAttribute('w:fill');if(f==='233A5E')s.setAttributeNS(WN,'w:fill','4C3D8E');if(f==='E9EEF5')s.setAttributeNS(WN,'w:fill','F2F2F2');});
           nodes.push(tb);}
+        function img(c){return pkg.imageParagraph(doc,p,c.bytes,'png',c.w,c.h,Math.min(maxW,5600000),3200000);}
+        function linkPars(){nodes.push(para('In-direct assessment questionnaire responses link:'));linkLines().forEach(function(l){nodes.push(para(l));});}
         if(k==='G2'){nodes.push(caWordTable(doc,cw));var nn=caNoneNote(caResult());if(nn)nodes.push(para('Note: '+nn));}
-        (k==='G2'?[]:(imgs[k]||[])).forEach(function(im){var ip=pkg.imageParagraph(doc,p,im.bytes,'jpeg',im.w,im.h,maxW,7000000),cl=lines(im.cap);
+        if(k==='EVAL'){nodes.push(indWordTable(doc,cw));nodes.push(img(indPng));linkPars();}
+        if(k==='G3'){nodes.push(legendPar(doc,p));nodes.push(g3WordTable(doc,cw));}
+        if(k==='G4'){nodes.push(g4WordTable(doc,cw));nodes.push(img(g4Png));if(FE)linkPars();}
+        (['G2','EVAL','G3','G4'].indexOf(k)>=0?[]:(imgs[k]||[])).forEach(function(im){var ip=pkg.imageParagraph(doc,p,im.bytes,'jpeg',im.w,im.h,maxW,7000000),cl=lines(im.cap);
           nodes.push(cl.length?keepNext(ip):ip);cl.forEach(function(line){nodes.push(para(line));});});
         lines(st.box[k]).forEach(function(line){nodes.push(para(line));});
         if(!nodes.length||nodes[nodes.length-1].localName!=='p')nodes.push(para(''));
@@ -905,8 +1010,8 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061200"></script>
+<script src="assets/watch.js?v=202612061330"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061200"></script>
+<script src="assets/update.js?v=202612061330"></script>
 </body>
 </html>

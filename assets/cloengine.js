@@ -157,6 +157,19 @@
       put(colL(domCol[x.k]) + rPlo, { s: '-', st: 1 }); if (!x.codes.length) put(colL(domFirst[x.k]) + rPlo, { s: '-', st: 1 });
     });
     put(colL(totCol) + rPlo, { s: '-', st: 1 });
+    // the direct and indirect comparison, as at the side of the approved sheet (Direct = Real Average / 20)
+    if (meta.ind) {
+      var r1 = rPlo + 2, lv = meta.levels || null;
+      put('D' + r1, { s: 'Code', st: 1 }); put('D' + (r1 + 1), { s: 'Direct Assessment', st: 4 }); put('D' + (r1 + 2), { s: 'Indirect Assessment', st: 4 });
+      if (lv) { put('D' + (r1 + 3), { s: 'Direct level', st: 4 }); put('D' + (r1 + 4), { s: 'Indirect level', st: 4 }); }
+      R.order.forEach(function (c) {
+        var L = colL(cloCol[c]), S = R.sum[c], real = S.met ? S.real : 0, iv = num(meta.ind[c]);
+        put(L + r1, { s: c, st: 1 });
+        put(L + (r1 + 1), { f: L + rReal + '/20', n: cv(real / 20), st: 2 });
+        put(L + (r1 + 2), iv === null ? { st: 2 } : { n: iv, st: 2 });
+        if (lv) { put(L + (r1 + 3), { s: lv(real / 20), st: 9 }); put(L + (r1 + 4), { s: iv === null ? '' : lv(iv), st: 9 }); }
+      });
+    }
     // sheet XML
     var byRow = {};
     Object.keys(cells).forEach(function (ref) { var r = rowOf(ref); (byRow[r] = byRow[r] || []).push(ref); });
@@ -188,7 +201,7 @@
       '<fonts count="4"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><b/><sz val="13"/><color rgb="FF4C3D8E"/><name val="Arial"/></font></fonts>' +
       '<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF4C3D8E"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF2F2F2"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/><bgColor indexed="64"/></patternFill></fill></fills>' +
       '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border></borders>' +
-      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9">' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10">' +
       '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
       '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
       '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
@@ -198,6 +211,7 @@
       '<xf numFmtId="164" fontId="2" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
       '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>' +
       '<xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
       '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
     var sheetName = xesc((meta.sheet || ('CLOs ' + meta.code)).slice(0, 31));
     var z = new JSZip();
@@ -207,7 +221,7 @@
     z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
     z.file('xl/worksheets/sheet1.xml', sheet);
     z.file('xl/styles.xml', styles);
-    var title = [meta.stamp || 'DQU-GEN-v1', 'CLOExcel', meta.code, meta.sem, meta.section].join(' | ');
+    var title = [meta.stamp || 'DQU-GEN-v1', 'CLO', meta.code, meta.sem, meta.section].join(' | '); // type 'CLO' = the label of the CLO Excel box in the submission flow
     z.file('docProps/core.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>' + xesc(title) + '</dc:title><dc:subject>' + xesc('CLO assessment – ' + meta.code + ' ' + (meta.title || '')) + '</dc:subject><cp:keywords>' + xesc(title.split(' | ').join(';')) + '</cp:keywords><dc:description>Generated by the Development and Quality Unit generators, College of Architecture and Planning, Qassim University.</dc:description></cp:coreProperties>');
     return z;
   }
