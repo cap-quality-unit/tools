@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061330">
+<link rel="stylesheet" href="assets/gen.css?v=202612061500">
 <style>
 .slot{background:#fff;border:1px solid var(--line);padding:10px 12px;margin-bottom:10px}
 .slot.need{border-color:#E7B4AE;box-shadow:inset 4px 0 0 var(--red)}
@@ -37,7 +37,7 @@
 .size.warn b{color:var(--red)}
 @media (max-width:760px){.act .g2{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061330">
+<link rel="stylesheet" href="assets/header.css?v=202612061500">
 </head>
 <body>
 
@@ -107,6 +107,12 @@
 <button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this course</button>
 </div>
 <div class="done" id="done"></div>
+<div class="wordhelp" role="note"><div class="wh-t"><span class="wh-ic" aria-hidden="true">W</span><b>When you open the file in Word</b><small>Word may ask up to three things. They only refresh the page numbers of the contents; the file has no links to other files.</small></div><ol>
+<li><span class="wh-n">1</span><div><b>Yellow bar “Protected View”</b><p>Press <span class="wkey">Enable Editing</span>.</p></div></li>
+<li><span class="wh-n">2</span><div><b>“This document contains fields that may refer to other files…”</b><p>Press <span class="wkey">Yes</span>.</p></div></li>
+<li><span class="wh-n">3</span><div><b>“Update Table of Contents”</b><p>Choose <span class="wkey">Update page numbers only</span>, then <span class="wkey">OK</span>.</p></div></li>
+<li><span class="wh-n">4</span><div><b>Save the file</b><p><span class="wkey">Ctrl + S</span> on Windows or <span class="wkey">⌘ + S</span> on Mac, so the page numbers stay. Then upload it.</p></div></li>
+</ol></div>
 </section>
 
 </div>
@@ -120,8 +126,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061330"></script>
-<script src="assets/docxfill.js?v=202612061330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061500"></script>
+<script src="assets/docxfill.js?v=202612061500"></script>
 <script>
 (function(){
 'use strict';
@@ -254,6 +260,25 @@ function generate(){
         list.forEach(function(im,k){fig++;var p=pkg.imageParagraph(doc,M.BODY,im.bytes,'jpeg',im.w,im.h,MAXW,MAXH);setKeep(p,true);center(p);out.push(p);
           out.push(par('CAP','Figure '+fig+': Activity '+n+' – '+String(a.name).trim()+(list.length>1?' ('+(k+1)+' of '+list.length+')':''),false));});});
       DQU.replacePar(root,'{{P:WORKS}}',out);
+      // the contents: one entry per activity with its bookmark, so Word only has to update the page numbers
+      var heads=out.filter(function(p){var ps=DQU.els(p,'pStyle')[0];return ps&&/Heading1/.test(ps.getAttributeNS(WN,'val')||ps.getAttribute('w:val'));});
+      var tocP=DQU.els(root,'instrText').filter(function(t){return /\bTOC\b/.test(t.textContent);}).map(function(t){return DQU.closest(t,'p');})[0];
+      if(tocP&&heads.length){
+        var entries=heads.map(function(h,i){var name='_TocDQUA'+(i+1),bid=String(800+i);
+          var bs=doc.createElementNS(WN,'w:bookmarkStart');bs.setAttributeNS(WN,'w:id',bid);bs.setAttributeNS(WN,'w:name',name);
+          var be=doc.createElementNS(WN,'w:bookmarkEnd');be.setAttributeNS(WN,'w:id',bid);
+          var ppr=DQU.els(h,'pPr')[0];h.insertBefore(bs,ppr?ppr.nextSibling:h.firstChild);h.appendChild(be);
+          return {name:name,text:DQU.els(h,'t').map(function(t){return t.textContent;}).join('')};});
+        var R='<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:color w:val="1F2A3A"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr>';
+        var fld=function(t){return '<w:r>'+R+'<w:fldChar w:fldCharType="'+t+'"/></w:r>';};
+        var xml=entries.map(function(e,i){
+          return '<w:p xmlns:w="'+WN+'"><w:pPr><w:pStyle w:val="TOC1"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9628"/></w:tabs><w:bidi w:val="0"/><w:spacing w:before="60" w:after="60"/></w:pPr>'+
+            (i===0?fld('begin')+'<w:r>'+R+'<w:instrText xml:space="preserve"> TOC \\o "1-1" \\h \\z \\u </w:instrText></w:r>'+fld('separate'):'')+
+            '<w:hyperlink w:anchor="'+e.name+'" w:history="1"><w:r>'+R+'<w:t xml:space="preserve">'+DQU.esc(e.text)+'</w:t></w:r><w:r>'+R+'<w:tab/></w:r>'+fld('begin')+'<w:r>'+R+'<w:instrText xml:space="preserve"> PAGEREF '+e.name+' \\h </w:instrText></w:r>'+fld('separate')+'<w:r>'+R+'<w:t>3</w:t></w:r>'+fld('end')+'</w:hyperlink>'+
+            (i===entries.length-1?fld('end'):'')+'</w:p>';});
+        xml.forEach(function(x){tocP.parentNode.insertBefore(doc.importNode(DQU.parse(x).documentElement,true),tocP);});
+        tocP.parentNode.removeChild(tocP);
+      }
       Object.keys(M).forEach(function(k){M[k].parentNode.removeChild(M[k]);});
       var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
       DQU.justifyAll(doc,res[2]); zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
@@ -274,9 +299,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061330"></script>
+<script src="assets/watch.js?v=202612061500"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061330"></script>
+<script src="assets/update.js?v=202612061500"></script>
 </body>
 </html>
 

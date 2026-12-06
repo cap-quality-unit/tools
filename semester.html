@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061330">
-<link rel="stylesheet" href="assets/streams.css?v=202612061330">
-<link rel="stylesheet" href="assets/header.css?v=202612061330">
+<link rel="stylesheet" href="assets/gen.css?v=202612061500">
+<link rel="stylesheet" href="assets/streams.css?v=202612061500">
+<link rel="stylesheet" href="assets/header.css?v=202612061500">
 </head>
 <body>
 <header id="top">
@@ -106,9 +106,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612061330"></script>
-<script src="assets/docxfill.js?v=202612061330"></script>
-<script src="assets/streams.js?v=202612061330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061500"></script>
+<script src="assets/docxfill.js?v=202612061500"></script>
+<script src="assets/streams.js?v=202612061500"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -117,7 +117,7 @@
 var $=function(id){return document.getElementById(id);};
 var TITLES={},FORMS=[];fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){(d.courses||[]).forEach(function(c){TITLES[c.pp+'|'+c.code]=c.title;});},function(){});
 var D=null,CUR=null,KEY='',st=null,PKG=null,DOCS=null,FACL=[],WHO='',RDATE='';
-var LAMPS=[['spec','Course specification'],['fdm','First Day Materials'],['report','Course Report'],['assess','Assessment files'],['form5','Form 5']];
+var LAMPS=[['spec','Course specification'],['fdm','First Day Materials'],['report','Course Report'],['assess','Assessment files'],['act','Student Activities'],['form5','Form 5']];
 var COMPS=['Course specification','First Day Materials (FDM)','Course Report','Assessment Record','Student Work Samples','Course CLO Assessment (Excel)','Form 5','Extra files','Other'];
 var VERD=[['ok','No remarks'],['minor','Minor correction'],['major','Major correction']];
 var QU=['Standardized CLO assessment and analysis templates','Centralized digital repository and evidence taxonomy','Faculty workshops on course reports, CLO assessment, and KPIs','Unified rubrics for comparable studio/theory courses','National and international benchmarking support','Periodic dashboards for CLOs, KPIs, and action-plan status','Peer review and good-practice sharing within the stream','Resource, software, laboratory, studio, or external-review support'];
@@ -468,6 +468,6 @@ function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();to
 })();
 
 </script>
-<script src="assets/update.js?v=202612061330"></script>
+<script src="assets/update.js?v=202612061500"></script>
 </body>
 </html>

@@ -395,8 +395,8 @@
     var items = (pkg.items[course.code] || []).filter(function (x) { return x.sem === sem; });
     var secs = /Plan C$/.test(pp) ? (course.secs === 'MF' ? ['M', 'F'] : [course.secs]) : [/^Interior/.test(pp) ? 'F' : 'M'];
     function has(sec, labels) { return items.some(function (x) { return x.sec === sec && labels.indexOf(x.label) >= 0; }); }
-    var r = { spec: items.some(function (x) { return x.label === 'Spec'; }), miss: [], last: '' }, NAMES = { fdm: 'First Day Materials', assess: 'Assessment files', clo: 'CLO Excel', report: 'Course Report', form5: 'Form 5' };
-    var need = { fdm: [['FDM']], assess: [['AssessmentRecord'], ['StudentWork']], clo: [['CLO']], report: [['CourseReport', 'FEReport']], form5: [['Form5']] };
+    var r = { spec: items.some(function (x) { return x.label === 'Spec'; }), miss: [], last: '' }, NAMES = { fdm: 'First Day Materials', assess: 'Assessment files', act: 'Student Activities', clo: 'CLO Excel', report: 'Course Report', form5: 'Form 5' };
+    var need = { fdm: [['FDM']], assess: [['AssessmentRecord'], ['StudentWork']], act: [['Activities']], clo: [['CLO']], report: [['CourseReport', 'FEReport']], form5: [['Form5']] };
     Object.keys(need).forEach(function (k) {
       var ok = true;
       secs.forEach(function (sec) { var all = need[k].every(function (L) { return has(sec, L); }); if (!all) { ok = false; r.miss.push(NAMES[k] + (secs.length > 1 || /Plan C$/.test(pp) ? ' (' + sec + ')' : '')); } });

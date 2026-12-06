@@ -180,43 +180,89 @@
   var LOCK = '<w:documentProtection w:edit="readOnly" w:enforcement="1" w:cryptProviderType="rsaAES" w:cryptAlgorithmClass="hash" w:cryptAlgorithmType="typeAny" w:cryptAlgorithmSid="14" w:cryptSpinCount="100000" w:hash="Qpxs5agL/LLshEiqPUVr1u8L+nhvRxK2mpNI/0w4Avf4quisW/dXVMuoYRBZH+l9QqH3v3l+NL0N8M0zGRGe0A==" w:salt="28WQyi6GX6Xz6bocDjW3Wg=="/>';
   // settings.xml children that must come after w:documentProtection (ECMA-376 CT_Settings order)
   var AFTER_LOCK = ['autoFormatOverride', 'styleLockTheme', 'styleLockQFSet', 'defaultTabStop', 'autoHyphenation', 'characterSpacingControl', 'compat', 'rsids'];
-  /* The table of contents stays updatable in the locked file: its content control becomes an editable
-     region for everyone (permStart/permEnd), and Word is asked to update the fields when the file opens. */
-  function tocEditable(zip) {
+  /* ---------- schema order: Word refuses a file whose properties are out of order ("unreadable content") ---------- */
+  var ORDER = {
+    pPr: ['pStyle','keepNext','keepLines','pageBreakBefore','framePr','widowControl','numPr','suppressLineNumbers','pBdr','shd','tabs','suppressAutoHyphens','kinsoku','wordWrap','overflowPunct','topLinePunct','autoSpaceDE','autoSpaceDN','bidi','adjustRightInd','snapToGrid','spacing','ind','contextualSpacing','mirrorIndents','suppressOverlap','jc','textDirection','textAlignment','textboxTightWrap','outlineLvl','divId','cnfStyle','rPr','sectPr','pPrChange'],
+    rPr: ['ins','del','moveFrom','moveTo','rStyle','rFonts','b','bCs','i','iCs','caps','smallCaps','strike','dstrike','outline','shadow','emboss','imprint','noProof','snapToGrid','vanish','webHidden','color','spacing','w','kern','position','sz','szCs','highlight','u','effect','bdr','shd','fitText','vertAlign','rtl','cs','em','lang','eastAsianLayout','specVanish','oMath','rPrChange'],
+    tcPr: ['cnfStyle','tcW','gridSpan','hMerge','vMerge','tcBorders','shd','noWrap','tcMar','textDirection','tcFitText','vAlign','hideMark','headers','cellIns','cellDel','cellMerge','tcPrChange'],
+    tblPr: ['tblStyle','tblpPr','tblOverlap','bidiVisual','tblStyleRowBandSize','tblStyleColBandSize','tblW','jc','tblCellSpacing','tblInd','tblBorders','shd','tblLayout','tblCellMar','tblLook','tblCaption','tblDescription','tblPrChange'],
+    tblBorders: ['top','left','start','bottom','right','end','insideH','insideV'],
+    tcBorders: ['top','left','start','bottom','right','end','insideH','insideV','tl2br','tr2bl'],
+    pBdr: ['top','left','bottom','right','between','bar'],
+    tblCellMar: ['top','left','start','bottom','right','end'],
+    tcMar: ['top','left','start','bottom','right','end'],
+    sectPr: ['headerReference','footerReference','footnotePr','endnotePr','type','pgSz','pgMar','paperSrc','pgBorders','lnNumType','pgNumType','cols','formProt','vAlign','noEndnote','titlePg','textDirection','bidi','rtlGutter','docGrid','printerSettings','sectPrChange']
+  };
+  function reorder(el, order) {
+    var kids = [].filter.call(el.childNodes, function (n) { return n.nodeType === 1; });
+    var known = [], other = [], seen = {};
+    kids.forEach(function (n) {
+      var k = n.namespaceURI === W ? order.indexOf(n.localName) : -1;
+      if (k < 0) { other.push(n); return; }
+      if (seen[n.localName] && n.localName !== 'headerReference' && n.localName !== 'footerReference') { el.removeChild(n); return; } // a property given twice: keep the first
+      seen[n.localName] = 1; known.push([k, n]);
+    });
+    known.sort(function (a, b) { return a[0] - b[0]; });
+    known.forEach(function (x) { el.appendChild(x[1]); });
+    other.forEach(function (n) { el.appendChild(n); }); // extensions (w14 …) stay after the standard properties
+  }
+  function normalizeXml(str) {
+    var d = parse(str), changed = false;
+    Object.keys(ORDER).forEach(function (t) { els(d, t).forEach(function (e) { reorder(e, ORDER[t]); changed = true; }); });
+    return changed ? serialize(d) : str;
+  }
+  /* The table of contents stays updatable in the locked file: it gets a section of its own that the
+     protection leaves open (forms protection with formProt off for that section) – no shading or brackets
+     on screen – and Word is asked to update the fields when the file opens. */
+  function tocSection(zip) {
     var f = zip.file('word/document.xml');
     if (!f) return Promise.resolve(false);
     return f.async('string').then(function (d) {
       var k = d.search(/<w:instrText[^>]*>\s*TOC\s/);
       if (k < 0) return false;
-      var a = d.lastIndexOf('<w:sdtContent>', k), e = d.indexOf('</w:sdtContent>', k);
-      if (a < 0 || e < 0) return false;
-      if (d.slice(a, e).indexOf('<w:permStart') < 0) {
-        a += '<w:sdtContent>'.length;
-        d = d.slice(0, a) + '<w:permStart w:id="9001" w:edGrp="everyone"/>' + d.slice(a, e) + '<w:permEnd w:id="9001"/>' + d.slice(e);
-        zip.file('word/document.xml', d);
-      }
+      var a = Math.max(d.lastIndexOf('<w:sdt>', k), d.lastIndexOf('<w:sdt ', k)), e = d.indexOf('</w:sdt>', k);
+      var bs = d.lastIndexOf('<w:sectPr', d.lastIndexOf('</w:body>')), be = d.indexOf('</w:sectPr>', bs);
+      if (a < 0 || e < 0 || bs < 0 || be < 0 || d.indexOf('dquTocSection') >= 0) return true;
+      e += '</w:sdt>'.length; be += '</w:sectPr>'.length;
+      var body = d.slice(bs, be);
+      function strip(x, tags) { tags.forEach(function (t) { x = x.replace(new RegExp('<w:' + t + '\\b[^>]*/>', 'g'), '').replace(new RegExp('<w:' + t + '\\b[^>]*>[\\s\\S]*?</w:' + t + '>', 'g'), ''); }); return x; }
+      function noStart(x) { return x.replace(/(<w:pgNumType\b[^>]*?)\s+w:start="[^"]*"/, '$1'); }
+      var s1 = body.replace(/<w:sectPr\b[^>]*>/, '<w:sectPr>');                                  // section 1: cover … as before
+      var s2 = noStart(strip(body, ['headerReference', 'footerReference', 'type', 'titlePg', 'formProt', 'bidi']))     // section 2: the contents, left open
+        .replace(/<w:sectPr\b[^>]*>/, '<w:sectPr><w:type w:val="continuous"/><w:formProt w:val="false"/>');
+      var s3 = noStart(strip(body, ['type', 'titlePg'])).replace(/<w:sectPr\b([^>]*)>/, '<w:sectPr$1><w:type w:val="continuous"/>');
+      function brk(sp, tag) { return '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr>' + sp + '</w:pPr><w:bookmarkStart w:id="99' + tag + '" w:name="_dquTocSection' + tag + '"/><w:bookmarkEnd w:id="99' + tag + '"/></w:p>'; }
+      d = d.slice(0, a) + brk(s1, '1') + d.slice(a, e) + brk(s2, '2') + d.slice(e, bs) + s3 + d.slice(be);
+      zip.file('word/document.xml', d);
       return true;
     });
   }
   function lock(zip) {
     var f = zip.file('word/settings.xml');
     if (!f) return Promise.resolve(zip);
-    return tocEditable(zip).then(function (hasToc) { return f.async('string').then(function (x) {
-      if (hasToc && x.indexOf('<w:updateFields') < 0) {
+    var hasToc = false;
+    return tocSection(zip).then(function (t) {
+      hasToc = t;
+      return Promise.all(Object.keys(zip.files).filter(function (n) { return /^word\/(document|header\d*|footer\d*)\.xml$/.test(n); }).map(function (n) {
+        return zip.file(n).async('string').then(function (x) { zip.file(n, normalizeXml(x)); });
+      }));
+    }).then(function () { return f.async('string'); }).then(function (x) {
+      x = x.replace(/<w:updateFields\b[^>]*\/>/g, ''); // put back in its schema place below
+      x = x.replace(/<w:zoom\b(?![^>]*w:percent)([^>]*?)\/>/, '<w:zoom$1 w:percent="100"/>');
+      if (hasToc) {
         var m = x.search(/<w:(hdrShapeDefaults|footnotePr|endnotePr|compat|docVars|rsids)\b/);
         var u = '<w:updateFields w:val="true"/>';
         x = m >= 0 ? x.slice(0, m) + u + x.slice(m) : x.replace('</w:settings>', u + '</w:settings>');
       }
-      return x; }); }).then(function (x) {
       x = x.replace(/<w:documentProtection\b[^>]*\/>/g, '');
       var at = -1;
       AFTER_LOCK.forEach(function (t) { var i = x.indexOf('<w:' + t + ' '); if (i < 0) i = x.indexOf('<w:' + t + '>'); if (i < 0) i = x.indexOf('<w:' + t + '/'); if (i >= 0 && (at < 0 || i < at)) at = i; });
       if (at < 0) at = x.lastIndexOf('</w:settings>');
-      zip.file('word/settings.xml', x.slice(0, at) + LOCK + x.slice(at));
+      zip.file('word/settings.xml', x.slice(0, at) + (hasToc ? LOCK.replace('w:edit="readOnly"', 'w:edit="forms"') : LOCK) + x.slice(at));
+      Object.keys(zip.files).forEach(function (n) { if (zip.files[n].dir) delete zip.files[n]; }); // no folder entries: OneDrive previews refuse them
       return zip;
     });
   }
-
   /* ---------- the entries carried inside each file (a custom XML part, kept by Word) ----------
      Every file made on this site holds what was entered for it, so it can be loaded again on any
      device, in a later semester, or by a colleague who teaches the same course. */
@@ -234,7 +280,7 @@
       var ct = r[0], rel = r[1];
       if (ct.indexOf('Extension="xml"') < 0) ct = ct.replace('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">', '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/>');
       ct = ct.replace('</Types>', '<Override PartName="/customXml/itemProps' + n + '.xml" ContentType="application/vnd.openxmlformats-officedocument.customXmlProperties+xml"/></Types>');
-      rel = rel.replace('</Relationships>', '<Relationship Id="rIdDqu' + n + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml" Target="../customXml/item' + n + '.xml"/></Relationships>');
+      rel = rel.replace('</Relationships>', '<Relationship Id="rIdDquData' + n + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml" Target="../customXml/item' + n + '.xml"/></Relationships>');
       zip.file('[Content_Types].xml', ct); zip.file('word/_rels/document.xml.rels', rel);
       return zip;
     });

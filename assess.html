@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061330">
+<link rel="stylesheet" href="assets/gen.css?v=202612061500">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -42,7 +42,7 @@
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:760px){.workcard .wb{grid-template-columns:1fr}.wplan .task .row1{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061330">
+<link rel="stylesheet" href="assets/header.css?v=202612061500">
 </head>
 <body>
 
@@ -132,6 +132,9 @@
 <button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this course</button>
 </div>
 <div class="done" id="done"></div>
+<div class="wordhelp" role="note"><div class="wh-t"><span class="wh-ic" aria-hidden="true">W</span><b>When you open the file in Word</b><small>The file opens read-only, as all generated files do.</small></div><ol>
+<li><span class="wh-n">1</span><div><b>Yellow bar “Protected View”</b><p>Press <span class="wkey">Enable Editing</span> to see the file fully. Nothing else is needed.</p></div></li>
+</ol></div>
 </section>
 
 </div>
@@ -145,8 +148,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061330"></script>
-<script src="assets/docxfill.js?v=202612061330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061500"></script>
+<script src="assets/docxfill.js?v=202612061500"></script>
 <script>
 (function(){
 'use strict';
@@ -507,8 +510,8 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061330"></script>
+<script src="assets/watch.js?v=202612061500"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061330"></script>
+<script src="assets/update.js?v=202612061500"></script>
 </body>
 </html>

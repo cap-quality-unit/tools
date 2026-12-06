@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061330">
+<link rel="stylesheet" href="assets/gen.css?v=202612061500">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -96,7 +96,7 @@
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061330">
+<link rel="stylesheet" href="assets/header.css?v=202612061500">
 </head>
 <body>
 
@@ -231,6 +231,12 @@
 <button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this course</button>
 </div>
 <div class="done" id="done"></div>
+<div class="wordhelp" role="note"><div class="wh-t"><span class="wh-ic" aria-hidden="true">W</span><b>When you open the file in Word</b><small>Word may ask up to three things. They only refresh the page numbers of the contents; the file has no links to other files.</small></div><ol>
+<li><span class="wh-n">1</span><div><b>Yellow bar “Protected View”</b><p>Press <span class="wkey">Enable Editing</span>.</p></div></li>
+<li><span class="wh-n">2</span><div><b>“This document contains fields that may refer to other files…”</b><p>Press <span class="wkey">Yes</span>.</p></div></li>
+<li><span class="wh-n">3</span><div><b>“Update Table of Contents”</b><p>Choose <span class="wkey">Update page numbers only</span>, then <span class="wkey">OK</span>.</p></div></li>
+<li><span class="wh-n">4</span><div><b>Save the file</b><p><span class="wkey">Ctrl + S</span> on Windows or <span class="wkey">⌘ + S</span> on Mac, so the page numbers stay. Then upload it.</p></div></li>
+</ol></div>
 </section>
 
 </div>
@@ -244,9 +250,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061330"></script>
-<script src="assets/docxfill.js?v=202612061330"></script>
-<script src="assets/cloengine.js?v=202612061330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061500"></script>
+<script src="assets/docxfill.js?v=202612061500"></script>
+<script src="assets/cloengine.js?v=202612061500"></script>
 <script>
 (function(){
 'use strict';
@@ -776,9 +782,9 @@ function g34Preview(){var el4=$('g4prev'),el3=$('g3prev');if(!el4||!el3)return;v
   var h='<div class="cagrid"><table class="cares"><tr><th>CLOs</th>'+M.map(function(x){return '<th>'+x.c+'</th>';}).join('')+'</tr>'+
     '<tr><td class="lb">Direct Assessment</td>'+M.map(function(x){return '<td>'+fmt2x(x.d)+'</td>';}).join('')+'</tr>'+
     '<tr class="w"><td class="lb">Direct (%)</td>'+M.map(function(x){return '<td>'+fmt2x(x.d*20)+'%</td>';}).join('')+'</tr>'+
+    '<tr><td class="lb">Direct level</td>'+M.map(function(x){return '<td style="white-space:normal">'+LEVELS[x.ld][0]+'</td>';}).join('')+'</tr>'+
     '<tr><td class="lb">Indirect Assessment</td>'+M.map(function(x){return '<td>'+fmt2x(x.i)+'</td>';}).join('')+'</tr>'+
     '<tr class="w"><td class="lb">Indirect (%)</td>'+M.map(function(x){return '<td>'+fmt2x(x.i*20)+'%</td>';}).join('')+'</tr>'+
-    '<tr><td class="lb">Direct level</td>'+M.map(function(x){return '<td style="white-space:normal">'+LEVELS[x.ld][0]+'</td>';}).join('')+'</tr>'+
     '<tr><td class="lb">Indirect level</td>'+M.map(function(x){return '<td style="white-space:normal">'+LEVELS[x.li][0]+'</td>';}).join('')+'</tr></table></div>'+
     '<div class="chartbox" style="margin-top:12px"><canvas id="g4Chart" width="1400" height="700"></canvas></div>';
   el4.innerHTML=h;barChart($('g4Chart'),M.map(function(x){return x.c;}),[{name:'Direct Assessment',color:'#A5A5A5',vals:M.map(function(x){return x.d;})},{name:'Indirect Assessment',color:'#5B9BD5',vals:M.map(function(x){return x.i;})}],'Direct and Indirect Assessment (out of 5)');
@@ -806,9 +812,8 @@ function indWordTable(doc,cw){var L=cloList(),w=colWidths(cw,2600,L.length);
 function g4WordTable(doc,cw){var M=g4Model(),L=cloList(),w=colWidths(cw,2300,M.length);
   function row(lbl,f,o){return {cells:[{t:lbl,fill:'F2F2F2',b:true,jc:'left'}].concat(M.map(function(x){return Object.assign({t:f(x)},o||{});}))};}
   return wTable(doc,w,[domRow(L),{header:true,cells:[Object.assign({t:'Code'},HD)].concat(M.map(function(x){return Object.assign({t:x.c},HD);}))},
-    row('Direct Assessment',function(x){return fmt2x(x.d);},{b:true}),row('Direct Assessment (%)',function(x){return fmt2x(x.d*20)+'%';}),
-    row('Indirect Assessment',function(x){return fmt2x(x.i);},{b:true}),row('Indirect Assessment (%)',function(x){return fmt2x(x.i*20)+'%';}),
-    row('Direct level',function(x){return LEVELS[x.ld][0];},{sz:14}),row('Indirect level',function(x){return LEVELS[x.li][0];},{sz:14})]);}
+    row('Direct Assessment',function(x){return fmt2x(x.d);},{b:true}),row('Direct Assessment (%)',function(x){return fmt2x(x.d*20)+'%';}),row('Direct level',function(x){return LEVELS[x.ld][0];},{sz:14}),
+    row('Indirect Assessment',function(x){return fmt2x(x.i);},{b:true,fill:'F7F9FC'}),row('Indirect Assessment (%)',function(x){return fmt2x(x.i*20)+'%';},{fill:'F7F9FC'}),row('Indirect level',function(x){return LEVELS[x.li][0];},{sz:14,fill:'F7F9FC'})]);}
 function g3WordTable(doc,cw){var M=g4Model(),L=cloList(),w=colWidths(cw,3200,M.length);
   var rows=[domRow(L),{header:true,cells:[Object.assign({t:'Code'},HD)].concat(M.map(function(x){return Object.assign({t:x.c},HD);}))}];
   var col=['00B050','00B050','4472C4','ED7D31','C00000'];
@@ -1010,8 +1015,8 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061330"></script>
+<script src="assets/watch.js?v=202612061500"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061330"></script>
+<script src="assets/update.js?v=202612061500"></script>
 </body>
 </html>

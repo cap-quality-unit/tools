@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061330">
-<link rel="stylesheet" href="assets/header.css?v=202612061330">
+<link rel="stylesheet" href="assets/gen.css?v=202612061500">
+<link rel="stylesheet" href="assets/header.css?v=202612061500">
 </head>
 <body>
 
@@ -142,6 +142,12 @@
 <button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this course</button>
 </div>
 <div class="done" id="done"></div>
+<div class="wordhelp" role="note"><div class="wh-t"><span class="wh-ic" aria-hidden="true">W</span><b>When you open the file in Word</b><small>Word may ask up to three things. They only refresh the page numbers of the contents; the file has no links to other files.</small></div><ol>
+<li><span class="wh-n">1</span><div><b>Yellow bar “Protected View”</b><p>Press <span class="wkey">Enable Editing</span>.</p></div></li>
+<li><span class="wh-n">2</span><div><b>“This document contains fields that may refer to other files…”</b><p>Press <span class="wkey">Yes</span>.</p></div></li>
+<li><span class="wh-n">3</span><div><b>“Update Table of Contents”</b><p>Choose <span class="wkey">Update page numbers only</span>, then <span class="wkey">OK</span>.</p></div></li>
+<li><span class="wh-n">4</span><div><b>Save the file</b><p><span class="wkey">Ctrl + S</span> on Windows or <span class="wkey">⌘ + S</span> on Mac, so the page numbers stay. Then upload it.</p></div></li>
+</ol></div>
 </section>
 
 </div>
@@ -154,8 +160,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612061330"></script>
-<script src="assets/docxfill.js?v=202612061330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061500"></script>
+<script src="assets/docxfill.js?v=202612061500"></script>
 <script>
 (function(){
 'use strict';
@@ -421,57 +427,76 @@ var DAYS=[['Sun','Sunday'],['Mon','Monday'],['Tue','Tuesday'],['Wed','Wednesday'
 var HIJ=null;try{HIJ=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'});}catch(e){}
 function pad2(n){return (n<10?'0':'')+n;}
 function gDate(d){return pad2(d.getUTCDate())+'/'+pad2(d.getUTCMonth()+1)+'/'+d.getUTCFullYear();}
-function hDate(d){if(!HIJ)return '';var p={};HIJ.formatToParts(d).forEach(function(x){p[x.type]=x.value;});return p.day&&p.month&&p.year?p.day+'/'+p.month+'/'+p.year+' H':'';}
-function schInit(){st.sch=st.sch||{start:'',days:[],weeks:'18',rows:{},vac:{}};st.sch.rows=st.sch.rows||{};st.sch.vac=st.sch.vac||{};}
+function hParts(d){if(!HIJ)return null;var p={};HIJ.formatToParts(d).forEach(function(x){p[x.type]=x.value;});return p.day&&p.month&&p.year?{d:+p.day,m:+p.month,y:+String(p.year).replace(/\D/g,''),s:p.day+'/'+p.month+'/'+String(p.year).replace(/\D/g,'')+' H'}:null;}
+function hDate(d){var h=hParts(d);return h?h.s:'';}
+/* Saudi official days shown automatically (Umm al-Qura calendar); the instructor can untick them or add others */
+function autoHoliday(d){var m=d.getUTCMonth()+1,day=d.getUTCDate(),h=hParts(d);
+  if(m===2&&day===22)return 'Founding Day holiday';
+  if(m===9&&day===23)return 'Saudi National Day holiday';
+  if(h&&h.m===10&&h.d<=3)return 'Eid Al-Fitr holiday';
+  if(h&&h.m===12&&h.d>=9&&h.d<=12)return h.d===9?'Arafat Day holiday':'Eid Al-Adha holiday';
+  return '';}
+function schInit(){st.sch=st.sch||{start:'',days:[],weeks:'18',rows:{},vac:{}};['rows','vac','hol','off'].forEach(function(k){st.sch[k]=st.sch[k]||{};});}
+function parseDay(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null;}
 /* the rows: one per meeting day of every week; week 1 starts on the Sunday of the first day's week */
-function schRows(){var S=st.sch,out=[];if(!S||!S.start||!S.days.length)return out;var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(S.start);if(!m)return out;
-  var first=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])),sun=new Date(first.getTime()-first.getUTCDay()*864e5),n=Math.max(1,Math.min(25,parseInt(S.weeks,10)||0));
-  for(var w=1;w<=n;w++)DAYS.forEach(function(D,di){if(S.days.indexOf(D[0])<0)return;var d=new Date(sun.getTime()+((w-1)*7+di)*864e5);if(d<first)return;out.push({w:w,day:D[0],dayL:D[1],d:d,key:w+'|'+D[0]});});
+function schRows(){var S=st.sch,out=[];if(!S||!S.start||!S.days.length)return out;var first=parseDay(S.start);if(!first)return out;
+  var sun=new Date(first.getTime()-first.getUTCDay()*864e5),n=Math.max(1,Math.min(25,parseInt(S.weeks,10)||0));
+  for(var w=1;w<=n;w++)DAYS.forEach(function(D,di){if(S.days.indexOf(D[0])<0)return;var d=new Date(sun.getTime()+((w-1)*7+di)*864e5);if(d<first)return;
+    var key=w+'|'+D[0],auto=autoHoliday(d),hol=S.hol[key]!==undefined?S.hol[key]:(auto&&!S.off[key]?auto:null);
+    out.push({w:w,day:D[0],dayL:D[1],d:d,key:key,vac:S.vac[w]!==undefined,hol:hol,auto:auto});});
   return out;}
+function teaching(r){return !r.vac&&r.hol===null;}
 /* the week(s) of a task in Table 2: "7", "Week 7", "Weeks 1–3", "16-17" → the last week given */
 function taskWeek(wk){var ns=String(wk||'').match(/\d+/g);return ns?+ns[ns.length-1]:null;}
-function schSubs(rows){var byWeek={},lastRow={},miss=[];rows.forEach(function(r){lastRow[r.w]=r.key;});
+function schSubs(rows){var byWeek={},lastRow={},miss=[];rows.forEach(function(r){if(teaching(r))lastRow[r.w]=r.key;});
   st.tasks.forEach(function(t){if(!String(t.t||'').trim())return;var w=taskWeek(t.wk),txt=t.t.trim()+(num(t.w)>0?' – '+num(t.w)+'%':'');
-    if(w===null||!lastRow[w]||(st.sch.vac[w]!==undefined)){miss.push(t.t.trim());return;}(byWeek[lastRow[w]]=byWeek[lastRow[w]]||[]).push(txt);});
+    if(w===null||!lastRow[w]){miss.push(t.t.trim());return;}(byWeek[lastRow[w]]=byWeek[lastRow[w]]||[]).push(txt);});
   return {at:byWeek,miss:miss};}
 function schRender(){var box=$('schBox');if(!box)return;schInit();var S=st.sch;
-  var h='<div class="grid3"><div class="f"><label for="schStart">First day of the semester <span class="req">*</span></label><input type="date" id="schStart"></div>'+
+  var h='<div class="grid3"><div class="f"><label for="schStart">First day of the semester <span class="req">*</span></label><input type="date" id="schStart"><div class="hint" id="schStartHint"></div></div>'+
     '<div class="f"><label>Meeting days <span class="req">*</span></label><div class="chips" id="schDays"></div></div>'+
     '<div class="f"><label for="schWeeks">Number of weeks <span class="req">*</span></label><input type="text" inputmode="numeric" id="schWeeks"></div></div>'+
     '<div id="schTab"></div>';
   box.innerHTML=h;$('schStart').value=S.start||'';$('schWeeks').value=S.weeks||'';
   DAYS.forEach(function(D){var l=document.createElement('label');l.innerHTML='<input type="checkbox"><span></span>';l.children[1].textContent=D[1];var cb=l.children[0];cb.checked=S.days.indexOf(D[0])>=0;
     cb.addEventListener('change',function(){S.days=DAYS.map(function(x){return x[0];}).filter(function(x){return x===D[0]?cb.checked:S.days.indexOf(x)>=0;});schTable();save();checks();});$('schDays').appendChild(l);});
-  $('schStart').addEventListener('change',function(){S.start=$('schStart').value;schTable();save();checks();});
+  $('schStart').addEventListener('change',function(){S.start=$('schStart').value;schStartHint();schTable();save();checks();});
   $('schWeeks').addEventListener('input',function(){$('schWeeks').value=$('schWeeks').value.replace(/[^\d]/g,'');S.weeks=$('schWeeks').value;schTable();saveSoon();checks();});
-  schTable();}
+  schStartHint();schTable();}
+function schStartHint(){var d=parseDay(st.sch.start),el=$('schStartHint');if(!el)return;el.textContent=d?DAYS.concat([['Fri','Friday'],['Sat','Saturday']]).filter(function(x){return x[0]===['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()];})[0][1]+' · '+gDate(d)+' · '+hDate(d):'';}
 function schTable(){var el=$('schTab');if(!el)return;var S=st.sch,R=schRows();
   if(!R.length){el.innerHTML='<div class="hint">Choose the first day of the semester and the meeting days; the weeks, days and dates (Gregorian and Hijri) are made for you.</div>';return;}
   var sub=schSubs(R),h='<div class="cagrid"><table class="sch"><tr><th>Week</th><th>Day</th><th>Date</th><th>Course Plan</th><th>Activities</th><th>Submissions <span class="lock">🔒</span></th></tr>',prevW=0;
-  R.forEach(function(r){var first=r.w!==prevW,span=R.filter(function(x){return x.w===r.w;}).length,vac=S.vac[r.w]!==undefined;prevW=r.w;var v=S.rows[r.key]||{};
-    h+='<tr'+(vac?' class="vac"':'')+'>'+(first?'<td rowspan="'+span+'" class="wk">W'+r.w+'<label class="vk"><input type="checkbox" data-vac="'+r.w+'"'+(vac?' checked':'')+'> Vacation</label></td>':'')+
-      '<td>'+r.day+'</td><td class="dt">'+gDate(r.d)+'<small>'+hDate(r.d)+'</small></td>'+
-      (vac?(first?'<td colspan="3" rowspan="'+span+'"><input type="text" data-vn="'+r.w+'" placeholder="Name of the vacation (e.g. Eid Al-Fitr holiday)"></td>':'')
-          :'<td><textarea rows="2" data-k="p" data-r="'+r.key+'"></textarea></td><td><textarea rows="2" data-k="a" data-r="'+r.key+'"></textarea></td><td class="sub">'+DQU.esc((sub.at[r.key]||[]).join('\n'))+'</td>')+'</tr>';});
+  R.forEach(function(r){var first=r.w!==prevW,span=R.filter(function(x){return x.w===r.w;}).length;prevW=r.w;
+    h+='<tr'+(r.vac?' class="vac"':(r.hol!==null?' class="hol"':''))+'>'+(first?'<td rowspan="'+span+'" class="wk">W'+r.w+'<label class="vk"><input type="checkbox" data-vac="'+r.w+'"'+(r.vac?' checked':'')+'> Vacation week</label></td>':'')+
+      '<td>'+r.day+'</td><td class="dt">'+gDate(r.d)+'<small>'+hDate(r.d)+'</small>'+(r.vac?'':'<label class="vk"><input type="checkbox" data-hol="'+r.key+'"'+(r.hol!==null?' checked':'')+'> Holiday</label>')+'</td>';
+    if(r.vac)h+=first?'<td colspan="3" rowspan="'+span+'"><input type="text" data-vn="'+r.w+'" placeholder="Name of the vacation (e.g. Eid Al-Fitr holiday)"></td>':'';
+    else if(r.hol!==null)h+='<td colspan="3"><input type="text" data-hn="'+r.key+'" placeholder="Name of the holiday"></td>';
+    else h+='<td><textarea rows="2" data-k="p" data-r="'+r.key+'"></textarea></td><td><textarea rows="2" data-k="a" data-r="'+r.key+'"></textarea></td><td class="sub">'+DQU.esc((sub.at[r.key]||[]).join('\n'))+'</td>';
+    h+='</tr>';});
   h+='</table></div>';
-  if(sub.miss.length)h+='<div class="fdmmsg bad" style="margin-top:10px">Not placed in the timetable (check its week in Table 2, or the week is a vacation): '+DQU.esc(sub.miss.join('; '))+'.</div>';
-  h+='<div class="hint">Submissions come from Table 2 (task, week and weight) and are changed there only. You can paste the Course Plan and Activities columns from Excel: click the first Course Plan box and paste.</div>';
+  if(sub.miss.length)h+='<div class="fdmmsg bad" style="margin-top:10px">Not placed in the timetable (check its week in Table 2, or the week has no teaching day): '+DQU.esc(sub.miss.join('; '))+'.</div>';
+  h+='<div class="hint">Saudi official days (Founding Day, National Day, Arafat Day and the Eid days, by the Umm al-Qura calendar) are marked as holidays for you; untick any of them, or tick Holiday for another day, or Vacation week for a whole week. Submissions come from Table 2 (task, week and weight) and are changed there only. You can paste the Course Plan and Activities columns from Excel: click the first Course Plan box and paste.</div>';
   el.innerHTML=h;
   [].forEach.call(el.querySelectorAll('textarea[data-r]'),function(ta){var k=ta.dataset.r,f=ta.dataset.k,v=S.rows[k]||{};ta.value=v[f]||'';
     ta.addEventListener('input',function(){S.rows[k]=S.rows[k]||{};S.rows[k][f]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});
     ta.addEventListener('paste',function(e){var tx=(e.clipboardData||window.clipboardData).getData('text');if(!/[\t\n]/.test(tx.replace(/\r?\n$/,'')))return;e.preventDefault();
-      var lines=tx.replace(/\r/g,'').replace(/\n+$/,'').split('\n'),keys=R.filter(function(r){return S.vac[r.w]===undefined;}).map(function(r){return r.key;}),i0=keys.indexOf(k);
+      var lines=tx.replace(/\r/g,'').replace(/\n+$/,'').split('\n'),keys=R.filter(teaching).map(function(r){return r.key;}),i0=keys.indexOf(k);
       lines.forEach(function(line,j){var kk=keys[i0+j];if(!kk)return;var c=line.split('\t'),o=S.rows[kk]=S.rows[kk]||{};if(f==='p'){o.p=(c[0]||'').trim();if(c.length>1)o.a=(c[1]||'').trim();}else o.a=(c[0]||'').trim();});
       save();schTable();checks();toast(lines.length+' row(s) pasted.');});});
   [].forEach.call(el.querySelectorAll('[data-vac]'),function(cb){cb.addEventListener('change',function(){var w=cb.dataset.vac;if(cb.checked)S.vac[w]=S.vac[w]||'';else delete S.vac[w];save();schTable();checks();});});
-  [].forEach.call(el.querySelectorAll('[data-vn]'),function(inp){var w=inp.dataset.vn;inp.value=S.vac[w]||'';inp.addEventListener('input',function(){S.vac[w]=inp.value;saveSoon();checks();});});}
+  [].forEach.call(el.querySelectorAll('[data-vn]'),function(inp){var w=inp.dataset.vn;inp.value=S.vac[w]||'';inp.addEventListener('input',function(){S.vac[w]=inp.value;saveSoon();checks();});});
+  [].forEach.call(el.querySelectorAll('[data-hol]'),function(cb){cb.addEventListener('change',function(){var k=cb.dataset.hol,r=R.filter(function(x){return x.key===k;})[0];
+    if(cb.checked){delete S.off[k];S.hol[k]=r&&r.auto?r.auto:'';}else{delete S.hol[k];if(r&&r.auto)S.off[k]=true;}save();schTable();checks();});});
+  [].forEach.call(el.querySelectorAll('[data-hn]'),function(inp){var k=inp.dataset.hn,r=R.filter(function(x){return x.key===k;})[0];inp.value=r?r.hol:'';
+    inp.addEventListener('input',function(){S.hol[k]=inp.value;delete S.off[k];saveSoon();checks();});});}
 function schProblems(){var P=[],S=st.sch||{};
   if(!S.start)P.push('Timetable: choose the first day of the semester.');
   if(!(S.days||[]).length)P.push('Timetable: choose the meeting days.');
   if(!(parseInt(S.weeks,10)>0))P.push('Timetable: enter the number of weeks.');
   else if(parseInt(S.weeks,10)>25)P.push('Timetable: the number of weeks cannot be more than 25.');
-  var R=schRows();if(R.length){var e=R.filter(function(r){return S.vac[r.w]===undefined&&!String((S.rows[r.key]||{}).p||'').trim();}).length;if(e)P.push('Timetable: '+e+' row(s) have no Course Plan (or tick Vacation for that week).');
-    var sub=schSubs(R);if(sub.miss.length)P.push('Timetable: these tasks of Table 2 have a week outside the timetable or in a vacation: '+sub.miss.join('; ')+'.');}
+  var R=schRows();if(R.length){var e=R.filter(function(r){return teaching(r)&&!String((S.rows[r.key]||{}).p||'').trim();}).length;if(e)P.push('Timetable: '+e+' row(s) have no Course Plan (or tick Holiday or Vacation week).');
+    var sub=schSubs(R);if(sub.miss.length)P.push('Timetable: these tasks of Table 2 have a week outside the timetable or with no teaching day: '+sub.miss.join('; ')+'.');}
   return P;}
 /* the timetable in Word */
 function schWord(doc){var S=st.sch,R=schRows(),sub=schSubs(R),W=[700,640,1360,2700,2300,2100],WN2=DQU.W;
@@ -483,13 +508,12 @@ function schWord(doc){var S=st.sch,R=schRows(),sub=schSubs(R),W=[700,640,1360,27
   var H={fill:'233A5E',color:'FFFFFF',b:true,jc:'center'};
   x+='<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>'+['Week','Day','Date','Course Plan','Activities','Submissions'].map(function(t,i){return cell(W[i],[t],H);}).join('')+'</w:tr>';
   var prevW=0,band=0;
-  R.forEach(function(r){var first=r.w!==prevW;if(first)band++;prevW=r.w;var vac=S.vac[r.w]!==undefined,f=band%2?'FFFFFF':'F2F5F9',v=S.rows[r.key]||{};
+  R.forEach(function(r){var first=r.w!==prevW;if(first)band++;prevW=r.w;var f=band%2?'FFFFFF':'F2F5F9',v=S.rows[r.key]||{};
     x+='<w:tr><w:trPr><w:cantSplit/></w:trPr>'+cell(W[0],first?['W'+r.w]:[],{fill:'E9EEF5',b:true,jc:'center',color:'233A5E',vm:first?'r':'c'})+cell(W[1],[r.day],{fill:f,jc:'center'})+cell(W[2],[gDate(r.d),hDate(r.d)],{fill:f,jc:'center',small:true});
-    if(vac)x+=cell(W[3]+W[4]+W[5],[String(S.vac[r.w]||'').trim()||'Vacation'],{fill:'F2F2F2',i:true,b:true,jc:'center',span:3,color:'5A6475'});
+    if(r.vac||r.hol!==null)x+=cell(W[3]+W[4]+W[5],[String(r.vac?S.vac[r.w]:r.hol||'').trim()||(r.vac?'Vacation':'Holiday')],{fill:'F2F2F2',i:true,b:true,jc:'center',span:3,color:'5A6475'});
     else x+=cell(W[3],String(v.p||'').split('\n').map(function(s){return s.trim();}).filter(Boolean),{fill:f})+cell(W[4],String(v.a||'').split('\n').map(function(s){return s.trim();}).filter(Boolean),{fill:f})+cell(W[5],sub.at[r.key]||[],{fill:f,b:true,color:'0E7C7B',jc:'center'});
     x+='</w:tr>';});
   return doc.importNode(DQU.parse(x+'</w:tbl>').documentElement,true);}
-
 function generate(){
   var r=checks();
   if(r.P.length){$('sGen').scrollIntoView();toast('Please complete the items marked in red first.');return;}
@@ -574,8 +598,8 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061330"></script>
+<script src="assets/watch.js?v=202612061500"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061330"></script>
+<script src="assets/update.js?v=202612061500"></script>
 </body>
 </html>

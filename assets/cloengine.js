@@ -160,14 +160,16 @@
     // the direct and indirect comparison, as at the side of the approved sheet (Direct = Real Average / 20)
     if (meta.ind) {
       var r1 = rPlo + 2, lv = meta.levels || null;
-      put('D' + r1, { s: 'Code', st: 1 }); put('D' + (r1 + 1), { s: 'Direct Assessment', st: 4 }); put('D' + (r1 + 2), { s: 'Indirect Assessment', st: 4 });
-      if (lv) { put('D' + (r1 + 3), { s: 'Direct level', st: 4 }); put('D' + (r1 + 4), { s: 'Indirect level', st: 4 }); }
+      put('D' + r1, { s: 'Code', st: 1 }); put('D' + (r1 + 1), { s: 'Direct Assessment', st: 4 });
+      if (lv) put('D' + (r1 + 2), { s: 'Direct level', st: 4 });
+      var ri = lv ? r1 + 3 : r1 + 2; put('D' + ri, { s: 'Indirect Assessment', st: 4 }); if (lv) put('D' + (ri + 1), { s: 'Indirect level', st: 4 });
       R.order.forEach(function (c) {
         var L = colL(cloCol[c]), S = R.sum[c], real = S.met ? S.real : 0, iv = num(meta.ind[c]);
         put(L + r1, { s: c, st: 1 });
         put(L + (r1 + 1), { f: L + rReal + '/20', n: cv(real / 20), st: 2 });
-        put(L + (r1 + 2), iv === null ? { st: 2 } : { n: iv, st: 2 });
-        if (lv) { put(L + (r1 + 3), { s: lv(real / 20), st: 9 }); put(L + (r1 + 4), { s: iv === null ? '' : lv(iv), st: 9 }); }
+        if (lv) put(L + (r1 + 2), { s: lv(real / 20), st: 9 });
+        put(L + ri, iv === null ? { st: 2 } : { n: iv, st: 2 });
+        if (lv) put(L + (ri + 1), { s: iv === null ? '' : lv(iv), st: 9 });
       });
     }
     // sheet XML
@@ -195,6 +197,8 @@
     var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
       '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" zoomScale="85"><pane xSplit="4" ySplit="6" topLeftCell="E7" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>' + cw +
       '<sheetData>' + sd + '</sheetData><mergeCells count="' + merges.length + '">' + merges.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join('') + '</mergeCells>' +
+      // as in the approved sheet: TOTAL of every student red below the criterion, green from it
+      '<conditionalFormatting sqref="' + colL(totCol) + rS + ':' + colL(totCol) + rE + '"><cfRule type="cellIs" dxfId="0" priority="1" operator="lessThan"><formula>$' + colL(totCol) + '$' + rCrit + '</formula></cfRule><cfRule type="cellIs" dxfId="1" priority="2" operator="greaterThanOrEqual"><formula>$' + colL(totCol) + '$' + rCrit + '</formula></cfRule></conditionalFormatting>' +
       '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
     var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
       '<numFmts count="1"><numFmt numFmtId="164" formatCode="0.00"/></numFmts>' +
@@ -212,12 +216,12 @@
       '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>' +
       '<xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
       '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
-      '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+      '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="2"><dxf><fill><patternFill><bgColor rgb="FFFF0000"/></patternFill></fill></dxf><dxf><fill><patternFill><bgColor rgb="FFD8E4BC"/></patternFill></fill></dxf></dxfs></styleSheet>';
     var sheetName = xesc((meta.sheet || ('CLOs ' + meta.code)).slice(0, 31));
     var z = new JSZip();
     z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>');
     z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>');
-    z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="' + sheetName + '" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>');
+    z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="' + sheetName + '" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">\'' + sheetName.replace(/'/g, "''") + '\'!$B$3:$' + colL(totCol) + '$' + (meta.ind ? rPlo + (meta.levels ? 6 : 4) : rPlo) + '</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>');
     z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
     z.file('xl/worksheets/sheet1.xml', sheet);
     z.file('xl/styles.xml', styles);
