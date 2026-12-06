@@ -211,37 +211,90 @@
     Object.keys(ORDER).forEach(function (t) { els(d, t).forEach(function (e) { reorder(e, ORDER[t]); changed = true; }); });
     return changed ? serialize(d) : str;
   }
-  /* The table of contents stays updatable in the locked file: it gets a section of its own that the
-     protection leaves open (forms protection with formProt off for that section) – no shading or brackets
-     on screen – and Word is asked to update the fields when the file opens. */
-  function tocSection(zip) {
+  /* Word is asked to update the fields (the contents page numbers) when a file with contents opens. */
+  /* Files with a contents page (6 Dec 2026, second change): no document protection. Every part of the body except the
+     contents is put in a locked content control (sdtContentLocked, frame hidden), and so are the headers and footers.
+     The text cannot be changed or deleted, but it can be selected and copied, the cursor moves freely, and the
+     contents (its own, unlocked control) can be updated – with no shading and no brackets. */
+  var W15 = 'http://schemas.microsoft.com/office/word/2012/wordml', sdtN = 0;
+  function rootW15(x) {
+    var m = /<w:(document|hdr|ftr)\b[^>]*>/.exec(x); if (!m) return x;
+    var t = m[0];
+    if (t.indexOf('xmlns:w15=') < 0) t = t.replace(/>$/, ' xmlns:w15="' + W15 + '">');
+    if (/mc:Ignorable="/.test(t) && !/mc:Ignorable="[^"]*\bw15\b/.test(t)) t = t.replace('mc:Ignorable="', 'mc:Ignorable="w15 ');
+    return x.replace(m[0], t);
+  }
+  function lockedSdt(doc) {
+    var sdt = doc.createElementNS(W, 'w:sdt'), pr = doc.createElementNS(W, 'w:sdtPr'), id = doc.createElementNS(W, 'w:id'), lk = doc.createElementNS(W, 'w:lock'), ap = doc.createElementNS(W15, 'w15:appearance');
+    id.setAttributeNS(W, 'w:val', String(733000 + (++sdtN))); lk.setAttributeNS(W, 'w:val', 'sdtContentLocked'); ap.setAttributeNS(W15, 'w15:val', 'hidden');
+    pr.appendChild(id); pr.appendChild(lk); pr.appendChild(ap); sdt.appendChild(pr);
+    var c = doc.createElementNS(W, 'w:sdtContent'); sdt.appendChild(c); return { sdt: sdt, c: c };
+  }
+  function isToc(n) { return n.localName === 'sdt' && els(n, 'instrText').some(function (t) { return /^\s*TOC\s/.test(t.textContent); }); }
+  function kidsOf(n) { return [].filter.call(n.childNodes, function (k) { return k.nodeType === 1; }); }
+  /* wraps the children of a body, header or footer; returns true when the contents control was found */
+  function lockChildren(doc, root) {
+    var found = false, grp = [];
+    function flush(before) {
+      if (grp.some(function (k) { return /^(p|tbl|sdt)$/.test(k.localName); })) {
+        var L = lockedSdt(doc); root.insertBefore(L.sdt, before || null);
+        grp.forEach(function (k) { L.c.appendChild(k); });
+      }
+      grp = [];
+    }
+    kidsOf(root).forEach(function (k) {
+      if (k.localName === 'sectPr') { flush(k); return; }
+      if (isToc(k)) { found = true; flush(k); return; }
+      var sect = k.localName === 'p' && kidsOf(k).some(function (q) { return q.localName === 'pPr' && kidsOf(q).some(function (z) { return z.localName === 'sectPr'; }); });
+      if (sect) { // a paragraph that ends a section stays outside; its text goes in an inline locked control
+        flush(k);
+        var inner = kidsOf(k).filter(function (q) { return q.localName !== 'pPr'; });
+        if (inner.some(function (q) { return /^(r|hyperlink|fldSimple|sdt|smartTag)$/.test(q.localName); })) { var L = lockedSdt(doc); k.appendChild(L.sdt); inner.forEach(function (q) { L.c.appendChild(q); }); }
+        return;
+      }
+      grp.push(k);
+    });
+    flush(null);
+    return found;
+  }
+  /* the contents entries always read left to right with Western digits, whatever the direction of the document */
+  function tocLtr(doc) {
+    kidsOf(els(doc, 'body')[0] || doc.documentElement).filter(isToc).forEach(function (sdt) {
+      els(sdt, 'p').forEach(function (p) {
+        var ppr = kidsOf(p).filter(function (q) { return q.localName === 'pPr'; })[0];
+        if (!ppr) { ppr = doc.createElementNS(W, 'w:pPr'); p.insertBefore(ppr, p.firstChild); }
+        var st = kidsOf(ppr).filter(function (q) { return q.localName === 'pStyle'; })[0];
+        if (!st || !/^TOC\d/.test(st.getAttributeNS(W, 'val') || '')) return;
+        var bd = kidsOf(ppr).filter(function (q) { return q.localName === 'bidi'; })[0];
+        if (!bd) { bd = doc.createElementNS(W, 'w:bidi'); ppr.appendChild(bd); }
+        bd.setAttributeNS(W, 'w:val', '0');
+        els(p, 'r').forEach(function (r) {
+          var rp = kidsOf(r).filter(function (q) { return q.localName === 'rPr'; })[0];
+          if (!rp) { rp = doc.createElementNS(W, 'w:rPr'); r.insertBefore(rp, r.firstChild); }
+          if (!kidsOf(rp).some(function (q) { return q.localName === 'rtl'; })) { var z = doc.createElementNS(W, 'w:rtl'); z.setAttributeNS(W, 'w:val', '0'); rp.appendChild(z); }
+        });
+      });
+    });
+  }
+  function lockContent(zip) {
     var f = zip.file('word/document.xml');
     if (!f) return Promise.resolve(false);
-    return f.async('string').then(function (d) {
-      var k = d.search(/<w:instrText[^>]*>\s*TOC\s/);
-      if (k < 0) return false;
-      var a = Math.max(d.lastIndexOf('<w:sdt>', k), d.lastIndexOf('<w:sdt ', k)), e = d.indexOf('</w:sdt>', k);
-      var bs = d.lastIndexOf('<w:sectPr', d.lastIndexOf('</w:body>')), be = d.indexOf('</w:sectPr>', bs);
-      if (a < 0 || e < 0 || bs < 0 || be < 0 || d.indexOf('dquTocSection') >= 0) return true;
-      e += '</w:sdt>'.length; be += '</w:sectPr>'.length;
-      var body = d.slice(bs, be);
-      function strip(x, tags) { tags.forEach(function (t) { x = x.replace(new RegExp('<w:' + t + '\\b[^>]*/>', 'g'), '').replace(new RegExp('<w:' + t + '\\b[^>]*>[\\s\\S]*?</w:' + t + '>', 'g'), ''); }); return x; }
-      function noStart(x) { return x.replace(/(<w:pgNumType\b[^>]*?)\s+w:start="[^"]*"/, '$1'); }
-      var s1 = body.replace(/<w:sectPr\b[^>]*>/, '<w:sectPr>');                                  // section 1: cover … as before
-      var s2 = noStart(strip(body, ['headerReference', 'footerReference', 'type', 'titlePg', 'formProt', 'bidi']))     // section 2: the contents, left open
-        .replace(/<w:sectPr\b[^>]*>/, '<w:sectPr><w:type w:val="continuous"/><w:formProt w:val="false"/>');
-      var s3 = noStart(strip(body, ['type', 'titlePg'])).replace(/<w:sectPr\b([^>]*)>/, '<w:sectPr$1><w:type w:val="continuous"/>');
-      function brk(sp, tag) { return '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr>' + sp + '</w:pPr><w:bookmarkStart w:id="99' + tag + '" w:name="_dquTocSection' + tag + '"/><w:bookmarkEnd w:id="99' + tag + '"/></w:p>'; }
-      d = d.slice(0, a) + brk(s1, '1') + d.slice(a, e) + brk(s2, '2') + d.slice(e, bs) + s3 + d.slice(be);
-      zip.file('word/document.xml', d);
-      return true;
+    return f.async('string').then(function (x) {
+      if (!/<w:instrText[^>]*>\s*TOC\s/.test(x)) return false;
+      var doc = parse(rootW15(x)), body = els(doc, 'body')[0];
+      if (!kidsOf(body).some(isToc)) return false;
+      tocLtr(doc); lockChildren(doc, body);
+      zip.file('word/document.xml', serialize(doc));
+      return Promise.all(Object.keys(zip.files).filter(function (n) { return /^word\/(header|footer)\d*\.xml$/.test(n); }).map(function (n) {
+        return zip.file(n).async('string').then(function (h) { var d2 = parse(rootW15(h)); lockChildren(d2, d2.documentElement); zip.file(n, serialize(d2)); });
+      })).then(function () { return true; });
     });
   }
   function lock(zip) {
     var f = zip.file('word/settings.xml');
     if (!f) return Promise.resolve(zip);
     var hasToc = false;
-    return tocSection(zip).then(function (t) {
+    return lockContent(zip).then(function (t) {
       hasToc = t;
       return Promise.all(Object.keys(zip.files).filter(function (n) { return /^word\/(document|header\d*|footer\d*)\.xml$/.test(n); }).map(function (n) {
         return zip.file(n).async('string').then(function (x) { zip.file(n, normalizeXml(x)); });
@@ -255,10 +308,13 @@
         x = m >= 0 ? x.slice(0, m) + u + x.slice(m) : x.replace('</w:settings>', u + '</w:settings>');
       }
       x = x.replace(/<w:documentProtection\b[^>]*\/>/g, '');
-      var at = -1;
-      AFTER_LOCK.forEach(function (t) { var i = x.indexOf('<w:' + t + ' '); if (i < 0) i = x.indexOf('<w:' + t + '>'); if (i < 0) i = x.indexOf('<w:' + t + '/'); if (i >= 0 && (at < 0 || i < at)) at = i; });
-      if (at < 0) at = x.lastIndexOf('</w:settings>');
-      zip.file('word/settings.xml', x.slice(0, at) + (hasToc ? LOCK.replace('w:edit="readOnly"', 'w:edit="forms"') : LOCK) + x.slice(at));
+      if (!hasToc) { // no contents page: read-only protection as before (text can be copied)
+        var at = -1;
+        AFTER_LOCK.forEach(function (t) { var i = x.indexOf('<w:' + t + ' '); if (i < 0) i = x.indexOf('<w:' + t + '>'); if (i < 0) i = x.indexOf('<w:' + t + '/'); if (i >= 0 && (at < 0 || i < at)) at = i; });
+        if (at < 0) at = x.lastIndexOf('</w:settings>');
+        x = x.slice(0, at) + LOCK + x.slice(at);
+      }
+      zip.file('word/settings.xml', x);
       Object.keys(zip.files).forEach(function (n) { if (zip.files[n].dir) delete zip.files[n]; }); // no folder entries: OneDrive previews refuse them
       return zip;
     });

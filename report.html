@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061500">
+<link rel="stylesheet" href="assets/gen.css?v=202612061700">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -77,6 +77,14 @@
 .figs .add{border:2px dashed #B8C2D1;background:#FAFBFD;padding:16px;text-align:center;cursor:pointer;color:var(--text-2);font-weight:600;margin-bottom:10px}
 .figs .add:hover,.figs .add.drag{border-color:var(--teal);background:var(--teal-tint);color:var(--teal)}
 .caitems td{vertical-align:middle}.caitems input{width:100%}
+.caitems tr.grp td{background:#F3F1FA;color:var(--navy);font-size:13px;padding:7px 8px}.caitems tr.grp .warn{color:#B42318;font-weight:700}
+.caitems tr.part td:nth-child(2){padding-left:22px;position:relative}.caitems tr.part td:nth-child(2):before{content:'↳';position:absolute;left:7px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.caitems tr.bonus td{background:#FFF8E1}.bonustag{display:inline-block;background:#C9A227;color:#fff;font-weight:800;font-size:11.5px;border-radius:5px;padding:2px 7px}
+.cagrid th.bn{background:#C9A227}.cagrid th .grpn{display:block;font-size:10.5px;font-weight:600;opacity:.85}
+.bd,.bi{display:inline-block;font-weight:800;font-size:11.5px;padding:1px 6px;margin:1px;white-space:nowrap}.bd{background:#233A5E;color:#fff}.bi{border:1.5px solid #0E7C7B;color:#0E7C7B;padding:0 5px}
+.rub td.lv{text-align:left;white-space:normal;min-width:210px}.rub td.lv>span{display:block;font-weight:700;margin:2px 0}.rub td.band{font-size:12px;color:#555;white-space:nowrap}
+.marksio{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;background:#FAFAFD}.marksio b{color:var(--navy)}.marksio .dl{margin-top:8px}
+.marksio ul{margin:8px 0 0;padding-left:20px;font-size:13px;color:#B42318}
 .cagrid{overflow-x:auto;margin-top:4px}
 .cagrid table{border-collapse:collapse;font-size:13.5px;min-width:100%}
 .cagrid th{background:var(--navy);color:#fff;font-size:12px;padding:6px 5px;text-align:center;white-space:nowrap}
@@ -96,7 +104,7 @@
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061500">
+<link rel="stylesheet" href="assets/header.css?v=202612061700">
 </head>
 <body>
 
@@ -250,9 +258,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061500"></script>
-<script src="assets/docxfill.js?v=202612061500"></script>
-<script src="assets/cloengine.js?v=202612061500"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061700"></script>
+<script src="assets/docxfill.js?v=202612061700"></script>
+<script src="assets/cloengine.js?v=202612061700"></script>
 <script>
 (function(){
 'use strict';
@@ -554,16 +562,23 @@ function caInitData(){
 }
 function caFilled(s){return String(s.name||'').trim()||String(s.id||'').trim()||(s.m||[]).some(function(x){return String(x).trim()!=='';});}
 function caStudents(){return (st.ca&&st.ca.students||[]).filter(caFilled);}
-function caResult(){if(!st.ca||!st.ca.items.length)return null;var S=caStudents();if(!S.length)return null;
-  return CLOE.compute(st.ca.items.map(function(it){return {n:it.n,max:CLOE.num(it.max),c:it.c};}),S,caCodes());}
+/* bonus items are not linked to any CLO and are left out of every CLO formula (recommended 6 Dec 2026) */
+function caCloIx(){var o=[];(st.ca?st.ca.items:[]).forEach(function(it,i){if(!it.b)o.push(i);});return o;}
+function caCloData(){var ix=caCloIx(),it=st.ca.items;return {items:ix.map(function(i){return {n:it[i].n,max:CLOE.num(it[i].max),c:it[i].c};}),
+  students:caStudents().map(function(s){return {name:s.name,id:s.id,m:ix.map(function(i){return s.m[i];})};})};}
+function caResult(){if(!st.ca||!caCloIx().length)return null;if(!caStudents().length)return null;var D=caCloData();
+  return CLOE.compute(D.items,D.students,caCodes());}
+function caGroups(){var G=[],it=st.ca?st.ca.items:[];it.forEach(function(x,i){if(!x.p)return;var k=x.p.n+'|'+x.p.max,g=G[G.length-1];if(g&&g.k===k&&g.b===i-1)g.b=i;else G.push({k:k,a:i,b:i,p:x.p});});return G;}
+function caPartsTotal(g){var t=0,ok=true;for(var i=g.a;i<=g.b;i++){var m=CLOE.num(st.ca.items[i].max);if(m===null)ok=false;else t+=m;}return ok?xround(t,4):null;}
 /* problems of this part (shown in the check list) */
 function caProblems(){var P=[],it=st.ca?st.ca.items:[],S=caStudents(),codes=caCodes(),GL=FE?'F':'G';
   if(st.section==='Combined'){if(!st.ca||!st.ca.merged)P.push(GL+'2: load the two section reports (male and female) so the combined CLO assessment is made from them.');return P;}
   if(!it.length){P.push(GL+'2: add the assessment items (with their max marks and CLOs).');return P;}
   if(it.some(function(x){return !String(x.n||'').trim();}))P.push(GL+'2: every assessment item needs a name.');
   if(it.some(function(x){var m=CLOE.num(x.max);return m===null||m<=0;}))P.push(GL+'2: every assessment item needs its max mark (a number above 0).');
-  if(it.some(function(x){return !x.c.length;}))P.push(GL+'2: link every assessment item to at least one CLO.');
-  var un=codes.filter(function(c){return !it.some(function(x){return x.c.indexOf(c)>=0;});});
+  if(it.some(function(x){return !x.b&&!x.c.length;}))P.push(GL+'2: link every assessment item to at least one CLO.');
+  if(!it.some(function(x){return !x.b;}))P.push(GL+'2: add the assessment items that measure the CLOs (a bonus alone is not counted in any CLO).');
+  var un=codes.filter(function(c){return !it.some(function(x){return !x.b&&x.c.indexOf(c)>=0;});});
   if(un.length)P.push(GL+'2: CLO '+un.join(', ')+' is not measured by any assessment item.');
   if(!S.length)P.push(GL+'2: enter the students and their marks.');
   var nm=0,bad=0,blank=0;S.forEach(function(s){if(!String(s.name||'').trim()||!String(s.id||'').trim())nm++;
@@ -593,34 +608,59 @@ function caRender(){var box=$('caBox');if(!box||!st)return;caInitData();box.inne
   var dl=document.createElement('div');dl.className='dl';dl.innerHTML='<button class="btn btn-navy btn-sm" type="button" id="caXls">⬇ Download the CLO Excel file</button>';box.appendChild(dl);
   dl.querySelector('button').addEventListener('click',caDownload);
   caSync();caShowResults();if(document.querySelector('#clos .clor'))renderClos(true);}
-function caItemsUI(box){var it=st.ca.items,codes=caCodes();
+function caItemsUI(box){var it=st.ca.items,codes=caCodes(),G=caGroups();
   var h=document.createElement('div');h.className='grph';h.textContent='Assessment items';box.appendChild(h);
   var wrap=document.createElement('div');wrap.className='rowsed caitems';
-  var t=document.createElement('table');t.innerHTML='<tr><th style="width:44px">No.</th><th>Assessment item</th><th style="width:96px">Max mark</th><th>CLOs measured</th><th style="width:96px"></th></tr>';
-  it.forEach(function(x,i){var tr=document.createElement('tr');
-    tr.innerHTML='<td class="x" style="font-weight:700;color:var(--navy)">'+(i+1)+'</td><td><input type="text" aria-label="Assessment item"></td><td><input type="text" inputmode="decimal" aria-label="Max mark"></td><td><div class="chips"></div></td><td class="x"><div style="display:flex;gap:4px"><button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib del" data-a="del" aria-label="Remove item">✕</button></div></td>';
+  var t=document.createElement('table');t.innerHTML='<tr><th style="width:44px">No.</th><th>Assessment item</th><th style="width:96px">Max mark</th><th>CLOs measured</th><th style="width:132px"></th></tr>';
+  function grpOf(i){for(var k=0;k<G.length;k++)if(i>=G[k].a&&i<=G[k].b)return G[k];return null;}
+  function blockAt(i){var g=grpOf(i);return g?[g.a,g.b]:[i,i];}
+  function moveCols(a,n,to){var x=it.splice(a,n);[].splice.apply(it,[to,0].concat(x));st.ca.students.forEach(function(s){var y=s.m.splice(a,n);[].splice.apply(s.m,[to,0].concat(y));});}
+  function hasMarks(a,b){return st.ca.students.some(function(s){for(var i=a;i<=b;i++)if(String(s.m[i]==null?'':s.m[i]).trim()!=='')return true;return false;});}
+  it.forEach(function(x,i){var g=grpOf(i);
+    if(g&&g.a===i){var gr=document.createElement('tr');gr.className='grp';var tot=caPartsTotal(g),pm=CLOE.num(g.p.max),warn=tot!==null&&pm!==null&&Math.abs(tot-pm)>1e-9;
+      gr.innerHTML='<td></td><td colspan="3"></td><td class="x"><div style="display:flex;gap:4px;justify-content:center"><button type="button" class="ib" data-a="addpart" title="Add a part" aria-label="Add a part">＋</button><button type="button" class="ib" data-a="join" title="Join the parts back into one item" aria-label="Join the parts">⤺</button></div></td>';
+      gr.children[1].innerHTML='<b></b> · split into '+(g.b-g.a+1)+' parts'+(pm!==null?' · stage mark '+DQU.esc(g.p.max):'')+(tot!==null?' · the parts add up to '+tot:'')+(warn?' <span class="warn">(not equal to the stage mark)</span>':'');
+      gr.querySelector('b').textContent=g.p.n||'Stage';
+      gr.querySelector('td:last-child').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
+        if(a==='addpart'){var n=g.b-g.a+2;it.splice(g.b+1,0,{n:'Q'+n,max:'',c:[],p:{n:g.p.n,max:g.p.max}});st.ca.students.forEach(function(s){s.m.splice(g.b+1,0,'');});}
+        if(a==='join'){if(!confirm('Join the parts back into one item “'+(g.p.n||'')+'”? The marks of the parts are removed.'))return;
+          var cs=[];for(var k=g.a;k<=g.b;k++)it[k].c.forEach(function(c){if(cs.indexOf(c)<0)cs.push(c);});cs.sort(function(p,q){return codes.indexOf(p)-codes.indexOf(q);});
+          it.splice(g.a,g.b-g.a+1,{n:g.p.n,max:g.p.max,c:cs});st.ca.students.forEach(function(s){s.m.splice(g.a,g.b-g.a+1,'');});}
+        save();caRender();checks();});
+      t.appendChild(gr);}
+    var tr=document.createElement('tr');if(g)tr.className='part';if(x.b)tr.className='bonus';
+    var acts='<button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button>'+(!g&&!x.b?'<button type="button" class="ib" data-a="split" title="Split into parts (for example the final submission into Q1, Q2 …)" aria-label="Split into parts">✂</button>':'')+'<button type="button" class="ib del" data-a="del" aria-label="Remove item">✕</button>';
+    tr.innerHTML='<td class="x" style="font-weight:700;color:var(--navy)">'+(i+1)+'</td><td><input type="text" aria-label="Assessment item"></td><td><input type="text" inputmode="decimal" aria-label="Max mark"></td><td><div class="chips"></div></td><td class="x"><div style="display:flex;gap:4px;justify-content:center">'+acts+'</div></td>';
     var inp=tr.querySelectorAll('input');inp[0].value=x.n||'';inp[1].value=x.max==null?'':x.max;
     inp[0].addEventListener('input',function(){x.n=inp[0].value;caHead();caRefresh();});
     inp[1].addEventListener('input',function(){inp[1].value=inp[1].value.replace(/[^\d.,]/g,'');x.max=inp[1].value;caHead();caRefresh();});
-    var ch=tr.querySelector('.chips');codes.forEach(function(c){var l=document.createElement('label');l.innerHTML='<input type="checkbox"><span></span>';l.querySelector('span').textContent=c;var cb=l.querySelector('input');cb.checked=x.c.indexOf(c)>=0;
+    var ch=tr.querySelector('.chips');
+    if(x.b){ch.className='bonusinfo';ch.innerHTML='<span class="bonustag">Bonus</span> <span class="hint" style="display:inline;margin:0">not counted in any CLO; kept in the CLO Excel beside the sheet</span>';}
+    else codes.forEach(function(c){var l=document.createElement('label');l.innerHTML='<input type="checkbox"><span></span>';l.querySelector('span').textContent=c;var cb=l.querySelector('input');cb.checked=x.c.indexOf(c)>=0;
       cb.addEventListener('change',function(){if(cb.checked){if(x.c.indexOf(c)<0)x.c.push(c);x.c.sort(function(a,b){return codes.indexOf(a)-codes.indexOf(b);});}else x.c=x.c.filter(function(y){return y!==c;});caRefresh();});ch.appendChild(l);});
-    tr.querySelector('td:last-child').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;var j=a==='up'?i-1:(a==='down'?i+1:-1);
+    tr.querySelector('td:last-child').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
       if(a==='del'){if(!confirm('Remove the item “'+(x.n||(i+1))+'” and its marks?'))return;it.splice(i,1);st.ca.students.forEach(function(s){s.m.splice(i,1);});}
-      else if(j>=0&&j<it.length){it.splice(j,0,it.splice(i,1)[0]);st.ca.students.forEach(function(s){s.m.splice(j,0,s.m.splice(i,1)[0]);});}else return;
+      else if(a==='split'){if(hasMarks(i,i)&&!confirm('Split “'+(x.n||(i+1))+'” into parts? Its marks are removed; enter the marks of every part.'))return;
+        var P={n:x.n||('Item '+(i+1)),max:x.max};it.splice(i,1,{n:'Q1',max:'',c:x.c.slice(),p:P},{n:'Q2',max:'',c:x.c.slice(),p:{n:P.n,max:P.max}});st.ca.students.forEach(function(s){s.m.splice(i,1,'','');});}
+      else{var up=a==='up';
+        if(g){var j=up?i-1:i+1;if(j<g.a||j>g.b)return;moveCols(i,1,j);}
+        else{var me=[i,i],nb=blockAt(up?i-1:i+1);if((up&&i===0)||(!up&&i===it.length-1))return;
+          if(up)moveCols(i,1,nb[0]);else moveCols(i,1,nb[1]);}}
       save();caRender();checks();});
     t.appendChild(tr);});
   wrap.appendChild(t);box.appendChild(wrap);
   var bt=document.createElement('div');bt.className='dl';bt.style.marginTop='10px';
-  bt.innerHTML='<button type="button" class="btn btn-line btn-sm" data-a="add">+ Add an item</button><button type="button" class="btn btn-line btn-sm" data-a="plan">Start again from my assessment plan</button>';
+  bt.innerHTML='<button type="button" class="btn btn-line btn-sm" data-a="add">+ Add an item</button><button type="button" class="btn btn-line btn-sm" data-a="bonus">+ Add a bonus</button><button type="button" class="btn btn-line btn-sm" data-a="plan">Start again from my assessment plan</button>';
   bt.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
     if(a==='add'){it.push({n:'',max:'',c:[]});st.ca.students.forEach(function(s){s.m.push('');});}
+    if(a==='bonus'){it.push({n:'Bonus',max:'',c:[],b:true});st.ca.students.forEach(function(s){s.m.push('');});}
     if(a==='plan'){var P=planInfo();if(!P.linked||!P.works.length){toast('The plan does not link the works to the CLOs. Load your FDM or Assessment Record file in section 3 first.');return;}
       if(!confirm('Replace the items with the works of your assessment plan? The marks already entered are removed.'))return;
       st.ca.items=P.works.map(function(w){return {n:shortName(w.t),max:'',c:w.c.filter(function(x){return codes.indexOf(x)>=0;})};});st.ca.students.forEach(function(s){s.m=st.ca.items.map(function(){return '';});});}
     save();caRender();checks();});
   box.appendChild(bt);
-  var hn=document.createElement('div');hn.className='hint';hn.textContent='An item measured in several CLOs counts in each of them, as in the CLO sheet. Split a work into parts when its parts measure different CLOs (for example the final submission into Q1, Q2 …).';box.appendChild(hn);}
-function caHead(){var tr=document.querySelector('#caGrid tr');if(!tr)return;var th=tr.querySelectorAll('th.it');st.ca.items.forEach(function(x,i){if(th[i])th[i].innerHTML=DQU.esc(x.n||('Item '+(i+1)))+'<small>/ '+DQU.esc(x.max||'?')+'</small>';});}
+  var hn=document.createElement('div');hn.className='hint';hn.innerHTML='An item measured in several CLOs counts in each of them, as in the CLO sheet. <b>✂ Split</b> a stage into its parts when the parts measure different CLOs (for example the final submission into Q1 … Q7): every part gets its own max mark, CLOs and marks, as in the right part of the CLO sheet. Enter the parts on the scale of the stage, so that they add up to the stage mark. <b>Bonus</b> marks are recorded but not counted in any CLO.';box.appendChild(hn);}
+function caHead(){var tr=document.querySelector('#caGrid tr');if(!tr)return;var th=tr.querySelectorAll('th.it');st.ca.items.forEach(function(x,i){if(!th[i])return;th[i].classList.toggle('bn',!!x.b);th[i].innerHTML=(x.p?'<span class="grpn">'+DQU.esc(x.p.n)+'</span>':(x.b?'<span class="grpn">Bonus</span>':''))+DQU.esc(x.n||('Item '+(i+1)))+'<small>/ '+DQU.esc(x.max||'?')+'</small>';});}
 function caGridUI(box){var it=st.ca.items,S=st.ca.students;
   var h=document.createElement('div');h.className='grph';h.textContent='Students and marks';box.appendChild(h);
   var wrap=document.createElement('div');wrap.className='cagrid';var t=document.createElement('table');t.id='caGrid';
@@ -644,7 +684,30 @@ function caGridUI(box){var it=st.ca.items,S=st.ca.students;
     if(a==='clear'){if(!confirm('Remove all students and their marks?'))return;st.ca.students=[{name:'',id:'',m:it.map(function(){return '';})}];}
     save();caRender();checks();});
   box.appendChild(bt);
-  var hn=document.createElement('div');hn.className='hint';hn.textContent='To paste from Excel: copy the rows (name, university ID, then the marks in the order of the items above), click the first empty name box and paste. Rows are added as needed. A mark outside 0 – max is shown in red.';box.appendChild(hn);}
+  var hn=document.createElement('div');hn.className='hint';hn.textContent='To paste from Excel: copy the rows (name, university ID, then the marks in the order of the items above), click the first empty name box and paste. Rows are added as needed. A mark outside 0 – max is shown in red.';box.appendChild(hn);
+  caMarksUI(box);}
+/* the marks sheet: download it with the items, fill it in Excel (marks outside 0 – max are refused), upload it back */
+function caItemsReady(){var it=st.ca.items;return it.length&&it.every(function(x){var m=CLOE.num(x.max);return String(x.n||'').trim()&&m!==null&&m>0;});}
+function caMarksUI(box){var d=document.createElement('div');d.className='marksio';
+  d.innerHTML='<b>Or fill the marks in Excel</b><div class="hint" style="margin:4px 0 0">Download the marks sheet: it has your items, their max marks and CLOs, and the students already entered. Fill it or paste into it from Blackboard; Excel refuses a mark outside 0 – max. Then upload it here. Both ways can be mixed: you can still correct any mark in the table above.</div>'+
+    '<div class="dl"><button type="button" class="btn btn-navy btn-sm" data-a="dl">⬇ Download the marks sheet</button><button type="button" class="btn btn-line btn-sm" data-a="up">⬆ Upload the filled marks sheet</button><input type="file" accept=".xlsx" hidden></div><div id="caMarksMsg"></div>';
+  var inp=d.querySelector('input');
+  d.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
+    if(!caItemsReady()){toast('Complete the assessment items first: every item needs a name and a max mark.');return;}
+    if(a==='dl')caMarksDownload();if(a==='up')inp.click();});
+  inp.addEventListener('change',function(){var f=inp.files[0];inp.value='';if(f)caMarksUpload(f);});
+  box.appendChild(d);}
+function caMarksName(){return C.code+'_Marks'+(st.section==='Female'?'_F':'_M')+'.xlsx';}
+function caMarksDownload(){var z=CLOE.buildMarksXlsx(JSZip,{code:C.code,sem:DQU.semesterNow(),title:C.code+' '+(C.title||'')+' · Semester '+DQU.semesterNow()+' · '+(st.section==='Female'?'Female':'Male')+' · Marks sheet (Course Report generator)'},st.ca.items,caStudents());
+  z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}).then(function(b){DQU.download(b,caMarksName());toast('Downloaded '+caMarksName()+'.');});}
+function caMarksMsg(kind,html){var m=$('caMarksMsg');if(m)m.innerHTML='<div class="fdmmsg '+kind+'" style="margin:10px 0 0">'+html+'</div>';}
+function caMarksUpload(f){
+  CLOE.readXlsxCells(JSZip,f,DQU.parse).then(function(x){var R=CLOE.readMarks(x.cells,st.ca.items);
+    if(R.errors.length){var L=R.errors.slice(0,25);caMarksMsg('bad','<b>'+DQU.esc(f.name)+' was not loaded.</b> Correct the following in Excel, save and upload again'+(R.errors.length>25?' (the first 25 of '+R.errors.length+')':'')+':<ul>'+L.map(function(e){return '<li>'+DQU.esc(e)+'</li>';}).join('')+'</ul>');return;}
+    if(caStudents().length&&!confirm('Replace the '+caStudents().length+' student(s) on the page with the '+R.students.length+' in '+f.name+'?'))return;
+    st.ca.students=R.students;save();caRender();checks();
+    caMarksMsg('ok','Loaded '+R.students.length+' students and their marks from '+DQU.esc(f.name)+'.');
+  }).catch(function(){caMarksMsg('bad','This file could not be read. Upload the marks sheet downloaded from this page, saved as an Excel workbook (.xlsx).');});}
 function caMarkCell(inp,i){var x=st.ca.items[i],v=inp.value.trim(),n=CLOE.num(v),mx=CLOE.num(x&&x.max);inp.classList.toggle('invalid',v!==''&&(n===null||n<0||(mx!==null&&n>mx)));}
 function caPaste(tx,r0,c0){var it=st.ca.items,S=st.ca.students,rows=tx.replace(/\r/g,'').replace(/\n+$/,'').split('\n');
   rows.forEach(function(line,k){var cells=line.split('\t'),r=r0+k;while(S.length<=r)S.push({name:'',id:'',m:it.map(function(){return '';})});var s=S[r];
@@ -657,7 +720,7 @@ function caCombinedUI(box){var m=st.ca&&st.ca.merged;
   inp.addEventListener('change',function(){var f=[].slice.call(inp.files);inp.value='';caLoadSections(f);});
   box.appendChild(d);var mm=document.createElement('div');mm.className='fdmmsg';mm.id='caMsg';mm.hidden=true;box.appendChild(mm);}
 function caMsg(k,t){var m=$('caMsg');if(!m)return;m.hidden=false;m.className='fdmmsg '+k;m.textContent=t;}
-function caSame(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++){if(String(a[i].n).trim()!==String(b[i].n).trim()||CLOE.num(a[i].max)!==CLOE.num(b[i].max)||a[i].c.slice().sort().join(',')!==b[i].c.slice().sort().join(','))return false;}return true;}
+function caSame(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++){if(!!a[i].b!==!!b[i].b||String(a[i].p?a[i].p.n:'')!==String(b[i].p?b[i].p.n:'')||String(a[i].n).trim()!==String(b[i].n).trim()||CLOE.num(a[i].max)!==CLOE.num(b[i].max)||a[i].c.slice().sort().join(',')!==b[i].c.slice().sort().join(','))return false;}return true;}
 function caLoadSections(files){
   if(files.length!==2){caMsg('bad','Choose the two files together (hold Ctrl or Cmd while clicking): the male section report and the female section report.');return;}
   Promise.all(files.map(function(f){return DQU.readData(f).then(function(d){return {f:f,d:d};},function(){return {f:f,d:null};});})).then(function(L){
@@ -701,8 +764,10 @@ function caShowResults(){var el=$('caRes');if(!el)return;var P=caProblems(),R=ca
   h+='<div class="hint">Real Average of each CLO = the actual level in section 3 (filled for you and locked).</div>';
   el.innerHTML=h;$('caXls')&&($('caXls').disabled=false);}
 function caSectionCode(){return st.section==='Combined'?'MF':(st.section==='Female'?'F':'M');}
-function caXlsxBlob(){var S=caStudents();var z=CLOE.buildXlsx(JSZip,{code:C.code,title:C.title,sem:DQU.semesterNow(),section:caSectionCode(),stamp:DQU.STAMP,ind:st.ind||{},levels:function(v){return LEVELS[levelOf(v)][0];}},
-    st.ca.items.map(function(it){return {n:it.n,max:CLOE.num(it.max),c:it.c};}),S,caCodes(),caPlos());
+function caXlsxBlob(){var D=caCloData(),S=caStudents(),bx=[];st.ca.items.forEach(function(it,i){if(it.b)bx.push(i);});
+  var bonus=bx.length?{items:bx.map(function(i){return {n:st.ca.items[i].n,max:st.ca.items[i].max};}),marks:S.map(function(s){return bx.map(function(i){return s.m[i];});})}:null;
+  var z=CLOE.buildXlsx(JSZip,{code:C.code,title:C.title,sem:DQU.semesterNow(),section:caSectionCode(),stamp:DQU.STAMP,ind:st.ind||{},bonus:bonus,levels:function(v){return LEVELS[levelOf(v)][0];}},
+    D.items,D.students,caCodes(),caPlos());
   return z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
 function caDownload(){if(caProblems().length){toast('Complete the CLO assessment first.');return;}
   caXlsxBlob().then(function(b){var name=C.code+(st.section==='Combined'?'_CLOs_MF.xlsx':'_CLOs.xlsx');DQU.download(b,name);toast('Downloaded '+name+'.');});}
@@ -788,9 +853,9 @@ function g34Preview(){var el4=$('g4prev'),el3=$('g3prev');if(!el4||!el3)return;v
     '<tr><td class="lb">Indirect level</td>'+M.map(function(x){return '<td style="white-space:normal">'+LEVELS[x.li][0]+'</td>';}).join('')+'</tr></table></div>'+
     '<div class="chartbox" style="margin-top:12px"><canvas id="g4Chart" width="1400" height="700"></canvas></div>';
   el4.innerHTML=h;barChart($('g4Chart'),M.map(function(x){return x.c;}),[{name:'Direct Assessment',color:'#A5A5A5',vals:M.map(function(x){return x.d;})},{name:'Indirect Assessment',color:'#5B9BD5',vals:M.map(function(x){return x.i;})}],'Direct and Indirect Assessment (out of 5)');
-  var r='<div class="hint" style="margin:0 0 6px">✓ : Direct Assessment &nbsp;&nbsp; ✗ : Indirect Assessment</div><div class="cagrid"><table class="cares"><tr><th>CLOs</th>'+M.map(function(x){return '<th>'+x.c+'</th>';}).join('')+'</tr>';
-  LEVELS.forEach(function(Lv,li){r+='<tr><td class="lb" style="white-space:normal">'+Lv[0]+' / '+Lv[1]+'</td>'+M.map(function(x){return '<td style="color:var(--teal);font-weight:800">'+(x.ld===li?'✓':'')+(x.li===li?' ✗':'')+'</td>';}).join('')+'</tr>';});
-  el3.innerHTML=r+'</table></div><div class="hint">Levels: 4.50–5.00, 3.50–4.49, 2.50–3.49, 1.50–2.49, below 1.50 (out of 5).</div>';}
+  var r='<div class="hint" style="margin:0 0 6px"><span class="bd">D 0.00</span> Direct assessment (actual level ÷ 20) &nbsp;&nbsp; <span class="bi">I 0.00</span> Indirect assessment (students’ survey)</div><div class="cagrid"><table class="cares rub"><tr><th>Direct and indirect level</th><th>Score (out of 5)</th>'+M.map(function(x){return '<th>'+x.c+'</th>';}).join('')+'</tr>';
+  LEVELS.forEach(function(Lv,li){r+='<tr><td class="lb lv"><span><span class="bd">D</span> '+Lv[0]+'</span><span><span class="bi">I</span> '+Lv[1]+'</span></td><td class="band">'+bandTxt(li)+'</td>'+M.map(function(x){return '<td>'+(x.ld===li?'<span class="bd">D '+fmt2x(x.d)+'</span>':'')+(x.li===li?'<span class="bi">I '+fmt2x(x.i)+'</span>':'')+'</td>';}).join('')+'</tr>';});
+  el3.innerHTML=r+'</table></div>';}
 /* ---------- Word parts ---------- */
 function symRun(ch,color){return '<w:r><w:rPr><w:b/><w:color w:val="'+color+'"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:sym w:font="Wingdings 2" w:char="'+ch+'"/></w:r>';}
 function wTable(doc,widths,rows){ // rows: [{cells:[{t,fill,color,b,jc,span,runs}], header:bool}]
@@ -799,7 +864,8 @@ function wTable(doc,widths,rows){ // rows: [{cells:[{t,fill,color,b,jc,span,runs
   rows.forEach(function(r){x+='<w:tr><w:trPr>'+(r.header?'<w:tblHeader/>':'')+'<w:cantSplit/></w:trPr>';var k=0;
     r.cells.forEach(function(c){var sp=c.span||1,w=0;for(var i=k;i<k+sp;i++)w+=widths[i];k+=sp;
       var run=c.runs!==undefined?c.runs:'<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+(c.b?'<w:b/><w:bCs/>':'')+'<w:color w:val="'+(c.color||'000000')+'"/><w:sz w:val="'+(c.sz||16)+'"/><w:szCs w:val="'+(c.sz||16)+'"/></w:rPr><w:t xml:space="preserve">'+DQU.esc(c.t||'')+'</w:t></w:r>';
-      x+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(sp>1?'<w:gridSpan w:val="'+sp+'"/>':'')+'<w:shd w:val="clear" w:color="auto" w:fill="'+(c.fill||'FFFFFF')+'"/><w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:bidi w:val="0"/><w:spacing w:before="0" w:after="0"/><w:jc w:val="'+(c.jc||'center')+'"/></w:pPr>'+run+'</w:p></w:tc>';});
+      var paras=c.paras||[run];
+      x+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(sp>1?'<w:gridSpan w:val="'+sp+'"/>':'')+'<w:shd w:val="clear" w:color="auto" w:fill="'+(c.fill||'FFFFFF')+'"/><w:vAlign w:val="center"/></w:tcPr>'+paras.map(function(pr){return '<w:p><w:pPr><w:bidi w:val="0"/><w:spacing w:before="0" w:after="0"/><w:jc w:val="'+(c.jc||'center')+'"/></w:pPr>'+pr+'</w:p>';}).join('')+'</w:tc>';});
     x+='</w:tr>';});
   return doc.importNode(DQU.parse(x+'</w:tbl>').documentElement,true);}
 function colWidths(cw,first,n){var avail=cw-300,w=Math.max(520,Math.min(1100,Math.floor((avail-first)/Math.max(1,n))));return [Math.min(first,avail-w*n)].concat(Array(n).fill(w));}
@@ -814,13 +880,27 @@ function g4WordTable(doc,cw){var M=g4Model(),L=cloList(),w=colWidths(cw,2300,M.l
   return wTable(doc,w,[domRow(L),{header:true,cells:[Object.assign({t:'Code'},HD)].concat(M.map(function(x){return Object.assign({t:x.c},HD);}))},
     row('Direct Assessment',function(x){return fmt2x(x.d);},{b:true}),row('Direct Assessment (%)',function(x){return fmt2x(x.d*20)+'%';}),row('Direct level',function(x){return LEVELS[x.ld][0];},{sz:14}),
     row('Indirect Assessment',function(x){return fmt2x(x.i);},{b:true,fill:'F7F9FC'}),row('Indirect Assessment (%)',function(x){return fmt2x(x.i*20)+'%';},{fill:'F7F9FC'}),row('Indirect level',function(x){return LEVELS[x.li][0];},{sz:14,fill:'F7F9FC'})]);}
-function g3WordTable(doc,cw){var M=g4Model(),L=cloList(),w=colWidths(cw,3200,M.length);
-  var rows=[domRow(L),{header:true,cells:[Object.assign({t:'Code'},HD)].concat(M.map(function(x){return Object.assign({t:x.c},HD);}))}];
-  var col=['00B050','00B050','4472C4','ED7D31','C00000'];
-  LEVELS.forEach(function(Lv,li){rows.push({cells:[{t:Lv[0]+' / '+Lv[1],color:col[li],b:true,jc:'left',sz:15,fill:'F2F2F2'}].concat(M.map(function(x){var r='';if(x.ld===li)r+=symRun('F050','00B050');if(x.ld===li&&x.li===li)r+='<w:r><w:t xml:space="preserve">  </w:t></w:r>';if(x.li===li)r+=symRun('F04F','2E75B6');return {runs:r};}))});});
+/* G3 rubric, option A (approved 6 Dec 2026): a dark box D = direct score, an outlined box I = indirect score, in the cell of the level reached.
+   The level column gives the direct name and the indirect name the same size and weight, each with its own box letter. */
+var RB={d:'233A5E',i:'0E7C7B'};
+function bdgRun(kind,txt,sz){sz=sz||15;var pr='<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/><w:bCs/>';
+  if(kind==='d')pr+='<w:color w:val="FFFFFF"/><w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/><w:shd w:val="clear" w:color="auto" w:fill="'+RB.d+'"/>';
+  else pr+='<w:color w:val="'+RB.i+'"/><w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/><w:bdr w:val="single" w:sz="8" w:space="0" w:color="'+RB.i+'"/>';
+  return '<w:r><w:rPr>'+pr+'</w:rPr><w:t xml:space="preserve"> '+DQU.esc(txt)+' </w:t></w:r>';}
+function txtRun(t,o){o=o||{};return '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+(o.b?'<w:b/><w:bCs/>':'')+'<w:color w:val="'+(o.color||'262626')+'"/><w:sz w:val="'+(o.sz||15)+'"/><w:szCs w:val="'+(o.sz||15)+'"/></w:rPr><w:t xml:space="preserve">'+DQU.esc(t)+'</w:t></w:r>';}
+var SP='<w:r><w:rPr><w:sz w:val="15"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r>';
+function bandTxt(li){return ['4.50 – 5.00','3.50 – 4.49','2.50 – 3.49','1.50 – 2.49','0.00 – 1.49'][li];}
+function g3WordTable(doc,cw){var M=g4Model(),L=cloList(),avail=cw-300,wL=2500,wS=1000,n=Math.max(1,M.length),wC=Math.max(700,Math.min(1250,Math.floor((avail-wL-wS)/n)));if(wL+wS+wC*n>avail)wL=Math.max(1900,avail-wS-wC*n);
+  var w=[wL,wS].concat(Array(M.length).fill(wC));
+  var D=CLOE.domains(L.map(function(c){return c.c;})),r1=[Object.assign({t:'Level',span:2},HD)];D.forEach(function(x){if(x.codes.length)r1.push(Object.assign({t:x.name,span:x.codes.length},HD));});
+  var rows=[{header:true,cells:r1},{header:true,cells:[Object.assign({t:'Direct and indirect level'},HD),Object.assign({t:'Score (out of 5)'},HD)].concat(M.map(function(x){return Object.assign({t:x.c},HD);}))}];
+  LEVELS.forEach(function(Lv,li){
+    var lev={fill:'F2F2F2',jc:'left',paras:[bdgRun('d','D',13)+SP+txtRun(Lv[0],{b:true}),bdgRun('i','I',13)+SP+txtRun(Lv[1],{b:true})]};
+    rows.push({cells:[lev,{t:bandTxt(li),fill:'F2F2F2',sz:15,color:'404040'}].concat(M.map(function(x){var r='';
+      if(x.ld===li)r+=bdgRun('d','D '+fmt2x(x.d));if(x.ld===li&&x.li===li)r+=SP;if(x.li===li)r+=bdgRun('i','I '+fmt2x(x.i));return {runs:r};}))});});
   return wTable(doc,w,rows);}
 function legendPar(doc,p){var q=p.cloneNode(true);var t=DQU.els(q,'r');t.forEach(function(r){r.parentNode.removeChild(r);});
-  var x=DQU.parse('<w:p xmlns:w="'+WN+'">'+symRun('F050','00B050')+'<w:r><w:rPr><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve"> : Direct Assessment          </w:t></w:r>'+symRun('F04F','2E75B6')+'<w:r><w:rPr><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve"> : Indirect Assessment</w:t></w:r></w:p>').documentElement;
+  var x=DQU.parse('<w:p xmlns:w="'+WN+'">'+bdgRun('d','D 0.00',16)+txtRun('  Direct assessment (actual level ÷ 20)          ',{sz:17})+bdgRun('i','I 0.00',16)+txtRun('  Indirect assessment (students’ survey)',{sz:17})+'</w:p>').documentElement;
   [].slice.call(x.childNodes).forEach(function(n){q.appendChild(doc.importNode(n,true));});var ppr=DQU.els(q,'pPr')[0];if(ppr){var jc=DQU.els(ppr,'jc')[0];if(jc)jc.setAttributeNS(WN,'w:val','center');}return q;}
 
 /* ---------- load the plan from an FDM file ---------- */
@@ -1015,8 +1095,8 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061500"></script>
+<script src="assets/watch.js?v=202612061700"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061500"></script>
+<script src="assets/update.js?v=202612061700"></script>
 </body>
 </html>
