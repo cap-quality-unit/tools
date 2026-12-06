@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061700">
+<link rel="stylesheet" href="assets/gen.css?v=202612061800">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -42,7 +42,7 @@
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:760px){.workcard .wb{grid-template-columns:1fr}.wplan .task .row1{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061700">
+<link rel="stylesheet" href="assets/header.css?v=202612061800">
 </head>
 <body>
 
@@ -132,8 +132,11 @@
 <button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this course</button>
 </div>
 <div class="done" id="done"></div>
-<div class="wordhelp" role="note"><div class="wh-t"><span class="wh-ic" aria-hidden="true">W</span><b>When you open the file in Word</b><small>The file opens read-only, as all generated files do.</small></div><ol>
-<li><span class="wh-n">1</span><div><b>Yellow bar “Protected View”</b><p>Press <span class="wkey">Enable Editing</span> to see the file fully. Nothing else is needed.</p></div></li>
+<div class="wordhelp" role="note"><div class="wh-t"><span class="wh-ic" aria-hidden="true">W</span><b>When you open the file in Word</b><small>Word may ask up to three things. They only refresh the page numbers of the contents; the file has no links to other files.</small></div><ol>
+<li><span class="wh-n">1</span><div><b>Yellow bar “Protected View”</b><p>Press <span class="wkey">Enable Editing</span>.</p></div></li>
+<li><span class="wh-n">2</span><div><b>“This document contains fields that may refer to other files…”</b><p>Press <span class="wkey">Yes</span>.</p></div></li>
+<li><span class="wh-n">3</span><div><b>“Update Table of Contents”</b><p>Choose <span class="wkey">Update page numbers only</span>, then <span class="wkey">OK</span>.</p></div></li>
+<li><span class="wh-n">4</span><div><b>Save the file</b><p><span class="wkey">Ctrl + S</span> on Windows or <span class="wkey">⌘ + S</span> on Mac, so the page numbers stay. Then upload it.</p></div></li>
 </ol></div>
 </section>
 
@@ -148,8 +151,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061700"></script>
-<script src="assets/docxfill.js?v=202612061700"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061800"></script>
+<script src="assets/docxfill.js?v=202612061800"></script>
 <script>
 (function(){
 'use strict';
@@ -457,6 +460,7 @@ function build(tplUrl,fill,stampType,title){
       var nodes=fill(doc,root,M,par,images);
       Object.keys(M).forEach(function(k){M[k].parentNode.removeChild(M[k]);});
       var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
+      DQU.fillToc(doc,root,stampType==='AssessmentRecord'?2:1,stampType==='AssessmentRecord'?'R':'S'); // contents, as in the other generated files (6 Dec 2026)
       DQU.justifyAll(doc,r[2]); zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
       var heads=Object.keys(zip.files).filter(function(f){return /^word\/header\d+\.xml$/.test(f);});
       return Promise.all(heads.map(function(f){return zip.file(f).async('string').then(function(x){
@@ -510,8 +514,8 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061700"></script>
+<script src="assets/watch.js?v=202612061800"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061700"></script>
+<script src="assets/update.js?v=202612061800"></script>
 </body>
 </html>

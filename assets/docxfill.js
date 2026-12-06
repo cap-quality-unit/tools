@@ -211,6 +211,36 @@
     Object.keys(ORDER).forEach(function (t) { els(d, t).forEach(function (e) { reorder(e, ORDER[t]); changed = true; }); });
     return changed ? serialize(d) : str;
   }
+  /* fills the contents of a generated file with real entries: every Heading 1 (and Heading 2 when maxLevel is 2) after the
+     contents gets a bookmark and an entry with its PAGEREF, so Word only has to update the page numbers */
+  function fillToc(doc, root, maxLevel, prefix) {
+    var tocP = els(root, 'instrText').filter(function (t) { return /^\s*TOC\s/.test(t.textContent); }).map(function (t) { return closest(t, 'p'); })[0];
+    if (!tocP) return 0;
+    var sdt = closest(tocP, 'sdt'), after = false, heads = [];
+    els(root, 'p').forEach(function (p) {
+      if (sdt && !after) { if (sdt.compareDocumentPosition(p) & 4 && !sdt.contains(p)) after = true; else return; }
+      var ps = els(p, 'pStyle')[0], v = ps ? (ps.getAttributeNS(W, 'val') || ps.getAttribute('w:val')) : '';
+      var m = /^Heading([12])$/.exec(v || ''); if (!m || +m[1] > maxLevel) return;
+      var tx = els(p, 't').map(function (t) { return t.textContent; }).join('').trim(); if (!tx) return;
+      heads.push({ p: p, lv: +m[1], t: tx });
+    });
+    if (!heads.length) return 0;
+    var R = '<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:color w:val="1F2A3A"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:rtl w:val="0"/></w:rPr>';
+    function fld(t) { return '<w:r>' + R + '<w:fldChar w:fldCharType="' + t + '"/></w:r>'; }
+    heads.forEach(function (h, i) {
+      var name = '_TocDQU' + (prefix || 'X') + (i + 1), bid = String(900 + i);
+      var bs = doc.createElementNS(W, 'w:bookmarkStart'); bs.setAttributeNS(W, 'w:id', bid); bs.setAttributeNS(W, 'w:name', name);
+      var be = doc.createElementNS(W, 'w:bookmarkEnd'); be.setAttributeNS(W, 'w:id', bid);
+      var ppr = els(h.p, 'pPr')[0]; h.p.insertBefore(bs, ppr ? ppr.nextSibling : h.p.firstChild); h.p.appendChild(be);
+      var x = '<w:p xmlns:w="' + W + '"><w:pPr><w:pStyle w:val="TOC' + h.lv + '"/><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9628"/></w:tabs><w:bidi w:val="0"/><w:spacing w:before="' + (h.lv === 1 ? 60 : 20) + '" w:after="' + (h.lv === 1 ? 60 : 20) + '"/></w:pPr>' +
+        (i === 0 ? fld('begin') + '<w:r>' + R + '<w:instrText xml:space="preserve"> TOC \\o "1-' + maxLevel + '" \\h \\z \\u </w:instrText></w:r>' + fld('separate') : '') +
+        '<w:hyperlink w:anchor="' + name + '" w:history="1"><w:r>' + R + '<w:t xml:space="preserve">' + esc(h.t) + '</w:t></w:r><w:r>' + R + '<w:tab/></w:r>' + fld('begin') + '<w:r>' + R + '<w:instrText xml:space="preserve"> PAGEREF ' + name + ' \\h </w:instrText></w:r>' + fld('separate') + '<w:r>' + R + '<w:t>3</w:t></w:r>' + fld('end') + '</w:hyperlink>' +
+        (i === heads.length - 1 ? fld('end') : '') + '</w:p>';
+      tocP.parentNode.insertBefore(doc.importNode(parse(x).documentElement, true), tocP);
+    });
+    tocP.parentNode.removeChild(tocP);
+    return heads.length;
+  }
   /* Word is asked to update the fields (the contents page numbers) when a file with contents opens. */
   /* Files with a contents page (6 Dec 2026, second change): no document protection. Every part of the body except the
      contents is put in a locked content control (sdtContentLocked, frame hidden), and so are the headers and footers.
@@ -495,7 +525,7 @@
   function weekText(w) { w = String(w || '').trim(); return /^week/i.test(w) ? 'Week' + w.slice(4) : 'Week ' + w; }
 
   global.DQU = {
-    W: W, STAMP: STAMP, parse: parse, serialize: serialize, els: els, text: text, closest: closest, esc: esc,
+    W: W, STAMP: STAMP, parse: parse, serialize: serialize, fillToc: fillToc, els: els, text: text, closest: closest, esc: esc,
     tokenT: tokenT, setToken: setToken, replacePar: replacePar, textParagraphs: textParagraphs, cloneRows: cloneRows,
     Package: Package, table: table, noteBox: noteBox, rowFill: rowFill, coreXml: coreXml, lock: lock, finish: finish, readData: readData, attachData: attachData, prefill: prefill, readImage: readImage, download: download,
     IDB: IDB, weekText: weekText, justifyAll: justifyAll,

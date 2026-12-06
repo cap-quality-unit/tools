@@ -24,6 +24,9 @@
     var n = Number(s);
     return isFinite(n) ? n : null;
   }
+  /* Excel compares numbers to 15 significant digits (=0.1+0.2=0.3 is TRUE): a student exactly on the criterion meets it
+     even when the sums differ in the last binary digit (e.g. a TOTAL of 100.00000000000001 gives a criterion of 60.000000000000014) */
+  function ge(a, b) { return a >= b || Math.abs(a - b) <= 1e-13 * Math.max(1, Math.abs(a), Math.abs(b)); }
   /* Excel SUM: blanks and text are ignored, adds left to right */
   function xsum(list) { var s = 0; for (var i = 0; i < list.length; i++) { var n = num(list[i]); if (n !== null) s += n; } return s; }
   /* the CLO columns in sheet order: Knowledge, Skills, Values; codes like 1.1, 2.3, 3.2 */
@@ -53,7 +56,7 @@
     var sum = {};
     cols.forEach(function (c) {
       var w = weight[c], crit = w * CRIT, met = 0, acc = 0;
-      rows.forEach(function (r) { var v = r[c]; if (v !== null && v >= crit) { met++; acc += v; } });
+      rows.forEach(function (r) { var v = r[c]; if (v !== null && ge(v, crit)) { met++; acc += v; } });
       var avg = met ? acc / met : null;
       sum[c] = { weight: w, crit: crit, met: met, avg: avg, real: (avg === null || !w) ? null : (avg / w) * 100 };
     });

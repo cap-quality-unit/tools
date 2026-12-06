@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061700">
+<link rel="stylesheet" href="assets/gen.css?v=202612061800">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -77,7 +77,7 @@
 .figs .add{border:2px dashed #B8C2D1;background:#FAFBFD;padding:16px;text-align:center;cursor:pointer;color:var(--text-2);font-weight:600;margin-bottom:10px}
 .figs .add:hover,.figs .add.drag{border-color:var(--teal);background:var(--teal-tint);color:var(--teal)}
 .caitems td{vertical-align:middle}.caitems input{width:100%}
-.caitems tr.grp td{background:#F3F1FA;color:var(--navy);font-size:13px;padding:7px 8px}.caitems tr.grp .warn{color:#B42318;font-weight:700}
+.caitems tr.grp td{background:#F3F1FA;color:var(--navy);font-size:13px;padding:7px 8px}.caitems tr.grp .note{color:var(--muted)}
 .caitems tr.part td:nth-child(2){padding-left:22px;position:relative}.caitems tr.part td:nth-child(2):before{content:'↳';position:absolute;left:7px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .caitems tr.bonus td{background:#FFF8E1}.bonustag{display:inline-block;background:#C9A227;color:#fff;font-weight:800;font-size:11.5px;border-radius:5px;padding:2px 7px}
 .cagrid th.bn{background:#C9A227}.cagrid th .grpn{display:block;font-size:10.5px;font-weight:600;opacity:.85}
@@ -104,7 +104,7 @@
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061700">
+<link rel="stylesheet" href="assets/header.css?v=202612061800">
 </head>
 <body>
 
@@ -258,9 +258,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061700"></script>
-<script src="assets/docxfill.js?v=202612061700"></script>
-<script src="assets/cloengine.js?v=202612061700"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061800"></script>
+<script src="assets/docxfill.js?v=202612061800"></script>
+<script src="assets/cloengine.js?v=202612061800"></script>
 <script>
 (function(){
 'use strict';
@@ -318,8 +318,8 @@ function planInfo(){
   try{a=JSON.parse(localStorage.getItem('dqu_assess|'+C.pp+'|'+C.code)||'null');}catch(e){}
   try{f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
   if(st.fdmPlan&&st.fdmPlan.works&&st.fdmPlan.works.length) return {src:'Taken from the '+(st.fdmPlan.kind||'FDM')+' file you loaded ('+st.fdmPlan.file+').',works:st.fdmPlan.works,linked:true};
-  if(a&&a.works&&a.works.length) return {src:'Taken from your Assessment Record entries for '+C.code+' in this browser.',works:a.works.map(function(w){return {t:cleanName(w.t),type:w.type||'',c:(w.c||[]).slice()};}),linked:true};
-  if(f&&f.tasks&&f.tasks.length) return {src:'Taken from your FDM entries for '+C.code+' in this browser.',works:f.tasks.map(function(w){return {t:cleanName(w.t),c:(w.c||[]).slice()};}),linked:true};
+  if(a&&a.works&&a.works.length) return {src:'Taken from your Assessment Record entries for '+C.code+' in this browser.',works:a.works.map(function(w){return {t:cleanName(w.t),type:w.type||'',w:String(w.w||'').replace(/%/g,'').trim(),c:(w.c||[]).slice()};}),linked:true};
+  if(f&&f.tasks&&f.tasks.length) return {src:'Taken from your FDM entries for '+C.code+' in this browser.',works:f.tasks.map(function(w){return {t:cleanName(w.t),w:String(w.w||'').replace(/%/g,'').trim(),c:(w.c||[]).slice()};}),linked:true};
   if(C.plan&&C.plan.length) return {src:'Taken from the course specification, which does not link the works to the CLOs. Load your FDM or Assessment Record file, or type the methods of each CLO.',works:C.plan.map(function(p){return {t:cleanName(p.w),c:[]};}),linked:false};
   return {src:'No assessment plan was found. Load your FDM or Assessment Record file, or type the methods of each CLO.',works:[],linked:false};
 }
@@ -556,7 +556,7 @@ function caInitData(){
   st.ca.items.forEach(function(it){it.c=(it.c||[]).filter(function(x){return codes.indexOf(x)>=0;});});
   if(!st.ca.items.length&&!st.ca.started&&st.section!=='Combined'){var P=planInfo();
     if(P.linked&&P.works.length){st.ca.started=true;}
-    if(P.linked&&P.works.length)st.ca.items=P.works.map(function(w){return {n:shortName(w.t),max:'',c:w.c.filter(function(x){return codes.indexOf(x)>=0;})};});}
+    if(P.linked&&P.works.length)st.ca.items=P.works.map(function(w){return {n:shortName(w.t),max:w.w||'',c:w.c.filter(function(x){return codes.indexOf(x)>=0;})};});}
   if(!st.ca.students.length&&st.section!=='Combined')st.ca.students=[{name:'',id:'',m:st.ca.items.map(function(){return '';})}];
   st.ca.students.forEach(function(s){s.m=s.m||[];while(s.m.length<st.ca.items.length)s.m.push('');});
 }
@@ -619,7 +619,7 @@ function caItemsUI(box){var it=st.ca.items,codes=caCodes(),G=caGroups();
   it.forEach(function(x,i){var g=grpOf(i);
     if(g&&g.a===i){var gr=document.createElement('tr');gr.className='grp';var tot=caPartsTotal(g),pm=CLOE.num(g.p.max),warn=tot!==null&&pm!==null&&Math.abs(tot-pm)>1e-9;
       gr.innerHTML='<td></td><td colspan="3"></td><td class="x"><div style="display:flex;gap:4px;justify-content:center"><button type="button" class="ib" data-a="addpart" title="Add a part" aria-label="Add a part">＋</button><button type="button" class="ib" data-a="join" title="Join the parts back into one item" aria-label="Join the parts">⤺</button></div></td>';
-      gr.children[1].innerHTML='<b></b> · split into '+(g.b-g.a+1)+' parts'+(pm!==null?' · stage mark '+DQU.esc(g.p.max):'')+(tot!==null?' · the parts add up to '+tot:'')+(warn?' <span class="warn">(not equal to the stage mark)</span>':'');
+      gr.children[1].innerHTML='<b></b> · split into '+(g.b-g.a+1)+' parts'+(pm!==null?' · stage mark '+DQU.esc(g.p.max):'')+(tot!==null?' · the parts add up to '+tot:'')+(warn?' <span class="note">(the CLO weights use the marks of the parts as entered)</span>':'');
       gr.querySelector('b').textContent=g.p.n||'Stage';
       gr.querySelector('td:last-child').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
         if(a==='addpart'){var n=g.b-g.a+2;it.splice(g.b+1,0,{n:'Q'+n,max:'',c:[],p:{n:g.p.n,max:g.p.max}});st.ca.students.forEach(function(s){s.m.splice(g.b+1,0,'');});}
@@ -656,10 +656,10 @@ function caItemsUI(box){var it=st.ca.items,codes=caCodes(),G=caGroups();
     if(a==='bonus'){it.push({n:'Bonus',max:'',c:[],b:true});st.ca.students.forEach(function(s){s.m.push('');});}
     if(a==='plan'){var P=planInfo();if(!P.linked||!P.works.length){toast('The plan does not link the works to the CLOs. Load your FDM or Assessment Record file in section 3 first.');return;}
       if(!confirm('Replace the items with the works of your assessment plan? The marks already entered are removed.'))return;
-      st.ca.items=P.works.map(function(w){return {n:shortName(w.t),max:'',c:w.c.filter(function(x){return codes.indexOf(x)>=0;})};});st.ca.students.forEach(function(s){s.m=st.ca.items.map(function(){return '';});});}
+      st.ca.items=P.works.map(function(w){return {n:shortName(w.t),max:w.w||'',c:w.c.filter(function(x){return codes.indexOf(x)>=0;})};});st.ca.students.forEach(function(s){s.m=st.ca.items.map(function(){return '';});});}
     save();caRender();checks();});
   box.appendChild(bt);
-  var hn=document.createElement('div');hn.className='hint';hn.innerHTML='An item measured in several CLOs counts in each of them, as in the CLO sheet. <b>✂ Split</b> a stage into its parts when the parts measure different CLOs (for example the final submission into Q1 … Q7): every part gets its own max mark, CLOs and marks, as in the right part of the CLO sheet. Enter the parts on the scale of the stage, so that they add up to the stage mark. <b>Bonus</b> marks are recorded but not counted in any CLO.';box.appendChild(hn);}
+  var hn=document.createElement('div');hn.className='hint';hn.innerHTML='An item measured in several CLOs counts in each of them, as in the CLO sheet. <b>✂ Split</b> a stage into its parts when the parts measure different CLOs (for example the final submission into Q1 … Q7): every part gets its own max mark, CLOs and marks, as in the right part of the CLO sheet. The parts may add up to more than the stage mark (for example a final marked out of 105): the CLO weights use the max marks exactly as entered, as in the CLO sheet. <b>Bonus</b> marks are recorded but not counted in any CLO.';box.appendChild(hn);}
 function caHead(){var tr=document.querySelector('#caGrid tr');if(!tr)return;var th=tr.querySelectorAll('th.it');st.ca.items.forEach(function(x,i){if(!th[i])return;th[i].classList.toggle('bn',!!x.b);th[i].innerHTML=(x.p?'<span class="grpn">'+DQU.esc(x.p.n)+'</span>':(x.b?'<span class="grpn">Bonus</span>':''))+DQU.esc(x.n||('Item '+(i+1)))+'<small>/ '+DQU.esc(x.max||'?')+'</small>';});}
 function caGridUI(box){var it=st.ca.items,S=st.ca.students;
   var h=document.createElement('div');h.className='grph';h.textContent='Students and marks';box.appendChild(h);
@@ -687,13 +687,15 @@ function caGridUI(box){var it=st.ca.items,S=st.ca.students;
   var hn=document.createElement('div');hn.className='hint';hn.textContent='To paste from Excel: copy the rows (name, university ID, then the marks in the order of the items above), click the first empty name box and paste. Rows are added as needed. A mark outside 0 – max is shown in red.';box.appendChild(hn);
   caMarksUI(box);}
 /* the marks sheet: download it with the items, fill it in Excel (marks outside 0 – max are refused), upload it back */
+function caItemsMissing(){var it=st.ca.items;if(!it.length)return 'Add the assessment items first.';
+  for(var i=0;i<it.length;i++){var x=it[i],m=CLOE.num(x.max),nm=String(x.n||'').trim();if(!nm)return 'Item '+(i+1)+' needs a name before the marks sheet can be made.';if(m===null||m<=0)return 'Item '+(i+1)+' ('+nm+') needs its max mark before the marks sheet can be made.';}return '';}
 function caItemsReady(){var it=st.ca.items;return it.length&&it.every(function(x){var m=CLOE.num(x.max);return String(x.n||'').trim()&&m!==null&&m>0;});}
 function caMarksUI(box){var d=document.createElement('div');d.className='marksio';
   d.innerHTML='<b>Or fill the marks in Excel</b><div class="hint" style="margin:4px 0 0">Download the marks sheet: it has your items, their max marks and CLOs, and the students already entered. Fill it or paste into it from Blackboard; Excel refuses a mark outside 0 – max. Then upload it here. Both ways can be mixed: you can still correct any mark in the table above.</div>'+
     '<div class="dl"><button type="button" class="btn btn-navy btn-sm" data-a="dl">⬇ Download the marks sheet</button><button type="button" class="btn btn-line btn-sm" data-a="up">⬆ Upload the filled marks sheet</button><input type="file" accept=".xlsx" hidden></div><div id="caMarksMsg"></div>';
   var inp=d.querySelector('input');
   d.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
-    if(!caItemsReady()){toast('Complete the assessment items first: every item needs a name and a max mark.');return;}
+    var miss=caItemsMissing();if(miss){toast(miss);return;}
     if(a==='dl')caMarksDownload();if(a==='up')inp.click();});
   inp.addEventListener('change',function(){var f=inp.files[0];inp.value='';if(f)caMarksUpload(f);});
   box.appendChild(d);}
@@ -929,8 +931,9 @@ function readFdm(file){
     var isAR=p[1]==='AssessmentRecord', works;
     var tp=T.filter(function(t){var h0=t[0]||[];return isAR?(h0[0]==='No.'&&h0[1]==='Assessment work'&&h0[2]==='Type'&&h0[5]==='CLOs'):(h0[0]==='No.'&&h0[1]==='Assessment task'&&h0[2]==='Week'&&/^Weight/.test(h0[3]||''));})[0];
     if(!tp) throw new Error('The assessment table of this '+kindName+' could not be found. Nothing was changed.');
+    function wNum(s){var m=String(s||'').replace(/%/g,'').replace(',','.').trim();return /^\d+(\.\d+)?$/.test(m)?m:'';}
     function codesOf(s){return String(s||'').split(/[,;\s]+/).filter(function(x){return /^[123]\.\d{1,2}$/.test(x);});}
-    works=tp.slice(1).filter(function(row){return /^\d+$/.test(row[0]);}).map(function(row){return isAR?{t:cleanName(row[1]),type:row[2]||'',c:codesOf(row[5])}:{t:cleanName(row[1]),c:codesOf(row[4])};});
+    works=tp.slice(1).filter(function(row){return /^\d+$/.test(row[0]);}).map(function(row){return isAR?{t:cleanName(row[1]),type:row[2]||'',w:wNum(row[4]),c:codesOf(row[5])}:{t:cleanName(row[1]),w:wNum(row[3]),c:codesOf(row[4])};});
     if(!works.length) throw new Error('The assessment table of this '+kindName+' is empty. Nothing was changed.');
     var sem=cover['Semester'],now=DQU.semesterNow(),sec=cover['Section'];
     if(sem&&sem!==now&&!confirm('This '+kindName+' was made for semester '+sem+', and the current semester is '+now+'. Use its plan anyway?')) return;
@@ -1095,8 +1098,8 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061700"></script>
+<script src="assets/watch.js?v=202612061800"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061700"></script>
+<script src="assets/update.js?v=202612061800"></script>
 </body>
 </html>
