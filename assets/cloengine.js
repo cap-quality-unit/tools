@@ -9,8 +9,8 @@
      Met the Criteria row 27 = COUNTIF(students, ">="&Criteria)
      Real Average row 28    = (Average / weight)*100
      Criteria    row 29     = weight*0.6
-   Nothing is added or changed. Average and Real Average are null where no student meets the criterion
-   (the sheet shows #DIV/0! there). */
+   Nothing is added or changed. Average and Real Average are null where no student meets the criterion;
+   the page, the report and the Excel file then record 0 (IFERROR(...,0) on Average) – user decision 6 Dec 2026. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.CLOE = factory();
@@ -145,8 +145,8 @@
     function err() { return { e: '#DIV/0!' }; }
     R.cols.forEach(function (c) {
       var L = c.length > 1 ? colL(cloCol[c]) : (c === 'T' ? colL(totCol) : colL(domCol[c])), rg = L + rS + ':' + L + rE, S = R.sum[c];
-      var avg = S.avg === null ? err() : { n: S.avg }, real = S.real === null ? err() : { n: S.real };
-      put(L + rAvg, merge({ f: 'AVERAGEIF(' + rg + ',">"&"="&' + L + rCrit + ',' + rg + ')', st: 2 }, avg));
+      var avg = { n: S.met ? S.avg : 0 }, real = S.real === null ? (S.met ? err() : { n: 0 }) : { n: S.real }; // no student met the criterion: 0 (decided 6 Dec)
+      put(L + rAvg, merge({ f: 'IFERROR(AVERAGEIF(' + rg + ',">"&"="&' + L + rCrit + ',' + rg + '),0)', st: 2 }, avg));
       put(L + rMet, { f: 'COUNTIF(' + rg + ',">"&"="&' + L + rCrit + ')', n: cv(S.met), st: 5 });
       put(L + rReal, merge({ f: '(' + L + rAvg + '/' + L + r0 + ')*100', st: 6 }, real));
       put(L + rCrit, { f: '(' + L + r0 + '*0.6)', n: cv(S.crit), st: 2 });

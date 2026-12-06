@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612060930">
+<link rel="stylesheet" href="assets/gen.css?v=202612061200">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -95,7 +95,7 @@
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612060930">
+<link rel="stylesheet" href="assets/header.css?v=202612061200">
 </head>
 <body>
 
@@ -243,9 +243,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612060930"></script>
-<script src="assets/docxfill.js?v=202612060930"></script>
-<script src="assets/cloengine.js?v=202612060930"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061200"></script>
+<script src="assets/docxfill.js?v=202612061200"></script>
+<script src="assets/cloengine.js?v=202612061200"></script>
 <script>
 (function(){
 'use strict';
@@ -563,13 +563,17 @@ function caProblems(){var P=[],it=st.ca?st.ca.items:[],S=caStudents(),codes=caCo
   if(nm)P.push(GL+'2: '+nm+' student row(s) need both the name and the university ID.');
   if(bad)P.push(GL+'2: '+bad+' mark(s) are not numbers between 0 and the max mark of the item.');
   if(blank)P.push(GL+'2: '+blank+' mark(s) are empty. Enter 0 where the student got no mark.');
-  if(!P.length){var R=caResult();if(R){var nd=R.order.filter(function(c){return R.sum[c].real===null;});if(nd.length)P.push(GL+'2: no student met the criterion (60%) in CLO '+nd.join(', ')+', so its Real Average cannot be calculated (#DIV/0! in the CLO sheet).');}}
   return P;}
 /* the Real Average of every CLO is the actual level of section B (locked) */
 function caSync(){var R=caResult(),ok=R&&!caProblems().length;
-  cloList().forEach(function(c){var v=ok&&R.sum[c.c]?R.sum[c.c].real:null;var nv=v===null?'':String(v);
+  cloList().forEach(function(c){var v=ok&&R.sum[c.c]?caReal(R.sum[c.c]):null;var nv=v===null?'':String(v);
     if(String(st.act[c.c]==null?'':st.act[c.c])!==nv){st.act[c.c]=nv;var cur=String(st.com[c.c]||'');if(cur&&ALLCOM.indexOf(cur)>=0&&commentOptions(numv(nv)).indexOf(cur)<0)st.com[c.c]='';}});}
 function caRefresh(){clearTimeout(caT);caT=setTimeout(function(){caSync();caShowResults();renderClos(true);saveSoon();checks();},250);}
+/* no student met the criterion: Average and Real Average are recorded as 0 (user decision 6 Dec 2026) */
+function caReal(s){return s.met?s.real:0;}
+function caAvg(s){return s.met?s.avg:0;}
+function caNoneMet(R){return R.cols.filter(function(c){return c.length>1&&R.sum[c].met===0;});}
+function caNoneNote(R){var z=caNoneMet(R);return z.length?'No student met the criterion (60%) in CLO '+z.join(', ')+', so its Average and Real Average (actual level) are recorded as 0.':'';}
 function f2(v){return v===null||v===undefined?'#DIV/0!':xround(v,2).toFixed(2);}
 function caRender(){var box=$('caBox');if(!box||!st)return;caInitData();box.innerHTML='';
   var combined=st.section==='Combined';
@@ -675,7 +679,7 @@ function caTableModel(R){var S=caStudents(),D=R.domains,head1=[{t:'Domain',span:
   var wrow=cols.map(function(c){return c?f2(R.weight[c]):'';});
   var body=S.map(function(s,i){return [String(i+1),s.name||'',String(s.id||'')].concat(cols.map(function(c){return c?f2(val(R.rows[i],c)):'';}));});
   function sr(lbl,f){return [lbl].concat(cols.map(function(c){return c?f(R.sum[c]):'';}));}
-  var sums=[sr('Average',function(s){return f2(s.avg);}),sr('Met the Criteria',function(s){return String(s.met);}),sr('Real Average',function(s){return f2(s.real);}),sr('Criteria',function(s){return f2(s.crit);})];
+  var sums=[sr('Average',function(s){return f2(caAvg(s));}),sr('Met the Criteria',function(s){return String(s.met);}),sr('Real Average',function(s){return f2(caReal(s));}),sr('Criteria',function(s){return f2(s.crit);})];
   var plos=caPlos(),plo=['PLOs'].concat(cols.map(function(c){return c&&c.length>1?(plos[c]||''):'-';}));
   return {head1:head1,head2:head2,w:w,wrow:wrow,body:body,sums:sums,plo:plo,cols:cols};}
 function caShowResults(){var el=$('caRes');if(!el)return;var P=caProblems(),R=caResult();
@@ -685,6 +689,7 @@ function caShowResults(){var el=$('caRes');if(!el)return;var P=caProblems(),R=ca
   M.body.forEach(function(r){h+='<tr>'+r.map(function(t,i){return '<td'+(i===1?' class="nm" dir="auto"':'')+'>'+DQU.esc(t)+'</td>';}).join('')+'</tr>';});
   M.sums.forEach(function(r,k){h+='<tr class="s'+(k===2?' real':'')+'"><td colspan="3">'+r[0]+'</td>'+r.slice(1).map(function(t){return '<td>'+t+'</td>';}).join('')+'</tr>';});
   h+='<tr class="p"><td colspan="3">PLOs</td>'+M.plo.slice(1).map(function(t){return '<td>'+DQU.esc(t)+'</td>';}).join('')+'</tr></table></div>';
+  var nn=caNoneNote(R);if(nn)h+='<div class="fdmmsg bad" style="margin:10px 0 0">'+DQU.esc(nn)+'</div>';
   h+='<div class="hint">Real Average of each CLO = the actual level in section 3 (filled for you and locked).</div>';
   el.innerHTML=h;$('caXls')&&($('caXls').disabled=false);}
 function caSectionCode(){return st.section==='Combined'?'MF':(st.section==='Female'?'F':'M');}
@@ -877,7 +882,7 @@ function generate(){
           var tb=DQU.table(doc,[first,name].concat(M[0].slice(2).map(function(){return cwid;})),M,{leftCols:[1],tintCols:[0],boldCols:[0]});
           DQU.els(tb,'shd').forEach(function(s){var f=s.getAttributeNS(WN,'fill')||s.getAttribute('w:fill');if(f==='233A5E')s.setAttributeNS(WN,'w:fill','4C3D8E');if(f==='E9EEF5')s.setAttributeNS(WN,'w:fill','F2F2F2');});
           nodes.push(tb);}
-        if(k==='G2')nodes.push(caWordTable(doc,cw));
+        if(k==='G2'){nodes.push(caWordTable(doc,cw));var nn=caNoneNote(caResult());if(nn)nodes.push(para('Note: '+nn));}
         (k==='G2'?[]:(imgs[k]||[])).forEach(function(im){var ip=pkg.imageParagraph(doc,p,im.bytes,'jpeg',im.w,im.h,maxW,7000000),cl=lines(im.cap);
           nodes.push(cl.length?keepNext(ip):ip);cl.forEach(function(line){nodes.push(para(line));});});
         lines(st.box[k]).forEach(function(line){nodes.push(para(line));});
@@ -900,8 +905,8 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612060930"></script>
+<script src="assets/watch.js?v=202612061200"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612060930"></script>
+<script src="assets/update.js?v=202612061200"></script>
 </body>
 </html>
