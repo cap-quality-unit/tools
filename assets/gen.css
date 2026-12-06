@@ -174,7 +174,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:28px
 .sch td.wk .vk{display:block;font-weight:500;font-size:11.5px;margin-top:6px;color:var(--text-2);cursor:pointer}
 .sch td.dt{text-align:center;white-space:nowrap;font-weight:600}.sch td.dt small{display:block;font-weight:500;color:var(--text-2)}
 .sch textarea{min-height:46px;font-size:14px;padding:6px;width:100%}
-.sch td.sub{background:#F5F7FA;color:var(--teal);font-weight:700;white-space:pre-line;min-width:150px}
+.sch td.sub{background:#F5F7FA;color:var(--teal);font-weight:700;white-space:pre-line;min-width:150px}.sch td.sub .si+.si{margin-top:8px}.sch .sday{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;font-weight:600;color:var(--text-2)}.sch .sday select{width:auto;padding:2px 6px;font-size:12.5px}
 .sch tr.vac td{background:#F2F2F2}.sch tr.vac input{width:100%;font-style:italic}
 
 /* how to open a generated file in Word (under every Generate button) */
