@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612070300">
+<link rel="stylesheet" href="assets/gen.css?v=202612070400">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -41,9 +41,17 @@
 .fdmmsg.bad{background:#FDECEA;border-color:#E7B4AE;color:#8E1F14}
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:760px){.workcard .wb{grid-template-columns:1fr}.wplan .task .row1{grid-template-columns:1fr}}
+.mk{border:1px solid var(--line);background:#fff;padding:14px 16px;margin-bottom:14px}
+.mk.ok{box-shadow:inset 4px 0 0 var(--teal)}.mk.need{border-color:#E7B4AE;box-shadow:inset 4px 0 0 var(--red)}
+.mk b.t{display:block;color:var(--navy);font-size:15px}.mk p{margin:6px 0 0;font-size:14px;color:var(--text-2)}
+.mk ul{margin:8px 0 0;padding-left:20px;font-size:14px;color:#8E1F14}
+.mkt{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;max-height:340px;overflow-y:auto}
+.mkt table{border-collapse:collapse;font-size:13px;min-width:100%}.mkt th,.mkt td{border:1px solid var(--line);padding:4px 8px;text-align:center;white-space:nowrap}
+.mkt th{background:var(--navy);color:#fff;position:sticky;top:0}.mkt td.l{text-align:left}
+.opt{font-size:13px;font-weight:600;color:var(--text-2)}
 .size{margin-top:10px;font-size:14px;color:var(--text-2)}.size b{color:var(--navy)}.size.warn b{color:var(--red)}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612070300">
+<link rel="stylesheet" href="assets/header.css?v=202612070400">
 </head>
 <body>
 
@@ -114,8 +122,10 @@
 
 <section class="card rv" id="s3" data-title="Total grades">
 <header><span class="sn">3</span><h2>Total grades of all students</h2></header>
-<p class="help">Assessment Record, section B (Figure 1). A screenshot of the grade centre or the final grade sheet of your section.</p>
+<p class="help">Assessment Record, section B. The marks of all students are taken from the Students and marks table of the Course Report generator (section G2, or F2 in TP-156) for the same course and section, on this computer. Make the Course Report first; any change there appears here.</p>
+<div class="mk" id="marksBox"></div>
 <div id="gradesSlot"></div>
+<p class="hint" style="margin-top:4px">Optional: you can add a screenshot of the grade centre from Blackboard. It goes after the table, as Figure 1.</p>
 </section>
 
 <section class="card rv" id="s4" data-title="Works and evidence">
@@ -153,8 +163,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612070300"></script>
-<script src="assets/docxfill.js?v=202612070300"></script>
+<script src="assets/vendor/jszip.min.js?v=202612070400"></script>
+<script src="assets/docxfill.js?v=202612070400"></script>
 <script>
 (function(){
 'use strict';
@@ -235,7 +245,7 @@ function init(){
   (planC?[['','Choose…'],['Male','Male (M)'],['Female','Female (F)']]:[[interior?'Female':'Male',interior?'Female (F)':'Male (M)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];$('section').appendChild(e);});
   if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
   $('section').value=st.section||'';
-  $('section').addEventListener('change',function(){st.section=$('section').value;$('section').classList.remove('invalid');save();checks();});
+  $('section').addEventListener('change',function(){st.section=$('section').value;$('section').classList.remove('invalid');save();drawMarks();checks();});
   $('fdmBtn').addEventListener('click',function(){$('fdmPick').click();});
   $('fdmPick').addEventListener('change',function(){var f=$('fdmPick').files[0];$('fdmPick').value='';if(f)readFdm(f);});
   if(st.from==='fdmfile'&&st.fdmFile) $('fdmSrc').textContent='Plan loaded from '+st.fdmFile+'. You can load it again at any time.';
@@ -243,7 +253,7 @@ function init(){
   $('genBtn').addEventListener('click',generate);
   document.querySelector('.rail .gen').addEventListener('click',function(){$('sGen').scrollIntoView();});
   $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+', images included? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){} DQU.IDB.clearPrefix(IKEY).then(function(){location.reload();});}});
-  loadImages().then(function(){ renderWorks(); slot($('gradesSlot'),'grades','Total grades (screenshot or grade sheet)'); buildRail(); motion(); checks(); });
+  loadImages().then(function(){ renderWorks(); slot($('gradesSlot'),'grades','Blackboard screenshot (optional)');drawMarks();window.addEventListener('storage',function(e){if(!e.key||e.key==='dqu_rep|'+C.pp+'|'+C.code){drawMarks();checks();}}); buildRail(); motion(); checks(); });
 }
 
 /* ---------- load the plan from an FDM file (any computer) ---------- */
@@ -294,7 +304,7 @@ function readFdm(file){
       return {id:prev?prev.id:uid(),t:t.t,type:prev&&prev.type?prev.type:ty,wk:t.wk,w:t.w,c:c,mode:prev&&prev.mode?prev.mode:(ty?(paperType(ty)?'paper':'form'):'')};});
     old.forEach(function(o){if(!keep[o.id])slotsOf(o).forEach(function(s){delete imgs[s[0]];DQU.IDB.set(IKEY+s[0],[]);});});
     if(!C.locked) st.fdmClos=fc;
-    if(planC&&sec){st.section=sec;$('section').value=sec;}
+    if(planC&&sec){st.section=sec;$('section').value=sec;drawMarks();}
     st.from='fdmfile'; st.fdmFile=file.name; save(); renderWorks(); checks();
     $('fdmSrc').textContent='Plan loaded from '+file.name+'. You can load it again at any time.';
     msg('ok','The plan was loaded from '+file.name+' ('+C.code+', '+wantProg+(sec?', '+sec:'')+', semester '+(sem||'?')+'): '+tasks.length+' works. Check the type and how each work is marked, then add the images.'+(dropped.length?' Not in the specification and left out: CLO '+dropped.filter(function(x,i,a){return a.indexOf(x)===i;}).join(', ')+'.':''));
@@ -337,7 +347,50 @@ function drawSlot(d,key){
   var th=d.querySelector('.th'); th.innerHTML=''; var L=imgs[key]||[];
   L.forEach(function(im,i){var x=document.createElement('div');x.innerHTML='<img alt=""><button type="button" aria-label="Remove image">✕</button>';x.querySelector('img').src=im.preview;x.title=im.name;
     x.querySelector('button').addEventListener('click',function(){L.splice(i,1);imgs[key]=L;DQU.IDB.set(IKEY+key,L);drawSlot(d,key);checks();});th.appendChild(x);});
-  d.classList.toggle('ok',L.length>0); d.classList.toggle('need',L.length===0);
+  d.classList.toggle('ok',L.length>0); d.classList.toggle('need',L.length===0&&key!=='grades');
+}
+
+/* ---------- marks from the Course Report (user decision 6 Dec 2026): section B of the Assessment Record is the
+   Students and marks table of the Course Report generator (same course, program and section, this browser);
+   the Blackboard screenshot is optional, since not every instructor records the marks on Blackboard ---------- */
+function mnum(v){if(v===null||v===undefined)return null;var x=String(v).replace(',','.').trim();if(x==='')return null;var n=Number(x);return isFinite(n)?n:null;}
+function r2(n){return Math.round(n*100)/100;}
+function repMarks(){
+  var r=null;try{r=JSON.parse(localStorage.getItem('dqu_rep|'+C.pp+'|'+C.code)||'null');}catch(e){}
+  if(!r)return {why:'none'};
+  if(!st.section)return {why:'section'};
+  var ca=r.section===st.section?r.ca:((r.caSaved||{})[st.section]||null);
+  var S=ca&&ca.students?ca.students.filter(function(x){return String(x.name||'').trim()||String(x.id||'').trim()||(x.m||[]).some(function(v){return String(v==null?'':v).trim()!=='';});}):[];
+  if(!ca||!ca.items||!ca.items.length||!S.length)return {why:'empty'};
+  var it=ca.items,P=[];
+  if(it.some(function(x){return !String(x.n||'').trim();}))P.push('every assessment item needs a name');
+  if(it.some(function(x){var m=mnum(x.max);return m===null||m<=0;}))P.push('every assessment item needs its max mark');
+  var nm=0,bad=0,blank=0;S.forEach(function(x){if(!String(x.name||'').trim()||!String(x.id||'').trim())nm++;
+    it.forEach(function(t,i){var v=String((x.m||[])[i]==null?'':x.m[i]).trim(),n=mnum(v),mx=mnum(t.max);if(v==='')blank++;else if(n===null||n<0||(mx!==null&&n>mx))bad++;});});
+  if(nm)P.push(nm+' student row(s) need both the name and the university ID');
+  if(bad)P.push(bad+' mark(s) are not numbers between 0 and the max mark of the item');
+  if(blank)P.push(blank+' mark(s) are empty (enter 0 where the student got no mark)');
+  var cols=it.map(function(t){return {h:(t.p?String(t.p.n).trim()+' – ':'')+String(t.n||'').trim()+(t.b?' (bonus)':''),max:mnum(t.max),b:!!t.b};});
+  var tmax=r2(cols.reduce(function(a,c){return a+(c.b?0:(c.max||0));},0));
+  var rows=S.map(function(x){var ms=it.map(function(t,i){return mnum((x.m||[])[i]);});return {name:String(x.name||'').trim(),id:String(x.id||'').trim(),m:ms,t:r2(ms.reduce(function(a,b){return a+(b||0);},0))};});
+  return {cols:cols,rows:rows,tmax:tmax,P:P};
+}
+function R2chunks(n,per){var o=[];for(var a=0;a<n;a+=per)o.push([a,Math.min(n,a+per)]);if(!o.length)o.push([0,0]);return o;}
+function fmt(n){return n===null||n===undefined?'':String(r2(n));}
+function drawMarks(){
+  var b=$('marksBox');if(!b)return;var R=repMarks(),sec=st.section||'';b.innerHTML='';
+  var t=document.createElement('b');t.className='t';b.appendChild(t);var p=document.createElement('p');b.appendChild(p);
+  b.className='mk '+(R.cols&&!R.P.length?'ok':'need');
+  if(R.why==='section'){t.textContent='Choose the section first';p.textContent='The marks are taken from the Course Report of the same section (section 1).';return;}
+  if(R.why==='none'||R.why==='empty'){t.textContent='No marks yet from the Course Report for '+C.code+(sec?' ('+sec+')':'');
+    p.innerHTML='';p.appendChild(document.createTextNode('Open the Course Report generator for this course on this computer, choose the '+(sec||'same')+' section in it and enter the students and marks (section G2, or F2 in TP-156). Made your Course Report on another computer? Open the Course Report generator here and start from your Course Report file. '));
+    var a=document.createElement('a');a.textContent='Open the Course Report generator';a.href='report.html'+location.search;a.target='_blank';a.rel='noopener';p.appendChild(a);return;}
+  t.textContent='Marks from the Course Report: '+R.rows.length+' students, '+R.cols.length+' assessment items'+(sec?' · '+sec:'');
+  p.textContent=R.P.length?'Complete the Students and marks table in the Course Report generator:':'This table goes into the Assessment Record as Table 2. To change a mark, change it in the Course Report generator.';
+  if(R.P.length){var ul=document.createElement('ul');R.P.forEach(function(x){var li=document.createElement('li');li.textContent=x+'.';ul.appendChild(li);});b.appendChild(ul);}
+  var w=document.createElement('div');w.className='mkt';var h='<table><tr><th>No.</th><th>Student name</th><th>University ID</th>'+R.cols.map(function(c){return '<th>'+esc(c.h)+'<br>('+esc(fmt(c.max))+')</th>';}).join('')+'<th>Total<br>('+esc(fmt(R.tmax))+')</th></tr>';
+  R.rows.forEach(function(r,i){h+='<tr><td>'+(i+1)+'</td><td class="l">'+esc(r.name)+'</td><td>'+esc(r.id)+'</td>'+r.m.map(function(v){return '<td>'+esc(fmt(v))+'</td>';}).join('')+'<td><b>'+esc(fmt(r.t))+'</b></td></tr>';});
+  w.innerHTML=h+'</table>';b.appendChild(w);
 }
 
 /* ---------- plan ---------- */
@@ -408,7 +461,9 @@ function problems(){
   if(st.works.length&&tot!==100)P.push(['The weights must total 100% (now '+tot+'%).','s2',null]);
   var types=st.works.map(function(w){return w.type;});
   TYPES[kind].must.forEach(function(t){if(types.indexOf(t)<0)P.push(['Required for this course: add a work of type “'+t+'”.','s2',null]);});
-  if(!(imgs.grades||[]).length)P.push(['Add the total grades image.','s3',null]);
+  var MR=repMarks();
+  if(MR.why==='none'||MR.why==='empty')P.push(['Enter the students and marks in the Course Report generator (for '+(st.section||'this')+' section); they fill section B.','s3',null]);
+  else if(MR.P&&MR.P.length)P.push(['Course Report, students and marks: '+MR.P.join('; ')+'.','s3',null]);
   st.works.forEach(function(w,i){var miss=slotsOf(w).filter(function(s){return !(imgs[s[0]]||[]).length;}).map(function(s){return s[1].toLowerCase();});
     if(miss.length)P.push(['Work '+(i+1)+': add '+miss.join('; ')+'.','s4',null]);});
   var codes=cloCodes(), used={}; st.works.forEach(function(w){w.c.forEach(function(c){used[c]=1;});});
@@ -485,8 +540,24 @@ function fillRecord(doc,root,M,par,images){
   DQU.cloneRows(root,'{{PN}}',W,function(row,w,i){DQU.setToken(row,'{{PN}}',String(i+1));DQU.setToken(row,'{{PW}}',cleanName(w.t));DQU.setToken(row,'{{PT}}',w.type);
     DQU.setToken(row,'{{PK}}',cleanWeek(w.wk));DQU.setToken(row,'{{PP}}',num(w.w)+'%');DQU.setToken(row,'{{PC}}',w.c.join(', '));});
   DQU.setToken(root,'{{PTOT}}',Math.round(W.reduce(function(a,b){return a+num(b.w);},0)*100)/100+'%');
-  DQU.replacePar(root,'{{P:GRADES}}',images(imgs.grades));
-  var out=[], fig=1;
+  // section B: the marks table from the Course Report, then the optional Blackboard screenshot (6 Dec 2026)
+  var MR=repMarks(), shot=(imgs.grades||[]).length>0, cap=DQU.closest(DQU.tokenT(root,'Table 1: Assessment plan'),'p');
+  var intro=DQU.closest(DQU.els(root,'t').filter(function(t){return /^The total grades of all students/.test(t.textContent);})[0],'p');
+  var fcap=DQU.closest(DQU.els(root,'t').filter(function(t){return t.textContent==='Figure 1: Total grades of all students';})[0],'p');
+  DQU.els(intro,'t')[0].textContent='The marks of all students in this section, as entered in the Course Report, are shown in Table 2'+(shot?'; the grade centre on Blackboard is shown in Figure 1.':'.');
+  var B=[], per=8, n=R2chunks(MR.cols.length,per);
+  n.forEach(function(ch,k){var c2=cap.cloneNode(true);DQU.els(c2,'t')[0].textContent='Table 2: Marks of all students'+(n.length>1?' (part '+(k+1)+' of '+n.length+')':'');B.push(c2);
+    var last=k===n.length-1, cs=MR.cols.slice(ch[0],ch[1]);
+    var head=['No.','Student name','University ID'].concat(cs.map(function(c){return c.h+' ('+fmt(c.max)+')';})).concat(last?['Total ('+fmt(MR.tmax)+')']:[]);
+    var rows=[head].concat(MR.rows.map(function(r,i){return [String(i+1),r.name,r.id].concat(r.m.slice(ch[0],ch[1]).map(fmt)).concat(last?[fmt(r.t)]:[]);}));
+    var nc=cs.length+(last?1:0), fixed=450+1250, rest=9630-fixed, cw=Math.max(560,Math.min(900,Math.floor((rest-2000)/Math.max(nc,1)))), nameW=rest-cw*nc;
+    var widths=[450,nameW,1250].concat(cs.map(function(){return cw;})).concat(last?[cw]:[]);
+    B.push(DQU.table(doc,widths,rows,{leftCols:[1],tintCols:[0],boldCols:last?[0,head.length-1]:[0]}));
+    if(!last||shot)B.push(par(M.BODY,''));});
+  var anchor=DQU.closest(DQU.tokenT(root,'{{P:GRADES}}'),'p');B.forEach(function(x){anchor.parentNode.insertBefore(x,anchor);});
+  DQU.replacePar(root,'{{P:GRADES}}',shot?images(imgs.grades):[]);
+  if(shot)DQU.els(fcap,'t')[0].textContent='Figure 1: Grade centre on Blackboard'; else fcap.parentNode.removeChild(fcap);
+  var out=[], fig=shot?1:0;
   W.forEach(function(w,i){var n=i+1; out.push(par(M.H2,workTitle(w,i)));
     if(w.mode==='paper'){fig++; out.push(par(M.BODY,'The questions of Work '+n+' with their model answer are shown in Figure '+fig+'.'));
       out=out.concat(images(imgs[w.id+':qa'])); out.push(par(M.CAP,'Figure '+fig+': Work '+n+' – questions and model answer'));}
@@ -523,9 +594,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612070300"></script>
+<script src="assets/watch.js?v=202612070400"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612070300"></script>
-<script src="assets/update.js?v=202612070300"></script>
+<script src="assets/a11y.js?v=202612070400"></script>
+<script src="assets/update.js?v=202612070400"></script>
 </body>
 </html>

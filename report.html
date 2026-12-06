@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612070300">
+<link rel="stylesheet" href="assets/gen.css?v=202612070400">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -104,7 +104,7 @@
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612070300">
+<link rel="stylesheet" href="assets/header.css?v=202612070400">
 </head>
 <body>
 
@@ -258,9 +258,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612070300"></script>
-<script src="assets/docxfill.js?v=202612070300"></script>
-<script src="assets/cloengine.js?v=202612070300"></script>
+<script src="assets/vendor/jszip.min.js?v=202612070400"></script>
+<script src="assets/docxfill.js?v=202612070400"></script>
+<script src="assets/cloengine.js?v=202612070400"></script>
 <script>
 (function(){
 'use strict';
@@ -663,6 +663,7 @@ function caItemsUI(box){var it=st.ca.items,codes=caCodes(),G=caGroups();
 function caHead(){var tr=document.querySelector('#caGrid tr');if(!tr)return;var th=tr.querySelectorAll('th.it');st.ca.items.forEach(function(x,i){if(!th[i])return;th[i].classList.toggle('bn',!!x.b);th[i].innerHTML=(x.p?'<span class="grpn">'+DQU.esc(x.p.n)+'</span>':(x.b?'<span class="grpn">Bonus</span>':''))+DQU.esc(x.n||('Item '+(i+1)))+'<small>/ '+DQU.esc(x.max||'?')+'</small>';});}
 function caGridUI(box){var it=st.ca.items,S=st.ca.students;
   var h=document.createElement('div');h.className='grph';h.textContent='Students and marks';box.appendChild(h);
+  var hs=document.createElement('div');hs.className='hint';hs.textContent='This table also fills section B (total grades of all students) of the Assessment Record, in its own generator.';box.appendChild(hs);
   var wrap=document.createElement('div');wrap.className='cagrid';var t=document.createElement('table');t.id='caGrid';
   var hr='<tr><th style="width:44px">No.</th><th class="nm">Student name</th><th class="idc">University ID</th>'+it.map(function(){return '<th class="it"></th>';}).join('')+'<th style="width:40px"></th></tr>';
   t.innerHTML=hr;
@@ -1099,9 +1100,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612070300"></script>
+<script src="assets/watch.js?v=202612070400"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612070300"></script>
-<script src="assets/update.js?v=202612070300"></script>
+<script src="assets/a11y.js?v=202612070400"></script>
+<script src="assets/update.js?v=202612070400"></script>
 </body>
 </html>
