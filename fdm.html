@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612070200">
-<link rel="stylesheet" href="assets/header.css?v=202612070200">
+<link rel="stylesheet" href="assets/gen.css?v=202612070300">
+<link rel="stylesheet" href="assets/header.css?v=202612070300">
 </head>
 <body>
 
@@ -160,8 +160,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612070200"></script>
-<script src="assets/docxfill.js?v=202612070200"></script>
+<script src="assets/vendor/jszip.min.js?v=202612070300"></script>
+<script src="assets/docxfill.js?v=202612070300"></script>
 <script>
 (function(){
 'use strict';
@@ -576,9 +576,12 @@ function generate(){
       }
       DQU.replacePar(root,'{{P:SCHEDULE}}',[schWord(doc)].concat(DQU.textParagraphs(root,'{{P:SCHEDULE}}',st.schedText||'')));
       if(studio) block('{{P:PROJECT}}',imgs.proj,st.projText);
-      // signed samples: one per row at the full text width (height up to ~20 cm, so the first one fits under the heading), proportions kept, so the names and signatures can be read (6 Dec 2026)
+      // signed samples: one per row at the full text width (height up to ~19 cm, so the first one fits under the heading), proportions kept, so the names and signatures can be read (6 Dec 2026)
+      // only the last photo is kept with the figure caption; a "keep with next" on every photo made Word move the whole chain to a new page and leave the appendix page empty (6 Dec 2026)
       (function(){var model=DQU.closest(DQU.tokenT(root,'{{P:SIGNS}}'),'p');
-        DQU.replacePar(root,'{{P:SIGNS}}',imgs.signs.map(function(im){return pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6000000,7300000);}));})();
+        var ps=imgs.signs.map(function(im){return pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6000000,6900000);});
+        ps.forEach(function(p,i){if(i===ps.length-1)return;DQU.els(p,'keepNext').forEach(function(k){k.parentNode.removeChild(k);});});
+        DQU.replacePar(root,'{{P:SIGNS}}',ps);})();
       var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
       DQU.justifyAll(doc,r[2]); zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
       // running header
@@ -600,9 +603,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612070200"></script>
+<script src="assets/watch.js?v=202612070300"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612070200"></script>
-<script src="assets/update.js?v=202612070200"></script>
+<script src="assets/a11y.js?v=202612070300"></script>
+<script src="assets/update.js?v=202612070300"></script>
 </body>
 </html>
