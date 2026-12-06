@@ -300,11 +300,17 @@
   var FAC = null;
   function faculty() { if (FAC) return Promise.resolve(FAC); return fetch('faculty.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { FAC = d; return d; }, function () { FAC = []; return FAC; }); }
   /* the email whose user part holds the instructor's family name, when only one does */
+  /* the email of an instructor: the English name in Streams is looked up in faculty.json (its official English name
+     "en" and the other spellings "aka", reviewed by the unit on 6 Dec 2026). No guessing from parts of a name. */
+  function normName(n) { return String(n || '').toLowerCase().replace(/^\s*(prof|dr|arch|ar|eng|ms|mr|mrs)\b\.?\s*/g, '').replace(/[^a-z]/g, ''); }
   function guessMail(name, list) {
-    var w = String(name || '').toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z]+/).filter(function (x) { return x.length >= 4 && ['prof', 'abdulaziz', 'ahmed', 'mohammed', 'muhammad'].indexOf(x) < 0; });
-    if (!w.length) return '';
-    var last = w[w.length - 1].replace(/^(al|el)/, ''), hits = list.filter(function (f) { var u = f.email.split('@')[0].toLowerCase().replace(/[^a-z]/g, ''); return u.indexOf(last) >= 0; });
-    return hits.length === 1 ? hits[0].email : '';
+    var parts = String(name || '').split(/\s*[\/+&]\s*/);
+    for (var i = 0; i < parts.length; i++) {
+      var k = normName(parts[i]); if (!k) continue;
+      var hit = list.filter(function (f) { return [f.en].concat(f.aka || []).some(function (x) { return x && normName(x) === k; }); });
+      if (hit.length === 1) return hit[0].email;
+    }
+    return '';
   }
 
   /* the review forms (Forms 1 to 4) in loaded files, with the entries saved inside them */

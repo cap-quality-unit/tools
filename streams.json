@@ -18,39 +18,39 @@
 {
 "code": "ARCH103",
 "inst": {
-"471": "Dr. M. AlZahrani",
-"472": "Dr. M. AlZahrani"
+"471": "Dr. Mohammed Alzahrani",
+"472": "Dr. Mohammed Alzahrani"
 }
 },
 {
 "code": "ARCH204",
 "inst": {
-"471": "Dr. Shareef + Dr. A. Alharaby",
-"472": "Dr. Shareef + Dr. A. Alharaby",
-"481": "Dr. Abdulaziz AlShareef"
+"471": "Dr. AbdelAziz Alshareef / Dr. Abdulaziz AlHaraby",
+"472": "Dr. AbdelAziz Alshareef / Dr. Abdulaziz AlHaraby",
+"481": "Dr. AbdelAziz Alshareef"
 }
 },
 {
 "code": "ARCH205",
 "inst": {
-"471": "Prof. Ahmed AbdelMonteleb",
-"472": "Dr. Albradie + ARCH. Borhan",
+"471": "Prof. Ahmed AbdelMonteleb M. Ali",
+"472": "Dr. Albradie / ARCH. Borhan",
 "481": "Dr. Nashwan Alansy"
 }
 },
 {
 "code": "ARCH306",
 "inst": {
-"471": "Prof. A. Alhazmi",
-"472": "Prof. A. Alhazmi",
-"481": "Prof. A. Alhazmy"
+"471": "Prof. Ahmed AlHazmy",
+"472": "Prof. Ahmed AlHazmy",
+"481": "Prof. Ahmed AlHazmy"
 }
 },
 {
 "code": "ARCH307",
 "inst": {
 "471": "Dr. Mostafa Ghareeb",
-"472": "Dr. Khalid Bazghifan + Arch. Ayman Alhaj",
+"472": "Dr. Khalid Bazghifan / Arch. Ayman AlHaj",
 "481": "Dr. Mostafa Ghareeb"
 }
 },
@@ -83,7 +83,7 @@
 {
 "code": "DEG223",
 "inst": {
-"472": "Prof. Ahmed AbdelMonteleb"
+"472": "Prof. Ahmed AbdelMonteleb M. Ali"
 }
 },
 {
@@ -93,15 +93,15 @@
 {
 "code": "DEG324",
 "inst": {
-"472": "Prof. Ahmed AbdelMonteleb"
+"472": "Prof. Ahmed AbdelMonteleb M. Ali"
 }
 },
 {
 "code": "DEG409",
 "inst": {
 "471": "Dr. M. Albaradei",
-"472": "Prof. Ahmed AbdelMonteleb",
-"481": "Prof. Ahmed AbdelMonteleb"
+"472": "Prof. Ahmed AbdelMonteleb M. Ali",
+"481": "Prof. Ahmed AbdelMonteleb M. Ali"
 }
 },
 {
@@ -109,7 +109,7 @@
 "inst": {
 "471": "Dr. Ahmed Mawad",
 "472": "Dr. Ahmed Mawad",
-"481": "Dr. Ahmed Mawad + Dr. Abdulaziz AlHaraby"
+"481": "Dr. Ahmed Mawad / Dr. Abdulaziz AlHaraby"
 }
 }
 ]
@@ -129,7 +129,7 @@
 {
 "code": "DEG110",
 "inst": {
-"471": "Arch. Ayman"
+"471": "Arch. Ayman AlHaj"
 }
 },
 {
@@ -142,9 +142,9 @@
 {
 "code": "DEG312",
 "inst": {
-"471": "Arch. Ayman",
+"471": "Arch. Ayman AlHaj",
 "472": "Dr. Khalid Bazghifan",
-"481": "Dr. Hisham Khafagi"
+"481": "Dr. Hisham Khafaji"
 }
 },
 {
@@ -172,7 +172,7 @@
 {
 "code": "ARCH121",
 "inst": {
-"471": "Dr. Mawad",
+"471": "Dr. Ahmed Mawad",
 "472": "Dr. Ehab Sanad"
 }
 },
@@ -186,49 +186,49 @@
 {
 "code": "CE260",
 "inst": {
-"471": "Dr. M. Albadrani",
-"472": "Dr. M. Albadrani",
-"481": "Dr. M. Albadrani"
+"471": "",
+"472": "",
+"481": ""
 }
 },
 {
 "code": "CE261",
 "inst": {
-"471": "Dr. Suliman AlTami",
-"472": "Dr. Suliman AlTami",
-"481": "Dr. Suliman AlTami"
+"471": "Dr. Sulaiman Altamy",
+"472": "Dr. Sulaiman Altamy",
+"481": "Dr. Sulaiman Altamy"
 }
 },
 {
 "code": "CE262",
 "inst": {
-"471": "Dr. Mohammed AlFozan",
-"472": "Dr. Arshad Gamal",
-"481": "Dr. Raed AlSalhy"
+"471": "",
+"472": "",
+"481": ""
 }
 },
 {
 "code": "CE399",
 "inst": {
-"471": "Dr. Suliman AlTami",
-"472": "Dr. Suliman AlTami",
-"481": "Dr. M. Albadrani"
+"471": "Dr. Sulaiman Altamy",
+"472": "Dr. Sulaiman Altamy",
+"481": ""
 }
 },
 {
 "code": "DEG222",
 "inst": {
-"471": "Dr. Shareef",
-"472": "Dr. Shareef",
-"481": "Dr. Ahmed Mawad + Dr. Hisham Khafaji + Arch. Ayman AlHaj"
+"471": "Dr. AbdelAziz Alshareef",
+"472": "Dr. AbdelAziz Alshareef",
+"481": "Dr. Ahmed Mawad / Dr. Hisham Khafaji / Arch. Ayman AlHaj"
 }
 },
 {
 "code": "DEG323",
 "inst": {
 "471": "Dr. Albradie",
-"472": "Prof. Ahmed AbdelMonteleb",
-"481": "Dr. Fahd Alharby"
+"472": "Prof. Ahmed AbdelMonteleb M. Ali",
+"481": "Dr. Fahd AlHarby"
 }
 },
 {
@@ -260,16 +260,16 @@
 {
 "code": "ARCH130",
 "inst": {
-"471": "Arch. Ayman",
-"472": "Arch. Ayman"
+"471": "Arch. Ayman AlHaj",
+"472": "Arch. Ayman AlHaj"
 }
 },
 {
 "code": "ARCH471",
 "inst": {
-"471": "Dr. M. AlZahrani",
-"472": "Dr. M. AlZahrani",
-"481": "Dr. M. AlZahrani"
+"471": "Dr. Mohammed Alzahrani",
+"472": "Dr. Mohammed Alzahrani",
+"481": "Dr. Mohammed Alzahrani"
 }
 },
 {
@@ -277,7 +277,7 @@
 "inst": {
 "471": "Dr. Albradie",
 "472": "Dr. Albradie",
-"481": "Prof. Ahmed AbdelMonteleb"
+"481": "Prof. Ahmed AbdelMonteleb M. Ali"
 }
 },
 {
@@ -307,8 +307,8 @@
 {
 "code": "ARCH140",
 "inst": {
-"471": "Dr. Shareef",
-"472": "Dr. Shareef"
+"471": "Dr. AbdelAziz Alshareef",
+"472": "Dr. AbdelAziz Alshareef"
 }
 },
 {
@@ -329,17 +329,17 @@
 {
 "code": "ARCH243",
 "inst": {
-"471": "Prof. A. Alhazmi",
-"472": "Prof. A. Alhazmi",
-"481": "Prof. A. Alhazmy"
+"471": "Prof. Ahmed AlHazmy",
+"472": "Prof. Ahmed AlHazmy",
+"481": "Prof. Ahmed AlHazmy"
 }
 },
 {
 "code": "ARCH244",
 "inst": {
-"471": "Dr. M. AlZahrani",
+"471": "Dr. Mohammed Alzahrani",
 "472": "Dr. Kifah AlHazzaa",
-"481": "Dr. Hisham Khafagi"
+"481": "Dr. Hisham Khafaji"
 }
 },
 {
@@ -393,7 +393,7 @@
 "code": "DEG330",
 "inst": {
 "472": "Ar. Borhan",
-"481": "Prof. M. AlMarwaei"
+"481": "Prof. Mohammed AlMarwaei"
 }
 },
 {
@@ -434,17 +434,17 @@
 {
 "code": "ARCH352",
 "inst": {
-"471": "Prof. A. Alhazmi",
-"472": "Prof. A. Alhazmi",
-"481": "Prof. A. Alhazmy"
+"471": "Prof. Ahmed AlHazmy",
+"472": "Prof. Ahmed AlHazmy",
+"481": "Prof. Ahmed AlHazmy"
 }
 },
 {
 "code": "ARCH420",
 "inst": {
-"471": "Prof. M. AlMarwaei",
-"472": "Prof. M. AlMarwaei",
-"481": "Prof. M. AlMarwaei"
+"471": "Prof. Mohammed AlMarwaei",
+"472": "Prof. Mohammed AlMarwaei",
+"481": "Prof. Mohammed AlMarwaei"
 }
 },
 {
@@ -494,32 +494,32 @@
 {
 "code": "ENG106",
 "inst": {
-"471": "Dr. Bashar Ragheb Ouda",
-"472": "Dr. Bashar Ragheb Ouda"
+"471": "",
+"472": ""
 }
 },
 {
 "code": "ENG226",
 "inst": {
-"471": "Dr. Bashar Ragheb Ouda",
-"472": "Dr. Mohammed Maazy Alsahly",
+"471": "",
+"472": "",
 "481": ""
 }
 },
 {
 "code": "MATH299",
 "inst": {
-"471": "Dr.Soud AlEteeby",
-"472": "Dr.Soud AlEteeby",
-"481": "Dr. Saleh AlAqlaa"
+"471": "",
+"472": "",
+"481": ""
 }
 },
 {
 "code": "MGMT103",
 "inst": {
-"471": "Dr. Khaled AlMimian",
-"472": "Dr. Khaled AlMimian",
-"481": "Dr. Faial Alfahid"
+"471": "",
+"472": "",
+"481": ""
 }
 },
 {
@@ -549,52 +549,52 @@
 {
 "code": "ARC1001",
 "inst": {
-"471:M": "Arch. Ayman",
+"471:M": "Arch. Ayman AlHaj",
 "471:F": "Dr. Amna JAHANGIR",
 "472:M": "Dr. Hafiz",
-"472:F": "Dr. Asma REJEB",
-"481:M": "Dr. Mohammed Alrahyani + Dr. Fahd Alharby",
-"481:F": "Dr. Asma REJEB"
+"472:F": "Dr. Asma Rejeb",
+"481:M": "Dr. Mohammed Alrahyani / Dr. Fahd AlHarby",
+"481:F": "Dr. Asma Rejeb"
 }
 },
 {
 "code": "ARC1002",
 "inst": {
-"471:M": "Arch. Ayman",
-"471:F": "Dr. Dalia HOSSAM",
+"471:M": "Arch. Ayman AlHaj",
+"471:F": "Dr. Dalia Hossam Eldeen",
 "472:M": "Dr. Hafiz",
-"472:F": "Dr. Dalia HOSSAM",
-"481:M": "Dr. Mohammed Alrahyani + Prof. Mohammed AlMarwey + Dr. Fahd Alharby",
+"472:F": "Dr. Dalia Hossam Eldeen",
+"481:M": "Dr. Mohammed Alrahyani / Prof. Mohammed AlMarwaei / Dr. Fahd AlHarby",
 "481:F": "Eng. Sawsen Al-Bargi"
 }
 },
 {
 "code": "ARC1003",
 "inst": {
-"471:M": "Arch. Ayman",
+"471:M": "Arch. Ayman AlHaj",
 "471:F": "Ms. Asma ALALWANI",
 "472:M": "Dr. Hafiz",
-"472:F": "Dr. Dalia HOSSAM",
-"481:M": "Dr. Mohammed Alrahyani + Dr. Fahd Alharby",
+"472:F": "Dr. Dalia Hossam Eldeen",
+"481:M": "Dr. Mohammed Alrahyani / Dr. Fahd AlHarby",
 "481:F": "Dr Marwa Mostafa"
 }
 },
 {
 "code": "ARC1004",
 "inst": {
-"471:M": "Dr. Ahmed Mawad + Arch. Borhan",
+"471:M": "Dr. Ahmed Mawad / Arch. Borhan",
 "472:M": "Dr. Ahmed Mawad",
-"472:F": "Dr. Esraa ABBAS",
-"481:M": "Dr. Ahmed Mawad + Arch. Ayman Alhaj",
-"481:F": "Dr. Esraa Abbas"
+"472:F": "Dr. Esraa Abbaas",
+"481:M": "Dr. Ahmed Mawad / Arch. Ayman AlHaj",
+"481:F": "Dr. Esraa Abbaas"
 }
 },
 {
 "code": "ARC2005",
 "inst": {
-"472:M": "Dr. Kifah AlHazzaa + Dr. Nashwan Alansy",
-"481:M": "Dr. Kifah AlHazzaa + Dr. Hesham Khafagi",
-"481:F": "Dr. Dalia Hossam + Dr. Amna JAHANGIR"
+"472:M": "Dr. Kifah AlHazzaa / Dr. Nashwan Alansy",
+"481:M": "Dr. Kifah AlHazzaa / Dr. Hisham Khafaji",
+"481:F": "Dr. Dalia Hossam Eldeen / Dr. Amna JAHANGIR"
 }
 },
 {
@@ -640,20 +640,20 @@
 {
 "code": "ARC1101",
 "inst": {
-"471:M": "Dr. Ehab + Dr.Kifah",
-"471:F": "Dr. Asma REJEB",
+"471:M": "Dr. Ehab Sanad / Dr. Kifah AlHazzaa",
+"471:F": "Dr. Asma Rejeb",
 "472:M": "Dr. Kifah AlHazzaa",
 "472:F": "Dr. Amna JAHANGIR",
 "481:M": "Dr. Kifah AlHazzaa",
-"481:F": "Dr. Asma REJEB"
+"481:F": "Dr. Asma Rejeb"
 }
 },
 {
 "code": "ARC1102",
 "inst": {
 "471:M": "Dr. Kifah AlHazzaa",
-"472:M": "Dr. M. Alzahrani",
-"472:F": "Dr, Amna JAHANGIR",
+"472:M": "Dr. Mohammed Alzahrani",
+"472:F": "Dr. Amna JAHANGIR",
 "481:M": "Dr. Mohammed Alrahyani",
 "481:F": "Dr. Amna JAHANGIR"
 }
@@ -661,7 +661,7 @@
 {
 "code": "ARC2103",
 "inst": {
-"472:M": "ARCH. Ayman",
+"472:M": "Arch. Ayman AlHaj",
 "481:M": "Arch. Ayman AlHaj",
 "481:F": "Dr. Ehab Sanad"
 }
@@ -769,12 +769,12 @@
 {
 "code": "MATH1791",
 "inst": {
-"471:M": "Dr. Lotfy Raihi",
-"471:F": "Dr. Lotfy Raihi",
-"472:M": "Dr. Lotfy Raihi",
-"472:F": "Dr. ALANOUD ALAMER",
-"481:M": "Dr. Mohammed Zidan",
-"481:F": "Dr. ALANOUD ALAMER"
+"471:M": "",
+"471:F": "",
+"472:M": "",
+"472:F": "",
+"481:M": "",
+"481:F": ""
 }
 },
 {
@@ -826,8 +826,8 @@
 {
 "code": "PHYS1301",
 "inst": {
-"472:M": "Dr. Essam AlOrfaag",
-"472:F": "Dr. Iman ABDELMOOTY",
+"472:M": "",
+"472:F": "",
 "481:M": ""
 }
 },
@@ -862,7 +862,7 @@
 "472:M": "Dr. Khalid Bazghifan",
 "472:F": "Dr. Asma Rejeb",
 "481:M": "Dr. Mohammed Alrahyani",
-"481:F": "Dr. Asma REJEB"
+"481:F": "Dr. Asma Rejeb"
 }
 },
 {
@@ -875,15 +875,15 @@
 {
 "code": "ARC2403",
 "inst": {
-"472:M": "Dr. Shareef",
+"472:M": "Dr. AbdelAziz Alshareef",
 "481:M": "Dr. Abdulsalam Meshiqah",
-"481:F": "Dr. Amna Jahngier"
+"481:F": "Dr. Amna JAHANGIR"
 }
 },
 {
 "code": "ARC2404",
 "inst": {
-"481:M": "Prof. Ahmed AlHazmi"
+"481:M": "Prof. Ahmed AlHazmy"
 }
 },
 {
@@ -932,7 +932,7 @@
 {
 "code": "ARC2501",
 "inst": {
-"481:M": "Dr. Fahd Alharby"
+"481:M": "Dr. Fahd AlHarby"
 }
 },
 {
@@ -976,98 +976,98 @@
 {
 "code": "ARAB101",
 "inst": {
-"471:M": "Dr. Gaber AlSaree",
-"471:F": "Dr. Amera AlHanaia + Dr. Dalal AlAteebi",
-"472:M": "Dr. Gaber AlSaree",
-"481:M": "Dr. Khaled Altweegry",
-"481:F": "Dr. Samar AlAreeny"
+"471:M": "",
+"471:F": "",
+"472:M": "",
+"481:M": "",
+"481:F": ""
 }
 },
 {
 "code": "ARAB103",
 "inst": {
-"471:M": "Dr. Mohammed Khalifa AlMaghzy",
-"471:F": "Dr. Arwa AlSaab",
-"472:M": "Dr. Mohammed Khalifa AlMaghzy",
-"481:M": "Dr. Moaaz AlDakhil"
+"471:M": "",
+"471:F": "",
+"472:M": "",
+"481:M": ""
 }
 },
 {
 "code": "ENG1101",
 "inst": {
-"471:M": "Dr. Abdel Gabar Gholam Hussein",
-"472:M": "Dr. Bashar Ragheb Ouda",
-"472:F": "Dr. Kifaya Ali Muhammad al-Rabdi",
+"471:M": "",
+"472:M": "",
+"472:F": "",
 "481:M": "",
-"481:F": "Dr. Maha AlKhalaf"
+"481:F": ""
 }
 },
 {
 "code": "ESP1002",
 "inst": {
-"471:M": "Dr. Mohammed Maazy Alsahly",
-"472:M": "Dr. Mohammed Maazy Alsahly",
-"472:F": "Dr. Noora Ali Suleiman Al-Suwainah",
-"481:M": "Dr. Mian Shah"
+"471:M": "",
+"472:M": "",
+"472:F": "",
+"481:M": ""
 }
 },
 {
 "code": "IC101",
 "inst": {
-"471:M": "Dr. Dekheil AlDekheil",
-"471:F": "Dr. Anfal Abdulrahman Ibrahim Al-Suhaibani + Dr. Abdullah Muhammad Suleiman Al-Salem + Dr. Anas AlsaGheir",
-"472:M": "Dr. Ahmed Rasheed Hussein",
-"472:F": "Dr. Shaima Fayez Muhammad Al-Fayez",
+"471:M": "",
+"471:F": "",
+"472:M": "",
+"472:F": "",
 "481:M": ""
 }
 },
 {
 "code": "IC102",
 "inst": {
-"471:M": "Dr. Yasser AlYahia",
-"471:F": "Dr. Aglan AlAglan",
-"472:F": "Dr. Aglan AlAglan",
-"481:M": "Dr. Nageh Bahig"
+"471:M": "",
+"471:F": "",
+"472:F": "",
+"481:M": ""
 }
 },
 {
 "code": "IC103",
 "inst": {
-"471:F": "Dr. Amgad AlTweegri",
-"472:M": "Dr. Mohammed Saleh Althaweeny",
-"472:F": "Dr. Zolfa AlKharat",
-"481:M": "Dr. Mohammed Saleh Althaweeny",
-"481:F": "Dr. Abeer Hamod Mousa"
+"471:F": "",
+"472:M": "",
+"472:F": "",
+"481:M": "",
+"481:F": ""
 }
 },
 {
 "code": "IC104",
 "inst": {
-"471:M": "Dr. Suliman AlMahmeid",
-"472:M": "Dr. AlSaaed Shaban Ibrahim",
-"472:F": "Dr. Zolfa AlKharat",
-"481:M": "Dr. Mohammed Abdulrahman Aldakhiil",
-"481:F": "Dr. Khlood AlSahly"
+"471:M": "",
+"472:M": "",
+"472:F": "",
+"481:M": "",
+"481:F": ""
 }
 },
 {
 "code": "PSYCH1101",
 "inst": {
-"471:M": "Dr. Ibrahim Zeid AlAboos",
-"471:F": "Dr. Fawzia Fahad Muhammad al-Shabeli",
-"472:F": "Dr. Jihan Awad",
-"481:M": "Dr. Ali Abdelrhman Alshahry",
-"481:F": "Dr. Khlood AlSahly"
+"471:M": "",
+"471:F": "",
+"472:F": "",
+"481:M": "",
+"481:F": ""
 }
 },
 {
 "code": "STAT1061",
 "inst": {
-"471:M": "Dr. Mohammed Ali Khamis",
-"471:F": "Ms. Ekbal SOLAYMAN ALKASEER",
-"472:M": "Dr. Mohammed Alsayed",
-"472:F": "Dr. Metwally Al-Awadi + Dr. Khalid Hussein",
-"481:M": "Dr. Ghazy Shooob Ahmed"
+"471:M": "",
+"471:F": "",
+"472:M": "",
+"472:F": "",
+"481:M": ""
 }
 }
 ]
@@ -1091,41 +1091,41 @@
 {
 "code": "ARC100",
 "inst": {
-"471": "Dr. Lamees ABDELKADER + Dr. Alaa ABDALLAH"
+"471": "Dr. Lamees ABDELKADER / Dr. Alaa ABDALLAH"
 }
 },
 {
 "code": "ARC101",
 "inst": {
-"471": "Dr. Dalia HOSSAM + Dr. Lamees ABDELKADER"
+"471": "Dr. Dalia Hossam Eldeen / Dr. Lamees ABDELKADER"
 }
 },
 {
 "code": "IDES103",
 "inst": {
-"471": "Dr Ghayda ALHABIB + Dr. Alaa ABDALLAH",
-"472": "Dr Ghayda ALHABIB + Dr. Alaa ABDALLAH"
+"471": "Dr. Ghayda Alhabib / Dr. Alaa ABDALLAH",
+"472": "Dr. Ghayda Alhabib / Dr. Alaa ABDALLAH"
 }
 },
 {
 "code": "IDES201",
 "inst": {
-"471": "Dr. Manel MLAYEH",
-"472": "Prof. Maha RAMADAN",
-"481": "Prof. Maha RAMADAN + Prof.Rania MOSSAD"
+"471": "Dr. Manel Mlayeh",
+"472": "Prof. Maha Ramadan",
+"481": "Prof. Maha Ramadan / Prof. Rania Mosaad"
 }
 },
 {
 "code": "IDES202",
 "inst": {
-"472": "Dr. Manel MLAYEH",
-"481": "Dr. Manel MLAYEH + Dr. Alaa ABDALLAH"
+"472": "Dr. Manel Mlayeh",
+"481": "Dr. Manel Mlayeh / Dr. Alaa ABDALLAH"
 }
 },
 {
 "code": "IDES301",
 "inst": {
-"481": "Prof.Rania MOSSAD"
+"481": "Prof. Rania Mosaad"
 }
 },
 {
@@ -1135,7 +1135,7 @@
 {
 "code": "IDES341",
 "inst": {
-"481": "Prof. Maha RAMADAN + Prof.Rania MOSSAD + Dr. Ghidaa AlHabeeb"
+"481": "Prof. Maha Ramadan / Prof. Rania Mosaad / Dr. Ghayda Alhabib"
 }
 },
 {
@@ -1167,14 +1167,14 @@
 {
 "code": "ARC111",
 "inst": {
-"471": "Dr. Lamees ABDELKADER/ Dr. Manel MLAYEH"
+"471": "Dr. Lamees ABDELKADER / Dr. Manel Mlayeh"
 }
 },
 {
 "code": "ARC112",
 "inst": {
-"471": "Dr. Amna JAHANGIR + Dr. Asma REJEB",
-"472": "Dr. Amna JAHANGIR + Dr. Asma REJEB"
+"471": "Dr. Amna JAHANGIR / Dr. Asma Rejeb",
+"472": "Dr. Amna JAHANGIR / Dr. Asma Rejeb"
 }
 },
 {
@@ -1198,16 +1198,16 @@
 {
 "code": "ARC222",
 "inst": {
-"472": "Dr. Dalia HOSSAM",
+"472": "Dr. Dalia Hossam Eldeen",
 "481": "Dr. Lamees ABDELKADEER"
 }
 },
 {
 "code": "ARC341",
 "inst": {
-"471": "Dr. Dalia HOSSAM",
-"472": "Dr. Dalia HOSSAM",
-"481": "Dr. Dalia HOSSAM"
+"471": "Dr. Dalia Hossam Eldeen",
+"472": "Dr. Dalia Hossam Eldeen",
+"481": "Dr. Dalia Hossam Eldeen"
 }
 },
 {
@@ -1221,9 +1221,9 @@
 {
 "code": "CE221",
 "inst": {
-"471": "Dr. Dalia HOSSAM",
-"472": "Dr. Dalia HOSSAM",
-"481": "Dr. Dalia HOSSAM"
+"471": "Dr. Dalia Hossam Eldeen",
+"472": "Dr. Dalia Hossam Eldeen",
+"481": "Dr. Dalia Hossam Eldeen"
 }
 },
 {
@@ -1236,8 +1236,8 @@
 {
 "code": "CE224",
 "inst": {
-"472": "Dr. Dalia HOSSAM",
-"481": "Dr. Dalia HOSSAM"
+"472": "Dr. Dalia Hossam Eldeen",
+"481": "Dr. Dalia Hossam Eldeen"
 }
 },
 {
@@ -1247,8 +1247,8 @@
 {
 "code": "IDES121",
 "inst": {
-"471": "Dr. Manel MLAYEH",
-"472": "Dr. Manel MLAYEH"
+"471": "Dr. Manel Mlayeh",
+"472": "Dr. Manel Mlayeh"
 }
 },
 {
@@ -1260,7 +1260,7 @@
 {
 "code": "IDES322",
 "inst": {
-"481": "Dr. Esraa Abbas"
+"481": "Dr. Esraa Abbaas"
 }
 },
 {
@@ -1288,14 +1288,14 @@
 {
 "code": "ARC333",
 "inst": {
-"481": "Dr. Khaled BAZGHIFEN"
+"481": "Dr. Khalid Bazghifan"
 }
 },
 {
 "code": "ME232",
 "inst": {
-"472": "Dr. Esraa ABBAS",
-"481": "Dr. Esraa ABBES"
+"472": "Dr. Esraa Abbaas",
+"481": "Dr. Esraa Abbaas"
 }
 }
 ]
@@ -1326,16 +1326,16 @@
 {
 "code": "IDES241",
 "inst": {
-"471": "Dr. Manel MLAYEH",
-"472": "Dr. Manel MLAYEH",
-"481": "Dr. Manel MLAYEH"
+"471": "Dr. Manel Mlayeh",
+"472": "Dr. Manel Mlayeh",
+"481": "Dr. Manel Mlayeh"
 }
 },
 {
 "code": "IDES242",
 "inst": {
-"472": "Dr. Manel MLAYEH",
-"481": "Dr. Manel MLAYEH"
+"472": "Dr. Manel Mlayeh",
+"481": "Dr. Manel Mlayeh"
 }
 }
 ]
@@ -1352,9 +1352,9 @@
 {
 "code": "PLN251",
 "inst": {
-"471": "Dr. Asma REJEB",
-"472": "Dr. Asma REJEB",
-"481": "Dr. Asma REJEB"
+"471": "Dr. Asma Rejeb",
+"472": "Dr. Asma Rejeb",
+"481": "Dr. Asma Rejeb"
 }
 },
 {
@@ -1374,15 +1374,15 @@
 {
 "code": "ARAB101",
 "inst": {
-"471": "Amira Al-Hanaya + Dalal AlAteeby",
-"472": "Arwa Abdulrahman Saleh Al-Saab"
+"471": "",
+"472": ""
 }
 },
 {
 "code": "ARAB103",
 "inst": {
-"471": "Arwa Abdulrahman Saleh Al-Saab",
-"472": "Afnan Abdallah"
+"471": "",
+"472": ""
 }
 },
 {
@@ -1415,40 +1415,40 @@
 {
 "code": "IC101",
 "inst": {
-"471": "Dr. Anfal Al-Suhaibani + Dr. Abdullah Al-Salem",
-"472": "Dr. Shaima Fayez Muhammad Al-Fayez"
+"471": "",
+"472": ""
 }
 },
 {
 "code": "IC102",
 "inst": {
-"471": "Anas Al-Saghir + Ajlan Al-Ajlan",
-"472": "Ajlan Mohammed Abdullah Al-Ajlan"
+"471": "",
+"472": ""
 }
 },
 {
 "code": "IC103",
 "inst": {
-"471": "Amjad Hamad Abdullah Al-Tuwajri",
-"472": "Zulfa Ahmed Mohammed Al-Kharat"
+"471": "",
+"472": ""
 }
 },
 {
 "code": "IC104",
 "inst": {
-"472": "Asma Mohammed Abdulrahman Mohammed"
+"472": ""
 }
 },
 {
 "code": "MATH105",
 "inst": {
-"471": "Doaa Ibraheem Ataa Muhammad"
+"471": ""
 }
 },
 {
 "code": "MGMT103",
 "inst": {
-"471": "Bashair Hamad Othman Al-Balaihi"
+"471": ""
 }
 },
 {
@@ -1462,13 +1462,13 @@
 {
 "code": "PSYCH101",
 "inst": {
-"471": "Fawziyah Fahd Muhammad al-Shabeli"
+"471": ""
 }
 },
 {
 "code": "STAT100",
 "inst": {
-"471": "Ms. Ekbal SOLAYMAN ALKASEER"
+"471": ""
 }
 }
 ]
@@ -1492,38 +1492,38 @@
 {
 "code": "ARC1001",
 "inst": {
-"471": "Dr. Alaa ABDULLAH + Dr. Asma + Dr. Amna Jahangir",
-"472": "Dr. Esraa Abbas",
-"481": "Dr. Esraa Abbas"
+"471": "Dr. Alaa ABDULLAH / Dr. Asma Rejeb / Dr. Amna JAHANGIR",
+"472": "Dr. Esraa Abbaas",
+"481": "Dr. Esraa Abbaas"
 }
 },
 {
 "code": "ARC1002",
 "inst": {
-"471": "Dr Dalia HOSSAM + Ms. Asma ALALWANI",
-"472": "Dr. Manel MLAYEH",
-"481": "Dr. Ghaidaa AlHabeeb + Dr. Dalia Hossam"
+"471": "Dr. Dalia Hossam Eldeen / Ms. Asma ALALWANI",
+"472": "Dr. Manel Mlayeh",
+"481": "Dr. Ghayda Alhabib / Dr. Dalia Hossam Eldeen"
 }
 },
 {
 "code": "ARC1003",
 "inst": {
-"471": "Dr. Ghayda ALHABIB / Ms. Asma ALALWANI",
-"472": "Dr. Ghayda ALHABIB",
-"481": "Dr. Esraa Shehata"
+"471": "Dr. Ghayda Alhabib / Ms. Asma ALALWANI",
+"472": "Dr. Ghayda Alhabib",
+"481": "Dr. Esraa Abbaas"
 }
 },
 {
 "code": "ARC1004",
 "inst": {
-"472": "Prof. Rania Mosaad + Dr. Maha AlSaid",
-"481": "Dr. Maha Alsaid Ramdan"
+"472": "Prof. Rania Mosaad / Prof. Maha Ramadan",
+"481": "Prof. Maha Ramadan"
 }
 },
 {
 "code": "IDES2005",
 "inst": {
-"481": "Dr. Manel MLAYEH + Dr. Ghaidaa + Dr. Alaa"
+"481": "Dr. Manel Mlayeh / Dr. Ghayda Alhabib / Dr. Alaa"
 }
 },
 {
@@ -1533,7 +1533,7 @@
 {
 "code": "IDES2402",
 "inst": {
-"481": "Prof. Rania + Prof. Maha"
+"481": "Prof. Rania Mosaad / Prof. Maha Ramadan"
 }
 },
 {
@@ -1581,22 +1581,22 @@
 {
 "code": "ARC1101",
 "inst": {
-"471": "Ms Asma Alwani + Dr. Asma + Dr.Amna",
-"472": "Dr. Asma REJEB",
-"481": "Dr. Asma REJEB"
+"471": "Ms Asma Alwani / Dr. Asma Rejeb / Dr. Amna JAHANGIR",
+"472": "Dr. Asma Rejeb",
+"481": "Dr. Asma Rejeb"
 }
 },
 {
 "code": "ARC1102",
 "inst": {
-"472": "Dr. Esraa ABBAS + Dr. Ghayda ALHABIB",
+"472": "Dr. Esraa Abbaas / Dr. Ghayda Alhabib",
 "481": "Eng. Najlaa"
 }
 },
 {
 "code": "IDES2103",
 "inst": {
-"481": "Dr. Esraa Abbaas + Dr. Amna Jahangir"
+"481": "Dr. Esraa Abbaas / Dr. Amna JAHANGIR"
 }
 },
 {
@@ -1638,7 +1638,7 @@
 {
 "code": "IDES2202",
 "inst": {
-"481": "Dr. Dalia Hossam + Dr. Lames AbdelKader"
+"481": "Dr. Dalia Hossam Eldeen / Dr. Lames AbdelKader"
 }
 },
 {
@@ -1719,13 +1719,13 @@
 "code": "ARC1401",
 "inst": {
 "472": "Dr. Alaa ABDALLAH",
-"481": "Dr. Ghaidaa AlHabeeb + Dr. Asma REJEB"
+"481": "Dr. Ghayda Alhabib / Dr. Asma Rejeb"
 }
 },
 {
 "code": "IDES2403",
 "inst": {
-"481": "Dr. Ghaidaa AlHabeeb"
+"481": "Dr. Ghayda Alhabib"
 }
 },
 {
@@ -1763,44 +1763,44 @@
 {
 "code": "ENG1101",
 "inst": {
-"471": "Dr. Asjad Balah + Dr. Saleh Al-Owaimer",
-"472": "Dr. Kifaya Ali al-Rabdi + Dr. Maha AlKhalaf"
+"471": "",
+"472": ""
 }
 },
 {
 "code": "ESP1002",
 "inst": {
-"472": "Dr. Nawreen Qasem + Dr. Gholam Minas",
-"481": "Dr. Ambreen Shirwani + Dr. Waad AlSweed"
+"472": "",
+"481": ""
 }
 },
 {
 "code": "MATH1791",
 "inst": {
-"472": "Dr. ALANOUD ALAMER",
-"481": "Dr. ALANOUD ALAMER"
+"472": "",
+"481": ""
 }
 },
 {
 "code": "PHYS1301",
 "inst": {
-"472": "Dr. Iman ABDELMOOTY + Dr. Ameera ZIN ALABEDEEN",
+"472": "",
 "481": ""
 }
 },
 {
 "code": "PSYCH1101",
 "inst": {
-"471": "Dr. Fawzia Fahad Muhammad al-Shabeli",
-"481": "Dr. Maimona Suliman AlGanahi"
+"471": "",
+"481": ""
 }
 },
 {
 "code": "STAT1061",
 "inst": {
-"471": "Ms. Ekbal SOLAYMAN ALKASEER",
-"472": "Dr. Mohammed Alsayed + Dr. Ghazy Shoub + Dr. Metwally Al-Awadi + Arch. Khalid Hussein",
-"481": "Dr. Ghazy Shoub Ahmed / Dr. Ghazy Shoub Ahmed"
+"471": "",
+"472": "",
+"481": ""
 }
 }
 ]

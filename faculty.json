@@ -1,114 +1,239 @@
 [
 {
 "name": "د. آمنة جهانجير",
-"email": "a.wadood@qu.edu.sa"
+"email": "a.wadood@qu.edu.sa",
+"en": "Dr. Amna JAHANGIR",
+"aka": [
+"Dr, Amna JAHANGIR",
+"Dr. Amna Jahangir",
+"Dr. Amna Jahngier",
+"Dr.Amna"
+]
 },
 {
 "name": "أ.د. أحمد عبد المنطلب محمد علي",
-"email": "ahm.ali@qu.edu.sa"
+"email": "ahm.ali@qu.edu.sa",
+"en": "Prof. Ahmed AbdelMonteleb M. Ali",
+"aka": [
+"Prof. Ahmed AbdelMonteleb"
+]
 },
 {
 "name": "د. أسماء ناصر رجب",
-"email": "a.rejeb@qu.edu.sa"
+"email": "a.rejeb@qu.edu.sa",
+"en": "Dr. Asma Rejeb",
+"aka": [
+"Dr. Asma",
+"Dr. Asma REJEB"
+]
 },
 {
 "name": "د. إسراء شحاده حسين عباس",
-"email": "e.abbaas@qu.edu.sa"
+"email": "e.abbaas@qu.edu.sa",
+"en": "Dr. Esraa Abbaas",
+"aka": [
+"Dr. Esraa ABBAS",
+"Dr. Esraa ABBES",
+"Dr. Esraa Abbas",
+"Dr. Esraa Shehata"
+]
 },
 {
 "name": "أ.د. احمد محمد احمد الحزمي",
-"email": "am.alhazmi@qu.edu.sa"
+"email": "am.alhazmi@qu.edu.sa",
+"en": "Prof. Ahmed AlHazmy",
+"aka": [
+"Prof. A. Alhazmi",
+"Prof. A. Alhazmy",
+"Prof. Ahmed AlHazmi"
+]
 },
 {
 "name": "د. احمد معوض عوض ابراهيم",
-"email": "ah.ibrahim@qu.edu.sa"
+"email": "ah.ibrahim@qu.edu.sa",
+"en": "Dr. Ahmed Mawad",
+"aka": [
+"Dr. Mawad"
+]
 },
 {
-"name": "أ. ايمن حامد احمد الحاج",
-"email": "ah.elhag@qu.edu.sa"
+"name": "م. ايمن حامد احمد الحاج",
+"email": "ah.elhag@qu.edu.sa",
+"en": "Arch. Ayman AlHaj",
+"aka": [
+"ARCH. Ayman",
+"Arch. Ayman",
+"Arch. Ayman Alhaj"
+]
 },
 {
-"name": "أ. ايهاب مؤمن محمد سند",
-"email": "em.sanad@qu.edu.sa"
+"name": "د. ايهاب مؤمن محمد سند",
+"email": "em.sanad@qu.edu.sa",
+"en": "Dr. Ehab Sanad",
+"aka": [
+"Dr. Ehab"
+]
 },
 {
 "name": "د. خالد علي بازغيفان",
-"email": "k.bazughayfan@qu.edu.sa"
+"email": "k.bazughayfan@qu.edu.sa",
+"en": "Dr. Khalid Bazghifan",
+"aka": [
+"Dr. Khaled BAZGHIFEN"
+]
 },
 {
 "name": "د. داليا حسام الدين اسماعيل لبيب محمد",
-"email": "d.labib@qu.edu.sa"
+"email": "d.labib@qu.edu.sa",
+"en": "Dr. Dalia Hossam Eldeen",
+"aka": [
+"Dr Dalia HOSSAM",
+"Dr. Dalia HOSSAM",
+"Dr. Dalia Hossam"
+]
 },
 {
 "name": "أ.د. رانية مسعد سعد مسعد",
-"email": "r.mosaad@qu.edu.sa"
+"email": "r.mosaad@qu.edu.sa",
+"en": "Prof. Rania Mosaad",
+"aka": [
+"Prof. Rania",
+"Prof.Rania MOSSAD"
+]
 },
 {
 "name": "د. سليمان بن أحمد الطامي",
-"email": "s.altami@qu.edu.sa"
+"email": "s.altami@qu.edu.sa",
+"en": "Dr. Sulaiman Altamy",
+"aka": [
+"Dr. Suliman AlTami"
+]
 },
 {
 "name": "د. عبدالعزيز إبراهيم الحرابي",
-"email": "alhrabi@qu.edu.sa"
+"email": "alhrabi@qu.edu.sa",
+"en": "Dr. Abdulaziz AlHaraby",
+"aka": [
+"Dr. A. Alharaby"
+]
 },
 {
 "name": "د. عبدالعزيز مسلط الشريف",
-"email": "a.alsharif@qu.edu.sa"
+"email": "a.alsharif@qu.edu.sa",
+"en": "Dr. AbdelAziz Alshareef",
+"aka": [
+"Dr. Abdulaziz AlShareef",
+"Dr. Shareef"
+]
 },
 {
 "name": "د. عصام سالم المحمود",
-"email": "es.almahmoud@qu.edu.sa"
+"email": "es.almahmoud@qu.edu.sa",
+"en": "Dr. Essam AlMahmoud",
+"aka": []
 },
 {
 "name": "د. علي منيف المنيفي",
-"email": "a.almunyifi@qu.edu.sa"
+"email": "a.almunyifi@qu.edu.sa",
+"en": "Dr. Ali AlMunifi",
+"aka": []
 },
 {
 "name": "د. غيدا ابراهيم الحبيب",
-"email": "gha.alhabib@qu.edu.sa"
+"email": "gha.alhabib@qu.edu.sa",
+"en": "Dr. Ghayda Alhabib",
+"aka": [
+"Dr Ghayda ALHABIB",
+"Dr. Ghaidaa",
+"Dr. Ghaidaa AlHabeeb",
+"Dr. Ghayda ALHABIB",
+"Dr. Ghidaa AlHabeeb"
+]
 },
 {
-"name": "أ. فهد فياض الحربي",
-"email": "ff.alharbi@qu.edu.sa"
+"name": "د. فهد فياض الحربي",
+"email": "ff.alharbi@qu.edu.sa",
+"en": "Dr. Fahd AlHarby",
+"aka": [
+"Dr. Fahd Alharby"
+]
 },
 {
 "name": "د. كفاح محمد الهزاع",
-"email": "k.alhazzaa@qu.edu.sa"
+"email": "k.alhazzaa@qu.edu.sa",
+"en": "Dr. Kifah AlHazzaa",
+"aka": [
+"Dr.Kifah"
+]
 },
 {
 "name": "أ.د. محمد عايش المروعي",
-"email": "m.almarwaee@qu.edu.sa"
+"email": "m.almarwaee@qu.edu.sa",
+"en": "Prof. Mohammed AlMarwaei",
+"aka": [
+"Prof. M. AlMarwaei",
+"Prof. Mohammed AlMarwey"
+]
 },
 {
 "name": "د. محمد عبدالله الزهراني",
-"email": "m.alzahrani@qu.edu.sa"
+"email": "m.alzahrani@qu.edu.sa",
+"en": "Dr. Mohammed Alzahrani",
+"aka": [
+"Dr. M. AlZahrani",
+"Dr. M. Alzahrani"
+]
 },
 {
 "name": "د. محمد فهد الغفيص",
-"email": "m.alghafis@qu.edu.sa"
+"email": "m.alghafis@qu.edu.sa",
+"en": "Dr. Mohammed AlGhafis",
+"aka": []
 },
 {
 "name": "د. محمد ناصر الرحياني",
-"email": "m.alrahyani@qu.edu.sa"
+"email": "m.alrahyani@qu.edu.sa",
+"en": "Dr. Mohammed Alrahyani",
+"aka": []
 },
 {
 "name": "د. مصطفي غريب مصطفى عبده",
-"email": "mg.abdou@qu.edu.sa"
+"email": "mg.abdou@qu.edu.sa",
+"en": "Dr. Mostafa Ghareeb",
+"aka": []
 },
 {
 "name": "د. منال عبد الحميد مليح",
-"email": "m.mlayeh@qu.edu.sa"
+"email": "m.mlayeh@qu.edu.sa",
+"en": "Dr. Manel Mlayeh",
+"aka": [
+"Dr. Manel MLAYEH"
+]
 },
 {
 "name": "أ.د. مها السيد محمد رمضان",
-"email": "m.ramadan@qu.edu.sa"
+"email": "m.ramadan@qu.edu.sa",
+"en": "Prof. Maha Ramadan",
+"aka": [
+"Dr. Maha AlSaid",
+"Dr. Maha Alsaid Ramdan",
+"Prof. Maha",
+"Prof. Maha RAMADAN"
+]
 },
 {
 "name": "د. نشوان عبدالكريم احمد العنسي",
-"email": "n.alansi@qu.edu.sa"
+"email": "n.alansi@qu.edu.sa",
+"en": "Dr. Nashwan Alansy",
+"aka": []
 },
 {
-"name": "أ. هشام بن منصور محمد خفاجي",
-"email": "h.khafaji@qu.edu.sa"
+"name": "د. هشام بن منصور محمد خفاجي",
+"email": "h.khafaji@qu.edu.sa",
+"en": "Dr. Hisham Khafaji",
+"aka": [
+"Dr. Hesham Khafagi",
+"Dr. Hisham Khafagi"
+]
 }
 ]
