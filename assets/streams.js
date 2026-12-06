@@ -342,7 +342,7 @@
             if (t[0] && t[0][0] === 'Action' && /Percentage/.test(t[0][1] || '')) t.slice(1).forEach(function (row) { if (String(row[0] || '').trim()) rec.D.push([row[0], row[1] || '', row[2] || '']); });
           });
         } else {
-          rec.acts = []; rec.good = between(x.pars, /^III\. Good Practice/i, /^IV\./).filter(function (p) { return !/^One practice from this offering/.test(p); }).join(' ');
+          rec.acts = []; rec.good = between(x.pars, /^(III|C)\. Good Practice/i, /^(IV|D)\./).filter(function (p) { return !/^One practice from this offering/.test(p); }).join(' ');
           x.tables.forEach(function (t) { if (t[0] && t[0][0] === 'Recommendation' && /Area/.test(t[0][3] || '')) t.slice(1).forEach(function (row) { if (String(row[0] || '').trim() && !/^No improvement actions are needed/.test(row[0])) rec.acts.push([row[0], row[1] || '', row[2] || '', row[3] || '']); }); });
           /* the earlier Form 5 layout (before 1 December 2026): Improvement Action, Justification, Indicator, Priority, Target */
           if (!rec.acts.length) x.tables.forEach(function (t) { if (t[0] && t[0][0] === 'Improvement Action' && /Justification/.test(t[0][1] || '')) t.slice(1).forEach(function (row) { if (String(row[0] || '').trim()) rec.acts.push([row[1] || '', row[0], row[2] || '', '']); }); });

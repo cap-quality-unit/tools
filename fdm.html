@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612070800">
-<link rel="stylesheet" href="assets/header.css?v=202612070800">
+<link rel="stylesheet" href="assets/gen.css?v=202612071000">
+<link rel="stylesheet" href="assets/header.css?v=202612071000">
 </head>
 <body>
 
@@ -160,8 +160,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612070800"></script>
-<script src="assets/docxfill.js?v=202612070800"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071000"></script>
+<script src="assets/docxfill.js?v=202612071000"></script>
 <script>
 (function(){
 'use strict';
@@ -298,11 +298,15 @@ function renderTasks(){
     tk.c=tk.c.filter(function(c){return codes.indexOf(c)>=0;});
     var d=document.createElement('div');d.className='task';d.dataset.i=i;
     d.innerHTML='<div class="tn">'+(i+1)+'</div><div>'+
-      '<div class="row1"><div><div class="mini">Assessment task</div><input type="text" data-k="t" placeholder="e.g. Midterm exam"></div><div><div class="mini">Week</div><input type="text" data-k="wk" placeholder="e.g. 7"></div><div><div class="mini">Weight (%)</div><input type="text" inputmode="decimal" data-k="w" placeholder="e.g. 20"></div></div>'+
+      '<div class="row1"><div><div class="mini">Assessment task</div><input type="text" data-k="t" placeholder="e.g. Midterm exam"></div><div><div class="mini">Week</div><input type="text" data-k="wk" placeholder="e.g. 7"></div><div><div class="mini">Weight (%)</div><input type="text" inputmode="decimal" data-k="w" placeholder="e.g. 20"><label class="bonsw" title="Extra marks outside the 100%, not counted in any CLO"><input type="checkbox" data-b><span>Bonus</span></label></div></div>'+
       '<div class="row2"><div><div class="mini">CLOs measured</div><div class="chips" data-chips></div></div>'+
       '<div><div class="mini">AI level</div><div class="seg ai" role="radiogroup" aria-label="AI level"></div></div>'+
       '<div><div class="mini">AI-use declaration</div><div class="seg" role="radiogroup" aria-label="AI-use declaration"></div></div></div></div>'+
       '<div class="tools"><button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib del" data-a="del" aria-label="Remove this task">✕</button></div>';
+    /* bonus task (7 Dec 2026, owner): extra marks outside the 100%, no CLOs; it goes on to the Course Report (G2, as a bonus item)
+       and to the Assessment Record plan */
+    var bsw=d.querySelector('input[data-b]');bsw.checked=!!tk.b;if(tk.b)d.classList.add('isbonus');
+    bsw.addEventListener('change',function(){tk.b=bsw.checked;if(tk.b){tk.cPrev=tk.c.slice();tk.c=[];}else{tk.c=(tk.cPrev||[]).slice();delete tk.cPrev;}renderTasks();save();checks();});
     [].forEach.call(d.querySelectorAll('input[data-k]'),function(inp){var k=inp.dataset.k;inp.value=tk[k]||'';inp.addEventListener('input',function(){tk[k]=inp.value;inp.classList.remove('invalid');saveSoon();totals();matrix();schTable();checks();});});
     var segA=d.querySelector('.seg.ai'), segD=d.querySelectorAll('.seg')[1];
     ['0','1','2'].forEach(function(v){segA.insertAdjacentHTML('beforeend','<label><input type="radio" name="ai'+i+'" value="'+v+'"'+(tk.ai===v?' checked':'')+'><span>'+v+'</span></label>');});
@@ -321,6 +325,7 @@ function renderTasks(){
 function renderTaskChips(){
   var codes=cloList().map(function(c){return c.code;});
   [].forEach.call(document.querySelectorAll('.task'),function(d){var tk=st.tasks[+d.dataset.i],box=d.querySelector('[data-chips]');box.innerHTML='';
+    if(tk.b){box.innerHTML='<span class="bonustag">Bonus</span> <span class="hint" style="display:inline;margin:0">outside the 100%; not counted in any CLO</span>';return;}
     if(!codes.length){box.innerHTML='<span class="hint" style="margin:0">Enter the CLOs in section 3 first.</span>';return;}
     codes.forEach(function(c){var l=document.createElement('label');l.innerHTML='<input type="checkbox"><span></span>';l.children[1].textContent=c;var cb=l.children[0];cb.checked=tk.c.indexOf(c)>=0;
       cb.addEventListener('change',function(){if(cb.checked){if(tk.c.indexOf(c)<0)tk.c.push(c);}else tk.c=tk.c.filter(function(x){return x!==c;});tk.c.sort(function(a,b){return parseFloat(a)-parseFloat(b)||a.localeCompare(b);});box.classList.remove('invalid');save();matrix();checks();});
@@ -328,14 +333,14 @@ function renderTaskChips(){
   matrix();
 }
 function num(v){var n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n;}
-function totals(){var t=st.tasks.reduce(function(a,b){return a+num(b.w);},0);t=Math.round(t*100)/100;
+function totals(){var t=st.tasks.reduce(function(a,b){return a+(b.b?0:num(b.w));},0);t=Math.round(t*100)/100;
   $('totalNo').textContent=t+'%';var m=$('meter');m.querySelector('i').style.width=Math.min(t,100)+'%';m.className='meter'+(t===100?' ok':(t>100?' over':''));
-  $('totalMsg').textContent=t===100?'The weights total 100%.':(t>100?'The weights are '+(Math.round((t-100)*100)/100)+'% over 100%.':'Add '+(Math.round((100-t)*100)/100)+'% to reach 100%.');return t;}
+  $('totalMsg').textContent=(st.tasks.some(function(x){return x.b;})?'Bonus tasks are not counted. ':'')+(t===100?'The weights total 100%.':(t>100?'The weights are '+(Math.round((t-100)*100)/100)+'% over 100%.':'Add '+(Math.round((100-t)*100)/100)+'% to reach 100%.'));return t;}
 function matrix(){
   var L=cloList(), box=$('matrix'); if(!st.tasks.length||!L.length){box.innerHTML='';return;}
   var h='<div class="mini" style="font-size:12.5px;font-weight:700;color:var(--clay);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px">CLOs &amp; Assignments Matrix · built from your choices</div><table><tr><th>No.</th><th style="text-align:left">Assessment task</th>';
   L.forEach(function(c){h+='<th>'+DQU.esc(c.code)+'</th>';});h+='</tr>';
-  st.tasks.forEach(function(t,i){h+='<tr><td>'+(i+1)+'</td><td class="tname">'+DQU.esc(t.t||'')+'</td>';L.forEach(function(c){var x=t.c.indexOf(c.code)>=0;h+='<td class="'+(x?'x':'')+'">'+(x?'✓':'')+'</td>';});h+='</tr>';});
+  st.tasks.forEach(function(t,i){if(t.b)return;h+='<tr><td>'+(i+1)+'</td><td class="tname">'+DQU.esc(t.t||'')+'</td>';L.forEach(function(c){var x=t.c.indexOf(c.code)>=0;h+='<td class="'+(x?'x':'')+'">'+(x?'✓':'')+'</td>';});h+='</tr>';});
   box.innerHTML=h+'</table>';
 }
 
@@ -370,15 +375,15 @@ function problems(){
     if(!String(t.t).trim())m.push('the task name');
     if(!String(t.wk).trim())m.push('the week');
     if(!(num(t.w)>0))m.push('the weight');
-    if(!t.c.length)m.push('the CLOs it measures');
+    if(!t.b&&!t.c.length)m.push('the CLOs it measures');
     if(t.ai==='')m.push('the AI level');
     if(t.dec==='')m.push('the AI-use declaration');
     if(m.length)P.push(['Task '+(i+1)+': choose or enter '+(m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0])+'.','s4',null]);});
-  var tot=st.tasks.reduce(function(a,b){return a+num(b.w);},0); if(st.tasks.length&&Math.round(tot*100)/100!==100)P.push(['The task weights must total 100% (now '+Math.round(tot*100)/100+'%).','s4',null]);
+  var tot=st.tasks.reduce(function(a,b){return a+(b.b?0:num(b.w));},0); if(st.tasks.length&&Math.round(tot*100)/100!==100)P.push(['The task weights (bonus tasks not counted) must total 100% (now '+Math.round(tot*100)/100+'%).','s4',null]);
   var L=cloList(), used={}; st.tasks.forEach(function(t){t.c.forEach(function(c){used[c]=1;});});
   var unused=L.filter(function(c){return !used[c.code];}).map(function(c){return c.code;});
   if(st.tasks.length&&unused.length)W.push(['Not measured by any task: CLO '+unused.join(', ')+'. Check this is intended.','s4',null]);
-  if(C.type==='Theoretical'&&st.tasks.length){var all=st.tasks.map(function(t){return t.t.toLowerCase();}).join(' | ');
+  if(C.type==='Theoretical'&&st.tasks.length){var all=st.tasks.filter(function(t){return !t.b;}).map(function(t){return t.t.toLowerCase();}).join(' | ');
     if(all.indexOf('mid')<0)W.push(['No midterm task found. Midterm and final exams are required in theoretical courses.','s4',null]);
     if(all.indexOf('final')<0)W.push(['No final exam task found. Midterm and final exams are required in theoretical courses.','s4',null]);}
   if(!C.fe)need('refs','Enter at least one reference.','s5');
@@ -451,7 +456,7 @@ function taskWeek(wk){var ns=String(wk||'').match(/\d+/g);return ns?+ns[ns.lengt
 /* Submissions: each task of Table 2 goes to a teaching day of its week. The instructor chooses the day in the timetable
    (stored on the task as t.sd = 'Sun', 'Mon' …); until then the first teaching day of the week is used (6 Dec 2026). */
 function schSubs(rows){var byKey={},items={},days={},miss=[];rows.forEach(function(r){if(!teaching(r))return;(days[r.w]=days[r.w]||[]).push(r);});
-  st.tasks.forEach(function(t,i){if(!String(t.t||'').trim())return;var w=taskWeek(t.wk),txt=t.t.trim()+(num(t.w)>0?' – '+num(t.w)+'%':'');
+  st.tasks.forEach(function(t,i){if(!String(t.t||'').trim())return;var w=taskWeek(t.wk),txt=t.t.trim()+(num(t.w)>0?' – '+num(t.w)+'%'+(t.b?' bonus':''):'');
     var D=w===null?null:days[w];if(!D||!D.length){miss.push(t.t.trim());return;}
     var r=D.filter(function(x){return x.day===t.sd;})[0]||D[0];
     (byKey[r.key]=byKey[r.key]||[]).push(txt);(items[r.key]=items[r.key]||[]).push({i:i,txt:txt,days:D.map(function(x){return x.day;}),day:r.day});});
@@ -544,7 +549,7 @@ function generate(){
       // Table 2 – tasks
       DQU.cloneRows(root,'{{AN}}',st.tasks,function(row,t,i){
         DQU.setToken(row,'{{AN}}',String(i+1));DQU.setToken(row,'{{AT}}',t.t.trim());DQU.setToken(row,'{{AK}}',t.wk.trim());
-        DQU.setToken(row,'{{AW}}',num(t.w)+'%');DQU.setToken(row,'{{AC}}',t.c.join(', '));DQU.setToken(row,'{{AL}}',t.ai);DQU.setToken(row,'{{AD}}',t.dec);});
+        DQU.setToken(row,'{{AW}}',num(t.w)+'%'+(t.b?' (bonus)':''));DQU.setToken(row,'{{AC}}',t.b?'Bonus – not in any CLO':t.c.join(', '));DQU.setToken(row,'{{AL}}',t.ai);DQU.setToken(row,'{{AD}}',t.dec);});
       // text sections
       if(C.fe){
         // cover subtitle of the theoretical template, adapted for training courses
@@ -560,7 +565,7 @@ function generate(){
       // matrix
       // CLOs & Assignments Matrix: one row per assessment task (number and name), one column per CLO
       var hdr=['No.','Assessment task'].concat(L.map(function(c){return c.code;}));
-      var rows=[hdr].concat(st.tasks.map(function(t,i){return [String(i+1),t.t.trim()].concat(L.map(function(c){return t.c.indexOf(c.code)>=0?'✓':'';}));}));
+      var rows=[hdr].concat(st.tasks.map(function(t,i){return t.b?null:[String(i+1),t.t.trim()].concat(L.map(function(c){return t.c.indexOf(c.code)>=0?'✓':'';}));}).filter(Boolean));
       var nC=Math.max(L.length,1), colW=Math.max(430,Math.min(700,Math.floor(5200/nC))), taskW=9800-560-colW*nC;
       var widths=[560,Math.max(2400,taskW)].concat(L.map(function(){return colW;}));
       var mtab=DQU.table(doc,widths,rows,{leftCols:[1],tintCols:[0,1],boldCols:[0]});
@@ -605,9 +610,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612070800"></script>
+<script src="assets/watch.js?v=202612071000"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612070800"></script>
-<script src="assets/update.js?v=202612070800"></script>
+<script src="assets/a11y.js?v=202612071000"></script>
+<script src="assets/update.js?v=202612071000"></script>
 </body>
 </html>

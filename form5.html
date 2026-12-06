@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612070800">
+<link rel="stylesheet" href="assets/gen.css?v=202612071000">
 <style>
 .part{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
 .part:first-of-type{border-top:0;padding-top:0;margin-top:0}
@@ -46,7 +46,7 @@
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:760px){.xrow .top,.xrow .two{grid-template-columns:1fr 1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612070800">
+<link rel="stylesheet" href="assets/header.css?v=202612071000">
 </head>
 <body>
 
@@ -88,9 +88,9 @@
 <div id="form">
 
 <section class="card rv" id="s1" data-title="Course and Course Report">
-<header><span class="sn">1</span><h2>I. Course information</h2></header>
+<header><span class="sn">1</span><h2>A. Course information</h2></header>
 <div class="fdmload">
-<div><b>Start with your Course Report</b><span id="repSrc">Load the Course Report file of this semester that you made with the generator: its improvement actions (section F) fill part II. Only a report of the current semester is accepted.</span></div>
+<div><b>Start with your Course Report</b><span id="repSrc">Load the Course Report file of this semester that you made with the generator: its improvement actions (section F) fill part B. Only a report of the current semester is accepted.</span></div>
 <button class="btn btn-navy btn-sm" type="button" id="repBtn">Load my Course Report file</button>
 <input type="file" id="repPick" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
 </div>
@@ -105,25 +105,25 @@
 <div class="subhead" style="margin-top:26px">Your details</div>
 <div class="grid3">
 <div class="f"><label for="section">Form 5 for <span class="req">*</span></label><select id="section"></select><div class="hint" id="secHint"></div></div>
-<div class="f"><label for="instructor">Course instructor <span class="req">*</span></label><input type="text" id="instructor" placeholder="e.g. Dr. Name Surname"><div class="hint">Also used for the declaration (part V).</div></div>
+<div class="f"><label for="instructor">Course instructor <span class="req">*</span></label><input type="text" id="instructor" placeholder="e.g. Dr. Name Surname"><div class="hint">Also used for the declaration (part E).</div></div>
 <div class="f"><label for="fdate">Date <span class="req">*</span></label><input type="text" id="fdate"></div>
 </div>
 </section>
 
 <section class="card rv" id="s2" data-title="Improvement actions">
-<header><span class="sn">2</span><h2>II. Course improvement actions</h2></header>
+<header><span class="sn">2</span><h2>B. Course improvement actions</h2></header>
 <p class="help">Taken from section F of your Course Report and not typed again. Choose the area of every action. To change an action, change it in the Course Report generator, then load the report again.</p>
 <div id="acts"></div>
 </section>
 
 <section class="card rv" id="s3" data-title="Good practice">
-<header><span class="sn">3</span><h2>III. Good practice to continue or share</h2></header>
-<p class="help">One practice from this offering that worked well and should be kept or shared with colleagues, in one to three lines. Areas for improvement are not written here: they are already in your Course Report.</p>
+<header><span class="sn">3</span><h2>C. Good practice to continue or share</h2></header>
+<p class="help">One practice from this offering that worked well and should be kept or shared with colleagues. Areas for improvement are not written here: they are already in your Course Report.</p>
 <textarea id="t_GOOD" rows="3" placeholder="e.g. Weekly pin-up critiques kept every student on schedule before the juries."></textarea>
 </section>
 
 <section class="card rv" id="s4" data-title="Overall recommendation">
-<header><span class="sn">4</span><h2>IV. Overall recommendation</h2></header>
+<header><span class="sn">4</span><h2>D. Overall recommendation</h2></header>
 <div class="part"><h3>Choose one <span class="req" style="color:var(--red)">*</span></h3><div class="boxes" id="lvl"></div></div>
 <div class="part"><h3>Also needed (optional)</h3><div class="boxes" id="extra"></div></div>
 </section>
@@ -152,8 +152,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612070800"></script>
-<script src="assets/docxfill.js?v=202612070800"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071000"></script>
+<script src="assets/docxfill.js?v=202612071000"></script>
 <script>
 (function(){
 'use strict';
@@ -226,7 +226,7 @@ function boxes(el,list,one){el.innerHTML='';list.forEach(function(lab){var l=doc
   i.addEventListener('change',function(){if(one)st.lvl=lab;else{st.extra=(st.extra||[]).filter(function(x){return x!==lab;});if(i.checked)st.extra.push(lab);}save();checks();});
   l.appendChild(i);l.appendChild(document.createTextNode(lab));el.appendChild(l);});}
 function renderActs(){var box=$('acts');box.innerHTML='';
-  if(!st.loaded){box.innerHTML='<div class="note" style="margin:0">Load your Course Report in part I first. Its improvement actions appear here.</div>';return;}
+  if(!st.loaded){box.innerHTML='<div class="note" style="margin:0">Load your Course Report in part A first. Its improvement actions appear here.</div>';return;}
   if(st.none){box.innerHTML='<div class="note" style="margin:0">Your Course Report says: “'+NONE_TXT+'” Nothing to choose here.</div>';return;}
   var w=document.createElement('div');w.className='rowsed';var t=document.createElement('table');
   t.innerHTML='<tr><th style="width:28%">Recommendation</th><th style="width:32%">Action</th><th style="width:18%">Needed support</th><th style="width:22%">Area of improvement</th></tr>';
@@ -272,12 +272,11 @@ function problems(){var P=[],W=[];
   if(planC&&!st.section)P.push(['Choose who Form 5 is for (Male section, Female section or the combined Form 5).','s1','section']);
   if(!String(st.instructor||'').trim())P.push(['Enter the course instructor.','s1','instructor']);
   if(!String(st.fdate||'').trim())P.push(['Enter the date.','s1','fdate']);
-  if(!st.loaded)P.push(['Load your Course Report: its improvement actions fill part II.','s1',null]);
-  else if(!st.none&&st.acts.some(function(a){return !a.area;}))P.push(['II: choose the area of every improvement action.','s2',null]);
-  if(!String(st.good||'').trim())P.push(['III: write one good practice to continue or share.','s3','t_GOOD']);
-  if(!st.lvl)P.push(['IV: choose the overall recommendation.','s4',null]);
+  if(!st.loaded)P.push(['Load your Course Report: its improvement actions fill part B.','s1',null]);
+  else if(!st.none&&st.acts.some(function(a){return !a.area;}))P.push(['B: choose the area of every improvement action.','s2',null]);
+  if(!String(st.good||'').trim())P.push(['C: write one good practice to continue or share.','s3','t_GOOD']);
+  if(!st.lvl)P.push(['D: choose the overall recommendation.','s4',null]);
   if(hasAr(st.good)||hasAr(st.instructor))W.push(['Arabic text was found. Form 5 is written in English.','s3',null]);
-  if(lines(st.good).length>3)W.push(['III: keep the good practice to one to three lines.','s3',null]);
   return {P:P,W:W};}
 function checks(){if(!st)return {P:[],W:[]};var r=problems(),ul=$('checks');ul.innerHTML='';
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate Form 5.';ul.appendChild(li);}
@@ -333,9 +332,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612070800"></script>
+<script src="assets/watch.js?v=202612071000"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612070800"></script>
-<script src="assets/update.js?v=202612070800"></script>
+<script src="assets/a11y.js?v=202612071000"></script>
+<script src="assets/update.js?v=202612071000"></script>
 </body>
 </html>
