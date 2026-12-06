@@ -251,7 +251,7 @@
      Excel refuses a mark outside 0 – max (data validation); headers are locked (sheet protection without a password). */
   var MK = { head: 4, max: 5, clo: 6, first: 7 };
   function buildMarksXlsx(JSZip, meta, items, students) {
-    var n = items.length, last = 3 + n, rows = Math.max(60, students.length + 30), rEnd = MK.first + rows - 1;
+    var n = items.length, last = 3 + n, rows = Math.max(200, students.length + 50), rEnd = MK.first + rows - 1;
     var sd = '', merges = [];
     function c(ref, o) {
       var s = o.st ? ' s="' + o.st + '"' : '';
@@ -295,7 +295,7 @@
     var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
       '<sheetViews><sheetView workbookViewId="0"><pane xSplit="3" ySplit="6" topLeftCell="D7" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>' + cols +
       '<sheetData>' + sd + '</sheetData>' +
-      '<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0"/>' +
+      '<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0" insertColumns="0" insertRows="0" deleteRows="0" sort="0" autoFilter="0"/>' +
       (merges.length ? '<mergeCells count="' + merges.length + '">' + merges.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join('') + '</mergeCells>' : '') +
       (dv ? '<dataValidations count="' + items.length + '">' + dv + '</dataValidations>' : '') +
       '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/></worksheet>';
@@ -355,29 +355,48 @@
     });
   }
   /* checks the marks sheet against the items on the page; returns {students, errors} */
+  /* checks the marks sheet against the items on the page; returns {students, errors, notes}.
+     Tolerant of what instructors often do in Excel: extra columns of their own (a total, notes) anywhere, rows inserted
+     or deleted between students, empty rows, sorting, formulas (their saved values are read), rows added above the table.
+     Not tolerated: renaming, deleting or reordering the item columns, or changing a max mark – the sheet then no longer
+     matches the items on the page. */
   function readMarks(cells, items) {
-    var errors = [], students = [], n = items.length;
-    function g(ref) { return cells[ref] === undefined ? '' : cells[ref]; }
-    var same = g('B5') === 'Max mark';
-    items.forEach(function (it, i) { var L = colL(4 + i); if (String(g(L + '4')).trim() !== String(it.n).trim() || num(g(L + '5')) !== num(it.max)) same = false; });
-    if (g(colL(4 + n) + '4') !== '') same = false;
-    if (!same) return { students: [], errors: ['The items in this file (names or max marks) are not the items on the page now. Download the marks sheet again from the page and copy your marks into it.'], layout: true };
-    var last = 0; Object.keys(cells).forEach(function (ref) { var r = +ref.replace(/^[A-Z]+/, ''); if (r > last) last = r; });
-    for (var r = MK.first; r <= last; r++) {
-      var name = g('B' + r), id = g('C' + r), m = items.map(function (it, i) { return g(colL(4 + i) + r); });
-      if (!name && !id && m.every(function (x) { return x === ''; })) continue;
-      if (!name) errors.push('Row ' + r + ', column B: the student name is empty.');
-      if (!id) errors.push('Row ' + r + ', column C: the university ID is empty.');
+    var errors = [], notes = [], students = [], grid = {}, lastR = 0, lastC = 0;
+    function cn(L) { var n = 0; for (var i = 0; i < L.length; i++) n = n * 26 + (L.charCodeAt(i) - 64); return n; }
+    Object.keys(cells).forEach(function (ref) { var m = /^([A-Z]+)(\d+)$/.exec(ref); if (!m) return; var c = cn(m[1]), r = +m[2]; (grid[r] = grid[r] || {})[c] = cells[ref]; if (r > lastR) lastR = r; if (c > lastC) lastC = c; });
+    function g(r, c) { return grid[r] && grid[r][c] !== undefined ? String(grid[r][c]).trim() : ''; }
+    var LAYOUT = 'Download the marks sheet again from the page and copy your marks into it.';
+    var maxR = 0, labC = 0;
+    for (var r0 = 1; r0 <= Math.min(lastR, 40) && !maxR; r0++) for (var c0 = 1; c0 <= lastC; c0++) if (g(r0, c0) === 'Max mark') { maxR = r0; labC = c0; break; }
+    if (!maxR) return { students: [], errors: ['This is not the marks sheet made on this page (the row “Max mark” was not found). ' + LAYOUT], notes: [], layout: true };
+    var hr = maxR - 1, nameC = 0, idC = 0;
+    for (var c1 = 1; c1 <= lastC; c1++) { if (g(hr, c1) === 'Student name' && !nameC) nameC = c1; if (g(hr, c1) === 'University ID' && !idC) idC = c1; }
+    if (!nameC || !idC) return { students: [], errors: ['The columns “Student name” and “University ID” were not found. Do not rename the headers. ' + LAYOUT], notes: [], layout: true };
+    var col = [], at = Math.max(nameC, idC) + 1, missing = [];
+    items.forEach(function (it) {
+      var found = 0;
+      for (var c = at; c <= lastC; c++) if (g(hr, c) === String(it.n).trim() && num(g(maxR, c)) === num(it.max)) { found = c; break; }
+      if (found) { col.push(found); at = found + 1; } else { col.push(0); missing.push(it.n + ' (' + it.max + ')'); }
+    });
+    if (missing.length) return { students: [], errors: ['These items of the page were not found in the file, in this order, with the same name and max mark: ' + missing.join(', ') + '. Item columns must not be renamed, deleted or moved, and max marks must not be changed. ' + LAYOUT], notes: [], layout: true };
+    var start = g(maxR + 1, labC) === 'CLOs measured' ? maxR + 2 : maxR + 1;
+    for (var r = start; r <= lastR; r++) {
+      var name = g(r, nameC), id = g(r, idC), m = col.map(function (c) { return g(r, c); });
+      if (!name && !id) { if (m.some(function (x) { return x !== ''; })) notes.push('Row ' + r + ' has marks but no name and no university ID, so it was left out (for example a total row).'); continue; }
+      if (!name) errors.push('Row ' + r + ', column ' + colL(nameC) + ': the student name is empty.');
+      if (!id) errors.push('Row ' + r + ', column ' + colL(idC) + ': the university ID is empty.');
       m.forEach(function (v, i) {
-        var L = colL(4 + i) + r, it = items[i], x = num(v), mx = num(it.max);
-        if (v === '') errors.push('Row ' + r + ', column ' + colL(4 + i) + ' (' + it.n + '): the mark is empty. Enter 0 where the student got no mark.');
-        else if (x === null) errors.push('Row ' + r + ', column ' + colL(4 + i) + ' (' + it.n + '): “' + v + '” is not a number.');
-        else if (x < 0 || (mx !== null && x > mx)) errors.push('Row ' + r + ', column ' + colL(4 + i) + ' (' + it.n + '): ' + v + ' is outside 0 – ' + mx + '.');
+        var it = items[i], x = num(v), mx = num(it.max), L = colL(col[i]);
+        if (v === '') errors.push('Row ' + r + ', column ' + L + ' (' + it.n + '): the mark is empty. Enter 0 where the student got no mark.');
+        else if (x === null) errors.push('Row ' + r + ', column ' + L + ' (' + it.n + '): “' + v + '” is not a number.');
+        else if (x < 0 || (mx !== null && x > mx)) errors.push('Row ' + r + ', column ' + L + ' (' + it.n + '): ' + v + ' is outside 0 – ' + mx + '.');
       });
-      students.push({ name: name, id: id, m: m.map(function (v) { return v; }) });
+      students.push({ name: name, id: id, m: m.map(function (v) { return v === '' ? '' : String(num(v) === null ? v : num(v)); }) });
     }
-    if (!students.length) errors.push('The file has no students. Fill in the rows from row ' + MK.first + '.');
-    return { students: students, errors: errors };
+    var ids = {}; students.forEach(function (s0) { ids[s0.id] = (ids[s0.id] || 0) + 1; });
+    Object.keys(ids).forEach(function (k) { if (k && ids[k] > 1) errors.push('The university ID ' + k + ' appears ' + ids[k] + ' times.'); });
+    if (!students.length) errors.push('The file has no students. Fill in the rows under the table header.');
+    return { students: students, errors: errors, notes: notes };
   }
   return { compute: compute, num: num, domains: domains, CRIT: CRIT, buildXlsx: buildXlsx, colL: colL, buildMarksXlsx: buildMarksXlsx, readXlsxCells: readXlsxCells, readMarks: readMarks };
 }));

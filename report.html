@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612062100">
+<link rel="stylesheet" href="assets/gen.css?v=202612062200">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -104,7 +104,7 @@
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612062100">
+<link rel="stylesheet" href="assets/header.css?v=202612062200">
 </head>
 <body>
 
@@ -258,9 +258,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612062100"></script>
-<script src="assets/docxfill.js?v=202612062100"></script>
-<script src="assets/cloengine.js?v=202612062100"></script>
+<script src="assets/vendor/jszip.min.js?v=202612062200"></script>
+<script src="assets/docxfill.js?v=202612062200"></script>
+<script src="assets/cloengine.js?v=202612062200"></script>
 <script>
 (function(){
 'use strict';
@@ -692,6 +692,7 @@ function caItemsMissing(){var it=st.ca.items;if(!it.length)return 'Add the asses
 function caItemsReady(){var it=st.ca.items;return it.length&&it.every(function(x){var m=CLOE.num(x.max);return String(x.n||'').trim()&&m!==null&&m>0;});}
 function caMarksUI(box){var d=document.createElement('div');d.className='marksio';
   d.innerHTML='<b>Or fill the marks in Excel</b><div class="hint" style="margin:4px 0 0">Download the marks sheet: it has your items, their max marks and CLOs, and the students already entered. Fill it or paste into it from Blackboard; Excel refuses a mark outside 0 – max. Then upload it here. Both ways can be mixed: you can still correct any mark in the table above.</div>'+
+    '<div class="hint" style="margin:6px 0 0"><b>In Excel:</b> you may add columns of your own (a total, notes), insert or delete student rows, sort the rows and use formulas. Do not rename, delete or move the item columns, and do not change the max marks: the file then no longer matches the items and is refused. A row without a name and university ID is left out. If you change the items on this page, download the sheet again. Save it as an Excel workbook (.xlsx).</div>'+
     '<div class="dl"><button type="button" class="btn btn-navy btn-sm" data-a="dl">⬇ Download the marks sheet</button><button type="button" class="btn btn-line btn-sm" data-a="up">⬆ Upload the filled marks sheet</button><input type="file" accept=".xlsx" hidden></div><div id="caMarksMsg"></div>';
   var inp=d.querySelector('input');
   d.addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
@@ -708,7 +709,7 @@ function caMarksUpload(f){
     if(R.errors.length){var L=R.errors.slice(0,25);caMarksMsg('bad','<b>'+DQU.esc(f.name)+' was not loaded.</b> Correct the following in Excel, save and upload again'+(R.errors.length>25?' (the first 25 of '+R.errors.length+')':'')+':<ul>'+L.map(function(e){return '<li>'+DQU.esc(e)+'</li>';}).join('')+'</ul>');return;}
     if(caStudents().length&&!confirm('Replace the '+caStudents().length+' student(s) on the page with the '+R.students.length+' in '+f.name+'?'))return;
     st.ca.students=R.students;save();caRender();checks();
-    caMarksMsg('ok','Loaded '+R.students.length+' students and their marks from '+DQU.esc(f.name)+'.');
+    caMarksMsg('ok','Loaded '+R.students.length+' students and their marks from '+DQU.esc(f.name)+'.'+((R.notes||[]).length?'<ul style="color:var(--text-2)">'+R.notes.map(function(n){return '<li>'+DQU.esc(n)+'</li>';}).join('')+'</ul>':''));
   }).catch(function(){caMarksMsg('bad','This file could not be read. Upload the marks sheet downloaded from this page, saved as an Excel workbook (.xlsx).');});}
 function caMarkCell(inp,i){var x=st.ca.items[i],v=inp.value.trim(),n=CLOE.num(v),mx=CLOE.num(x&&x.max);inp.classList.toggle('invalid',v!==''&&(n===null||n<0||(mx!==null&&n>mx)));}
 function caPaste(tx,r0,c0){var it=st.ca.items,S=st.ca.students,rows=tx.replace(/\r/g,'').replace(/\n+$/,'').split('\n');
@@ -1098,9 +1099,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612062100"></script>
+<script src="assets/watch.js?v=202612062200"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612062100"></script>
-<script src="assets/update.js?v=202612062100"></script>
+<script src="assets/a11y.js?v=202612062200"></script>
+<script src="assets/update.js?v=202612062200"></script>
 </body>
 </html>

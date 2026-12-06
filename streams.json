@@ -25,8 +25,8 @@
 {
 "code": "ARCH204",
 "inst": {
-"471": "Dr. AbdelAziz Alshareef / Dr. Abdulaziz AlHaraby",
-"472": "Dr. AbdelAziz Alshareef / Dr. Abdulaziz AlHaraby",
+"471": "Dr. Abdulaziz AlHaraby",
+"472": "Dr. Abdulaziz AlHaraby",
 "481": "Dr. AbdelAziz Alshareef"
 }
 },
@@ -218,8 +218,8 @@
 {
 "code": "DEG222",
 "inst": {
-"471": "Dr. AbdelAziz Alshareef",
-"472": "Dr. AbdelAziz Alshareef",
+"471": "",
+"472": "",
 "481": "Dr. Ahmed Mawad / Dr. Hisham Khafaji / Arch. Ayman AlHaj"
 }
 },
@@ -307,8 +307,8 @@
 {
 "code": "ARCH140",
 "inst": {
-"471": "Dr. AbdelAziz Alshareef",
-"472": "Dr. AbdelAziz Alshareef"
+"471": "",
+"472": ""
 }
 },
 {
@@ -875,7 +875,7 @@
 {
 "code": "ARC2403",
 "inst": {
-"472:M": "Dr. AbdelAziz Alshareef",
+"472:M": "",
 "481:M": "Dr. Abdulsalam Meshiqah",
 "481:F": "Dr. Amna JAHANGIR"
 }
