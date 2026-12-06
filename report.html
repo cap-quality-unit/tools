@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612070700">
+<link rel="stylesheet" href="assets/gen.css?v=202612070800">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -104,7 +104,7 @@
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612070700">
+<link rel="stylesheet" href="assets/header.css?v=202612070800">
 </head>
 <body>
 
@@ -258,9 +258,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612070700"></script>
-<script src="assets/docxfill.js?v=202612070700"></script>
-<script src="assets/cloengine.js?v=202612070700"></script>
+<script src="assets/vendor/jszip.min.js?v=202612070800"></script>
+<script src="assets/docxfill.js?v=202612070800"></script>
+<script src="assets/cloengine.js?v=202612070800"></script>
 <script>
 (function(){
 'use strict';
@@ -563,10 +563,12 @@ function caInitData(){
   st.ca.items.forEach(function(it){it.c=(it.c||[]).filter(function(x){return codes.indexOf(x)>=0;});});
   if(!st.ca.items.length&&!st.ca.started&&st.section!=='Combined'){var P=planInfo();
     if(P.linked&&P.works.length){st.ca.started=true;}
-    if(P.linked&&P.works.length)st.ca.items=P.works.map(function(w){return {n:shortName(w.t),max:w.w||'',c:w.c.filter(function(x){return codes.indexOf(x)>=0;})};});}
+    if(P.linked&&P.works.length)st.ca.items=P.works.map(caFromWork);}
   if(!st.ca.students.length&&st.section!=='Combined')st.ca.students=[{name:'',id:'',m:st.ca.items.map(function(){return '';})}];
   st.ca.students.forEach(function(s){s.m=s.m||[];while(s.m.length<st.ca.items.length)s.m.push('');});
 }
+/* a work named as a bonus in the plan starts as a bonus item (no CLOs) */
+function caFromWork(w){var codes=caCodes(),b=/\bbonus\b/i.test(String(w.t||''));return b?{n:shortName(w.t),max:w.w||'',c:[],b:true}:{n:shortName(w.t),max:w.w||'',c:(w.c||[]).filter(function(x){return codes.indexOf(x)>=0;})};}
 function caFilled(s){return String(s.name||'').trim()||String(s.id||'').trim()||(s.m||[]).some(function(x){return String(x).trim()!=='';});}
 function caStudents(){return (st.ca&&st.ca.students||[]).filter(caFilled);}
 /* bonus items are not linked to any CLO and are left out of every CLO formula (recommended 6 Dec 2026) */
@@ -636,7 +638,7 @@ function caItemsUI(box){var it=st.ca.items,codes=caCodes(),G=caGroups();
         save();caRender();checks();});
       t.appendChild(gr);}
     var tr=document.createElement('tr');if(g)tr.className='part';if(x.b)tr.className='bonus';
-    var acts='<button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button>'+(!g&&!x.b?'<button type="button" class="ib" data-a="split" title="Split into parts (for example the final submission into Q1, Q2 …)" aria-label="Split into parts">✂</button>':'')+'<button type="button" class="ib del" data-a="del" aria-label="Remove item">✕</button>';
+    var acts='<button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button>'+(!g&&!x.b?'<button type="button" class="ib" data-a="split" title="Split into parts (for example the final submission into Q1, Q2 …)" aria-label="Split into parts">✂</button>':'')+(!g?'<button type="button" class="ib'+(x.b?' on':'')+'" data-a="tbonus" title="'+(x.b?'Count this item in the CLOs again':'Make this item a bonus: not counted in any CLO, no CLOs to choose')+'" aria-label="'+(x.b?'Count in the CLOs':'Make it a bonus')+'" style="font-weight:800'+(x.b?';background:#C9A227;color:#fff;border-color:#C9A227':'')+'">B</button>':'')+'<button type="button" class="ib del" data-a="del" aria-label="Remove item">✕</button>';
     tr.innerHTML='<td class="x" style="font-weight:700;color:var(--navy)">'+(i+1)+'</td><td><input type="text" aria-label="Assessment item"></td><td><input type="text" inputmode="decimal" aria-label="Max mark"></td><td><div class="chips"></div></td><td class="x"><div style="display:flex;gap:4px;justify-content:center">'+acts+'</div></td>';
     var inp=tr.querySelectorAll('input');inp[0].value=x.n||'';inp[1].value=x.max==null?'':x.max;
     inp[0].addEventListener('input',function(){x.n=inp[0].value;caHead();caRefresh();});
@@ -647,6 +649,8 @@ function caItemsUI(box){var it=st.ca.items,codes=caCodes(),G=caGroups();
       cb.addEventListener('change',function(){if(cb.checked){if(x.c.indexOf(c)<0)x.c.push(c);x.c.sort(function(a,b){return codes.indexOf(a)-codes.indexOf(b);});}else x.c=x.c.filter(function(y){return y!==c;});caRefresh();});ch.appendChild(l);});
     tr.querySelector('td:last-child').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a)return;
       if(a==='del'){if(!confirm('Remove the item “'+(x.n||(i+1))+'” and its marks?'))return;it.splice(i,1);st.ca.students.forEach(function(s){s.m.splice(i,1);});}
+      /* an item already in the list can be made a bonus (and back): its CLOs are put aside, its marks are kept (7 Dec 2026, owner) */
+      else if(a==='tbonus'){if(x.b){x.b=false;x.c=(x.cPrev||[]).filter(function(y){return codes.indexOf(y)>=0;});delete x.cPrev;}else{x.cPrev=x.c.slice();x.c=[];x.b=true;}caRefresh();}
       else if(a==='split'){if(hasMarks(i,i)&&!confirm('Split “'+(x.n||(i+1))+'” into parts? Its marks are removed; enter the marks of every part.'))return;
         var P={n:x.n||('Item '+(i+1)),max:x.max};it.splice(i,1,{n:'Q1',max:'',c:x.c.slice(),p:P},{n:'Q2',max:'',c:x.c.slice(),p:{n:P.n,max:P.max}});st.ca.students.forEach(function(s){s.m.splice(i,1,'','');});}
       else{var up=a==='up';
@@ -663,10 +667,10 @@ function caItemsUI(box){var it=st.ca.items,codes=caCodes(),G=caGroups();
     if(a==='bonus'){it.push({n:'Bonus',max:'',c:[],b:true});st.ca.students.forEach(function(s){s.m.push('');});}
     if(a==='plan'){var P=planInfo();if(!P.linked||!P.works.length){toast('The plan does not link the works to the CLOs. Load your FDM or Assessment Record file in section 3 first.');return;}
       if(!confirm('Replace the items with the works of your assessment plan? The marks already entered are removed.'))return;
-      st.ca.items=P.works.map(function(w){return {n:shortName(w.t),max:w.w||'',c:w.c.filter(function(x){return codes.indexOf(x)>=0;})};});st.ca.students.forEach(function(s){s.m=st.ca.items.map(function(){return '';});});}
+      st.ca.items=P.works.map(caFromWork);st.ca.students.forEach(function(s){s.m=st.ca.items.map(function(){return '';});});}
     save();caRender();checks();});
   box.appendChild(bt);
-  var hn=document.createElement('div');hn.className='hint';hn.innerHTML='An item measured in several CLOs counts in each of them, as in the CLO sheet. <b>✂ Split</b> a stage into its parts when the parts measure different CLOs (for example the final submission into Q1 … Q7): every part gets its own max mark, CLOs and marks, as in the right part of the CLO sheet. The parts may add up to more than the stage mark (for example a final marked out of 105): the CLO weights use the max marks exactly as entered, as in the CLO sheet. <b>Bonus</b> marks are recorded but not counted in any CLO.';box.appendChild(hn);}
+  var hn=document.createElement('div');hn.className='hint';hn.innerHTML='An item measured in several CLOs counts in each of them, as in the CLO sheet. <b>✂ Split</b> a stage into its parts when the parts measure different CLOs (for example the final submission into Q1 … Q7): every part gets its own max mark, CLOs and marks, as in the right part of the CLO sheet. The parts may add up to more than the stage mark (for example a final marked out of 105): the CLO weights use the max marks exactly as entered, as in the CLO sheet. <b>Bonus</b> marks are recorded but not counted in any CLO. Press <b>B</b> beside an item to make it a bonus (its CLOs are removed), and press it again to count it in the CLOs.';box.appendChild(hn);}
 function caHead(){var tr=document.querySelector('#caGrid tr');if(!tr)return;var th=tr.querySelectorAll('th.it');st.ca.items.forEach(function(x,i){if(!th[i])return;th[i].classList.toggle('bn',!!x.b);th[i].innerHTML=(x.p?'<span class="grpn">'+DQU.esc(x.p.n)+'</span>':(x.b?'<span class="grpn">Bonus</span>':''))+DQU.esc(x.n||('Item '+(i+1)))+'<small>/ '+DQU.esc(x.max||'?')+'</small>';});}
 function caGridUI(box){var it=st.ca.items,S=st.ca.students;
   var h=document.createElement('div');h.className='grph';h.textContent='Students and marks';box.appendChild(h);
@@ -1107,9 +1111,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612070700"></script>
+<script src="assets/watch.js?v=202612070800"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612070700"></script>
-<script src="assets/update.js?v=202612070700"></script>
+<script src="assets/a11y.js?v=202612070800"></script>
+<script src="assets/update.js?v=202612070800"></script>
 </body>
 </html>
