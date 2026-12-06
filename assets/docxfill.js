@@ -431,7 +431,7 @@
           });
         }, 'image/jpeg', 0.88);
       };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error(file.name + ' is not an image this browser can read.')); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error(file.name + ' is not an image this browser can read. iPhone photos (HEIC) and PDF pages must be saved as JPG or PNG first.')); };
       img.src = url;
     });
   }

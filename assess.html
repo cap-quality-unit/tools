@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061800">
+<link rel="stylesheet" href="assets/gen.css?v=202612061900">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -41,8 +41,9 @@
 .fdmmsg.bad{background:#FDECEA;border-color:#E7B4AE;color:#8E1F14}
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:760px){.workcard .wb{grid-template-columns:1fr}.wplan .task .row1{grid-template-columns:1fr}}
+.size{margin-top:10px;font-size:14px;color:var(--text-2)}.size b{color:var(--navy)}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061800">
+<link rel="stylesheet" href="assets/header.css?v=202612061900">
 </head>
 <body>
 
@@ -127,6 +128,7 @@
 <header><span class="sn" style="background:var(--gold);color:var(--navy-deep)">✓</span><h2>Check and generate</h2></header>
 <p class="help">Everything below must be green before the files are made. Click an item to go to it.</p>
 <ul class="checks" id="checks"></ul>
+<div class="size" id="size" aria-live="polite"></div>
 <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;align-items:center">
 <button class="btn btn-gold" type="button" id="genBtn">Generate the two files</button>
 <button class="btn btn-line btn-sm" type="button" id="clearBtn">Clear my entries for this course</button>
@@ -151,8 +153,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061800"></script>
-<script src="assets/docxfill.js?v=202612061800"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061900"></script>
+<script src="assets/docxfill.js?v=202612061900"></script>
 <script>
 (function(){
 'use strict';
@@ -317,7 +319,7 @@ var picking=null;
 $('picker').addEventListener('change',function(){var f=$('picker').files; if(picking&&f.length) addImages(picking.key,f,picking.box); $('picker').value='';});
 function addImages(key,files,box){
   var list=[].filter.call(files,function(f){return /^image\//.test(f.type);});
-  if(!list.length){toast('Please choose image files (JPG or PNG).');return;}
+  if(!list.length){toast('Please choose image files (JPG or PNG). iPhone photos (HEIC) and PDF pages must be saved as JPG or PNG first.');return;}
   Promise.all(list.map(function(f){return DQU.readImage(f,1600).catch(function(e){toast(e.message);return null;});})).then(function(r){
     imgs[key]=(imgs[key]||[]).concat(r.filter(Boolean)); DQU.IDB.set(IKEY+key,imgs[key]); drawSlot(box,key); checks();});
 }
@@ -413,8 +415,13 @@ function problems(){
   var un=codes.filter(function(c){return !used[c];}); if(st.works.length&&un.length)W.push(['Not measured by any work: CLO '+un.join(', ')+'. Check this is intended.','s2',null]);
   return {P:P,W:W};
 }
+/* the photos that go into each file (UX review 6 Dec 2026): shown before generating, so a very large file is noticed early */
+function photoBytes(){var o={r:0,s:0};function add(k,f){(imgs[k]||[]).forEach(function(im){o[f]+=im.bytes.length||im.bytes.byteLength||0;});}
+  add('grades','r');st.works.forEach(function(w){slotsOf(w).forEach(function(x){add(x[0],x[2]==='Assessment Record'?'r':'s');});});return o;}
+function sizeNote(){var el=$('size');if(!el)return;var o=photoBytes();if(!o.r&&!o.s){el.innerHTML='';return;}
+  el.innerHTML='Photos in the files (reduced automatically): Assessment Record <b>'+(o.r/1048576).toFixed(1)+' MB</b> · Student Work Samples <b>'+(o.s/1048576).toFixed(1)+' MB</b>.';}
 function checks(){
-  var r=problems(), ul=$('checks'); ul.innerHTML='';
+  var r=problems(), ul=$('checks'); ul.innerHTML='';sizeNote();
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate the files.';ul.appendChild(li);}
   r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView();if(p[2]){var el=$(p[2]);el.classList.add('invalid');}});li.appendChild(a);ul.appendChild(li);});
   var bad={};r.P.forEach(function(p){bad[p[1]]=1;});
@@ -514,8 +521,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061800"></script>
+<script src="assets/watch.js?v=202612061900"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061800"></script>
+<script src="assets/a11y.js?v=202612061900"></script>
+<script src="assets/update.js?v=202612061900"></script>
 </body>
 </html>

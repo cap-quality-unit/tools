@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061800">
-<link rel="stylesheet" href="assets/header.css?v=202612061800">
+<link rel="stylesheet" href="assets/gen.css?v=202612061900">
+<link rel="stylesheet" href="assets/header.css?v=202612061900">
 </head>
 <body>
 
@@ -118,7 +118,7 @@
 <section class="card rv" id="s7" data-title="Project program" data-studio="1">
 <header><span class="sn">7</span><h2>Project program</h2></header>
 <p class="help">Section I (studio and working-drawing courses). Add the project brief as images, and any short text.</p>
-<div class="drop" id="dropProj" tabindex="0" role="button"><b>Add images</b> – click here or drop files<br><small>JPG or PNG · large images are reduced automatically</small></div>
+<div class="drop" id="dropProj" tabindex="0" role="button" aria-label="Add images of the project program"><b>Add images</b> – click here or drop files<br><small>JPG or PNG · large images are reduced automatically · iPhone photos (HEIC) and PDF pages: save them as JPG or PNG first</small></div>
 <input type="file" id="fileProj" accept="image/*" multiple hidden>
 <div class="thumbs" id="thumbProj"></div>
 <div class="f" style="margin-top:16px"><label for="projText">Project program text <span class="opt">(optional if you add images)</span></label><textarea id="projText" rows="4" style="min-height:90px"></textarea></div>
@@ -128,7 +128,7 @@
 <header><span class="sn" id="sn8">8</span><h2>Samples of signed student acknowledgements</h2></header>
 <p class="help" id="signsHelp">Three photos of pages signed by students on the first day.</p>
 <p style="margin:6px 0 14px"><a class="btn btn-line btn-sm" id="printLink" href="assets/print/Student_Acknowledgement_Theory.pdf" target="_blank" rel="noopener">⬇ Download the page to print for the first day (PDF)</a></p>
-<div class="drop" id="dropSigns" tabindex="0" role="button"><b>Add the photos</b> – click here or drop files<br><small>JPG or PNG · one signed page per photo · at least three</small></div>
+<div class="drop" id="dropSigns" tabindex="0" role="button" aria-label="Add the photos of the signed pledge pages"><b>Add the photos</b> – click here or drop files<br><small>JPG or PNG · one signed page per photo · at least three · iPhone photos (HEIC) and PDF pages: save them as JPG or PNG first</small></div>
 <input type="file" id="fileSigns" accept="image/*" multiple hidden>
 <div class="thumbs" id="thumbSigns"></div>
 </section>
@@ -160,8 +160,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612061800"></script>
-<script src="assets/docxfill.js?v=202612061800"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061900"></script>
+<script src="assets/docxfill.js?v=202612061900"></script>
 <script>
 (function(){
 'use strict';
@@ -343,7 +343,7 @@ function matrix(){
 function setupImages(Suf,key){
   var drop=$('drop'+Suf), file=$('file'+Suf), thumbs=$('thumb'+Suf);
   function add(files){var list=[].filter.call(files,function(f){return /^image\//.test(f.type);});
-    if(!list.length){toast('Please choose image files (JPG or PNG).');return;}
+    if(!list.length){toast('Please choose image files (JPG or PNG). iPhone photos (HEIC) and PDF pages must be saved as JPG or PNG first.');return;}
     Promise.all(list.map(function(f){return DQU.readImage(f).catch(function(e){toast(e.message);return null;});})).then(function(r){r.forEach(function(x){if(x)imgs[key].push(x);});DQU.IDB.set(IKEY+key,imgs[key]);draw();checks();});}
   function draw(){thumbs.innerHTML='';imgs[key].forEach(function(im,i){var d=document.createElement('div');d.className='thumb';d.innerHTML='<span class="ord">'+(i+1)+'</span><img alt=""><small></small><button type="button" aria-label="Remove image">✕</button>';d.querySelector('img').src=im.preview;d.querySelector('small').textContent=im.name;d.querySelector('button').addEventListener('click',function(){imgs[key].splice(i,1);DQU.IDB.set(IKEY+key,imgs[key]);draw();checks();});thumbs.appendChild(d);});}
   DQU.IDB.get(IKEY+key).then(function(v){if(v&&v.length&&!imgs[key].length){imgs[key]=v;draw();checks();}});
@@ -598,8 +598,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061800"></script>
+<script src="assets/watch.js?v=202612061900"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061800"></script>
+<script src="assets/a11y.js?v=202612061900"></script>
+<script src="assets/update.js?v=202612061900"></script>
 </body>
 </html>

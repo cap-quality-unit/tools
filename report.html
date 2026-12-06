@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612061800">
+<link rel="stylesheet" href="assets/gen.css?v=202612061900">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -104,7 +104,7 @@
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612061800">
+<link rel="stylesheet" href="assets/header.css?v=202612061900">
 </head>
 <body>
 
@@ -258,9 +258,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612061800"></script>
-<script src="assets/docxfill.js?v=202612061800"></script>
-<script src="assets/cloengine.js?v=202612061800"></script>
+<script src="assets/vendor/jszip.min.js?v=202612061900"></script>
+<script src="assets/docxfill.js?v=202612061900"></script>
+<script src="assets/cloengine.js?v=202612061900"></script>
 <script>
 (function(){
 'use strict';
@@ -447,7 +447,7 @@ var picking=null, capSave={};
 $('picker').addEventListener('change',function(){var f=$('picker').files;if(picking&&f.length)addImages(picking.key,f,picking.box);$('picker').value='';});
 function storeSoon(key){clearTimeout(capSave[key]);capSave[key]=setTimeout(function(){DQU.IDB.set(IKEY+key,imgs[key]||[]);},500);}
 function addImages(key,files,box){var list=[].filter.call(files,function(f){return /^image\//.test(f.type);});
-  if(!list.length){toast('Please choose image files (JPG or PNG).');return;}
+  if(!list.length){toast('Please choose image files (JPG or PNG). iPhone photos (HEIC) and PDF pages must be saved as JPG or PNG first.');return;}
   Promise.all(list.map(function(f){return DQU.readImage(f,1600).catch(function(e){toast(e.message);return null;});})).then(function(r){
     imgs[key]=(imgs[key]||[]).concat(r.filter(Boolean).map(function(im){im.cap='';return im;}));DQU.IDB.set(IKEY+key,imgs[key]);drawFigs(box,key);checks();});}
 function buildFigs(el){var key=el.dataset.fig;el.classList.add('figs');drawFigs(el,key);}
@@ -1098,8 +1098,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612061800"></script>
+<script src="assets/watch.js?v=202612061900"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/update.js?v=202612061800"></script>
+<script src="assets/a11y.js?v=202612061900"></script>
+<script src="assets/update.js?v=202612061900"></script>
 </body>
 </html>
