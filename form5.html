@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071000">
+<link rel="stylesheet" href="assets/gen.css?v=202612071100">
 <style>
 .part{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
 .part:first-of-type{border-top:0;padding-top:0;margin-top:0}
@@ -46,7 +46,7 @@
 .dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:760px){.xrow .top,.xrow .two{grid-template-columns:1fr 1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071000">
+<link rel="stylesheet" href="assets/header.css?v=202612071100">
 </head>
 <body>
 
@@ -152,8 +152,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612071000"></script>
-<script src="assets/docxfill.js?v=202612071000"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071100"></script>
+<script src="assets/docxfill.js?v=202612071100"></script>
 <script>
 (function(){
 'use strict';
@@ -219,7 +219,7 @@ function init(){
   $('genBtn').addEventListener('click',generate);
   document.querySelector('.rail .gen').addEventListener('click',function(){$('sGen').scrollIntoView();});
   $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+' on this page? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}});
-  buildRail();motion();checks();
+  buildRail();motion();checks();window.addEventListener('storage',function(e){if(!e.key||/^dqu_rep\|/.test(e.key))checks();});
 }
 function boxes(el,list,one){el.innerHTML='';list.forEach(function(lab){var l=document.createElement('label'),i=document.createElement('input');i.type=one?'radio':'checkbox';i.name=one?'b_lvl':'b_extra';
   i.checked=one?st.lvl===lab:(st.extra||[]).indexOf(lab)>=0;
@@ -249,6 +249,7 @@ function readReport(file){$('repMsg').hidden=true;
     var p=title.split('|').map(function(s){return s.trim();});
     if(p[0]!==DQU.STAMP||(p[1]!=='CourseReport'&&p[1]!=='FEReport'))throw new Error(bad);
     if(p[2]!==C.code)throw new Error('This Course Report is for '+p[2]+', not '+C.code+'. Nothing was changed.');
+    var made=(DQU.parse(r[0]).getElementsByTagNameNS('http://purl.org/dc/terms/','created')[0]||{}).textContent||'';
     var T=tables(DQU.parse(r[1]).documentElement),cover={};
     T[0].forEach(function(row){row.forEach(function(c){var i=c.indexOf(':');if(i>0)cover[c.slice(0,i).trim()]=c.slice(i+1).trim();});});
     var wantProg=C.pp.replace(' / ',' – ');
@@ -262,6 +263,7 @@ function readReport(file){$('repMsg').hidden=true;
     var rows=F.filter(function(row){return !isHead(row)&&String(row[0]||row[1]||'').trim();}).map(function(row){return [row[0]||'',row[1]||'',row[2]||''];});
     var none=rows.length===1&&rows[0][0]===NONE_TXT;
     if(planC&&!st.section){st.section=sc;$('section').value=sc;}
+    st.repMade=made;st.repSec=sc;
     setActs(none?[]:rows,none,'Filled from '+file.name+'.');save();renderActs();checks();
     $('repSrc').textContent=st.from+' You can load it again at any time.';
     msg('ok','Filled from '+file.name+' ('+C.code+', semester '+(sem||'?')+'): '+(none?'the report has no improvement actions.':rows.length+' improvement action'+(rows.length===1?'':'s')+'. Choose the area of each one.'));
@@ -278,7 +280,12 @@ function problems(){var P=[],W=[];
   if(!st.lvl)P.push(['D: choose the overall recommendation.','s4',null]);
   if(hasAr(st.good)||hasAr(st.instructor))W.push(['Arabic text was found. Form 5 is written in English.','s3',null]);
   return {P:P,W:W};}
+/* a Course Report generated in this browser AFTER the one loaded here: the improvement actions in part B may be old
+   (7 Dec 2026, owner's Form 5 had no actions although his new report had them) */
+function newerReport(){try{var r=JSON.parse(localStorage.getItem('dqu_rep|'+C.pp+'|'+C.code)||'null');if(!r||!r.genAt||!st.repMade)return null;
+  var g=r.genAt[st.repSec||st.section||'Male'];if(!g)return null;return (new Date(g)-new Date(st.repMade))>90000?g:null;}catch(e){return null;}}
 function checks(){if(!st)return {P:[],W:[]};var r=problems(),ul=$('checks');ul.innerHTML='';
+  var nw=newerReport();if(nw)r.P.unshift(['A newer Course Report was generated on this computer after the one loaded here ('+new Date(nw).toLocaleString('en-GB')+'). Load the new Course Report file in part A, so part B shows its improvement actions.','s1',null]);
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate Form 5.';ul.appendChild(li);}
   r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];
     a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView();if(p[2]&&$(p[2]))$(p[2]).classList.add('invalid');});li.appendChild(a);ul.appendChild(li);});
@@ -332,9 +339,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071000"></script>
+<script src="assets/watch.js?v=202612071100"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071000"></script>
-<script src="assets/update.js?v=202612071000"></script>
+<script src="assets/a11y.js?v=202612071100"></script>
+<script src="assets/update.js?v=202612071100"></script>
 </body>
 </html>

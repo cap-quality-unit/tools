@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071000">
+<link rel="stylesheet" href="assets/gen.css?v=202612071100">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -51,7 +51,7 @@
 .opt{font-size:13px;font-weight:600;color:var(--text-2)}
 .size{margin-top:10px;font-size:14px;color:var(--text-2)}.size b{color:var(--navy)}.size.warn b{color:var(--red)}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071000">
+<link rel="stylesheet" href="assets/header.css?v=202612071100">
 </head>
 <body>
 
@@ -163,8 +163,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612071000"></script>
-<script src="assets/docxfill.js?v=202612071000"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071100"></script>
+<script src="assets/docxfill.js?v=202612071100"></script>
 <script>
 (function(){
 'use strict';
@@ -231,16 +231,27 @@ function init(){
   $('planHelp').textContent='Table 1 of the Assessment Record; every work keeps its number in both files. Choose the type of each work and how it is marked.';
   $('typeLegend').textContent=TYPES[kind].label;
   var saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  if(saved){ st=saved; setTimeout(function(){toast('Your saved entries for '+C.code+' were restored.');},600); }
+  var fNow=null; try{fNow=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
+  function fdmSig(f){return f&&f.tasks?JSON.stringify(f.tasks.map(function(t){return [cleanName(t.t),cleanWeek(t.wk),String(t.w||''),(t.c||[]).join(','),!!t.b];})):'';}
+  var synced=0;
+  if(saved){ st=saved;
+    /* the plan follows the FDM entries: when the FDM plan changed after this page was filled (a work added, a bonus set…),
+       it is taken again; the type, the marking and the images of works with the same name are kept (7 Dec 2026, owner) */
+    if(fNow&&fNow.tasks&&fNow.tasks.length&&st.from!=='fdmfile'&&fdmSig(fNow)!==st.fdmSig){
+      var old=st.works.slice(),keep={};
+      st.works=fNow.tasks.map(function(t){var nm=cleanName(t.t),ty=t.b?'':guessType(t.t),prev=old.filter(function(o){return cleanName(o.t)===nm&&!keep[o.id];})[0];if(prev)keep[prev.id]=1;
+        return {id:prev?prev.id:uid(),t:nm,type:t.b?'':(prev&&prev.type?prev.type:ty),wk:cleanWeek(t.wk),w:t.w||'',c:t.b?[]:(t.c||[]).slice(),b:!!t.b,mode:t.b?'':(prev&&prev.mode?prev.mode:(ty?(paperType(ty)?'paper':'form'):''))};});
+      st.from='fdm';st.fdmSig=fdmSig(fNow);synced=1;try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+    setTimeout(function(){toast(synced?'The plan was updated from your FDM entries for '+C.code+' (they changed); types, marking and images were kept.':'Your saved entries for '+C.code+' were restored.');},600); }
   else {
     st={section:'',works:[]};
     // RULE: the plan is entered once – take it from your FDM entries for this course, otherwise from the specification
     var f=null; try{f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
-    if(f&&f.tasks&&f.tasks.length){ st.works=f.tasks.map(function(t){var ty=t.b?'':guessType(t.t);return {id:uid(),t:cleanName(t.t),type:ty,wk:cleanWeek(t.wk),w:t.w||'',c:t.b?[]:(t.c||[]).slice(),b:!!t.b,mode:ty?(paperType(ty)?'paper':'form'):''};}); st.from='fdm'; }
+    if(f&&f.tasks&&f.tasks.length){ st.fdmSig=fdmSig(f); st.works=f.tasks.map(function(t){var ty=t.b?'':guessType(t.t);return {id:uid(),t:cleanName(t.t),type:ty,wk:cleanWeek(t.wk),w:t.w||'',c:t.b?[]:(t.c||[]).slice(),b:!!t.b,mode:ty?(paperType(ty)?'paper':'form'):''};}); st.from='fdm'; }
     else { st.works=C.plan.map(function(p){var ty=guessType(p.w);return {id:uid(),t:cleanName(p.w),type:ty,wk:cleanWeek(p.wk),w:String(p.pct==null?'':p.pct),c:[],mode:ty?(paperType(ty)?'paper':'form'):''};}); st.from=C.plan.length?'spec':''; }
     if(f&&f.section) st.section=f.section;
   }
-  if(st.from==='fdm') setTimeout(function(){toast('The plan was taken from your FDM entries for '+C.code+'.');},1400);
+  if(st.from==='fdm'&&!saved) setTimeout(function(){toast('The plan was taken from your FDM entries for '+C.code+'.');},1400);
   // section
   (planC?[['','Choose…'],['Male','Male (M)'],['Female','Female (F)']]:[[interior?'Female':'Male',interior?'Female (F)':'Male (M)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];$('section').appendChild(e);});
   if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
@@ -603,9 +614,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071000"></script>
+<script src="assets/watch.js?v=202612071100"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071000"></script>
-<script src="assets/update.js?v=202612071000"></script>
+<script src="assets/a11y.js?v=202612071100"></script>
+<script src="assets/update.js?v=202612071100"></script>
 </body>
 </html>

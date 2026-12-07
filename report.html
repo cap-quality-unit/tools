@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071000">
+<link rel="stylesheet" href="assets/gen.css?v=202612071100">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -36,7 +36,8 @@
 .clor input.lowval{color:#B3261E!important;border-color:#E7B4AE!important;background:#FDF1EF!important;font-weight:800}
 .whybox{margin-top:12px}.whybox textarea{min-height:70px;border-color:#E7B4AE}
 table.autoplan{width:100%;border-collapse:collapse;margin-bottom:6px}table.autoplan th{background:var(--navy);color:#fff;font-size:13px;padding:6px 8px;text-align:left}
-table.autoplan td{border:1px solid var(--line);padding:6px;vertical-align:top;background:#FFF8F6}table.autoplan textarea{width:100%;min-height:64px}
+table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;background:#FFF8F6}table.autoplan textarea{width:100%;min-height:120px;font-size:15px;line-height:1.5;padding:10px}
+.autoboxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}@media(max-width:760px){.autoboxes{grid-template-columns:1fr}}
 .autotag{display:inline-block;background:#B3261E;color:#fff;font-size:11px;font-weight:800;border-radius:4px;padding:2px 6px;margin-bottom:6px}
 .lockedtxt{font-size:14px;color:var(--text);line-height:1.45;background:#F4F6FA;border:1px dashed var(--line);padding:6px 8px}
 .rowsed tr.lowpct td:nth-child(2) textarea{color:#B3261E;font-weight:700;border-color:#E7B4AE}
@@ -112,7 +113,7 @@ table.autoplan td{border:1px solid var(--line);padding:6px;vertical-align:top;ba
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071000">
+<link rel="stylesheet" href="assets/header.css?v=202612071100">
 </head>
 <body>
 
@@ -266,9 +267,9 @@ table.autoplan td{border:1px solid var(--line);padding:6px;vertical-align:top;ba
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612071000"></script>
-<script src="assets/docxfill.js?v=202612071000"></script>
-<script src="assets/cloengine.js?v=202612071000"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071100"></script>
+<script src="assets/docxfill.js?v=202612071100"></script>
+<script src="assets/cloengine.js?v=202612071100"></script>
 <script>
 (function(){
 'use strict';
@@ -504,14 +505,19 @@ function buildRows(el){var key=el.dataset.rows, R=ROWS[key];
   if(R.none){nb=document.createElement('label');nb.className='none';nb.innerHTML='<input type="checkbox"><span></span>';nb.querySelector('span').textContent=R.none;nb.querySelector('input').checked=!!st.none[key];el.appendChild(nb);
     nb.querySelector('input').addEventListener('change',function(e){st.none[key]=e.target.checked;if(st.none[key])st.rows[key]=st.rows[key].filter(function(r){return r.some(function(c){return String(c).trim();});});draw();save();checks();});}
   function draw(){var rows=st.rows[key];wrap.innerHTML='';add.hidden=!!st.none[key];
+    if(key==='PREV'&&!el.querySelector('.prevnote')){var pn=document.createElement('div');pn.className='hint prevnote';pn.style.margin='0 0 10px';pn.innerHTML='<b>Write the percentage of achievement of every action as a number.</b> An action achieved below the 75% target is not closed: it is carried automatically to F (Course improvement plan) as a required row, so that it is completed in the next offering; write there the actions and the support it needs.';el.insertBefore(pn,el.firstChild);}
     if(key==='PLAN'){var AU=autoPlan();if(AU.length&&st.none.PLAN){st.none.PLAN=false;if(nb)nb.querySelector('input').checked=false;add.hidden=false;}
       if(nb)nb.hidden=AU.length>0;
       if(AU.length){var ta0=document.createElement('table');ta0.className='autoplan';ta0.innerHTML='<tr>'+R.cols.map(function(c){return '<th>'+DQU.esc(c)+'</th>';}).join('')+'</tr>';
+        ta0.innerHTML='';
         AU.forEach(function(x){var tr=document.createElement('tr');tr.className='auto';
-          var td0=document.createElement('td');td0.innerHTML='<div class="autotag">'+(x.src==='clo'?'From CLO '+DQU.esc(x.code)+' · below 75%':'From D · below 75%')+'</div>';var rt=document.createElement('div');rt.className='lockedtxt';rt.textContent=x.rec;td0.appendChild(rt);tr.appendChild(td0);
-          ['a','s'].forEach(function(f,j){var td=document.createElement('td'),ta=document.createElement('textarea');ta.value=x[f];ta.setAttribute('aria-label',R.cols[j+1]);ta.dataset.auto=x.k+'|'+f;
-            ta.addEventListener('input',function(){st.autoAct[x.k]=st.autoAct[x.k]||{};st.autoAct[x.k][f]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});td.appendChild(ta);tr.appendChild(td);});
-          ta0.appendChild(tr);});
+          var td0=document.createElement('td');td0.innerHTML='<div class="autotag">'+(x.src==='clo'?'From CLO '+DQU.esc(x.code)+' · below 75%':'From D · below 75%')+'</div><div class="mini" style="margin-top:6px">'+DQU.esc(R.cols[0])+' · fixed</div>';var rt=document.createElement('div');rt.className='lockedtxt';rt.textContent=x.rec;td0.appendChild(rt);
+          // the two boxes the instructor writes sit under the recommendation, full width and tall, to write and review easily
+          var g2=document.createElement('div');g2.className='autoboxes';
+          ['a','s'].forEach(function(f,j){var bx=document.createElement('div'),lb=document.createElement('div'),ta=document.createElement('textarea');lb.className='mini';lb.innerHTML=DQU.esc(R.cols[j+1])+' <span class="req">*</span>';
+            ta.value=x[f];ta.rows=5;ta.setAttribute('aria-label',R.cols[j+1]);ta.dataset.auto=x.k+'|'+f;ta.placeholder=f==='a'?'What will be done, by whom and when.':'Resources, training, facilities or approvals needed.';
+            ta.addEventListener('input',function(){st.autoAct[x.k]=st.autoAct[x.k]||{};st.autoAct[x.k][f]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});bx.appendChild(lb);bx.appendChild(ta);g2.appendChild(bx);});
+          td0.appendChild(g2);tr.appendChild(td0);ta0.appendChild(tr);});
         var hn0=document.createElement('div');hn0.className='hint';hn0.style.margin='4px 0 10px';hn0.textContent='These rows are made from the CLOs below the 75% target (their reason, written in section 3) and from the actions of D achieved below 75%. Their recommendation is fixed here; change it where it comes from. Write the actions and the needed support. They go to part B of Form 5 through this report.';
         wrap.appendChild(ta0);wrap.appendChild(hn0);}
       if(!rows.length){if(!AU.length&&!st.none[key])wrap.insertAdjacentHTML('beforeend','<div class="hint" style="margin:0">No rows yet.</div>');return;}}
@@ -606,6 +612,13 @@ function caInitData(){
   if(!st.ca.items.length&&!st.ca.started&&st.section!=='Combined'){var P=planInfo();
     if(P.linked&&P.works.length){st.ca.started=true;}
     if(P.linked&&P.works.length)st.ca.items=P.works.map(caFromWork);}
+  /* a work made a bonus in the plan (FDM / Assessment Record) after the items were filled: the item of the same name
+     becomes a bonus, or a new bonus item is added at the end; its marks stay (7 Dec 2026, owner found the bonus missing) */
+  if(st.section!=='Combined'&&st.ca.items.length){var PB=planInfo();if(PB.linked)PB.works.forEach(function(w){if(!w.b)return;var nm=shortName(w.t);
+    var it=st.ca.items.filter(function(x){return !x.p&&String(x.n||'').trim()===nm;})[0];
+    if(it){if(!it.b){it.cPrev=(it.c||[]).slice();it.c=[];it.b=true;}}
+    else if(!(st.ca.bonusSeen||[]).some(function(x){return x===nm;})){st.ca.items.push({n:nm,max:w.w||'',c:[],b:true});st.ca.students.forEach(function(s2){(s2.m=s2.m||[]).push('');});}
+    st.ca.bonusSeen=(st.ca.bonusSeen||[]).filter(function(x){return x!==nm;}).concat([nm]);});}
   if(!st.ca.students.length&&st.section!=='Combined')st.ca.students=[{name:'',id:'',m:st.ca.items.map(function(){return '';})}];
   st.ca.students.forEach(function(s){s.m=s.m||[];while(s.m.length<st.ca.items.length)s.m.push('');});
 }
@@ -1157,6 +1170,7 @@ function generate(){
     });
   }).then(function(blob){
     var name=C.code+(st.section==='Combined'?'_CourseReport_MF.docx':'_CourseReport.docx');
+    st.genAt=st.genAt||{};st.genAt[st.section||'Male']=new Date().toISOString();save(); // Form 5 warns if it holds an older report
     DQU.download(blob,name);var d=$('done');
     d.innerHTML='<b style="color:var(--navy)">Your report is ready: </b><span></span>. Check it in Word, then upload it as the <b>'+(st.section==='Combined'?'combined Course Report (M &amp; F)':'Course Report')+'</b> when you submit your course files. Do not add or remove any part of the form.<div class="dl"><button class="btn btn-navy btn-sm" type="button" id="d1"></button><button class="btn btn-line btn-sm" type="button" id="d2"></button></div><div class="hint">Upload the CLO Excel file in the CLO Excel box of the submission form; its numbers are the ones in G2.</div>';
     d.querySelector('span').textContent=name;$('d1').textContent='⬇ Download '+name+' again';$('d1').addEventListener('click',function(){DQU.download(blob,name);});var xn=C.code+(st.section==='Combined'?'_CLOs_MF.xlsx':'_CLOs.xlsx');$('d2').textContent='⬇ Download '+xn;$('d2').addEventListener('click',caDownload);
@@ -1166,9 +1180,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071000"></script>
+<script src="assets/watch.js?v=202612071100"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071000"></script>
-<script src="assets/update.js?v=202612071000"></script>
+<script src="assets/a11y.js?v=202612071100"></script>
+<script src="assets/update.js?v=202612071100"></script>
 </body>
 </html>
