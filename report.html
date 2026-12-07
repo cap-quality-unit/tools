@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071300">
+<link rel="stylesheet" href="assets/gen.css?v=202612071330">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -113,7 +113,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071300">
+<link rel="stylesheet" href="assets/header.css?v=202612071330">
 </head>
 <body>
 
@@ -269,9 +269,9 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612071300"></script>
-<script src="assets/docxfill.js?v=202612071300"></script>
-<script src="assets/cloengine.js?v=202612071300"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071330"></script>
+<script src="assets/docxfill.js?v=202612071330"></script>
+<script src="assets/cloengine.js?v=202612071330"></script>
 <script>
 (function(){
 'use strict';
@@ -922,7 +922,7 @@ function caShowResults(){var el=$('caRes');if(!el)return;var P=caProblems(),R=ca
 function caSectionCode(){return st.section==='Combined'?'MF':(st.section==='Female'?'F':'M');}
 function caXlsxBlob(){var D=caCloData(),S=caStudents(),bx=[];st.ca.items.forEach(function(it,i){if(it.b)bx.push(i);});
   var bonus=bx.length?{items:bx.map(function(i){return {n:st.ca.items[i].n,max:st.ca.items[i].max};}),marks:S.map(function(s){return bx.map(function(i){return s.m[i];});})}:null;
-  var z=CLOE.buildXlsx(JSZip,{code:C.code,title:C.title,sem:DQU.semesterNow(),section:caSectionCode(),stamp:DQU.STAMP,ind:st.ind||{},bonus:bonus,levels:function(v){return LEVELS[levelOf(v)][0];}},
+  var z=CLOE.buildXlsx(JSZip,{code:C.code,title:C.title,sem:DQU.semesterNow(),section:caSectionCode(),stamp:DQU.STAMP,ind:st.ind||{},bonus:bonus,mf:MG()?{M:MG().actM,F:MG().actF}:null,levels:function(v){return LEVELS[levelOf(v)][0];}},
     D.items,D.students,caCodes(),caPlos());
   return z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
 function caDownload(){if(caProblems().length){toast('Complete the CLO assessment first.');return;}
@@ -1276,9 +1276,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071300"></script>
+<script src="assets/watch.js?v=202612071330"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071300"></script>
-<script src="assets/update.js?v=202612071300"></script>
+<script src="assets/a11y.js?v=202612071330"></script>
+<script src="assets/update.js?v=202612071330"></script>
 </body>
 </html>

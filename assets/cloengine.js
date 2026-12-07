@@ -160,16 +160,29 @@
       put(colL(domCol[x.k]) + rPlo, { s: '-', st: 1 }); if (!x.codes.length) put(colL(domFirst[x.k]) + rPlo, { s: '-', st: 1 });
     });
     put(colL(totCol) + rPlo, { s: '-', st: 1 });
-    // the direct and indirect comparison, as at the side of the approved sheet (Direct = Real Average / 20)
+    // combined Plan C file (owner 7 Dec): the level of each section and their mean, which is the CLO level of the combined report
+    var rMean = 0;
+    if (meta.mf) {
+      var rM = rPlo + 2; rMean = rM + 2;
+      [['Real Average – male section (M)', rM], ['Real Average – female section (F)', rM + 1], ['CLO level (mean of M and F)', rMean]].forEach(function (x) {
+        put('B' + x[1], { s: x[0], st: 4 }); put('C' + x[1], { s: '', st: 4 }); put('D' + x[1], { s: '', st: 4 }); merges.push('B' + x[1] + ':D' + x[1]); });
+      R.order.forEach(function (c) {
+        var L = colL(cloCol[c]), m = num(meta.mf.M[c]), f = num(meta.mf.F[c]);
+        put(L + rM, m === null ? { st: 2 } : { n: m, st: 2 }); put(L + (rM + 1), f === null ? { st: 2 } : { n: f, st: 2 });
+        put(L + rMean, { f: 'AVERAGE(' + L + rM + ':' + L + (rM + 1) + ')', n: cv(m !== null && f !== null ? (m + f) / 2 : (m !== null ? m : f)), st: 6 });
+      });
+    }
+    // the direct and indirect comparison, as at the side of the approved sheet (Direct = Real Average / 20; combined file: the mean of M and F / 20)
     if (meta.ind) {
-      var r1 = rPlo + 2, lv = meta.levels || null;
+      var r1 = (rMean || rPlo) + 2, lv = meta.levels || null;
       put('D' + r1, { s: 'Code', st: 1 }); put('D' + (r1 + 1), { s: 'Direct Assessment', st: 4 });
       if (lv) put('D' + (r1 + 2), { s: 'Direct level', st: 4 });
       var ri = lv ? r1 + 3 : r1 + 2; put('D' + ri, { s: 'Indirect Assessment', st: 4 }); if (lv) put('D' + (ri + 1), { s: 'Indirect level', st: 4 });
       R.order.forEach(function (c) {
         var L = colL(cloCol[c]), S = R.sum[c], real = S.met ? S.real : 0, iv = num(meta.ind[c]);
+        if (rMean) { var mm = num(meta.mf.M[c]), ff = num(meta.mf.F[c]); real = mm !== null && ff !== null ? (mm + ff) / 2 : (mm !== null ? mm : (ff || 0)); }
         put(L + r1, { s: c, st: 1 });
-        put(L + (r1 + 1), { f: L + rReal + '/20', n: cv(real / 20), st: 2 });
+        put(L + (r1 + 1), { f: L + (rMean || rReal) + '/20', n: cv(real / 20), st: 2 });
         if (lv) put(L + (r1 + 2), { s: lv(real / 20), st: 9 });
         put(L + ri, iv === null ? { st: 2 } : { n: iv, st: 2 });
         if (lv) put(L + (ri + 1), { s: iv === null ? '' : lv(iv), st: 9 });
