@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071700">
-<link rel="stylesheet" href="assets/header.css?v=202612071700">
+<link rel="stylesheet" href="assets/gen.css?v=202612071900">
+<link rel="stylesheet" href="assets/header.css?v=202612071900">
 </head>
 <body>
 
@@ -80,7 +80,7 @@
 
 <section class="card rv" id="s2" data-title="Course description">
 <header><span class="sn">2</span><h2>Course description</h2></header>
-<p class="help" id="descHelp">Section A of the FDM. Each line you type becomes one paragraph.</p>
+<p class="help" id="descHelp">Each line you type becomes one paragraph.</p>
 <div id="roDesc" hidden></div>
 <div class="f" id="descField"><label for="desc">Course description <span class="req">*</span></label><textarea id="desc" rows="6"></textarea></div>
 </section>
@@ -103,14 +103,14 @@
 
 <section class="card rv" id="s5" data-title="References">
 <header><span class="sn">5</span><h2>References (textbook)</h2></header>
-<p class="help" id="refsHelp">Section D. One reference per line.</p>
+<p class="help" id="refsHelp">One reference per line.</p>
 <div id="roRefs" hidden></div>
 <div class="f"><label for="refs" id="refsLabel">References <span class="req">*</span></label><textarea id="refs" rows="5"></textarea></div>
 </section>
 
 <section class="card rv" id="s6" data-title="Timetable">
 <header><span class="sn">6</span><h2>Course timetable (schedule)</h2></header>
-<p class="help">Section H. The same timetable for every course: choose the first day of the semester and the meeting days, and the weeks, days and dates (Gregorian and Hijri) are made for you. Write the Course Plan and Activities of each meeting; the Submissions come from Table 2 (section 4) and are changed there only. Tick Vacation for a holiday week.</p>
+<p class="help">The same timetable for every course: choose the first day of the semester and the meeting days, and the weeks, days and dates (Gregorian and Hijri) are made for you. Write the Course Plan and Activities of each meeting; the Submissions come from Table 2 (section 4) and are changed there only. Tick Vacation for a holiday week.</p>
 <div id="schBox"></div>
 <div class="f" style="margin-top:16px"><label for="schedText">Note under the timetable <span class="opt">(optional)</span></label><textarea id="schedText" rows="3" style="min-height:80px"></textarea></div>
 </section>
@@ -167,8 +167,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612071700"></script>
-<script src="assets/docxfill.js?v=202612071700"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071900"></script>
+<script src="assets/docxfill.js?v=202612071900"></script>
 <script>
 (function(){
 'use strict';
@@ -249,11 +249,11 @@ function specFields(){
   else if(C.lvNote){ $('lvHint').textContent='The specification says: '+C.lvNote+'. Please choose the level.'; }
   if(C.cr){ $('credit').hidden=true; $('crReq').hidden=true; lockBox($('roCredit'),DQU.esc(C.cr)); st.credit=C.cr; var ch=document.createElement('div');ch.className='hint';ch.textContent='From the '+(C.crSrc||'course specification');$('roCredit').parentNode.appendChild(ch); }
   if(C.fe) return;
-  if(C.desc&&C.desc.length){ $('descField').hidden=true; $('descHelp').textContent='Section A of the FDM, copied from the approved course specification.';
+  if(C.desc&&C.desc.length){ $('descField').hidden=true; $('descHelp').textContent='Copied from the approved course specification.';
     lockBox($('roDesc'),LOCK+'<div class="specbox">'+C.desc.map(function(p){return '<p>'+DQU.esc(p)+'</p>';}).join('')+'</div>'); st.desc=C.desc.join('\n'); }
   if(C.refs&&(C.refs.ess.length||C.refs.sup.length)){
     // references: copied from the specification, then open for the instructor to correct or complete
-    $('refsHelp').textContent='Section D of the FDM. Copied from the approved course specification as written; correct or complete it if a reference is cut or out of date. One reference per line.';
+    $('refsHelp').textContent='Copied from the approved course specification as written; correct or complete it if a reference is cut or out of date. One reference per line.';
     var L=[]; if(C.refs.ess.length){L.push('Essential references:');L=L.concat(C.refs.ess);} if(C.refs.sup.length){L.push('Supportive references:');L=L.concat(C.refs.sup);}
     if(st.refs==null||st.refs==='') st.refs=L.join('\n');
     $('refs').rows=Math.min(14,L.length+2);
@@ -696,9 +696,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071700"></script>
+<script src="assets/watch.js?v=202612071900"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071700"></script>
-<script src="assets/update.js?v=202612071700"></script>
+<script src="assets/a11y.js?v=202612071900"></script>
+<script src="assets/update.js?v=202612071900"></script>
 </body>
 </html>

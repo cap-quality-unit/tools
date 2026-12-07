@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071700">
+<link rel="stylesheet" href="assets/gen.css?v=202612071900">
 <style>
 .part{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
 .part:first-of-type{border-top:0;padding-top:0;margin-top:0}
@@ -49,7 +49,7 @@
 #repBox[hidden],#mrgBox[hidden]{display:none!important}
 .sectag{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:12px;border-radius:4px;padding:1px 6px;margin-right:4px}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071700">
+<link rel="stylesheet" href="assets/header.css?v=202612071900">
 </head>
 <body>
 
@@ -70,7 +70,7 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="index.html#tools">Generators</a><span>›</span><span>Form 5</span></nav>
 <h1 style="margin-top:14px">Form 5 <span style="color:var(--teal)">·</span> Course Improvement Reflection</h1>
 <div class="goldrule" aria-hidden="true"></div>
-<p class="lead">Form 5 now holds only what your Course Report does not. The course data are fixed, and the improvement actions come from section F of your Course Report, so nothing is typed twice. You only choose the area of each action, write one good practice and choose the overall recommendation. Everything stays in your browser, so you can come back and continue at any time.</p>
+<p class="lead">Form 5 now holds only what your Course Report does not. The course data are fixed, and the improvement actions come from the course improvement plan of your Course Report (section 4), so nothing is typed twice. You only choose the area of each action, write one good practice and choose the overall recommendation. Everything stays in your browser, so you can come back and continue at any time.</p>
 <p><a class="wbtn" id="watchBtn" href="#" data-video="form5" data-title="Form 5"><i>▶</i>Watch how (video)</a></p>
 <div class="devnote" role="note"><div class="ic" aria-hidden="true">&#x27F3;</div><div><b class="t">Your entries travel with your file</b><p>What you enter is kept in this browser, and also inside every Word file you make. On another device, in a later semester, or from a colleague's file of the same course: press <b>Load entries from a file</b> at the top of the generator. Photos are not carried.</p><p>When the site is updated, a bar appears at the bottom of the page: press <b>Update now</b>. What you entered is kept.</p></div></div>
 <div class="coursebar" id="coursebar" hidden>
@@ -120,7 +120,7 @@
 
 <section class="card rv" id="s2" data-title="Improvement actions">
 <header><span class="sn">2</span><h2>B. Course improvement actions</h2></header>
-<p class="help">Taken from section F of your Course Report and not typed again. Choose the area of every action. To change an action, change it in the Course Report generator, then load the report again.</p>
+<p class="help">Taken from the course improvement plan of your Course Report (section 4) and not typed again. Choose the area of every action. To change an action, change it in the Course Report generator, then load the report again.</p>
 <div id="acts"></div>
 <div id="sumBwrap" hidden style="margin-top:14px"><div class="mini" style="color:var(--navy);font-weight:700">Course coordinator: summary and opinion of the improvement actions of both sections (M &amp; F) <span class="req" style="color:var(--red)">*</span></div><textarea id="t_SUMB" rows="4" placeholder="Summarise the actions of the male (M) and female (F) sections and give your opinion as course coordinator."></textarea></div>
 </section>
@@ -161,8 +161,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612071700"></script>
-<script src="assets/docxfill.js?v=202612071700"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071900"></script>
+<script src="assets/docxfill.js?v=202612071900"></script>
 <script>
 (function(){
 'use strict';
@@ -308,7 +308,7 @@ function readReport(file){$('repMsg').hidden=true;
     if(planC&&st.section&&st.section!==sc&&!confirm('This Course Report is for '+(sc==='Combined'?'the combined report (M & F)':'the '+sc+' section')+', and this Form 5 is for '+(st.section==='Combined'?'the combined Form 5':'the '+st.section+' section')+'. Use it anyway?'))return;
     var isHead=function(row){return /^Recommendations?$/i.test(row[0]||'')&&/^Actions?$/i.test(row[1]||'');};
     var F=T.filter(function(t){return t[0]&&isHead(t[0]);})[0];
-    if(!F)throw new Error('Section F (course improvement plan) was not found in this Course Report.');
+    if(!F)throw new Error('The course improvement plan was not found in this Course Report.');
     var rows=F.filter(function(row){return !isHead(row)&&String(row[0]||row[1]||'').trim();}).map(function(row){return [row[0]||'',row[1]||'',row[2]||''];});
     var none=rows.length===1&&rows[0][0]===NONE_TXT;
     if(planC&&!st.section){st.section=sc;$('section').value=sc;}
@@ -394,9 +394,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071700"></script>
+<script src="assets/watch.js?v=202612071900"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071700"></script>
-<script src="assets/update.js?v=202612071700"></script>
+<script src="assets/a11y.js?v=202612071900"></script>
+<script src="assets/update.js?v=202612071900"></script>
 </body>
 </html>

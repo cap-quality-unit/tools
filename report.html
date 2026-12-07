@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071700">
+<link rel="stylesheet" href="assets/gen.css?v=202612071900">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -94,6 +94,8 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 .caitems td{vertical-align:middle}.caitems input{width:100%}
 .caitems tr.grp td{background:#F3F1FA;color:var(--navy);font-size:13px;padding:7px 8px}.caitems tr.grp .note{color:var(--muted)}
 .caitems tr.part td:nth-child(2){padding-left:22px;position:relative}.caitems tr.part td:nth-child(2):before{content:'↳';position:absolute;left:7px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.part h3 .pn{color:var(--teal,#0F7B78);margin-right:2px}
+.mfrule{border:2.5px solid #C62828;background:#FDECEA;color:#7F1D1D;border-radius:8px;padding:14px 16px;margin:0 0 12px;font-size:15.5px;line-height:1.6}.mfrule b{color:#B71C1C}
 .caitems tr.bonus td{background:#FFF8E1}.caitems tr.noclo td{background:#EEF1F5}.bonustag{display:inline-block;background:#C9A227;color:#fff;font-weight:800;font-size:11.5px;border-radius:5px;padding:2px 7px}
 .cagrid th.bn{background:#C9A227}.cagrid th .grpn{display:block;font-size:10.5px;font-weight:600;opacity:.85}
 .bd,.bi{display:inline-block;font-weight:800;font-size:11.5px;padding:1px 6px;margin:1px;white-space:nowrap}.bd{background:#233A5E;color:#fff}.bi{border:1.5px solid #0E7C7B;color:#0E7C7B;padding:0 5px}
@@ -119,7 +121,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071700">
+<link rel="stylesheet" href="assets/header.css?v=202612071900">
 </head>
 <body>
 
@@ -187,11 +189,11 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 
 <section class="card rv" id="s2" data-title="Student results">
 <header><span class="sn">2</span><h2>Student results</h2></header>
-<p class="help">Section A. Enter the number of students for each grade and status, as in your final grade sheet. Pass, Fail, the percentages and the numbers of students starting and completing the course are worked out for you.</p>
+<p class="help">Enter the number of students for each grade and status, as in your final grade sheet. Pass, Fail, the percentages and the numbers of students starting and completing the course are worked out for you.</p>
 <div class="gwrap"><table class="gtab" id="gtab"></table></div>
 <div class="sum" id="gsum"></div>
 <div class="hint">Completed the course = students with a grade from A+ to F. Starting the course = completed + denied entry + in progress + incomplete + withdrawn. Percentages are of the students who completed the course.</div>
-<div class="part" style="margin-top:22px">
+<div class="part" id="pGrades" style="margin-top:22px">
 <h3>Comment on student grades</h3>
 <p class="help2">The grade distribution curve is drawn from the numbers above and goes into the report first. Write your comment under it (including particular factors, if any, affecting the results).</p>
 <div class="chartbox"><canvas id="gchart" width="1400" height="760" aria-label="Grade distribution curve"></canvas></div>
@@ -210,7 +212,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 
 <section class="card rv" id="s3" data-title="Learning outcomes">
 <header><span class="sn">3</span><h2 id="s3h">Course learning outcomes</h2></header>
-<p class="help" id="s3help">Section B. The CLOs and their related PLO codes come from the approved specification and are fixed. The assessment methods come from your assessment plan; check them. The target is the Department's single target of 75% for every CLO. The actual level of each CLO is not typed: it is calculated from the students' marks you enter in section 5 (G2) and appears here by itself.</p>
+<p class="help" id="s3help">The CLOs and their related PLO codes come from the approved specification and are fixed. The assessment methods come from your assessment plan; check them. The target is the Department's single target of 75% for every CLO. The actual level of each CLO is not typed: it is calculated from the students' marks you enter in <span data-lb="ca"></span> (Students and marks) and appears here by itself.</p>
 <div class="fdmload" id="fdmLoad">
 <div><b id="planSrcT">Assessment plan</b><span id="planSrc"></span></div>
 <button class="btn btn-navy btn-sm" type="button" id="fdmBtn">Load the plan from my FDM or Assessment Record file</button>
@@ -229,23 +231,23 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <section class="card rv" id="s4" data-title="Topics and actions">
 <header><span class="sn">4</span><h2 id="s4h">Topics, actions and improvement plan</h2></header>
 <p class="help" id="s4help"></p>
-<div class="part" id="pTopics"><h3>C. Topics not covered</h3><div data-rows="TOPICS"></div></div>
-<div class="part" id="pPrev"><h3>D. Improvement actions from last offering</h3><div data-rows="PREV"></div></div>
-<div class="part" id="pEval"><h3>E. Overall student evaluation and comments <span class="req" style="color:var(--red)">*</span></h3><p class="help2">The indirect assessment of every CLO from the student survey: the scores, the chart drawn from them and the link to the survey responses. Your overall comment under them is optional.</p><div id="indBox"></div><div class="f" style="margin-top:14px"><label>Overall comment (optional)</label><div data-box="EVAL"></div></div></div>
-<div class="part" id="pDiff" hidden><h3>C. Difficulties and challenges</h3><div data-rows="DIFF"></div></div>
-<div class="part"><h3 id="planH">F. Course improvement plan</h3><p class="help2">Every CLO below the 75% target needs an improvement action here.</p><div data-rows="PLAN"></div>
+<div class="part" id="pTopics"><h3>Topics not covered</h3><div data-rows="TOPICS"></div></div>
+<div class="part" id="pPrev"><h3>Improvement actions from last offering</h3><div data-rows="PREV"></div></div>
+<div class="part" id="pEval"><h3>Overall student evaluation and comments <span class="req" style="color:var(--red)">*</span></h3><p class="help2">The indirect assessment of every CLO from the student survey: the scores, the chart drawn from them and the link to the survey responses. Your overall comment under them is optional.</p><div id="indBox"></div><div class="f" style="margin-top:14px"><label>Overall comment (optional)</label><div data-box="EVAL"></div></div></div>
+<div class="part" id="pDiff" hidden><h3>Difficulties and challenges</h3><div data-rows="DIFF"></div></div>
+<div class="part"><h3 id="planH">Course improvement plan</h3><p class="help2">Every CLO below the 75% target needs an improvement action here.</p><div data-rows="PLAN"></div>
 <div id="sumF" hidden style="margin-top:14px"><div class="mini" style="color:var(--navy)">Course coordinator: summary and opinion of the improvement plan of both sections (M &amp; F) <span class="req">*</span></div><textarea id="box_SUMF" rows="4" placeholder="Summarise the improvement actions of the male (M) and female (F) sections and give your opinion as course coordinator."></textarea></div></div>
-<div class="part" id="pAppr" hidden><h3>E. Report approval</h3><p class="help2">Filled in as in the Department’s approved training report; change it to your council decision if it differs.</p>
+<div class="part" id="pAppr" hidden><h3>Report approval</h3><p class="help2">Filled in as in the Department’s approved training report; change it to your council decision if it differs.</p>
 <div class="grid3"><div class="f"><label for="ap0">Council / Committee</label><input type="text" id="ap0"></div><div class="f"><label for="ap1">Reference No.</label><input type="text" id="ap1"></div><div class="f"><label for="ap2">Date</label><input type="text" id="ap2"></div></div></div>
 </section>
 
 <section class="card rv" id="s5" data-title="CLO methodology">
 <header><span class="sn">5</span><h2 id="s5h">CLO assessment methodology</h2></header>
-<p class="help" id="s5help">Section G. The matrix is made from your assessment plan, the CLO assessment from the marks you enter, and the rubric and the comparison from the results and the indirect scores. Nothing needs an image.</p>
-<div class="part"><h3>1. CLO and assignment methods matrix</h3><div id="g1prev"></div><div data-fig="G1"></div></div>
-<div class="part"><h3>2. CLO assessment <span class="req" style="color:var(--red)">*</span></h3><p class="help2" id="caHelp"></p><div id="caBox"></div></div>
-<div class="part"><h3>3. CLO assessment rubric</h3><p class="help2">Made for you: the level of every CLO in the direct and the indirect assessment.</p><div id="g3prev"></div></div>
-<div class="part"><h3>4. CLO direct and indirect comparison results</h3><p class="help2" id="g4help">Made for you: direct assessment = the actual level of each CLO ÷ 20; indirect assessment = the scores of section E. Your comment under it is optional.</p><div id="g4ind"></div><div id="g4prev"></div><div class="f" style="margin-top:14px"><label>Comment (optional)</label><div data-box="G4"></div></div></div>
+<p class="help" id="s5help">The matrix is made from your assessment plan, the CLO assessment from the marks you enter, and the rubric and the comparison from the results and the indirect scores. Nothing needs an image.</p>
+<div class="part" id="pMatrix"><h3>CLO and assignment methods matrix</h3><div id="g1prev"></div><div data-fig="G1"></div></div>
+<div class="part" id="pCA"><h3>CLO assessment <span class="req" style="color:var(--red)">*</span></h3><p class="help2" id="caHelp"></p><div id="caBox"></div></div>
+<div class="part" id="pRubric"><h3>CLO assessment rubric</h3><p class="help2">Made for you: the level of every CLO in the direct and the indirect assessment.</p><div id="g3prev"></div></div>
+<div class="part" id="pComp"><h3>CLO direct and indirect comparison results</h3><p class="help2" id="g4help">Made for you: direct assessment = the actual level of each CLO ÷ 20; indirect assessment = the scores of <span data-lb="eval"></span>. Your comment under it is optional.</p><div id="g4ind"></div><div id="g4prev"></div><div class="f" style="margin-top:14px"><label>Comment (optional)</label><div data-box="G4"></div></div></div>
 </section>
 
 <section class="card rv" id="sGen" data-title="Generate">
@@ -276,9 +278,9 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612071700"></script>
-<script src="assets/docxfill.js?v=202612071700"></script>
-<script src="assets/cloengine.js?v=202612071700"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071900"></script>
+<script src="assets/docxfill.js?v=202612071900"></script>
+<script src="assets/cloengine.js?v=202612071900"></script>
 <script>
 (function(){
 'use strict';
@@ -372,6 +374,15 @@ function matrixRows(P){var L=cloList(),codes=L.map(function(c){return c.c;});
   P.works.forEach(function(w,i){if(w.b||w.nc)return;rows.push([String(i+1),w.t].concat(codes.map(function(c){return w.c.indexOf(c)>=0?'✓':'';})));});
   return rows;}
 
+/* names the colleague sees on this page (owner 7 Dec 2026): the parts of sections 2, 4 and 5 are numbered (4.1, 5.2 …) and every
+   message names them so; the letters of the Word form (A–G) are not used on the page. The report itself is unchanged. */
+var LB={};
+function numberParts(){['s2','s4','s5'].forEach(function(id){var n=0,sn=$(id).querySelector('.sn').textContent.trim();
+    [].forEach.call($(id).querySelectorAll('.part'),function(p){var h=p.querySelector('h3');if(!h)return;var o=h.querySelector('.pn');if(o)o.remove();if(p.hidden)return;n++;
+      var sp=document.createElement('span');sp.className='pn';sp.textContent=sn+'.'+n+' ';h.insertBefore(sp,h.firstChild);});});
+  function nm(id){var h=$(id)&&$(id).querySelector('h3');if(!h)return '';return [].filter.call(h.childNodes,function(c){return !(c.classList&&c.classList.contains('req'));}).map(function(c){return c.textContent;}).join('').replace(/\s+/g,' ').trim();}
+  LB={matrix:nm('pMatrix'),ca:nm('pCA'),rubric:nm('pRubric'),comp:nm('pComp'),prev:nm('pPrev'),eval:FE?nm('pComp'):nm('pEval'),plan:(function(){var p=$('planH');return p.textContent.replace(/\s+/g,' ').trim();})(),diff:nm('pDiff')};
+  [].forEach.call(document.querySelectorAll('[data-lb]'),function(e){e.textContent=LB[e.dataset.lb]||'';});}
 function init(){
   $('coursebar').hidden=false; $('app').hidden=false;
   var form=FE?'TP-156 Field Experience Report':'TP-154 Course Report';
@@ -400,13 +411,12 @@ function init(){
   // the form decides what is shown
   if(FE){ $('fCoord').hidden=true; $('fSup').hidden=false; $('fLoc').hidden=false; $('nsecL').innerHTML='Number of sections / groups <span class="req">*</span>';
     $('pCenters').hidden=false; $('pRecoA').hidden=false; $('pTopics').hidden=true; $('pPrev').hidden=true; $('pEval').hidden=true; $('pDiff').hidden=false; $('pAppr').hidden=false;
-    $('s3h').textContent='Field experience learning outcomes'; $('planH').textContent='D. Field experience improvement plan';
+    $('s3h').textContent='Field experience learning outcomes'; $('planH').textContent='Field experience improvement plan';
     $('s4').dataset.title='Challenges and plan'; $('s4h').textContent='Difficulties, improvement plan and approval';
-    $('s4help').textContent='Sections C, D and E of the TP-156 form.';
-    $('s3help').textContent=$('s3help').textContent.replace('(G2)','(F2)');
     $('s5').dataset.title='Direct and indirect CLOs'; $('s5h').textContent='Direct and indirect CLOs assessment';
-    $('s5help').textContent='Section F of the training report. The matrix is made from your assessment plan, the CLO assessment from the marks you enter, and the rubric and the comparison from the results and the indirect scores entered in part 4.';$('g4ind').appendChild($('indBox'));$('g4help').textContent='Enter the indirect assessment of every CLO (out of 5) from the student survey and the link to the responses; the comparison is made for you (direct assessment = actual level ÷ 20). Your comment under it is optional.';
-  } else $('s4help').textContent='Sections C to F of the TP-154 form. Where a table has nothing to report, tick the box under it instead of leaving it empty.';
+    $('s5help').textContent='The matrix is made from your assessment plan, the CLO assessment from the marks you enter, and the rubric and the comparison from the results and the indirect scores entered in part 4.';$('g4ind').appendChild($('indBox'));$('g4help').textContent='Enter the indirect assessment of every CLO (out of 5) from the student survey and the link to the responses; the comparison is made for you (direct assessment = actual level ÷ 20). Your comment under it is optional.';
+  } else $('s4help').textContent='Where a table has nothing to report, tick the box under it instead of leaving it empty.';
+  numberParts();
   // section
   var secOpts=planC?[['','Choose…'],['Male','Male section'],['Female','Female section'],['Combined','Combined report (M & F) – course coordinator']]:[[interior?'Female':'Male',interior?'Female section':'Male section']];
   secOpts.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];$('section').appendChild(e);});
@@ -546,7 +556,7 @@ function drawFigs(el,key){el.innerHTML='';var L=imgs[key]||[];
   el.appendChild(add);}
 
 /* ---------- row tables ---------- */
-function prevNote(tr,r){var pc=pctOf(r[1]),low=String(r[0]||'').trim()&&pc!=null&&pc<TARGET;tr.classList.toggle('lowpct',!!low);tr.title=low?'Below the 75% target: this action is carried to F (Course improvement plan) automatically.':'';}
+function prevNote(tr,r){var pc=pctOf(r[1]),low=String(r[0]||'').trim()&&pc!=null&&pc<TARGET;tr.classList.toggle('lowpct',!!low);tr.title=low?'Below the 75% target: this action is carried to '+LB.plan+' automatically.':'';}
 function planSoon(){clearTimeout(planSoon.h);planSoon.h=setTimeout(function(){if(ROWDRAW.PLAN)ROWDRAW.PLAN();checks();},350);}
 function buildRows(el){var key=el.dataset.rows, R=ROWS[key];
   if(!st.rows[key]) st.rows[key]=[];
@@ -556,7 +566,7 @@ function buildRows(el){var key=el.dataset.rows, R=ROWS[key];
   if(R.none){nb=document.createElement('label');nb.className='none';nb.innerHTML='<input type="checkbox"><span></span>';nb.querySelector('span').textContent=R.none;nb.querySelector('input').checked=!!st.none[key];el.appendChild(nb);
     nb.querySelector('input').addEventListener('change',function(e){st.none[key]=e.target.checked;if(st.none[key])st.rows[key]=st.rows[key].filter(function(r){return r.some(function(c){return String(c).trim();});});draw();save();checks();});}
   function draw(){var rows=st.rows[key];wrap.innerHTML='';add.hidden=!!st.none[key];
-    if(key==='PREV'&&!el.querySelector('.prevnote')){var pn=document.createElement('div');pn.className='hint prevnote';pn.style.margin='0 0 10px';pn.innerHTML='<b>Write the percentage of achievement of every action as a number.</b> An action achieved below the 75% target is not closed: it is carried automatically to F (Course improvement plan) as a required row, so that it is completed in the next offering; write there the actions and the support it needs.';el.insertBefore(pn,el.firstChild);}
+    if(key==='PREV'&&!el.querySelector('.prevnote')){var pn=document.createElement('div');pn.className='hint prevnote';pn.style.margin='0 0 10px';pn.innerHTML='<b>Write the percentage of achievement of every action as a number.</b> An action achieved below the 75% target is not closed: it is carried automatically to '+LB.plan+' as a required row, so that it is completed in the next offering; write there the actions and the support it needs.';el.insertBefore(pn,el.firstChild);}
     if(key==='PLAN'){var AU=autoPlan();if(AU.length&&st.none.PLAN){st.none.PLAN=false;if(nb)nb.querySelector('input').checked=false;add.hidden=false;}
       if(nb)nb.hidden=AU.length>0;
       if(AU.length){var ta0=document.createElement('table');ta0.className='autoplan';ta0.innerHTML='<tr>'+R.cols.map(function(c){return '<th>'+DQU.esc(c)+'</th>';}).join('')+'</tr>';
@@ -569,7 +579,7 @@ function buildRows(el){var key=el.dataset.rows, R=ROWS[key];
             ta.value=x[f];ta.rows=5;ta.setAttribute('aria-label',R.cols[j+1]);ta.dataset.auto=x.k+'|'+f;ta.placeholder=f==='a'?'What will be done, by whom and when.':'Resources, training, facilities or approvals needed.';
             ta.addEventListener('input',function(){st.autoAct[x.k]=st.autoAct[x.k]||{};st.autoAct[x.k][f]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});bx.appendChild(lb);bx.appendChild(ta);g2.appendChild(bx);});
           td0.appendChild(g2);tr.appendChild(td0);ta0.appendChild(tr);});
-        var hn0=document.createElement('div');hn0.className='hint';hn0.style.margin='4px 0 10px';hn0.textContent='These rows are made from the CLOs below the 75% target (their reason, written in section 3) and from the actions of D achieved below 75%. Their recommendation is fixed here; change it where it comes from. Write the actions and the needed support. They go to part B of Form 5 through this report.';
+        var hn0=document.createElement('div');hn0.className='hint';hn0.style.margin='4px 0 10px';hn0.textContent='These rows are made from the CLOs below the 75% target (their reason, written in section 3) and from the actions of '+LB.prev+' achieved below 75%. Their recommendation is fixed here; change it where it comes from. Write the actions and the needed support. They go to part B of Form 5 through this report.';
         wrap.appendChild(ta0);wrap.appendChild(hn0);}
       if(!rows.length){if(!AU.length&&!st.none[key])wrap.insertAdjacentHTML('beforeend','<div class="hint" style="margin:0">No rows yet.</div>');return;}}
     if(st.none[key]||!rows.length){if(!st.none[key])wrap.innerHTML='<div class="hint" style="margin:0">No rows yet.</div>';return;}
@@ -607,9 +617,9 @@ function renderClos(keepEdit){
   if(!L.length){box.innerHTML='<div class="hint">The CLOs appear here once they are entered.</div>';}
   var groups=[['1','Knowledge and understanding'],['2','Skills'],['3','Values, autonomy and responsibility']];
   /* the actual levels come from G2 (section 5), which is lower on the page: say so where they are missing (6 Dec 2026) */
-  var G2=FE?'F2':'G2', miss=L.filter(function(c){return numv(st.act[c.c])==null;});
+  var G2=LB.ca, miss=L.filter(function(c){return numv(st.act[c.c])==null;});
   if(L.length&&miss.length){var nb=document.createElement('div');nb.className='fdmmsg ok';nb.style.margin='0 0 14px';
-    nb.innerHTML='<b>The actual levels are still empty.</b> They are calculated from the marks: in section 5 ('+G2+', CLO assessment) enter the assessment items, then the students and their marks. When the marks are complete, the actual level of every CLO appears here by itself. ';
+    nb.innerHTML='<b>The actual levels are still empty.</b> They are calculated from the marks: in '+G2+' (section 5) enter the assessment items, then the students and their marks. When the marks are complete, the actual level of every CLO appears here by itself. ';
     var go=document.createElement('a');go.href='#caBox';go.textContent='Go to '+G2+' →';go.style.fontWeight='700';go.addEventListener('click',function(e){e.preventDefault();$('caBox').scrollIntoView({behavior:'smooth',block:'start'});});nb.appendChild(go);box.appendChild(nb);}
   groups.forEach(function(G){var list=L.filter(function(c){return c.c.charAt(0)===G[0];});
     var h=document.createElement('div');h.className='grph';h.textContent=G[0]+'. '+G[1];box.appendChild(h);
@@ -619,9 +629,9 @@ function renderClos(keepEdit){
       var d=document.createElement('div');d.className='clor';d.dataset.code=c.c;
       d.innerHTML='<div class="top"><div class="cd"></div><div class="tx"></div><div class="pl"></div></div><div class="bot">'+
         '<div><div class="mini">Assessment methods</div><input type="text" data-k="m"></div><div><div class="mini">Target</div><div class="tg">75%</div></div>'+
-        '<div><div class="mini">Actual level (%) · from '+G2+'</div><input type="text" data-k="a" readonly placeholder="from the marks" title="The Real Average of this CLO in the CLO assessment ('+G2+'). Click to go to '+G2+'." style="cursor:pointer"></div><div><div class="mini">Comment</div><select data-k="cs" aria-label="Comment"></select></div></div>'+
+        '<div><div class="mini">Actual level (%) · from '+G2.split(' ')[0]+'</div><input type="text" data-k="a" readonly placeholder="from the marks" title="The Real Average of this CLO in the CLO assessment ('+G2+'). Click to go to '+G2+'." style="cursor:pointer"></div><div><div class="mini">Comment</div><select data-k="cs" aria-label="Comment"></select></div></div>'+
         '<textarea data-k="c" rows="2" placeholder="Write your comment on the result of this CLO." style="margin-top:10px;min-height:58px" hidden></textarea>'+
-        '<div class="whybox" hidden><div class="mini" style="color:#B3261E">Reason and opportunities for improvement <span class="req">*</span> · goes to F as the recommendation</div><textarea data-k="why" rows="3" placeholder="Why the target was not achieved, and what can be improved."></textarea></div>';
+        '<div class="whybox" hidden><div class="mini" style="color:#B3261E">Reason and opportunities for improvement <span class="req">*</span> · goes to '+LB.plan+' as the recommendation</div><textarea data-k="why" rows="3" placeholder="Why the target was not achieved, and what can be improved."></textarea></div>';
       d.querySelector('.cd').textContent=c.c; d.querySelector('.tx').textContent=c.t; d.querySelector('.pl').textContent=c.p||'–';
       var im=d.querySelector('[data-k=m]'),ia=d.querySelector('[data-k=a]'),ic=d.querySelector('[data-k=c]'),cs=d.querySelector('[data-k=cs]');
       ia.addEventListener('click',function(){$('caBox').scrollIntoView({behavior:'smooth',block:'start'});});
@@ -694,20 +704,20 @@ function caGroups(){var G=[],it=st.ca?st.ca.items:[];it.forEach(function(x,i){if
 function caPartsTotal(g){var t=0,ok=true;for(var i=g.a;i<=g.b;i++){var m=CLOE.num(st.ca.items[i].max);if(m===null)ok=false;else t+=m;}return ok?xround(t,4):null;}
 /* problems of this part (shown in the check list) */
 function caProblems(){var P=[],it=st.ca?st.ca.items:[],S=caStudents(),codes=caCodes(),GL=FE?'F':'G';
-  if(st.section==='Combined'){if(!st.ca||!st.ca.merged)P.push(GL+'2: load the two section reports (male and female) so the combined CLO assessment is made from them.');return P;}
-  if(!it.length){P.push(GL+'2: add the assessment items (with their max marks and CLOs).');return P;}
-  if(it.some(function(x){return !String(x.n||'').trim();}))P.push(GL+'2: every assessment item needs a name.');
-  if(it.some(function(x){var m=CLOE.num(x.max);return m===null||m<=0;}))P.push(GL+'2: every assessment item needs its max mark (a number above 0).');
-  if(it.some(function(x){return !x.b&&!x.nc&&!x.c.length;}))P.push(GL+'2: link every assessment item to at least one CLO (or mark it “No CLO” with the button ⊘).');
-  if(!it.some(function(x){return !x.b&&!x.nc;}))P.push(GL+'2: add the assessment items that measure the CLOs (a bonus alone is not counted in any CLO).');
+  if(st.section==='Combined'){if(!st.ca||!st.ca.merged)P.push(LB.ca+': load the two section reports (male and female) so the combined CLO assessment is made from them.');return P;}
+  if(!it.length){P.push(LB.ca+': add the assessment items (with their max marks and CLOs).');return P;}
+  if(it.some(function(x){return !String(x.n||'').trim();}))P.push(LB.ca+': every assessment item needs a name.');
+  if(it.some(function(x){var m=CLOE.num(x.max);return m===null||m<=0;}))P.push(LB.ca+': every assessment item needs its max mark (a number above 0).');
+  if(it.some(function(x){return !x.b&&!x.nc&&!x.c.length;}))P.push(LB.ca+': link every assessment item to at least one CLO (an item in no CLO is marked “Not in any CLO” in the FDM).');
+  if(!it.some(function(x){return !x.b&&!x.nc;}))P.push(LB.ca+': add the assessment items that measure the CLOs (a bonus alone is not counted in any CLO).');
   var un=codes.filter(function(c){return !it.some(function(x){return !x.b&&x.c.indexOf(c)>=0;});});
-  if(un.length)P.push(GL+'2: CLO '+un.join(', ')+' is not measured by any assessment item.');
-  if(!S.length)P.push(GL+'2: enter the students and their marks.');
+  if(un.length)P.push(LB.ca+': CLO '+un.join(', ')+' is not measured by any assessment item.');
+  if(!S.length)P.push(LB.ca+': enter the students and their marks.');
   var nm=0,bad=0,blank=0;S.forEach(function(s){if(!String(s.name||'').trim()||!String(s.id||'').trim())nm++;
     it.forEach(function(x,i){var v=String(s.m[i]==null?'':s.m[i]).trim(),n=CLOE.num(v),mx=CLOE.num(x.max);if(v==='')blank++;else if(n===null||n<0||(mx!==null&&n>mx))bad++;});});
-  if(nm)P.push(GL+'2: '+nm+' student row(s) need both the name and the university ID.');
-  if(bad)P.push(GL+'2: '+bad+' mark(s) are not numbers between 0 and the max mark of the item.');
-  if(blank)P.push(GL+'2: '+blank+' mark(s) are empty. Enter 0 where the student got no mark.');
+  if(nm)P.push(LB.ca+': '+nm+' student row(s) need both the name and the university ID.');
+  if(bad)P.push(LB.ca+': '+bad+' mark(s) are not numbers between 0 and the max mark of the item.');
+  if(blank)P.push(LB.ca+': '+blank+' mark(s) are empty. Enter 0 where the student got no mark.');
   return P;}
 /* the Real Average of every CLO is the actual level of section B (locked) */
 function caSync(){var R=caResult(),ok=R&&!caProblems().length,mg=st.section==='Combined'&&st.ca&&st.ca.merged&&st.ca.merged.actM?st.ca.merged:null;
@@ -766,7 +776,7 @@ function caItemsUI(box){var it=st.ca.items,codes=caCodes(),G=caGroups();
         save();caRender();checks();});
       t.appendChild(gr);}
     var tr=document.createElement('tr');if(g)tr.className='part';if(x.b)tr.className='bonus';if(x.nc)tr.className='noclo';
-    var acts='<button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button>'+(!g&&!x.b?'<button type="button" class="ib" data-a="split" title="Split into parts (for example the final submission into Q1, Q2 …)" aria-label="Split into parts">✂</button>':'')+(!g?'<button type="button" class="ib'+(x.b?' on':'')+'" data-a="tbonus" title="'+(x.b?'Count this item in the CLOs again':'Make this item a bonus: not counted in any CLO, no CLOs to choose')+'" aria-label="'+(x.b?'Count in the CLOs':'Make it a bonus')+'" style="font-weight:800'+(x.b?';background:#C9A227;color:#fff;border-color:#C9A227':'')+'">B</button>':'')+(!g?'<button type="button" class="ib" data-a="tnc" title="'+(x.nc?'Count this item in the CLOs again':'In the 100% but in no CLO (e.g. participation): no CLOs to choose')+'" aria-label="'+(x.nc?'Count in the CLOs':'No CLO')+'" style="font-weight:800'+(x.nc?';background:#5B6B82;color:#fff;border-color:#5B6B82':'')+'">⊘</button>':'')+'<button type="button" class="ib del" data-a="del" aria-label="Remove item">✕</button>';
+    var acts='<button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button>'+(!g&&!x.b?'<button type="button" class="ib" data-a="split" title="Split into parts (for example the final submission into Q1, Q2 …)" aria-label="Split into parts">✂</button>':'')+(!g?'<button type="button" class="ib'+(x.b?' on':'')+'" data-a="tbonus" title="'+(x.b?'Count this item in the CLOs again':'Make this item a bonus: not counted in any CLO, no CLOs to choose')+'" aria-label="'+(x.b?'Count in the CLOs':'Make it a bonus')+'" style="font-weight:800'+(x.b?';background:#C9A227;color:#fff;border-color:#C9A227':'')+'">B</button>':'')+'<button type="button" class="ib del" data-a="del" aria-label="Remove item">✕</button>';
     tr.innerHTML='<td class="x" style="font-weight:700;color:var(--navy)">'+(i+1)+'</td><td><input type="text" aria-label="Assessment item"></td><td><input type="text" inputmode="decimal" aria-label="Max mark"></td><td><div class="chips"></div></td><td class="x"><div style="display:flex;gap:4px;justify-content:center">'+acts+'</div></td>';
     var inp=tr.querySelectorAll('input');inp[0].value=x.n||'';inp[1].value=x.max==null?'':x.max;
     inp[0].addEventListener('input',function(){x.n=inp[0].value;caHead();caRefresh();});
@@ -780,7 +790,6 @@ function caItemsUI(box){var it=st.ca.items,codes=caCodes(),G=caGroups();
       if(a==='del'){if(!confirm('Remove the item “'+(x.n||(i+1))+'” and its marks?'))return;it.splice(i,1);st.ca.students.forEach(function(s){s.m.splice(i,1);});}
       /* an item already in the list can be made a bonus (and back): its CLOs are put aside, its marks are kept (7 Dec 2026, owner) */
       else if(a==='tbonus'){if(x.b){x.b=false;x.c=(x.cPrev||[]).filter(function(y){return codes.indexOf(y)>=0;});delete x.cPrev;}else{if(!x.nc)x.cPrev=x.c.slice();delete x.nc;x.c=[];x.b=true;}caRefresh();}
-      else if(a==='tnc'){if(x.nc){x.nc=false;x.c=(x.cPrev||[]).filter(function(y){return codes.indexOf(y)>=0;});delete x.cPrev;}else{if(!x.b)x.cPrev=x.c.slice();delete x.b;x.c=[];x.nc=true;}caRefresh();}
       else if(a==='split'){if(hasMarks(i,i)&&!confirm('Split “'+(x.n||(i+1))+'” into parts? Its marks are removed; enter the marks of every part.'))return;
         var P={n:x.n||('Item '+(i+1)),max:x.max};it.splice(i,1,{n:'Q1',max:'',c:x.c.slice(),p:P},{n:'Q2',max:'',c:x.c.slice(),p:{n:P.n,max:P.max}});st.ca.students.forEach(function(s){s.m.splice(i,1,'','');});}
       else{var up=a==='up';
@@ -805,7 +814,7 @@ function caHead(){var tr=document.querySelector('#caGrid tr');if(!tr)return;var 
 function caGridUI(box){var it=st.ca.items,S=st.ca.students;
   var h=document.createElement('div');h.className='grph jmp';h.id='caMarksH';h.innerHTML='<span>Students and marks</span><button class="btn btn-line btn-sm" type="button" id="goClos">↑ Back to 3. Course learning outcomes</button>';box.appendChild(h);
   h.querySelector('#goClos').addEventListener('click',function(){$('s3').scrollIntoView({behavior:'smooth',block:'start'});});
-  var hs=document.createElement('div');hs.className='hint';hs.textContent='This table also fills section B (total grades of all students) of the Assessment Record, in its own generator.';box.appendChild(hs);
+  var hs=document.createElement('div');hs.className='hint';hs.textContent='This table also fills the total marks of all students in the Assessment Record generator.';box.appendChild(hs);
   var wrap=document.createElement('div');wrap.className='cagrid';var t=document.createElement('table');t.id='caGrid';
   var hr='<tr><th style="width:44px">No.</th><th class="nm">Student name</th><th class="idc">University ID</th>'+it.map(function(){return '<th class="it"></th>';}).join('')+'<th style="width:40px"></th></tr>';
   t.innerHTML=hr;
@@ -865,6 +874,9 @@ function caCombinedUI(box){var m=st.ca&&st.ca.merged;box.innerHTML='';
   d.querySelector('span').textContent=m?('Loaded: '+m.M.file+' ('+m.M.n+' students) and '+m.F.file+' ('+m.F.n+' students), '+(m.M.n+m.F.n)+' students in all. Every part of this combined report was filled from them; check it and load them again if a section report changes.'):'Choose both files together: '+C.code+'_CourseReport.docx of the male section and of the female section. The whole combined report is filled from them: grades added up (curves of each section and of both), CLO levels as the mean of the two sections, tables and comments from both sections marked (M) and (F), indirect scores averaged.';
   var inp=d.querySelector('input');d.querySelector('button').addEventListener('click',function(){inp.click();});
   inp.addEventListener('change',function(){var f=[].slice.call(inp.files);inp.value='';caLoadSections(f);});
+  // the condition of the combined report, in a red frame (owner 7 Dec 2026): shown only in the combined report
+  var rb=document.createElement('div');rb.className='mfrule';rb.innerHTML='<b>Important:</b> the combined report accepts the two section reports only when the assessment items in <b>'+LB.ca+'</b> are the same in both sections: the same names, max marks and CLOs, and the same items marked as a bonus or “Not in any CLO”. Agree on them with the instructors of both sections before they make their reports.';
+  box.appendChild(rb);
   box.appendChild(d);var mm=document.createElement('div');mm.className='fdmmsg';mm.id='caMsg';mm.hidden=true;box.appendChild(mm);}
 function caMsg(k,t){var m=$('caMsg');if(!m)return;m.hidden=false;m.className='fdmmsg '+k;m.textContent=t;}
 function caSame(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++){if(!!a[i].b!==!!b[i].b||!!a[i].nc!==!!b[i].nc||String(a[i].p?a[i].p.n:'')!==String(b[i].p?b[i].p.n:'')||String(a[i].n).trim()!==String(b[i].n).trim()||CLOE.num(a[i].max)!==CLOE.num(b[i].max)||a[i].c.slice().sort().join(',')!==b[i].c.slice().sort().join(','))return false;}return true;}
@@ -877,7 +889,7 @@ function caLoadSections(files){
       if(d.code!==C.code||d.pp!==C.pp){err=nm+' is for '+d.code+' ('+d.pp+'), not '+C.code+' ('+C.pp+').';return;}
       var sec=d.st.section;if(sec!=='Male'&&sec!=='Female'){err=nm+' is not a section report (it is '+(sec||'without a section')+').';return;}
       if(by[sec]){err='Both files are '+sec.toLowerCase()+' section reports. Choose one male and one female report.';return;}
-      var ca=d.st.ca;if(!ca||!ca.items||!ca.items.length||!(ca.students||[]).some(caFilled)){err=nm+' has no CLO assessment (G2). Make the section report with the new page first.';return;}
+      var ca=d.st.ca;if(!ca||!ca.items||!ca.items.length||!(ca.students||[]).some(caFilled)){err=nm+' has no '+LB.ca+'. Make the section report with the new page first.';return;}
       by[sec]={file:nm,sem:d.sem,ca:ca,ind:d.st.ind||null,link:d.st.link||'',st:d.st};});
     if(!err&&(!by.Male||!by.Female))err='Choose one male and one female report.';
     if(!err&&by.Male.sem!==by.Female.sem)err='The two reports are of different semesters ('+by.Male.sem+' and '+by.Female.sem+').';
@@ -980,8 +992,8 @@ function indOk(){return cloList().every(function(c){var v=indVal(c.c);return v!=
 function linkLines(){return lines(st.link).filter(function(l){return /^https?:\/\/\S+$/i.test(l);});}
 function indCombined(){var m=st.ca&&st.ca.merged;if(!m)return null;var a=m.M.ind||{},b=m.F.ind||{},o={},miss=[];
   cloList().forEach(function(c){var x=numv(a[c.c]),y=numv(b[c.c]);if(x===null||y===null)miss.push(c.c);else o[c.c]=String((x+y)/2);});return {v:o,miss:miss};}
-function indProblems(){var P=[],L=cloList(),pre=FE?'F4':'E';
-  if(st.section==='Combined'){var ic=indCombined();if(!ic)P.push(pre+': load the two section reports in '+(FE?'F2':'G2')+'; the indirect scores are their average.');else if(ic.miss.length)P.push(pre+': the section reports have no indirect score for CLO '+ic.miss.join(', ')+'. Make the section reports again with the new page.');}
+function indProblems(){var P=[],L=cloList(),pre=LB.eval;
+  if(st.section==='Combined'){var ic=indCombined();if(!ic)P.push(pre+': load the two section reports in '+LB.ca+'; the indirect scores are their average.');else if(ic.miss.length)P.push(pre+': the section reports have no indirect score for CLO '+ic.miss.join(', ')+'. Make the section reports again with the new page.');}
   else{var miss=[],bad=[];L.forEach(function(c){var s=String(st.ind&&st.ind[c.c]||'').trim(),v=numv(s);if(s==='')miss.push(c.c);else if(v===null||v<0||v>5)bad.push(c.c);});
     if(miss.length)P.push(pre+': enter the indirect assessment score (out of 5) of CLO '+miss.join(', ')+'.');
     if(bad.length)P.push(pre+': the score of CLO '+bad.join(', ')+' must be a number from 0 to 5.');}
@@ -1021,7 +1033,7 @@ function canvasPng(draw,w,h){var cv=document.createElement('canvas');cv.width=w;
   return new Promise(function(res){cv.toBlob(function(b){b.arrayBuffer().then(function(buf){res({w:w,h:h,bytes:new Uint8Array(buf)});});},'image/png');});}
 function g4Model(){var L=cloList();return L.map(function(c){var d=dirVal(c.c),i=indVal(c.c);return {c:c.c,d:d,i:i,ld:levelOf(d),li:levelOf(i)};});}
 function g34Preview(){var el4=$('g4prev'),el3=$('g3prev');if(!el4||!el3)return;var M=g4Model(),ready=M.length&&M.every(function(x){return x.d!==null&&x.i!==null;});
-  if(!ready){var t='<div class="hint" style="margin:0 0 6px">Made for you when the CLO assessment ('+(FE?'F2':'G2')+') and the indirect scores ('+(FE?'below':'section E')+') are complete.</div>';el4.innerHTML=t;el3.innerHTML=t;return;}
+  if(!ready){var t='<div class="hint" style="margin:0 0 6px">Made for you when '+LB.ca+' and the indirect scores ('+(FE?'below':LB.eval)+') are complete.</div>';el4.innerHTML=t;el3.innerHTML=t;return;}
   var h='<div class="cagrid"><table class="cares"><tr><th>CLOs</th>'+M.map(function(x){return '<th>'+x.c+'</th>';}).join('')+'</tr>'+
     '<tr><td class="lb">Direct Assessment</td>'+M.map(function(x){return '<td>'+fmt2x(x.d)+'</td>';}).join('')+'</tr>'+
     '<tr class="w"><td class="lb">Direct (%)</td>'+M.map(function(x){return '<td>'+fmt2x(x.d*20)+'%</td>';}).join('')+'</tr>'+
@@ -1152,7 +1164,7 @@ function problems(){
   L.forEach(function(c){var v=numv(st.act[c.c]);if(v==null||v<0||v>100)missA.push(c.c);if(!String(st.meth[c.c]||'').trim())missM.push(c.c);
     if(v!=null&&v<TARGET)below.push(c.c);if(!String(st.com[c.c]||'').trim())missC.push(c.c);});
   caProblems().forEach(function(t){P.push([t,'s5',null]);});
-  if(missA.length&&!caProblems().length)P.push(['The actual level of CLO '+missA.join(', ')+' could not be taken from G2.','s5',null]);
+  if(missA.length&&!caProblems().length)P.push(['The actual level of CLO '+missA.join(', ')+' could not be taken from '+LB.ca+'.','s5',null]);
   if(missM.length)P.push(['Enter the assessment methods of CLO '+missM.join(', ')+'.','s3',null]);
   if(missC.length)P.push(['Choose or write the comment of CLO '+missC.join(', ')+'.','s3',null]);
   if(!String(st.box.RECO||'').trim())P.push(['Write the recommendations on the CLO results.','s3','box_RECO']);
@@ -1160,13 +1172,13 @@ function problems(){
   tabs.forEach(function(k){var has=(st.rows[k]||[]).some(function(r){return String(r[0]).trim();})||(k==='PLAN'&&autoPlan().length>0);
     if(!has&&!st.none[k])P.push(['“'+ROWS[k].cols[0]+'”: add a row, or tick “'+ROWS[k].none+'”','s4',null]);
     if(has&&(st.rows[k]||[]).some(function(r){return !String(r[0]).trim()&&r.some(function(x){return String(x).trim();});}))P.push(['“'+ROWS[k].cols[0]+'”: a row has no '+ROWS[k].cols[0].toLowerCase()+'.','s4',null]);});
-  if(st.section==='Combined'&&!String((st.box||{}).SUMF||'').trim())P.push([(FE?'D':'F')+': as course coordinator, write the summary and your opinion of the improvement plan of both sections (M & F).','s4','box_SUMF']);
+  if(st.section==='Combined'&&!String((st.box||{}).SUMF||'').trim())P.push([LB.plan+': as course coordinator, write the summary and your opinion of the improvement plan of both sections (M & F).','s4','box_SUMF']);
   st.why=st.why||{};below.forEach(function(c){if(!String(st.why[c]||'').trim())P.push(['CLO '+c+' is below the 75% target: write the reason and the opportunities for improvement under it (section 3).','s3',null]);});
   autoPlan().forEach(function(x){var m=[];if(!String(x.a).trim())m.push('the actions');if(!String(x.s).trim())m.push('the needed support');
-    if(m.length)P.push(['F. Course improvement plan, row “'+(x.src==='clo'?'CLO '+x.code:'from D')+'”: write '+m.join(' and ')+'.','s4',null]);});
+    if(m.length)P.push([LB.plan+', row “'+(x.src==='clo'?'CLO '+x.code:'from '+LB.prev.replace(/^\S+\s/,''))+'”: write '+m.join(' and ')+'.','s4',null]);});
   indProblems().forEach(function(t){P.push([t,FE?'s5':'s4',null]);});
   var GL=FE?'F':'G';
-  if(!matrixRows(planInfo())&&!figN('G1'))P.push([GL+'1: load your FDM file or Assessment Record (section 3) so the matrix can be made, or add an image of the matrix.','s5',null]);
+  if(!matrixRows(planInfo())&&!figN('G1'))P.push([LB.matrix+': load your FDM file or Assessment Record (section 3) so the matrix can be made, or add an image of the matrix.','s5',null]);
   // warnings
   var ar=[];[['instructor','the instructor'],['coord','the coordinator'],['fsup','the field supervisor'],['floc','the location']].forEach(function(x){if(hasAr(st[x[0]]))ar.push(x[1]);});
   Object.keys(st.box).forEach(function(k){if(hasAr(st.box[k]))ar.push('a text box');});
@@ -1296,7 +1308,7 @@ function generate(){
     // what Form 5 takes from this report without loading the file (owner 7 Dec 2026): section F as generated, for this semester
     var PR=planRowsAll();st.snap=st.snap||{};st.snap[st.section||'Male']={sem:DQU.semesterNow(),at:st.genAt[st.section||'Male'],rows:PR,none:!PR.length&&!!st.none.PLAN,file:name};save(); // Form 5 warns if it holds an older report
     DQU.download(blob,name);var d=$('done');
-    d.innerHTML='<b style="color:var(--navy)">Your report is ready: </b><span></span>. Check it in Word, then upload it as the <b>'+(st.section==='Combined'?'combined Course Report (M &amp; F)':'Course Report')+'</b> when you submit your course files. Do not add or remove any part of the form.<div class="dl"><button class="btn btn-navy btn-sm" type="button" id="d1"></button><button class="btn btn-line btn-sm" type="button" id="d2"></button></div><div class="hint">Upload the CLO Excel file in the CLO Excel box of the submission form; its numbers are the ones in G2.</div>';
+    d.innerHTML='<b style="color:var(--navy)">Your report is ready: </b><span></span>. Check it in Word, then upload it as the <b>'+(st.section==='Combined'?'combined Course Report (M &amp; F)':'Course Report')+'</b> when you submit your course files. Do not add or remove any part of the form.<div class="dl"><button class="btn btn-navy btn-sm" type="button" id="d1"></button><button class="btn btn-line btn-sm" type="button" id="d2"></button></div><div class="hint">Upload the CLO Excel file in the CLO Excel box of the submission form; its numbers are the ones in '+LB.ca+'.</div>';
     d.querySelector('span').textContent=name;$('d1').textContent='⬇ Download '+name+' again';$('d1').addEventListener('click',function(){DQU.download(blob,name);});var xn=C.code+(st.section==='Combined'?'_CLOs_MF.xlsx':'_CLOs.xlsx');$('d2').textContent='⬇ Download '+xn;$('d2').addEventListener('click',caDownload);
     d.classList.add('on');toast('Downloaded '+name+'.');
   }).catch(function(e){toast('The report could not be made: '+e.message);console.error(e);})
@@ -1304,9 +1316,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071700"></script>
+<script src="assets/watch.js?v=202612071900"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071700"></script>
-<script src="assets/update.js?v=202612071700"></script>
+<script src="assets/a11y.js?v=202612071900"></script>
+<script src="assets/update.js?v=202612071900"></script>
 </body>
 </html>

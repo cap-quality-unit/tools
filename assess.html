@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071700">
+<link rel="stylesheet" href="assets/gen.css?v=202612071900">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -51,7 +51,7 @@
 .opt{font-size:13px;font-weight:600;color:var(--text-2)}
 .size{margin-top:10px;font-size:14px;color:var(--text-2)}.size b{color:var(--navy)}.size.warn b{color:var(--red)}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071700">
+<link rel="stylesheet" href="assets/header.css?v=202612071900">
 </head>
 <body>
 
@@ -122,7 +122,7 @@
 
 <section class="card rv" id="s3" data-title="Total grades">
 <header><span class="sn">3</span><h2>Total grades of all students</h2></header>
-<p class="help">Assessment Record, section B. The marks of all students are taken from the Students and marks table of the Course Report generator (section G2, or F2 in TP-156) for the same course and section, on this computer. Make the Course Report first; any change there appears here.</p>
+<p class="help">The marks of all students are taken from the Students and marks table of the Course Report generator (section 5, CLO assessment) for the same course and section, on this computer. Make the Course Report first; any change there appears here.</p>
 <div class="mk" id="marksBox"></div>
 <div id="gradesSlot"></div>
 <p class="hint" style="margin-top:4px">Optional: you can add a screenshot of the grade centre from Blackboard. It goes after the table, as Figure 1.</p>
@@ -163,8 +163,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612071700"></script>
-<script src="assets/docxfill.js?v=202612071700"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071900"></script>
+<script src="assets/docxfill.js?v=202612071900"></script>
 <script>
 (function(){
 'use strict';
@@ -330,11 +330,10 @@ function loadImages(){
 function slotsOf(w){ // [key, label, file]
   var out=[];
   if(w.mode==='paper'){ out.push([w.id+':qa','Questions and model answer','Assessment Record']);
-    if(!w.nc)LEVELS.forEach(function(L){out.push([w.id+':p'+L[0],'Marked answer paper – '+L[1],'Student Work Samples']);}); }
+    LEVELS.forEach(function(L){out.push([w.id+':p'+L[0],'Marked answer paper – '+L[1],'Student Work Samples']);}); }
   else if(w.mode==='form'){ out.push([w.id+':blank','Blank evaluation form','Assessment Record']);
     LEVELS.forEach(function(L){out.push([w.id+':f'+L[0],'Completed form – '+L[1],'Assessment Record']);});
-    // a work in no CLO (e.g. participation) is shown by its evaluation form only: no student work samples (7 Dec 2026)
-    if(!w.nc)LEVELS.forEach(function(L){out.push([w.id+':s'+L[0],'Student work – '+L[1],'Student Work Samples']);}); }
+    LEVELS.forEach(function(L){out.push([w.id+':s'+L[0],'Student work – '+L[1],'Student Work Samples']);}); }
   return out;
 }
 var picking=null;
@@ -395,7 +394,7 @@ function drawMarks(){
   b.className='mk '+(R.cols&&!R.P.length?'ok':'need');
   if(R.why==='section'){t.textContent='Choose the section first';p.textContent='The marks are taken from the Course Report of the same section (section 1).';return;}
   if(R.why==='none'||R.why==='empty'){t.textContent='No marks yet from the Course Report for '+C.code+(sec?' ('+sec+')':'');
-    p.innerHTML='';p.appendChild(document.createTextNode('Open the Course Report generator for this course on this computer, choose the '+(sec||'same')+' section in it and enter the students and marks (section G2, or F2 in TP-156). Made your Course Report on another computer? Open the Course Report generator here and start from your Course Report file. '));
+    p.innerHTML='';p.appendChild(document.createTextNode('Open the Course Report generator for this course on this computer, choose the '+(sec||'same')+' section in it and enter the students and marks (section 5, CLO assessment, Students and marks). Made your Course Report on another computer? Open the Course Report generator here and start from your Course Report file. '));
     var a=document.createElement('a');a.textContent='Open the Course Report generator';a.href='report.html'+location.search;a.target='_blank';a.rel='noopener';p.appendChild(a);return;}
   t.textContent='Marks from the Course Report: '+R.rows.length+' students, '+R.cols.length+' assessment items'+(sec?' · '+sec:'');
   p.textContent=R.P.length?'Complete the Students and marks table in the Course Report generator:':'This table goes into the Assessment Record as Table 2. To change a mark, change it in the Course Report generator.';
@@ -464,7 +463,7 @@ function cards(){
     c.querySelector('small').textContent=w.mode==='paper'?'Marked on the paper':(w.mode==='form'?'With an evaluation form':'Choose how it is marked in section 2');
     var cols=c.querySelectorAll('.filecol');
     slotsOf(w).forEach(function(s){ var p=imgs[s[0]]; slot(cols[s[2]==='Assessment Record'?0:1],s[0],s[1]); });
-    if(w.nc){var hn=document.createElement('div');hn.className='hint';hn.textContent='Optional: this work is counted in the 100% but in no CLO; add its evaluation form if you have one (no student work samples).';cols[w.mode==='paper'?0:1].appendChild(hn);}
+    if(w.nc){var hn=document.createElement('div');hn.className='hint';hn.textContent='Optional: this work is counted in the 100% but in no CLO. Its evaluation form and its student work samples are your choice; add them if you wish.';cols[0].insertBefore(hn,cols[0].firstChild);}
     box.appendChild(c);
     // load images of new slots
     slotsOf(w).forEach(function(s){ if(!imgs[s[0]]) DQU.IDB.get(IKEY+s[0]).then(function(v){ if(v&&v.length){ imgs[s[0]]=v; var el=c.querySelector('.slot[data-key="'+s[0]+'"]'); if(el) drawSlot(el,s[0]); checks(); } }); });
@@ -490,7 +489,7 @@ function problems(){
     if(kind==='theo')W.push(['No work of type “'+t+'”. Theoretical courses normally have a midterm and a final exam; if your course has none (e.g. a computer course, as the regulations allow), continue. Otherwise choose this type for the work concerned.','s2',null]);
     else P.push(['Required for this course: add a work of type “'+t+'”.','s2',null]);});
   var MR=repMarks();
-  if(MR.why==='none'||MR.why==='empty')P.push(['Enter the students and marks in the Course Report generator (for '+(st.section||'this')+' section); they fill section B.','s3',null]);
+  if(MR.why==='none'||MR.why==='empty')P.push(['Enter the students and marks in the Course Report generator (for '+(st.section||'this')+' section); they fill this table.','s3',null]);
   else if(MR.P&&MR.P.length)P.push(['Course Report, students and marks: '+MR.P.join('; ')+'.','s3',null]);
   st.works.forEach(function(w,i){if(w.b||w.nc)return;var miss=slotsOf(w).filter(function(s){return !(imgs[s[0]]||[]).length;}).map(function(s){return s[1].toLowerCase();});
     if(miss.length)P.push(['Work '+(i+1)+': add '+miss.join('; ')+'.','s4',null]);});
@@ -566,7 +565,7 @@ function build(tplUrl,fill,stampType,title){
 }
 function fillRecord(doc,root,M,par,images){
   var W=st.works;
-  DQU.cloneRows(root,'{{PN}}',W,function(row,w,i){DQU.setToken(row,'{{PN}}',String(i+1));DQU.setToken(row,'{{PW}}',cleanName(w.t));DQU.setToken(row,'{{PT}}',w.b?(w.type||'Bonus'):w.type);
+  DQU.cloneRows(root,'{{PN}}',W,function(row,w,i){DQU.setToken(row,'{{PN}}',String(i+1));DQU.setToken(row,'{{PW}}',cleanName(w.t));DQU.setToken(row,'{{PT}}',w.b?(w.type||'Bonus'):(w.type||(w.nc?'–':'')));
     DQU.setToken(row,'{{PK}}',cleanWeek(w.wk));DQU.setToken(row,'{{PP}}',num(w.w)+'%'+(w.b?' (bonus)':''));DQU.setToken(row,'{{PC}}',w.b?'Bonus – not in any CLO':(w.nc?'Not in any CLO':w.c.join(', ')));});
   DQU.setToken(root,'{{PTOT}}',Math.round(W.reduce(function(a,b){return a+(b.b?0:num(b.w));},0)*100)/100+'%');
   // section B: the marks table from the Course Report, then the optional Blackboard screenshot (6 Dec 2026)
@@ -588,7 +587,12 @@ function fillRecord(doc,root,M,par,images){
   if(shot)DQU.els(fcap,'t')[0].textContent='Figure 1: Grade centre on Blackboard'; else fcap.parentNode.removeChild(fcap);
   var out=[], fig=shot?1:0;
   /* a work in no CLO (e.g. participation): its evaluation form is optional; without images it is listed in Table 1 only (7 Dec 2026) */
-  W.forEach(function(w,i){if(w.b||(w.nc&&!slotsOf(w).some(function(x){return (imgs[x[0]]||[]).length;})))return;var n=i+1; out.push(par(M.H2,workTitle(w,i)));
+  function ncOnly(w,n,doc,H){/* a work in no CLO: only the images the instructor chose to add, each with its own figure */
+    slotsOf(w).filter(function(x){return x[2]===doc&&(imgs[x[0]]||[]).length;}).forEach(function(x){fig++;
+      out.push(par(M.BODY,'The '+x[1].charAt(0).toLowerCase()+x[1].slice(1)+' of Work '+n+' is shown in Figure '+fig+'.'));out=out.concat(images(imgs[x[0]]));
+      out.push(par(M.CAP,'Figure '+fig+': Work '+n+' – '+x[1].charAt(0).toLowerCase()+x[1].slice(1)));});}
+  W.forEach(function(w,i){if(w.b||(w.nc&&!slotsOf(w).some(function(x){return x[2]==='Assessment Record'&&(imgs[x[0]]||[]).length;})))return;var n=i+1; out.push(par(M.H2,workTitle(w,i)));
+    if(w.nc){ncOnly(w,n,'Assessment Record');return;}
     if(w.mode==='paper'){fig++; out.push(par(M.BODY,'The questions of Work '+n+' with their model answer are shown in Figure '+fig+'.'));
       out=out.concat(images(imgs[w.id+':qa'])); out.push(par(M.CAP,'Figure '+fig+': Work '+n+' – questions and model answer'));}
     else{var a=fig+1; out.push(par(M.BODY,'The blank evaluation form of Work '+n+' is shown in Figure '+a+', and the form completed for three students (High, Mid and Low pass) in Figures '+(a+1)+' to '+(a+3)+'.'));
@@ -599,7 +603,11 @@ function fillRecord(doc,root,M,par,images){
 }
 function fillSamples(doc,root,M,par,images){
   var out=[], fig=0;
-  st.works.forEach(function(w,i){if(w.b||w.nc)return;var n=i+1, paper=w.mode==='paper'; out.push(par(M.H1,workTitle(w,i)));
+  /* a work in no CLO: its samples are the instructor's choice (owner 7 Dec 2026); it appears only when he added some */
+  st.works.forEach(function(w,i){if(w.b||(w.nc&&!slotsOf(w).some(function(x){return x[2]!=='Assessment Record'&&(imgs[x[0]]||[]).length;})))return;var n=i+1, paper=w.mode==='paper'; out.push(par(M.H1,workTitle(w,i)));
+    if(w.nc){slotsOf(w).filter(function(x){return x[2]!=='Assessment Record'&&(imgs[x[0]]||[]).length;}).forEach(function(x){fig++;
+      out.push(par(M.BODY,'The '+x[1].charAt(0).toLowerCase()+x[1].slice(1)+' of Work '+n+' is shown in Figure '+fig+'.'));out=out.concat(images(imgs[x[0]]));
+      out.push(par(M.CAP,'Figure '+fig+': Work '+n+' – '+x[1].charAt(0).toLowerCase()+x[1].slice(1)));});return;}
     LEVELS.forEach(function(L){fig++; out.push(par(M.H2,L[1]));
       out.push(par(M.BODY,(paper?'The marked answer paper of the ':'The work of the ')+L[1]+' student is shown in Figure '+fig+'.'));
       out=out.concat(images(imgs[w.id+(paper?':p':':s')+L[0]]));
@@ -624,9 +632,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071700"></script>
+<script src="assets/watch.js?v=202612071900"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071700"></script>
-<script src="assets/update.js?v=202612071700"></script>
+<script src="assets/a11y.js?v=202612071900"></script>
+<script src="assets/update.js?v=202612071900"></script>
 </body>
 </html>
