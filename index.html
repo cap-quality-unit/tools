@@ -260,7 +260,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 .srbtn:hover{filter:brightness(1.06);box-shadow:0 6px 16px rgba(201,162,39,.4)}
 @media(max-width:820px){.srcols{grid-template-columns:1fr}.srband{padding:24px 20px 26px}.srhead h2{font-size:23px}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071430">
+<link rel="stylesheet" href="assets/header.css?v=202612071700">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -511,7 +511,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
     [[c.pp,planC?'c':(!interior?'b':'')],[c.g,''],[c.fe?'Training course':(c.type==='Theoretical'?'Theoretical course':'Studio / Working course'),'']].forEach(function(x){var s=document.createElement('span');s.className='pill '+x[1];s.textContent=x[0];p.appendChild(s);});
     var f=$('cFacts');f.innerHTML='';
     [
-      ['Assessment',c.fe?'Training stages and the final report; no midterm or final exam':(c.type==='Theoretical'?'Midterm and final exam (required); quizzes and assignments as your course needs':'Stage submissions and the final project; no midterm or final exam')],
+      ['Assessment',c.fe?'Training stages and the final report; no midterm or final exam':(c.type==='Theoretical'?'Midterm and final exam (computer courses may have none, as the regulations allow); quizzes and assignments as your course needs':'Stage submissions and the final project; no midterm or final exam')],
       ['FDM template',c.fdm==='Studio'?'FDM Studio':'FDM Theoretical'],
       ['Learning outcomes',c.locked?(c.clos.length+' CLOs from the course specification (fixed)'):'No specification on file: you enter the CLOs'],
       ['Assessment plan',c.plan.length?(c.plan.length+' items from the specification (you can edit them)'):'You enter the assessment plan'],
@@ -552,7 +552,7 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
   }).catch(function(){$('empty').textContent='The course list could not be loaded. Please refresh the page.';});
 })();
 </script>
-<script src="assets/watch.js?v=202612071430"></script>
-<script src="assets/update.js?v=202612071430"></script>
+<script src="assets/watch.js?v=202612071700"></script>
+<script src="assets/update.js?v=202612071700"></script>
 </body>
 </html>

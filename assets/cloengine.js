@@ -192,12 +192,12 @@
     var bonusA = 0, bonusB = 0;
     if (meta.bonus && meta.bonus.items && meta.bonus.items.length) {
       bonusA = bnCol + 2; bonusB = bonusA + meta.bonus.items.length - 1;
-      put(colL(bonusA) + '3', { s: 'Bonus marks', st: 7 }); merges.push(colL(bonusA) + '3:' + colL(Math.max(bonusB, bonusA + 1)) + '3');
+      put(colL(bonusA) + '3', { s: meta.bonus.items.some(function (b) { return b.nc; }) ? 'Marks not in any CLO' : 'Bonus marks', st: 7 }); merges.push(colL(bonusA) + '3:' + colL(Math.max(bonusB, bonusA + 1)) + '3');
       put(colL(bonusA) + '4', { s: 'Not counted in any CLO', st: 1 }); for (var k2 = bonusA + 1; k2 <= bonusB; k2++) put(colL(k2) + '4', { s: '', st: 1 });
       if (bonusB > bonusA) merges.push(colL(bonusA) + '4:' + colL(bonusB) + '4');
       meta.bonus.items.forEach(function (b, j) {
         var L = colL(bonusA + j), mx = num(b.max);
-        put(L + '5', { s: b.n, st: 1 }); put(L + r0, mx === null ? { st: 8 } : { n: mx, st: 8 });
+        put(L + '5', { s: b.n + (b.nc ? '' : (meta.bonus.items.some(function (q) { return q.nc; }) ? ' (bonus)' : '')), st: 1 }); put(L + r0, mx === null ? { st: 8 } : { n: mx, st: 8 });
         students.forEach(function (s0, i) { var v = num((meta.bonus.marks[i] || [])[j]); put(L + (rS + i), v === null ? { st: 5 } : { n: v, st: 5 }); });
       });
     }
@@ -289,7 +289,7 @@
     items.forEach(function (it, i) {
       var L = colL(4 + i);
       h += c(L + '4', { s: it.n, st: it.b ? 10 : 3 }); mx += c(L + '5', { n: num(it.max), st: 5 });
-      cl += c(L + '6', { s: it.b ? 'Bonus – not in any CLO' : (it.c || []).join(', '), st: 6 });
+      cl += c(L + '6', { s: it.b ? 'Bonus – not in any CLO' : (it.nc ? 'Not in any CLO' : (it.c || []).join(', ')), st: 6 });
     });
     sd += '<row r="4" ht="30" customHeight="1">' + h + '</row><row r="5">' + mx + '</row><row r="6" ht="24" customHeight="1">' + cl + '</row>';
     for (var k = 0; k < rows; k++) {

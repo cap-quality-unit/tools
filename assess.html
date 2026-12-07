@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071430">
+<link rel="stylesheet" href="assets/gen.css?v=202612071700">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -51,7 +51,7 @@
 .opt{font-size:13px;font-weight:600;color:var(--text-2)}
 .size{margin-top:10px;font-size:14px;color:var(--text-2)}.size b{color:var(--navy)}.size.warn b{color:var(--red)}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071430">
+<link rel="stylesheet" href="assets/header.css?v=202612071700">
 </head>
 <body>
 
@@ -163,8 +163,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612071430"></script>
-<script src="assets/docxfill.js?v=202612071430"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071700"></script>
+<script src="assets/docxfill.js?v=202612071700"></script>
 <script>
 (function(){
 'use strict';
@@ -173,7 +173,7 @@ var C=null, KEY='', IKEY='', st=null, imgs={}, planC=false, interior=false, kind
 var LEVELS=[['h','High pass'],['m','Mid pass'],['l','Low pass']];
 var TYPES={
   theo:{list:['Midterm exam','Final exam','Quiz','Assignment','Report / Research','Presentation','Other'],must:['Midterm exam','Final exam'],
-        label:'Theoretical course: the midterm and the final exam are required; quizzes, assignments and other works as your course needs.'},
+        label:'Theoretical course: a midterm and a final exam (computer courses may have none, as the regulations allow); quizzes, assignments and other works as your course needs.'},
   studio:{list:['Stage submission','Pre-final submission','Final project submission','Report / Research','Presentation','Other'],must:['Stage submission','Pre-final submission','Final project submission'],
         label:'Studio / working-drawing course: stage submissions, the pre-final submission and the final project submission are required; no midterm or final exam.'},
   fe:{list:['Training stage','Final report','Presentation','Other'],must:['Training stage','Final report'],
@@ -232,7 +232,7 @@ function init(){
   $('typeLegend').textContent=TYPES[kind].label;
   var saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
   var fNow=null; try{fNow=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
-  function fdmSig(f){return f&&f.tasks?JSON.stringify(f.tasks.map(function(t){return [cleanName(t.t),cleanWeek(t.wk),String(t.w||''),(t.c||[]).join(','),!!t.b];})):'';}
+  function fdmSig(f){return f&&f.tasks?JSON.stringify(f.tasks.map(function(t){return [cleanName(t.t),cleanWeek(t.wk),String(t.w||''),(t.c||[]).join(','),!!t.b,!!t.nc,!!t.nw];})):'';}
   var synced=0;
   if(saved){ st=saved;
     /* the plan follows the FDM entries: when the FDM plan changed after this page was filled (a work added, a bonus set…),
@@ -240,14 +240,14 @@ function init(){
     if(fNow&&fNow.tasks&&fNow.tasks.length&&st.from!=='fdmfile'&&fdmSig(fNow)!==st.fdmSig){
       var old=st.works.slice(),keep={};
       st.works=fNow.tasks.map(function(t){var nm=cleanName(t.t),ty=t.b?'':guessType(t.t),prev=old.filter(function(o){return cleanName(o.t)===nm&&!keep[o.id];})[0];if(prev)keep[prev.id]=1;
-        return {id:prev?prev.id:uid(),t:nm,type:t.b?'':(prev&&prev.type?prev.type:ty),wk:cleanWeek(t.wk),w:t.w||'',c:t.b?[]:(t.c||[]).slice(),b:!!t.b,mode:t.b?'':(prev&&prev.mode?prev.mode:(ty?(paperType(ty)?'paper':'form'):''))};});
+        return {id:prev?prev.id:uid(),t:nm,type:t.b?'':(prev&&prev.type?prev.type:ty),wk:t.nw?'Whole semester':cleanWeek(t.wk),w:t.w||'',c:t.b||t.nc?[]:(t.c||[]).slice(),b:!!t.b,nc:!!t.nc&&!t.b,mode:t.b?'':(prev&&prev.mode?prev.mode:(ty?(paperType(ty)?'paper':'form'):''))};});
       st.from='fdm';st.fdmSig=fdmSig(fNow);synced=1;try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
     setTimeout(function(){toast(synced?'The plan was updated from your FDM entries for '+C.code+' (they changed); types, marking and images were kept.':'Your saved entries for '+C.code+' were restored.');},600); }
   else {
     st={section:'',works:[]};
     // RULE: the plan is entered once – take it from your FDM entries for this course, otherwise from the specification
     var f=null; try{f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
-    if(f&&f.tasks&&f.tasks.length){ st.fdmSig=fdmSig(f); st.works=f.tasks.map(function(t){var ty=t.b?'':guessType(t.t);return {id:uid(),t:cleanName(t.t),type:ty,wk:cleanWeek(t.wk),w:t.w||'',c:t.b?[]:(t.c||[]).slice(),b:!!t.b,mode:ty?(paperType(ty)?'paper':'form'):''};}); st.from='fdm'; }
+    if(f&&f.tasks&&f.tasks.length){ st.fdmSig=fdmSig(f); st.works=f.tasks.map(function(t){var ty=t.b?'':guessType(t.t);return {id:uid(),t:cleanName(t.t),type:ty,wk:t.nw?'Whole semester':cleanWeek(t.wk),w:t.w||'',c:t.b||t.nc?[]:(t.c||[]).slice(),b:!!t.b,nc:!!t.nc&&!t.b,mode:ty?(paperType(ty)?'paper':'form'):''};}); st.from='fdm'; }
     else { st.works=C.plan.map(function(p){var ty=guessType(p.w);return {id:uid(),t:cleanName(p.w),type:ty,wk:cleanWeek(p.wk),w:String(p.pct==null?'':p.pct),c:[],mode:ty?(paperType(ty)?'paper':'form'):''};}); st.from=C.plan.length?'spec':''; }
     if(f&&f.section) st.section=f.section;
   }
@@ -294,7 +294,7 @@ function readFdm(file){
     var tp=T.filter(function(t){return t[0]&&t[0][0]==='No.'&&t[0][1]==='Assessment task'&&t[0][2]==='Week'&&/^Weight/.test(t[0][3]||'');})[0];
     if(!tp) throw new Error('The assessment table of this FDM could not be found. Nothing was changed.');
     var tasks=tp.slice(1).filter(function(row){return /^\d+$/.test(row[0]);}).map(function(row){
-      var bn=/bonus/i.test(String(row[3]||'')+' '+String(row[4]||''));return {t:cleanName(row[1]),wk:cleanWeek(row[2]),w:String(row[3]||'').replace(/%|\(?bonus\)?/gi,'').trim(),b:bn,c:bn?[]:String(row[4]||'').split(/[,;\s]+/).filter(function(x){return /^[123]\.\d{1,2}$/.test(x);})};});
+      var bn=/bonus/i.test(String(row[3]||'')+' '+String(row[4]||''));return {t:cleanName(row[1]),wk:cleanWeek(row[2]),w:String(row[3]||'').replace(/%|\(?bonus\)?/gi,'').trim(),b:bn,nc:!bn&&/not in any clo/i.test(String(row[4]||'')),c:bn?[]:String(row[4]||'').split(/[,;\s]+/).filter(function(x){return /^[123]\.\d{1,2}$/.test(x);})};});
     if(!tasks.length) throw new Error('The assessment table of this FDM is empty. Nothing was changed.');
     var tclo=T.filter(function(t){return t[0]&&/^Course Learning Outcomes/.test(t[0][0]);})[0], fc=[];
     if(tclo) tclo.forEach(function(row){if(/^[123]\.\d{1,2}$/.test(row[0])&&String(row[1]||'').trim())fc.push(row[0]);});
@@ -312,7 +312,7 @@ function readFdm(file){
       var ty=guessType(t.t), prev=old.filter(function(o){return cleanName(o.t)===t.t&&!keep[o.id];})[0];
       if(prev) keep[prev.id]=1;
       var c=t.c.filter(function(x){var ok=!codes.length||codes.indexOf(x)>=0;if(!ok)dropped.push(x);return ok;});
-      return {id:prev?prev.id:uid(),t:t.t,type:t.b?'':(prev&&prev.type?prev.type:ty),wk:t.wk,w:t.w,c:c,b:!!t.b,mode:t.b?'':(prev&&prev.mode?prev.mode:(ty?(paperType(ty)?'paper':'form'):''))};});
+      return {id:prev?prev.id:uid(),t:t.t,type:t.b?'':(prev&&prev.type?prev.type:ty),wk:t.wk,w:t.w,c:c,b:!!t.b,nc:!!t.nc,mode:t.b?'':(prev&&prev.mode?prev.mode:(ty?(paperType(ty)?'paper':'form'):''))};});
     old.forEach(function(o){if(!keep[o.id])slotsOf(o).forEach(function(s){delete imgs[s[0]];DQU.IDB.set(IKEY+s[0],[]);});});
     if(!C.locked) st.fdmClos=fc;
     if(planC&&sec){st.section=sec;$('section').value=sec;drawMarks();}
@@ -330,10 +330,11 @@ function loadImages(){
 function slotsOf(w){ // [key, label, file]
   var out=[];
   if(w.mode==='paper'){ out.push([w.id+':qa','Questions and model answer','Assessment Record']);
-    LEVELS.forEach(function(L){out.push([w.id+':p'+L[0],'Marked answer paper – '+L[1],'Student Work Samples']);}); }
+    if(!w.nc)LEVELS.forEach(function(L){out.push([w.id+':p'+L[0],'Marked answer paper – '+L[1],'Student Work Samples']);}); }
   else if(w.mode==='form'){ out.push([w.id+':blank','Blank evaluation form','Assessment Record']);
     LEVELS.forEach(function(L){out.push([w.id+':f'+L[0],'Completed form – '+L[1],'Assessment Record']);});
-    LEVELS.forEach(function(L){out.push([w.id+':s'+L[0],'Student work – '+L[1],'Student Work Samples']);}); }
+    // a work in no CLO (e.g. participation) is shown by its evaluation form only: no student work samples (7 Dec 2026)
+    if(!w.nc)LEVELS.forEach(function(L){out.push([w.id+':s'+L[0],'Student work – '+L[1],'Student Work Samples']);}); }
   return out;
 }
 var picking=null;
@@ -414,7 +415,7 @@ function renderWorks(){
     if(w.type&&TYPES[kind].list.indexOf(w.type)<0) opts+='<option selected>'+esc(w.type)+'</option>';
     d.innerHTML='<div class="tn">'+(i+1)+'</div><div>'+
       '<div class="row1"><div><div class="mini">Assessment work</div><input type="text" data-k="t" placeholder="e.g. Midterm exam"></div><div><div class="mini">Type</div><select data-k="type">'+opts+'</select></div><div><div class="mini">Week</div><input type="text" data-k="wk" placeholder="e.g. 7"></div><div><div class="mini">Weight (%)</div><input type="text" inputmode="decimal" data-k="w" placeholder="e.g. 20"><label class="bonsw" title="Extra marks outside the 100%, not counted in any CLO"><input type="checkbox" data-b><span>Bonus</span></label></div></div>'+
-      '<div class="row2"><div><div class="mini">CLOs measured</div><div class="chips" data-chips></div></div>'+
+      '<div class="row2"><div><div class="mini">CLOs measured</div><div class="chips" data-chips></div><label class="bonsw" title="The work counts in the 100% but measures no CLO (e.g. participation)"><input type="checkbox" data-nc><span>Not in any CLO</span></label></div>'+
       '<div><div class="mini">How it is marked</div><div class="seg" role="radiogroup" aria-label="How it is marked"><label><input type="radio" name="mode'+i+'" value="form"'+(w.mode==='form'?' checked':'')+'><span>Evaluation form</span></label><label><input type="radio" name="mode'+i+'" value="paper"'+(w.mode==='paper'?' checked':'')+'><span>On the paper</span></label></div></div></div></div>'+
       '<div class="tools"><button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib del" data-a="del" aria-label="Remove this work">✕</button></div>';
     [].forEach.call(d.querySelectorAll('[data-k]'),function(inp){var k=inp.dataset.k;if(inp.tagName!=='SELECT')inp.value=w[k]||'';
@@ -425,9 +426,12 @@ function renderWorks(){
     /* bonus work (7 Dec 2026, owner): listed in the assessment plan (Table 1) with "(bonus)", outside the 100%, no CLOs,
        and it needs no type, marking or images */
     var bsw=d.querySelector('input[data-b]');bsw.checked=!!w.b;
-    bsw.addEventListener('change',function(){w.b=bsw.checked;if(w.b){w.cPrev=w.c.slice();w.c=[];}else{w.c=(w.cPrev||[]).slice();delete w.cPrev;}renderWorks();save();checks();});
+    bsw.addEventListener('change',function(){w.b=bsw.checked;if(w.b){if(!w.nc)w.cPrev=w.c.slice();delete w.nc;w.c=[];}else{w.c=(w.cPrev||[]).slice();delete w.cPrev;}renderWorks();save();checks();});
+    var ncsw=d.querySelector('input[data-nc]');ncsw.checked=!!w.nc;ncsw.parentNode.hidden=!!w.b;
+    ncsw.addEventListener('change',function(){w.nc=ncsw.checked;if(w.nc){w.cPrev=w.c.slice();w.c=[];}else{w.c=(w.cPrev||[]).slice();delete w.cPrev;}renderWorks();save();checks();});
     var cb=d.querySelector('[data-chips]');
-    if(w.b){d.classList.add('isbonus');cb.innerHTML='<span class="bonustag">Bonus</span> <span class="hint" style="display:inline;margin:0">outside the 100%; not counted in any CLO; listed in the assessment plan only, no images needed</span>';
+    if(w.nc&&!w.b){cb.innerHTML='<span class="bonustag nctag">No CLO</span> <span class="hint" style="display:inline;margin:0">counted in the 100%; not counted in any CLO</span>';}
+    else if(w.b){d.classList.add('isbonus');cb.innerHTML='<span class="bonustag">Bonus</span> <span class="hint" style="display:inline;margin:0">outside the 100%; not counted in any CLO; listed in the assessment plan only, no images needed</span>';
       var sg=d.querySelector('.row2 > div:nth-child(2)');if(sg)sg.style.visibility='hidden';var tsel=d.querySelector('select[data-k=type]');if(tsel)tsel.disabled=true;}
     else{
     if(!codes.length){ // no specification and no FDM entries: the instructor types the CLO codes
@@ -449,7 +453,7 @@ function renderWorks(){
 function totals(){var t=Math.round(st.works.reduce(function(a,b){return a+(b.b?0:num(b.w));},0)*100)/100;
   $('totalNo').textContent=t+'%';var m=$('meter');m.querySelector('i').style.width=Math.min(t,100)+'%';m.className='meter'+(t===100?' ok':(t>100?' over':''));
   $('totalMsg').textContent=(st.works.some(function(x){return x.b;})?'Bonus works are not counted. ':'')+(t===100?'The weights total 100%.':(t>100?'The weights are '+(Math.round((t-100)*100)/100)+'% over 100%.':'Add '+(Math.round((100-t)*100)/100)+'% to reach 100%.'));}
-function wkText(w){var c=cleanWeek(w);return (/[–,]/.test(c)?'Weeks ':'Week ')+c;}
+function wkText(w){var c=cleanWeek(w);if(/whole semester/i.test(c))return 'Whole semester';return (/[–,]/.test(c)?'Weeks ':'Week ')+c;}
 function workTitle(w,i){return 'Work '+(i+1)+' – '+(cleanName(w.t)||'(name)')+' ('+wkText(w.wk)+', '+num(w.w)+'%'+(w.b?' bonus':'')+')';}
 function cards(){
   var box=$('workCards'); box.innerHTML='';
@@ -460,6 +464,7 @@ function cards(){
     c.querySelector('small').textContent=w.mode==='paper'?'Marked on the paper':(w.mode==='form'?'With an evaluation form':'Choose how it is marked in section 2');
     var cols=c.querySelectorAll('.filecol');
     slotsOf(w).forEach(function(s){ var p=imgs[s[0]]; slot(cols[s[2]==='Assessment Record'?0:1],s[0],s[1]); });
+    if(w.nc){var hn=document.createElement('div');hn.className='hint';hn.textContent='Optional: this work is counted in the 100% but in no CLO; add its evaluation form if you have one (no student work samples).';cols[w.mode==='paper'?0:1].appendChild(hn);}
     box.appendChild(c);
     // load images of new slots
     slotsOf(w).forEach(function(s){ if(!imgs[s[0]]) DQU.IDB.get(IKEY+s[0]).then(function(v){ if(v&&v.length){ imgs[s[0]]=v; var el=c.querySelector('.slot[data-key="'+s[0]+'"]'); if(el) drawSlot(el,s[0]); checks(); } }); });
@@ -473,17 +478,21 @@ function problems(){
   if(planC&&!st.section)P.push(['Choose the section (Male or Female).','s1','section']);
   if(!st.works.length)P.push(['Add the assessment works.','s2',null]);
   st.works.forEach(function(w,i){var m=[];
-    if(!String(w.t).trim())m.push('the work name'); if(!w.b&&!w.type)m.push('the type'); if(!String(w.wk).trim())m.push('the week');
-    if(!(num(w.w)>0))m.push('the weight'); if(!w.b&&!w.c.length)m.push('the CLOs it measures'); if(!w.b&&!w.mode)m.push('how it is marked');
+    if(!String(w.t).trim())m.push('the work name'); if(!w.b&&!w.nc&&!w.type)m.push('the type'); if(!String(w.wk).trim())m.push('the week');
+    if(!(num(w.w)>0))m.push('the weight'); if(!w.b&&!w.nc&&!w.c.length)m.push('the CLOs it measures'); if(!w.b&&!w.nc&&!w.mode)m.push('how it is marked');
     if(m.length)P.push(['Work '+(i+1)+': choose or enter '+(m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0])+'.','s2',null]);});
   var tot=Math.round(st.works.reduce(function(a,b){return a+(b.b?0:num(b.w));},0)*100)/100;
   if(st.works.length&&tot!==100)P.push(['The weights (bonus works not counted) must total 100% (now '+tot+'%).','s2',null]);
   var types=st.works.filter(function(w){return !w.b;}).map(function(w){return w.type;});
-  TYPES[kind].must.forEach(function(t){if(types.indexOf(t)<0)P.push(['Required for this course: add a work of type “'+t+'”.','s2',null]);});
+  /* theoretical courses: the midterm and the final exam are expected, but some courses (e.g. computer courses) have none,
+     as the regulations allow (owner 7 Dec 2026): a reminder only, never a block */
+  TYPES[kind].must.forEach(function(t){if(types.indexOf(t)>=0)return;
+    if(kind==='theo')W.push(['No work of type “'+t+'”. Theoretical courses normally have a midterm and a final exam; if your course has none (e.g. a computer course, as the regulations allow), continue. Otherwise choose this type for the work concerned.','s2',null]);
+    else P.push(['Required for this course: add a work of type “'+t+'”.','s2',null]);});
   var MR=repMarks();
   if(MR.why==='none'||MR.why==='empty')P.push(['Enter the students and marks in the Course Report generator (for '+(st.section||'this')+' section); they fill section B.','s3',null]);
   else if(MR.P&&MR.P.length)P.push(['Course Report, students and marks: '+MR.P.join('; ')+'.','s3',null]);
-  st.works.forEach(function(w,i){if(w.b)return;var miss=slotsOf(w).filter(function(s){return !(imgs[s[0]]||[]).length;}).map(function(s){return s[1].toLowerCase();});
+  st.works.forEach(function(w,i){if(w.b||w.nc)return;var miss=slotsOf(w).filter(function(s){return !(imgs[s[0]]||[]).length;}).map(function(s){return s[1].toLowerCase();});
     if(miss.length)P.push(['Work '+(i+1)+': add '+miss.join('; ')+'.','s4',null]);});
   var codes=cloCodes(), used={}; st.works.forEach(function(w){w.c.forEach(function(c){used[c]=1;});});
   var un=codes.filter(function(c){return !used[c];}); if(st.works.length&&un.length)W.push(['Not measured by any work: CLO '+un.join(', ')+'. Check this is intended.','s2',null]);
@@ -558,7 +567,7 @@ function build(tplUrl,fill,stampType,title){
 function fillRecord(doc,root,M,par,images){
   var W=st.works;
   DQU.cloneRows(root,'{{PN}}',W,function(row,w,i){DQU.setToken(row,'{{PN}}',String(i+1));DQU.setToken(row,'{{PW}}',cleanName(w.t));DQU.setToken(row,'{{PT}}',w.b?(w.type||'Bonus'):w.type);
-    DQU.setToken(row,'{{PK}}',cleanWeek(w.wk));DQU.setToken(row,'{{PP}}',num(w.w)+'%'+(w.b?' (bonus)':''));DQU.setToken(row,'{{PC}}',w.b?'Bonus – not in any CLO':w.c.join(', '));});
+    DQU.setToken(row,'{{PK}}',cleanWeek(w.wk));DQU.setToken(row,'{{PP}}',num(w.w)+'%'+(w.b?' (bonus)':''));DQU.setToken(row,'{{PC}}',w.b?'Bonus – not in any CLO':(w.nc?'Not in any CLO':w.c.join(', ')));});
   DQU.setToken(root,'{{PTOT}}',Math.round(W.reduce(function(a,b){return a+(b.b?0:num(b.w));},0)*100)/100+'%');
   // section B: the marks table from the Course Report, then the optional Blackboard screenshot (6 Dec 2026)
   var MR=repMarks(), shot=(imgs.grades||[]).length>0, cap=DQU.closest(DQU.tokenT(root,'Table 1: Assessment plan'),'p');
@@ -578,7 +587,8 @@ function fillRecord(doc,root,M,par,images){
   DQU.replacePar(root,'{{P:GRADES}}',shot?images(imgs.grades):[]);
   if(shot)DQU.els(fcap,'t')[0].textContent='Figure 1: Grade centre on Blackboard'; else fcap.parentNode.removeChild(fcap);
   var out=[], fig=shot?1:0;
-  W.forEach(function(w,i){if(w.b)return;var n=i+1; out.push(par(M.H2,workTitle(w,i)));
+  /* a work in no CLO (e.g. participation): its evaluation form is optional; without images it is listed in Table 1 only (7 Dec 2026) */
+  W.forEach(function(w,i){if(w.b||(w.nc&&!slotsOf(w).some(function(x){return (imgs[x[0]]||[]).length;})))return;var n=i+1; out.push(par(M.H2,workTitle(w,i)));
     if(w.mode==='paper'){fig++; out.push(par(M.BODY,'The questions of Work '+n+' with their model answer are shown in Figure '+fig+'.'));
       out=out.concat(images(imgs[w.id+':qa'])); out.push(par(M.CAP,'Figure '+fig+': Work '+n+' – questions and model answer'));}
     else{var a=fig+1; out.push(par(M.BODY,'The blank evaluation form of Work '+n+' is shown in Figure '+a+', and the form completed for three students (High, Mid and Low pass) in Figures '+(a+1)+' to '+(a+3)+'.'));
@@ -589,7 +599,7 @@ function fillRecord(doc,root,M,par,images){
 }
 function fillSamples(doc,root,M,par,images){
   var out=[], fig=0;
-  st.works.forEach(function(w,i){if(w.b)return;var n=i+1, paper=w.mode==='paper'; out.push(par(M.H1,workTitle(w,i)));
+  st.works.forEach(function(w,i){if(w.b||w.nc)return;var n=i+1, paper=w.mode==='paper'; out.push(par(M.H1,workTitle(w,i)));
     LEVELS.forEach(function(L){fig++; out.push(par(M.H2,L[1]));
       out.push(par(M.BODY,(paper?'The marked answer paper of the ':'The work of the ')+L[1]+' student is shown in Figure '+fig+'.'));
       out=out.concat(images(imgs[w.id+(paper?':p':':s')+L[0]]));
@@ -614,9 +624,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071430"></script>
+<script src="assets/watch.js?v=202612071700"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071430"></script>
-<script src="assets/update.js?v=202612071430"></script>
+<script src="assets/a11y.js?v=202612071700"></script>
+<script src="assets/update.js?v=202612071700"></script>
 </body>
 </html>

@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071430">
-<link rel="stylesheet" href="assets/header.css?v=202612071430">
+<link rel="stylesheet" href="assets/gen.css?v=202612071700">
+<link rel="stylesheet" href="assets/header.css?v=202612071700">
 </head>
 <body>
 
@@ -124,6 +124,13 @@
 <div class="f" style="margin-top:16px"><label for="projText">Project program text <span class="opt">(optional if you add images)</span></label><textarea id="projText" rows="4" style="min-height:90px"></textarea></div>
 </section>
 
+<section class="card rv" id="s7x" data-title="Additional items">
+<header><span class="sn" id="sn7x">7</span><h2>Additional items <span class="opt">(optional)</span></h2></header>
+<p class="help">Anything else your course needs in the FDM. Each item becomes a new section of the file, after the timetable<span id="exAfterProj"> and the project program</span> and before the appendices, lettered by itself (<span id="exFirst">I</span>, …): give it a title, add an image if you wish, and write under it. Leave this part empty if you need nothing more.</p>
+<div id="extraBox"></div>
+<button type="button" class="btn btn-line btn-sm" id="addExtra" style="margin-top:10px">+ Add an item</button>
+</section>
+
 <section class="card rv" id="s8" data-title="Signed samples">
 <header><span class="sn" id="sn8">8</span><h2>Samples of signed student acknowledgements</h2></header>
 <p class="help" id="signsHelp">Three photos of pages signed by students on the first day.</p>
@@ -160,13 +167,13 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612071430"></script>
-<script src="assets/docxfill.js?v=202612071430"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071700"></script>
+<script src="assets/docxfill.js?v=202612071700"></script>
 <script>
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var C=null, KEY='', IKEY='', st=null, imgs={sched:[],proj:[],signs:[]}, studio=false, planC=false, interior=false;
+var C=null, KEY='', IKEY='', st=null, imgs={sched:[],proj:[],signs:[]}, EXL=['I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'], studio=false, planC=false, interior=false;
 var GROUPS=[['K','1','Knowledge and understanding'],['S','2','Skills'],['V','3','Values, autonomy and responsibility']];
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},2600);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
@@ -223,7 +230,8 @@ function init(){
   });
   semHint();
   renderClos(); renderTasks(); schRender(); if(studio) setupImages('Proj','proj'); setupImages('Signs','signs');
-  $('sn8').textContent=studio?'8':'7';
+  $('sn7x').textContent=studio?'8':'7';$('sn8').textContent=studio?'9':'8';$('exAfterProj').hidden=!studio;$('exFirst').textContent=studio?'J':'I';
+  renderExtra(); $('addExtra').addEventListener('click',function(){st.extra=st.extra||[];st.extra.push({id:'x'+Date.now().toString(36),t:'',x:''});renderExtra();save();var l=$('extraBox').lastElementChild;if(l)l.querySelector('input').focus();});
   $('printLink').href=studio?'assets/print/Studio_Rules_Pledge.pdf':'assets/print/Student_Acknowledgement_Theory.pdf';
   $('printLink').textContent=studio?'⬇ Download the pledge pages to print for the first day (PDF)':'⬇ Download the acknowledgement page to print for the first day (PDF)';
   $('signsHelp').innerHTML=studio?'Required: at least three photos of the pledge of the <b>Studio Executive Rules</b> (Appendix B of the FDM), signed by students; the pledge has two pages, so add both pages of each student. <b>How it works:</b> on the first day, present your course with your own presentation, print the pledge pages, and have every student sign them; keep the signed pledges of all students. Make this file at the end of the semester, with the other course files, and add the photos of the signed pledges of at least three students here. They appear at the end of the FDM as Appendix C, one photo per page width, so take each photo straight, close and sharp (the whole page, readable).':'Required: at least three photos of the <b>student acknowledgement</b> in the Student AI Guide (Appendix A of the FDM), each signed by a student. <b>How it works:</b> on the first day, present your course with your own presentation, print the acknowledgement page, and have every student sign it; keep the signed pages of all students. Make this file at the end of the semester, with the other course files, and add photos of at least three signed pages here. They appear at the end of the FDM as Appendix B, one photo per page width, so take each photo straight, close and sharp (the whole page, readable).';
@@ -298,16 +306,22 @@ function renderTasks(){
     tk.c=tk.c.filter(function(c){return codes.indexOf(c)>=0;});
     var d=document.createElement('div');d.className='task';d.dataset.i=i;
     d.innerHTML='<div class="tn">'+(i+1)+'</div><div>'+
-      '<div class="row1"><div><div class="mini">Assessment task</div><input type="text" data-k="t" placeholder="e.g. Midterm exam"></div><div><div class="mini">Week</div><input type="text" data-k="wk" placeholder="e.g. 7"></div><div><div class="mini">Weight (%)</div><input type="text" inputmode="decimal" data-k="w" placeholder="e.g. 20"><label class="bonsw" title="Extra marks outside the 100%, not counted in any CLO"><input type="checkbox" data-b><span>Bonus</span></label></div></div>'+
-      '<div class="row2"><div><div class="mini">CLOs measured</div><div class="chips" data-chips></div></div>'+
+      '<div class="row1"><div><div class="mini">Assessment task</div><input type="text" data-k="t" placeholder="e.g. Midterm exam"></div><div><div class="mini">Week</div><input type="text" data-k="wk" placeholder="e.g. 7"><label class="bonsw" title="A task marked over the whole semester (e.g. participation): no week; it is not placed in the timetable"><input type="checkbox" data-nw><span>Whole semester</span></label></div><div><div class="mini">Weight (%)</div><input type="text" inputmode="decimal" data-k="w" placeholder="e.g. 20"><label class="bonsw" title="Extra marks outside the 100%, not counted in any CLO"><input type="checkbox" data-b><span>Bonus</span></label></div></div>'+
+      '<div class="row2"><div><div class="mini">CLOs measured</div><div class="chips" data-chips></div><label class="bonsw" title="The task counts in the 100% but measures no CLO (e.g. participation)"><input type="checkbox" data-nc><span>Not in any CLO</span></label></div>'+
       '<div><div class="mini">AI level</div><div class="seg ai" role="radiogroup" aria-label="AI level"></div></div>'+
       '<div><div class="mini">AI-use declaration</div><div class="seg" role="radiogroup" aria-label="AI-use declaration"></div></div></div></div>'+
       '<div class="tools"><button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib del" data-a="del" aria-label="Remove this task">✕</button></div>';
     /* bonus task (7 Dec 2026, owner): extra marks outside the 100%, no CLOs; it goes on to the Course Report (G2, as a bonus item)
        and to the Assessment Record plan */
     var bsw=d.querySelector('input[data-b]');bsw.checked=!!tk.b;if(tk.b)d.classList.add('isbonus');
-    bsw.addEventListener('change',function(){tk.b=bsw.checked;if(tk.b){tk.cPrev=tk.c.slice();tk.c=[];}else{tk.c=(tk.cPrev||[]).slice();delete tk.cPrev;}renderTasks();save();checks();});
-    [].forEach.call(d.querySelectorAll('input[data-k]'),function(inp){var k=inp.dataset.k;inp.value=tk[k]||'';inp.addEventListener('input',function(){tk[k]=inp.value;inp.classList.remove('invalid');saveSoon();totals();matrix();schTable();checks();});});
+    /* exceptions (owner 7 Dec 2026): a task over the whole semester has no week; a task inside the 100% may measure no CLO
+       (e.g. participation). Both go on to the Course Report and the Assessment Record without error messages. */
+    var nwsw=d.querySelector('input[data-nw]'),wkIn=d.querySelector('input[data-k=wk]');nwsw.checked=!!tk.nw;if(tk.nw){wkIn.value='—';wkIn.disabled=true;}
+    nwsw.addEventListener('change',function(){tk.nw=nwsw.checked;if(tk.nw){tk.wkPrev=tk.wk;tk.wk='';delete tk.sd;}else{tk.wk=tk.wkPrev||'';delete tk.wkPrev;}renderTasks();save();checks();});
+    var ncsw=d.querySelector('input[data-nc]');ncsw.checked=!!tk.nc;ncsw.parentNode.hidden=!!tk.b;
+    ncsw.addEventListener('change',function(){tk.nc=ncsw.checked;if(tk.nc){tk.cPrev=tk.c.slice();tk.c=[];}else{tk.c=(tk.cPrev||[]).slice();delete tk.cPrev;}renderTasks();save();checks();});
+    bsw.addEventListener('change',function(){tk.b=bsw.checked;if(tk.b){if(!tk.nc)tk.cPrev=tk.c.slice();delete tk.nc;tk.c=[];}else{tk.c=(tk.cPrev||[]).slice();delete tk.cPrev;}renderTasks();save();checks();});
+    [].forEach.call(d.querySelectorAll('input[data-k]'),function(inp){var k=inp.dataset.k;if(!(k==='wk'&&tk.nw))inp.value=tk[k]||'';inp.addEventListener('input',function(){tk[k]=inp.value;inp.classList.remove('invalid');saveSoon();totals();matrix();schTable();checks();});});
     var segA=d.querySelector('.seg.ai'), segD=d.querySelectorAll('.seg')[1];
     ['0','1','2'].forEach(function(v){segA.insertAdjacentHTML('beforeend','<label><input type="radio" name="ai'+i+'" value="'+v+'"'+(tk.ai===v?' checked':'')+'><span>'+v+'</span></label>');});
     ['Yes','No'].forEach(function(v){segD.insertAdjacentHTML('beforeend','<label><input type="radio" name="dec'+i+'" value="'+v+'"'+(tk.dec===v?' checked':'')+'><span>'+v+'</span></label>');});
@@ -326,6 +340,7 @@ function renderTaskChips(){
   var codes=cloList().map(function(c){return c.code;});
   [].forEach.call(document.querySelectorAll('.task'),function(d){var tk=st.tasks[+d.dataset.i],box=d.querySelector('[data-chips]');box.innerHTML='';
     if(tk.b){box.innerHTML='<span class="bonustag">Bonus</span> <span class="hint" style="display:inline;margin:0">outside the 100%; not counted in any CLO</span>';return;}
+    if(tk.nc){box.innerHTML='<span class="bonustag nctag">No CLO</span> <span class="hint" style="display:inline;margin:0">counted in the 100%; not counted in any CLO</span>';return;}
     if(!codes.length){box.innerHTML='<span class="hint" style="margin:0">Enter the CLOs in section 3 first.</span>';return;}
     codes.forEach(function(c){var l=document.createElement('label');l.innerHTML='<input type="checkbox"><span></span>';l.children[1].textContent=c;var cb=l.children[0];cb.checked=tk.c.indexOf(c)>=0;
       cb.addEventListener('change',function(){if(cb.checked){if(tk.c.indexOf(c)<0)tk.c.push(c);}else tk.c=tk.c.filter(function(x){return x!==c;});tk.c.sort(function(a,b){return parseFloat(a)-parseFloat(b)||a.localeCompare(b);});box.classList.remove('invalid');save();matrix();checks();});
@@ -340,9 +355,40 @@ function matrix(){
   var L=cloList(), box=$('matrix'); if(!st.tasks.length||!L.length){box.innerHTML='';return;}
   var h='<div class="mini" style="font-size:12.5px;font-weight:700;color:var(--clay);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px">CLOs &amp; Assignments Matrix · built from your choices</div><table><tr><th>No.</th><th style="text-align:left">Assessment task</th>';
   L.forEach(function(c){h+='<th>'+DQU.esc(c.code)+'</th>';});h+='</tr>';
-  st.tasks.forEach(function(t,i){if(t.b)return;h+='<tr><td>'+(i+1)+'</td><td class="tname">'+DQU.esc(t.t||'')+'</td>';L.forEach(function(c){var x=t.c.indexOf(c.code)>=0;h+='<td class="'+(x?'x':'')+'">'+(x?'✓':'')+'</td>';});h+='</tr>';});
+  st.tasks.forEach(function(t,i){if(t.b||t.nc)return;h+='<tr><td>'+(i+1)+'</td><td class="tname">'+DQU.esc(t.t||'')+'</td>';L.forEach(function(c){var x=t.c.indexOf(c.code)>=0;h+='<td class="'+(x?'x':'')+'">'+(x?'✓':'')+'</td>';});h+='</tr>';});
   box.innerHTML=h+'</table>';
 }
+
+/* ---------------- additional items (owner 7 Dec 2026): optional sections after the timetable (and the project program),
+   before the appendices; each has a title, images and a text; the letters follow H (theoretical) or I (studio) ---------------- */
+function exLetter(i){return EXL[i+(studio?1:0)]||'Z';}
+function renderExtra(){var box=$('extraBox');box.innerHTML='';st.extra=st.extra||[];
+  st.extra.forEach(function(e,i){var key='ex_'+e.id;imgs[key]=imgs[key]||null;
+    var d=document.createElement('div');d.className='task exitem';
+    d.innerHTML='<div class="tn">'+exLetter(i)+'</div><div><div class="f" style="margin:0"><label>Title of section '+exLetter(i)+'</label><input type="text" data-x="t" placeholder="e.g. Field visit plan"></div>'+
+      '<div class="drop" tabindex="0" role="button" style="margin-top:10px"><b>Add an image</b> <span class="opt">(optional)</span> – click here or drop files<br><small>JPG or PNG · large images are reduced automatically</small></div><input type="file" accept="image/*" multiple hidden><div class="thumbs"></div>'+
+      '<div class="f" style="margin-top:10px"><label>Text under the image</label><textarea data-x="x" rows="4" style="min-height:90px"></textarea></div></div>'+
+      '<div class="tools"><button type="button" class="ib" data-a="up" aria-label="Move up">↑</button><button type="button" class="ib" data-a="down" aria-label="Move down">↓</button><button type="button" class="ib del" data-a="del" aria-label="Remove this item">✕</button></div>';
+    var ti=d.querySelector('[data-x=t]'),tx=d.querySelector('[data-x=x]');ti.value=e.t||'';tx.value=e.x||'';
+    ti.addEventListener('input',function(){e.t=ti.value;ti.classList.remove('invalid');saveSoon();checks();});
+    tx.addEventListener('input',function(){e.x=tx.value;saveSoon();checks();});
+    var drop=d.querySelector('.drop'),file=d.querySelector('input[type=file]'),th=d.querySelector('.thumbs');
+    function draw(){th.innerHTML='';(imgs[key]||[]).forEach(function(im,k){var t=document.createElement('div');t.className='thumb';t.innerHTML='<span class="ord">'+(k+1)+'</span><img alt=""><small></small><button type="button" aria-label="Remove image">✕</button>';
+      t.querySelector('img').src=im.preview;t.querySelector('small').textContent=im.name;t.querySelector('button').addEventListener('click',function(){imgs[key].splice(k,1);DQU.IDB.set(IKEY+key,imgs[key]);draw();checks();});th.appendChild(t);});}
+    function add(files){var list=[].filter.call(files,function(f){return /^image\//.test(f.type);});if(!list.length){toast('Please choose image files (JPG or PNG).');return;}
+      Promise.all(list.map(function(f){return DQU.readImage(f).catch(function(er){toast(er.message);return null;});})).then(function(r){imgs[key]=imgs[key]||[];r.forEach(function(x){if(x)imgs[key].push(x);});DQU.IDB.set(IKEY+key,imgs[key]);draw();checks();});}
+    drop.addEventListener('click',function(){file.click();});drop.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();file.click();}});
+    file.addEventListener('change',function(){add(file.files);file.value='';});
+    drop.addEventListener('dragover',function(ev){ev.preventDefault();drop.classList.add('over');});drop.addEventListener('dragleave',function(){drop.classList.remove('over');});
+    drop.addEventListener('drop',function(ev){ev.preventDefault();drop.classList.remove('over');add(ev.dataTransfer.files);});
+    if(imgs[key])draw();else DQU.IDB.get(IKEY+key).then(function(v){imgs[key]=v&&v.length?v:[];draw();checks();});
+    d.querySelector('.tools').addEventListener('click',function(ev){var a=ev.target.dataset.a;if(!a)return;
+      if(a==='del'){if((e.t||e.x||(imgs[key]||[]).length)&&!confirm('Remove section '+exLetter(i)+' and its images?'))return;st.extra.splice(i,1);delete imgs[key];DQU.IDB.set(IKEY+key,[]);}
+      if(a==='up'&&i>0)st.extra.splice(i-1,0,st.extra.splice(i,1)[0]);
+      if(a==='down'&&i<st.extra.length-1)st.extra.splice(i+1,0,st.extra.splice(i,1)[0]);
+      renderExtra();save();checks();});
+    box.appendChild(d);});}
+function exUsed(){return (st.extra||[]).filter(function(e){return String(e.t||'').trim()||String(e.x||'').trim()||(imgs['ex_'+e.id]||[]).length;});}
 
 /* ---------------- images ---------------- */
 function setupImages(Suf,key){
@@ -373,9 +419,9 @@ function problems(){
   if(!st.tasks.length)P.push(['Add the assessment tasks.','s4',null]);
   st.tasks.forEach(function(t,i){var m=[];
     if(!String(t.t).trim())m.push('the task name');
-    if(!String(t.wk).trim())m.push('the week');
+    if(!t.nw&&!String(t.wk).trim())m.push('the week');
     if(!(num(t.w)>0))m.push('the weight');
-    if(!t.b&&!t.c.length)m.push('the CLOs it measures');
+    if(!t.b&&!t.nc&&!t.c.length)m.push('the CLOs it measures');
     if(t.ai==='')m.push('the AI level');
     if(t.dec==='')m.push('the AI-use declaration');
     if(m.length)P.push(['Task '+(i+1)+': choose or enter '+(m.length>1?m.slice(0,-1).join(', ')+' and '+m[m.length-1]:m[0])+'.','s4',null]);});
@@ -384,11 +430,13 @@ function problems(){
   var unused=L.filter(function(c){return !used[c.code];}).map(function(c){return c.code;});
   if(st.tasks.length&&unused.length)W.push(['Not measured by any task: CLO '+unused.join(', ')+'. Check this is intended.','s4',null]);
   if(C.type==='Theoretical'&&st.tasks.length){var all=st.tasks.filter(function(t){return !t.b;}).map(function(t){return t.t.toLowerCase();}).join(' | ');
-    if(all.indexOf('mid')<0)W.push(['No midterm task found. Midterm and final exams are required in theoretical courses.','s4',null]);
-    if(all.indexOf('final')<0)W.push(['No final exam task found. Midterm and final exams are required in theoretical courses.','s4',null]);}
+    /* a reminder only (owner 7 Dec 2026): some theoretical courses, e.g. computer courses, have no midterm or final exam, as the regulations allow */
+    var miss=[];if(all.indexOf('mid')<0)miss.push('midterm');if(all.indexOf('final')<0)miss.push('final exam');
+    if(miss.length)W.push(['No task named “'+miss.join('” or “')+'” (the names of Table 2 are read). Theoretical courses normally have a midterm and a final exam; if your course has none (e.g. a computer course, as the regulations allow), continue: nothing else is affected.','s4',null]);}
   if(!C.fe)need('refs','Enter at least one reference.','s5');
   schProblems().forEach(function(t){P.push([t,'s6',null]);});
   if(studio&&!imgs.proj.length&&!String($('projText').value).trim())P.push(['Add the project program (images or text).','s7',null]);
+  exUsed().forEach(function(e){if(!String(e.t||'').trim())P.push(['Additional item '+exLetter(st.extra.indexOf(e))+': write its title (or remove the item).','s7x',null]);});
   if(imgs.signs.length<3)P.push(['Add at least 3 photos of signed student pages (now '+imgs.signs.length+').','s8',null]);
   else if(imgs.signs.length>12)P.push(['Add no more than 12 photos of signed student pages (now '+imgs.signs.length+'), to keep the file small.','s8',null]);
   return {P:P,W:W};
@@ -456,11 +504,23 @@ function taskWeek(wk){var ns=String(wk||'').match(/\d+/g);return ns?+ns[ns.lengt
 /* Submissions: each task of Table 2 goes to a teaching day of its week. The instructor chooses the day in the timetable
    (stored on the task as t.sd = 'Sun', 'Mon' …); until then the first teaching day of the week is used (6 Dec 2026). */
 function schSubs(rows){var byKey={},items={},days={},miss=[];rows.forEach(function(r){if(!teaching(r))return;(days[r.w]=days[r.w]||[]).push(r);});
-  st.tasks.forEach(function(t,i){if(!String(t.t||'').trim())return;var w=taskWeek(t.wk),txt=t.t.trim()+(num(t.w)>0?' – '+num(t.w)+'%'+(t.b?' bonus':''):'');
+  st.tasks.forEach(function(t,i){if(!String(t.t||'').trim()||t.nw)return;var w=taskWeek(t.wk),txt=t.t.trim()+(num(t.w)>0?' – '+num(t.w)+'%'+(t.b?' bonus':''):'');
     var D=w===null?null:days[w];if(!D||!D.length){miss.push(t.t.trim());return;}
     var r=D.filter(function(x){return x.day===t.sd;})[0]||D[0];
     (byKey[r.key]=byKey[r.key]||[]).push(txt);(items[r.key]=items[r.key]||[]).push({i:i,txt:txt,days:D.map(function(x){return x.day;}),day:r.day});});
   return {at:byKey,items:items,miss:miss};}
+/* pasting into the timetable (owner 7 Dec 2026): rows of a table copied from Word or Excel fill the rows of the timetable,
+   and the lines inside one cell (e.g. a list of points) stay together in one row. Lines copied without a table stay in the box. */
+function clipRows(cd){if(!cd)return null;var html=cd.getData('text/html')||'',tx=cd.getData('text')||'';
+  if(/<tr[\s>]/i.test(html)){var d=new DOMParser().parseFromString(html,'text/html'),out=[];
+    [].forEach.call(d.querySelectorAll('tr'),function(tr){var cells=[].map.call(tr.querySelectorAll('td,th'),function(td){
+        var c=td.cloneNode(true);[].forEach.call(c.querySelectorAll('br'),function(b){b.replaceWith('\n');});
+        [].forEach.call(c.querySelectorAll('p,li,div,h1,h2,h3,h4,h5,h6'),function(b){b.append('\n');});
+        return String(c.textContent||'').replace(/\u00a0/g,' ').split('\n').map(function(x){return x.replace(/[ \t]+/g,' ').trim();}).filter(Boolean).join('\n');});
+      if(cells.some(Boolean))out.push(cells);});
+    return out.length>1||(out.length===1&&out[0].length>1)?out:null;}
+  if(/\t/.test(tx.replace(/\r?\n$/,'')))return tx.replace(/\r/g,'').replace(/\n+$/,'').split('\n').map(function(l){return l.split('\t');});
+  return null;}
 function schRender(){var box=$('schBox');if(!box)return;schInit();var S=st.sch;
   var h='<div class="grid3"><div class="f"><label for="schStart">First day of the semester <span class="req">*</span></label><input type="date" id="schStart"><div class="hint" id="schStartHint"></div></div>'+
     '<div class="f"><label>Meeting days <span class="req">*</span></label><div class="chips" id="schDays"></div></div>'+
@@ -489,10 +549,10 @@ function schTable(){var el=$('schTab');if(!el)return;var S=st.sch,R=schRows();
   el.innerHTML=h;
   [].forEach.call(el.querySelectorAll('textarea[data-r]'),function(ta){var k=ta.dataset.r,f=ta.dataset.k,v=S.rows[k]||{};ta.value=v[f]||'';
     ta.addEventListener('input',function(){S.rows[k]=S.rows[k]||{};S.rows[k][f]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});
-    ta.addEventListener('paste',function(e){var tx=(e.clipboardData||window.clipboardData).getData('text');if(!/[\t\n]/.test(tx.replace(/\r?\n$/,'')))return;e.preventDefault();
-      var lines=tx.replace(/\r/g,'').replace(/\n+$/,'').split('\n'),keys=R.filter(teaching).map(function(r){return r.key;}),i0=keys.indexOf(k);
-      lines.forEach(function(line,j){var kk=keys[i0+j];if(!kk)return;var c=line.split('\t'),o=S.rows[kk]=S.rows[kk]||{};if(f==='p'){o.p=(c[0]||'').trim();if(c.length>1)o.a=(c[1]||'').trim();}else o.a=(c[0]||'').trim();});
-      save();schTable();checks();toast(lines.length+' row(s) pasted.');});});
+    ta.addEventListener('paste',function(e){var rows=clipRows(e.clipboardData||window.clipboardData);if(!rows)return;e.preventDefault();
+      var keys=R.filter(teaching).map(function(r){return r.key;}),i0=keys.indexOf(k);
+      rows.forEach(function(c,j){var kk=keys[i0+j];if(!kk)return;var o=S.rows[kk]=S.rows[kk]||{};if(f==='p'){o.p=(c[0]||'').trim();if(c.length>1)o.a=(c[1]||'').trim();}else o.a=(c[0]||'').trim();});
+      save();schTable();checks();toast(rows.length+' row(s) pasted.');});});
   [].forEach.call(el.querySelectorAll('select[data-sd]'),function(sel){sel.addEventListener('change',function(){var t=st.tasks[+sel.dataset.sd];if(t){t.sd=sel.value;save();schTable();checks();}});});
   [].forEach.call(el.querySelectorAll('[data-vac]'),function(cb){cb.addEventListener('change',function(){var w=cb.dataset.vac;if(cb.checked)S.vac[w]=S.vac[w]||'';else delete S.vac[w];save();schTable();checks();});});
   [].forEach.call(el.querySelectorAll('[data-vn]'),function(inp){var w=inp.dataset.vn;inp.value=S.vac[w]||'';inp.addEventListener('input',function(){S.vac[w]=inp.value;saveSoon();checks();});});
@@ -548,8 +608,8 @@ function generate(){
       });
       // Table 2 – tasks
       DQU.cloneRows(root,'{{AN}}',st.tasks,function(row,t,i){
-        DQU.setToken(row,'{{AN}}',String(i+1));DQU.setToken(row,'{{AT}}',t.t.trim());DQU.setToken(row,'{{AK}}',t.wk.trim());
-        DQU.setToken(row,'{{AW}}',num(t.w)+'%'+(t.b?' (bonus)':''));DQU.setToken(row,'{{AC}}',t.b?'Bonus – not in any CLO':t.c.join(', '));DQU.setToken(row,'{{AL}}',t.ai);DQU.setToken(row,'{{AD}}',t.dec);});
+        DQU.setToken(row,'{{AN}}',String(i+1));DQU.setToken(row,'{{AT}}',t.t.trim());DQU.setToken(row,'{{AK}}',t.nw?'Whole semester':String(t.wk||'').trim());
+        DQU.setToken(row,'{{AW}}',num(t.w)+'%'+(t.b?' (bonus)':''));DQU.setToken(row,'{{AC}}',t.b?'Bonus – not in any CLO':(t.nc?'Not in any CLO':t.c.join(', ')));DQU.setToken(row,'{{AL}}',t.ai);DQU.setToken(row,'{{AD}}',t.dec);});
       // text sections
       if(C.fe){
         // cover subtitle of the theoretical template, adapted for training courses
@@ -565,7 +625,7 @@ function generate(){
       // matrix
       // CLOs & Assignments Matrix: one row per assessment task (number and name), one column per CLO
       var hdr=['No.','Assessment task'].concat(L.map(function(c){return c.code;}));
-      var rows=[hdr].concat(st.tasks.map(function(t,i){return t.b?null:[String(i+1),t.t.trim()].concat(L.map(function(c){return t.c.indexOf(c.code)>=0?'✓':'';}));}).filter(Boolean));
+      var rows=[hdr].concat(st.tasks.map(function(t,i){return (t.b||t.nc)?null:[String(i+1),t.t.trim()].concat(L.map(function(c){return t.c.indexOf(c.code)>=0?'✓':'';}));}).filter(Boolean));
       var nC=Math.max(L.length,1), colW=Math.max(430,Math.min(700,Math.floor(5200/nC))), taskW=9800-560-colW*nC;
       var widths=[560,Math.max(2400,taskW)].concat(L.map(function(){return colW;}));
       var mtab=DQU.table(doc,widths,rows,{leftCols:[1],tintCols:[0,1],boldCols:[0]});
@@ -579,6 +639,32 @@ function generate(){
         nodes=nodes.concat(DQU.textParagraphs(root,token,note||''));
         DQU.replacePar(root,token,nodes);
       }
+      // additional items: new lettered sections before Appendix A, with their own contents entries (7 Dec 2026, owner)
+      (function(){var EX=exUsed();if(!EX.length)return;
+        function txt(p){return DQU.els(p,'t').map(function(t){return t.textContent;}).join('').trim();}
+        function sty(p){var ps=DQU.els(p,'pStyle')[0];return ps?(ps.getAttributeNS(DQU.W,'val')||ps.getAttribute('w:val')):'';}
+        var P=DQU.els(root,'p'),hApp=P.filter(function(p){return sty(p)==='Heading1'&&/^Appendix A/.test(txt(p));})[0],
+            hModel=P.filter(function(p){return sty(p)==='Heading1'&&/^H\. /.test(txt(p));})[0],
+            tocApp=P.filter(function(p){return /^TOC1$/.test(sty(p))&&/^Appendix A/.test(txt(p));})[0];
+        if(!hApp||!hModel)throw new Error('The appendix heading of the template could not be found.');
+        var anchor=hApp,pv=hApp.previousSibling;
+        while(pv&&pv.localName==='p'&&!txt(pv)&&DQU.els(pv,'br').some(function(b){return (b.getAttributeNS(DQU.W,'type')||b.getAttribute('w:type'))==='page';})){anchor=pv;pv=pv.previousSibling;}
+        var model=DQU.closest(DQU.tokenT(root,'{{P:SCHEDULE}}'),'p');
+        EX.forEach(function(e,n){var L=exLetter(st.extra.indexOf(e)),title=L+'. '+String(e.t).trim(),bm='_TocDQU_X'+(n+1),bid=String(800+n);
+          var h=hModel.cloneNode(true);['bookmarkStart','bookmarkEnd'].forEach(function(t){DQU.els(h,t).forEach(function(x){x.parentNode.removeChild(x);});});
+          DQU.els(h,'pageBreakBefore').forEach(function(x){x.parentNode.removeChild(x);});
+          var ts=DQU.els(h,'t');ts[0].textContent=title;ts[0].setAttribute('xml:space','preserve');ts.slice(1).forEach(function(t){var r=DQU.closest(t,'r');if(r&&r.parentNode)r.parentNode.removeChild(r);});
+          var bs=doc.createElementNS(DQU.W,'w:bookmarkStart');bs.setAttributeNS(DQU.W,'w:id',bid);bs.setAttributeNS(DQU.W,'w:name',bm);
+          var be=doc.createElementNS(DQU.W,'w:bookmarkEnd');be.setAttributeNS(DQU.W,'w:id',bid);var hp=DQU.els(h,'pPr')[0];h.insertBefore(bs,hp?hp.nextSibling:h.firstChild);h.appendChild(be);
+          var nodes=[h];(imgs['ex_'+e.id]||[]).forEach(function(im){nodes.push(pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6200000,7800000));});
+          if(String(e.x||'').trim())nodes=nodes.concat(DQU.textParagraphs(root,'{{P:SCHEDULE}}',e.x));
+          nodes.forEach(function(x){anchor.parentNode.insertBefore(x,anchor);});
+          if(tocApp){var te=tocApp.cloneNode(true),tt=DQU.els(te,'t');tt[0].textContent=title;
+            DQU.els(te,'hyperlink').forEach(function(hl){hl.setAttributeNS(DQU.W,'w:anchor',bm);});
+            DQU.els(te,'instrText').forEach(function(it){it.textContent=it.textContent.replace(/PAGEREF\s+\S+/,'PAGEREF '+bm);});
+            tocApp.parentNode.insertBefore(te,tocApp);}});
+        // the last image of a section keeps its caption-less text with it; images without text need no chain
+      })();
       DQU.replacePar(root,'{{P:SCHEDULE}}',[schWord(doc)].concat(DQU.textParagraphs(root,'{{P:SCHEDULE}}',st.schedText||'')));
       if(studio) block('{{P:PROJECT}}',imgs.proj,st.projText);
       // signed samples: one per page, as large as the page allows, proportions kept, so the names and signatures can be read (6 Dec 2026)
@@ -610,9 +696,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071430"></script>
+<script src="assets/watch.js?v=202612071700"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071430"></script>
-<script src="assets/update.js?v=202612071430"></script>
+<script src="assets/a11y.js?v=202612071700"></script>
+<script src="assets/update.js?v=202612071700"></script>
 </body>
 </html>
