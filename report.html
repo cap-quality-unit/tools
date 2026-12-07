@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071330">
+<link rel="stylesheet" href="assets/gen.css?v=202612071430">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -44,6 +44,12 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 .clor.met{box-shadow:inset 4px 0 0 var(--teal)}
 .grph{margin:18px 0 8px;font-weight:800;color:var(--navy);font-size:15px}
 .grph:first-child{margin-top:0}
+.jumpbar{text-align:right;margin:0 0 8px}
+.grph .jumpbar{margin:0}
+.jumpbar[hidden]{display:none}
+.grph.jmp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#s3{scroll-margin-top:calc(var(--hdr) + 16px)}
+#caMarksH{scroll-margin-top:calc(var(--hdr) + 40px)}
 .rowsed table{width:100%;border-collapse:collapse}
 .rowsed th{background:var(--navy);color:#fff;font-size:12.5px;text-align:left;padding:8px 10px}
 .rowsed td{border:1px solid var(--line);padding:6px;vertical-align:top}
@@ -113,7 +119,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071330">
+<link rel="stylesheet" href="assets/header.css?v=202612071430">
 </head>
 <body>
 
@@ -211,6 +217,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <input type="file" id="fdmPick" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
 </div>
 <div class="fdmmsg" id="fdmMsg" hidden></div>
+<div class="jumpbar"><button class="btn btn-line btn-sm" type="button" id="goMarks">Go to Students and marks ↓</button></div>
 <div id="cloEdit"></div>
 <div id="clos"></div>
 <div class="part" style="margin-top:22px">
@@ -269,9 +276,9 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612071330"></script>
-<script src="assets/docxfill.js?v=202612071330"></script>
-<script src="assets/cloengine.js?v=202612071330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612071430"></script>
+<script src="assets/docxfill.js?v=202612071430"></script>
+<script src="assets/cloengine.js?v=202612071430"></script>
 <script>
 (function(){
 'use strict';
@@ -428,6 +435,11 @@ function init(){
   $('fdmPick').addEventListener('change',function(){var f=$('fdmPick').files[0];$('fdmPick').value='';if(f)readFdm(f);});
   $('genBtn').addEventListener('click',generate);
   document.querySelector('.rail .gen').addEventListener('click',function(){$('sGen').scrollIntoView();});
+  // jump to the marks table to fill it, and back (owner 7 Dec)
+  $('goMarks').addEventListener('click',function(){var h=$('caMarksH');if(!h){$('caBox').scrollIntoView({behavior:'smooth',block:'start'});return;}
+    h.scrollIntoView({behavior:'smooth',block:'start'});
+    var inp=Array.prototype.filter.call(document.querySelectorAll('#caGrid input'),function(x){return !x.value;})[0]||document.querySelector('#caGrid input');
+    if(inp)setTimeout(function(){try{inp.focus({preventScroll:true});}catch(e){}},600);});
   $('clearBtn').addEventListener('click',function(){if(confirm('Clear everything you entered for '+C.code+' on this page, images included? This cannot be undone.')){try{localStorage.removeItem(KEY);}catch(e){} DQU.IDB.clearPrefix(IKEY).then(function(){location.reload();});}});
   buildGrades();
   var boxKeys=[].map.call(document.querySelectorAll('[data-fig]'),function(b){return b.dataset.fig;});
@@ -590,6 +602,7 @@ function renderCloEdit(){var box=$('cloEdit');box.innerHTML='';if(C.locked)retur
 function renderClos(keepEdit){
   if(!keepEdit) renderCloEdit();
   var P=planInfo(); $('planSrc').textContent=P.src;
+  var jb=document.querySelector('.jumpbar');if(jb&&jb.parentNode!==$('s3'))$('s3').insertBefore(jb,$('cloEdit'));
   var box=$('clos');box.innerHTML='';var L=cloList();
   if(!L.length){box.innerHTML='<div class="hint">The CLOs appear here once they are entered.</div>';}
   var groups=[['1','Knowledge and understanding'],['2','Skills'],['3','Values, autonomy and responsibility']];
@@ -631,6 +644,7 @@ function renderClos(keepEdit){
         if(lo&&st.com[c.c]!==COM_BELOW[0]){st.com[c.c]=COM_BELOW[0];fillCs();}cs.disabled=lo;}
       mark(); box.appendChild(d);});
   });
+  var fg=box.querySelector('.grph');if(jb&&fg){fg.classList.add('jmp');fg.appendChild(jb);}
   save(); g1Preview(); if(ROWDRAW.PLAN)planSoon();
   if(!keepEdit&&$('caBox')){caRender();indRender();}
   g34Preview();
@@ -722,6 +736,7 @@ function caRender0(){var box=$('caBox');if(!box||!st)return;caInitData();box.inn
   if(combined){var mn=document.createElement('div');mn.className='fdmmsg '+(st.ca&&st.ca.merged?'ok':'bad');mn.style.margin='0 0 10px';
     mn.textContent=st.ca&&st.ca.merged?('From the two section reports loaded in section 1: '+st.ca.merged.M.file+' ('+st.ca.merged.M.n+' students) and '+st.ca.merged.F.file+' ('+st.ca.merged.F.n+' students). The table below holds the students of both sections; the CLO level of the combined report is the mean of the two section levels (last row).'):'Load the male and female section reports in section 1 (Course and instructor); this part is filled from them.';box.appendChild(mn);}
   else{caItemsUI(box);caGridUI(box);}
+  var gm=$('goMarks');if(gm)gm.closest('.jumpbar').hidden=combined;
   var res=document.createElement('div');res.id='caRes';box.appendChild(res);
   var dl=document.createElement('div');dl.className='dl';dl.innerHTML='<button class="btn btn-navy btn-sm" type="button" id="caXls">⬇ Download the CLO Excel file</button>';box.appendChild(dl);
   dl.querySelector('button').addEventListener('click',caDownload);
@@ -782,7 +797,8 @@ function caItemsUI(box){var it=st.ca.items,codes=caCodes(),G=caGroups();
   var hn=document.createElement('div');hn.className='hint';hn.innerHTML='An item measured in several CLOs counts in each of them, as in the CLO sheet. <b>✂ Split</b> a stage into its parts when the parts measure different CLOs (for example the final submission into Q1 … Q7): every part gets its own max mark, CLOs and marks, as in the right part of the CLO sheet. The parts may add up to more than the stage mark (for example a final marked out of 105): the CLO weights use the max marks exactly as entered, as in the CLO sheet. <b>Bonus</b> marks are recorded but not counted in any CLO. Press <b>B</b> beside an item to make it a bonus (its CLOs are removed), and press it again to count it in the CLOs.';box.appendChild(hn);}
 function caHead(){var tr=document.querySelector('#caGrid tr');if(!tr)return;var th=tr.querySelectorAll('th.it');st.ca.items.forEach(function(x,i){if(!th[i])return;th[i].classList.toggle('bn',!!x.b);th[i].innerHTML=(x.p?'<span class="grpn">'+DQU.esc(x.p.n)+'</span>':(x.b?'<span class="grpn">Bonus</span>':''))+DQU.esc(x.n||('Item '+(i+1)))+'<small>/ '+DQU.esc(x.max||'?')+'</small>';});}
 function caGridUI(box){var it=st.ca.items,S=st.ca.students;
-  var h=document.createElement('div');h.className='grph';h.textContent='Students and marks';box.appendChild(h);
+  var h=document.createElement('div');h.className='grph jmp';h.id='caMarksH';h.innerHTML='<span>Students and marks</span><button class="btn btn-line btn-sm" type="button" id="goClos">↑ Back to 3. Course learning outcomes</button>';box.appendChild(h);
+  h.querySelector('#goClos').addEventListener('click',function(){$('s3').scrollIntoView({behavior:'smooth',block:'start'});});
   var hs=document.createElement('div');hs.className='hint';hs.textContent='This table also fills section B (total grades of all students) of the Assessment Record, in its own generator.';box.appendChild(hs);
   var wrap=document.createElement('div');wrap.className='cagrid';var t=document.createElement('table');t.id='caGrid';
   var hr='<tr><th style="width:44px">No.</th><th class="nm">Student name</th><th class="idc">University ID</th>'+it.map(function(){return '<th class="it"></th>';}).join('')+'<th style="width:40px"></th></tr>';
@@ -1276,9 +1292,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071330"></script>
+<script src="assets/watch.js?v=202612071430"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071330"></script>
-<script src="assets/update.js?v=202612071330"></script>
+<script src="assets/a11y.js?v=202612071430"></script>
+<script src="assets/update.js?v=202612071430"></script>
 </body>
 </html>
