@@ -867,6 +867,7 @@ function caMarksUI(box){var d=document.createElement('div');d.className='marksio
   box.appendChild(d);}
 function caMarksName(){return DQU.fileName(C,'Marks',st.section,'.xlsx');}
 function caMarksDownload(){var z=CLOE.buildMarksXlsx(JSZip,{code:C.code,sem:DQU.semesterNow(),title:C.code+' '+(C.title||'')+' · Semester '+DQU.semesterNow()+' · '+(st.section==='Female'?'Female':'Male')+' · Marks sheet (Course Report generator)'},st.ca.items,caStudents());
+  Object.keys(z.files).forEach(function(n){if(z.files[n].dir)delete z.files[n];}); /* no folder entries: OneDrive previews refuse them */
   z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}).then(function(b){DQU.download(b,caMarksName());toast('Downloaded '+caMarksName()+'.');});}
 function caMarksMsg(kind,html){var m=$('caMarksMsg');if(m)m.innerHTML='<div class="fdmmsg '+kind+'" style="margin:10px 0 0">'+html+'</div>';}
 function caMarksUpload(f){
@@ -982,6 +983,7 @@ function caXlsxBlob(){var D=caCloData(),S=caStudents(),bx=[];st.ca.items.forEach
   var bonus=bx.length?{items:bx.map(function(i){return {n:st.ca.items[i].n,max:st.ca.items[i].max,nc:!!st.ca.items[i].nc};}),marks:S.map(function(s){return bx.map(function(i){return s.m[i];});})}:null;
   var z=CLOE.buildXlsx(JSZip,{code:C.code,title:C.title,sem:DQU.semesterNow(),section:caSectionCode(),stamp:DQU.STAMP,ind:st.ind||{},bonus:bonus,mf:MG()?{M:MG().actM,F:MG().actF}:null,levels:function(v){return LEVELS[levelOf(v)][0];}},
     D.items,D.students,caCodes(),caPlos());
+  Object.keys(z.files).forEach(function(n){if(z.files[n].dir)delete z.files[n];}); /* no folder entries: OneDrive previews refuse them */
   return z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
 function caDownload(){if(caProblems().length){toast('Complete the CLO assessment first.');return;}
   caXlsxBlob().then(function(b){var name=DQU.fileName(C,'CLOs',st.section,'.xlsx');DQU.download(b,name);toast('Downloaded '+name+'.');});}
