@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071900">
-<link rel="stylesheet" href="assets/streams.css?v=202612071900">
-<link rel="stylesheet" href="assets/header.css?v=202612071900">
+<link rel="stylesheet" href="assets/gen.css?v=202612091100">
+<link rel="stylesheet" href="assets/streams.css?v=202612091100">
+<link rel="stylesheet" href="assets/header.css?v=202612091100">
 </head>
 <body>
 <header id="top">
@@ -106,9 +106,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612071900"></script>
-<script src="assets/docxfill.js?v=202612071900"></script>
-<script src="assets/streams.js?v=202612071900"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091100"></script>
+<script src="assets/docxfill.js?v=202612091100"></script>
+<script src="assets/streams.js?v=202612091100"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -134,7 +134,12 @@ function members(){if(!CUR)return [];var s=CUR.stream;return [s.supervisor].conc
 function needsF2(r){return !r.nt&&(r.v==='minor'||r.v==='major');}
 function nextSem(s){if(s==='TEST')return 'TEST';return s.slice(2)==='1'?s.slice(0,2)+'2':String(+s.slice(0,2)+1)+'1';}
 /* the instructor: the reviewer's edit, else the streams file, else the Course Report (or Form 5) of the folder */
-function repInst(c){var n=[];(st&&st.recs||[]).forEach(function(x){if(x.code===c.code&&x.inst&&n.indexOf(x.inst)<0)n.push(x.inst);});return n.join('; ');}
+/* every name once (9 Dec 2026): the names of all the files of the course in the folder, each list split and repeats dropped
+   (a name written twice, or with one or two letters different, is kept once) */
+function repInst(c){var L=(st&&st.recs||[]).filter(function(x){return x.code===c.code&&x.inst;});L.sort(function(a,b){return (a.sec==='MF'?1:0)-(b.sec==='MF'?1:0);});
+  return DQU.names.apply(null,L.map(function(x){return x.inst;})).join(', ');}
+/* the course coordinator: from the Course Report (combined first), else Form 5 */
+function coordOf(c){var L=(st&&st.recs||[]).filter(function(x){return x.code===c.code&&x.coord;});L.sort(function(a,b){return (a.sec==='MF'?0:1)-(b.sec==='MF'?0:1)||(a.kind==='Report'?0:1)-(b.kind==='Report'?0:1);});return L.length?DQU.names(L[0].coord)[0]||'':'';}
 function instOf(c){var r=st.rows[c.code];return String(r.inst||c.instText||repInst(c)||'').trim();}
 function taughtCourses(){return CUR.courses.filter(function(c){return !st.rows[c.code].nt;});}
 
@@ -394,7 +399,7 @@ function problems(){var P1=[],P2=[],P3=[],W=[];
   return {P1:P1,P2:P2,P3:P3,P:P1.concat(P2,P3),W:W};}
 function checks(){if(!st||!CUR)return;var r=problems(),ul=$('checks');ul.innerHTML='';
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can make the forms.';ul.appendChild(li);}
-  r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView({block:'center'});});li.appendChild(a);ul.appendChild(li);});
+  r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){DQU.goTo(p[1],p[2],p[3]);});li.appendChild(a);ul.appendChild(li);});
   var done=[!r.P1.length,!r.P1.length&&!r.P2.length,!r.P3.length&&!!st.comp,!!st.made];
   [].forEach.call($('stepper').querySelectorAll('a'),function(a,i){a.classList.toggle('ok',done[i]);});
   var fb=$('f2Btn');if(fb){var f2p=[];CUR.courses.forEach(function(c){if(needsF2(st.rows[c.code]))courseProblems(c,f2p);});fb.disabled=false;$('f2Hint').textContent=f2p.length?'To make Form 2: '+f2p.map(function(p){return p[0];}).join(' '):'';fb.dataset.bad=f2p.length?'1':'';}
@@ -425,7 +430,8 @@ function form1(){var b=base(),revs=[];taughtCourses().forEach(function(c){var r=
   },['StreamForm1',SR.PLAN[CUR.pp],String(CUR.stream.no),CUR.sem],'Form 1 – '+b.label+' – '+CUR.pp+' – '+CUR.sem,st.who,snap());}
 function form2(c){var b=base(),r=st.rows[c.code],fx=r.fx.filter(function(x){return String(x.f||'').trim();}),cl=closedOn(r);
   return SR.make('stream_form2.docx',function(root){
-    [b.label,c.code+' / '+c.title,instOf(c),b.prog+' / '+b.dept,b.ay+' / '+b.sem,r.rev,nice(st.rdate)].forEach(function(v,i){DQU.setToken(root,'{{CV:'+i+'}}',v);});
+    [b.label,c.code+' / '+c.title,DQU.names(instOf(c)).join(', '),b.prog+' / '+b.dept,b.ay+' / '+b.sem,r.rev,nice(st.rdate)].forEach(function(v,i){DQU.setToken(root,'{{CV:'+i+'}}',v);});
+    DQU.setToken(root,'{{CV:CO}}',coordOf(c)||'–');
     DQU.cloneRows(root,'{{R:FD:0}}',fx,function(row,x){[x.comp,x.f,x.a,EVID,x.due||'Next resubmission'].forEach(function(v,j){DQU.setToken(row,'{{R:FD:'+j+'}}',String(v).replace(/\s*\n\s*/g,' ').trim());});
       SR.boxesIn(row,'CL',function(l){return l===(cl?'Closed':'Open');});});
     SR.boxes(root,'REC',function(l){return (r.v==='minor'&&/^Minor/.test(l))||(r.v==='major'&&/^Major/.test(l))||(cl&&/^Corrections have been completed/.test(l));});
@@ -468,7 +474,7 @@ function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();to
 })();
 
 </script>
-<script src="assets/a11y.js?v=202612071900"></script>
-<script src="assets/update.js?v=202612071900"></script>
+<script src="assets/a11y.js?v=202612091100"></script>
+<script src="assets/update.js?v=202612091100"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071900">
+<link rel="stylesheet" href="assets/gen.css?v=202612091100">
 <style>
 .slot{background:#fff;border:1px solid var(--line);padding:10px 12px;margin-bottom:10px}
 .slot.need{border-color:#E7B4AE;box-shadow:inset 4px 0 0 var(--red)}
@@ -37,7 +37,7 @@
 .size.warn b{color:var(--red)}
 @media (max-width:760px){.act .g2{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071900">
+<link rel="stylesheet" href="assets/header.css?v=202612091100">
 </head>
 <body>
 
@@ -126,13 +126,13 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612071900"></script>
-<script src="assets/docxfill.js?v=202612071900"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091100"></script>
+<script src="assets/docxfill.js?v=202612091100"></script>
 <script>
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var C=null, KEY='', IKEY='', st=null, imgs={}, planC=false, interior=false;
+var C=null, KEY='', IKEY='', SEC='', st=null, imgs={}, planC=false, interior=false;
 // size limits: DQU.SIZE (the submission flow reads every file; 6 Dec 2026)
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},2800);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
@@ -145,8 +145,10 @@ function pick(d){var q=new URLSearchParams(location.search);if(!q.get('c'))retur
 fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   C=pick(d); if(!C){$('nocourse').hidden=false;return;}
   planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp);
-  KEY='dqu_act|'+C.pp+'|'+C.code; IKEY='dqu_aimg|'+C.pp+'|'+C.code+'|'; DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY});
-  init();
+  /* each section keeps its own entries in this browser (9 Dec 2026) */
+  DQU.secMigrate('dqu_act','dqu_aimg',C.pp,C.code).then(function(){SEC=DQU.secStart('dqu_act',C.pp,C.code,false);KEY=DQU.secKey('dqu_act',C.pp,C.code,SEC);IKEY=DQU.secImgKey('dqu_aimg',C.pp,C.code,SEC);
+    DQU.prefill({kind:'dqu_act',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_act',C.pp,C.code,x);}});
+    init();});
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
 function init(){
@@ -158,11 +160,13 @@ function init(){
   var saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
   st=saved||{section:'',none:false,acts:[]}; st.acts=st.acts||[];
   if(saved) setTimeout(function(){toast('Your saved entries for '+C.code+' were restored.');},600);
-  var me={}; try{var f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');if(f&&f.section&&!st.section)st.section=f.section;}catch(e){}
+  if(planC&&SEC)st.section=SEC;
   (planC?[['','Choose…'],['Male','Male (M)'],['Female','Female (F)']]:[[interior?'Female':'Male',interior?'Female (F)':'Male (M)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];$('section').appendChild(e);});
   if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
   $('section').value=st.section||'';
-  $('section').addEventListener('change',function(){st.section=$('section').value;$('section').classList.remove('invalid');save();checks();});
+  $('section').addEventListener('change',function(){var nw=$('section').value;$('section').classList.remove('invalid');
+    if(DQU.secGo({kind:'dqu_act',ikind:'dqu_aimg',pp:C.pp,code:C.code,st:st,key:KEY,ikey:IKEY,save:save,nw:nw}))return;
+    if(!nw){$('section').value=st.section||'';return;}st.section=nw;save();checks();});
   $('noneBox').checked=!!st.none;
   $('noneBox').addEventListener('change',function(){if($('noneBox').checked&&st.acts.some(function(a){return a.name||a.desc||(imgs[a.id]||[]).length;})&&!confirm('Tick “no student activities”? The activities you entered stay on the page but do not go into the file.')){$('noneBox').checked=false;return;}
     st.none=$('noneBox').checked;render();save();checks();});
@@ -220,7 +224,7 @@ function problems(){var P=[],W=[];
   return {P:P,W:W};}
 function checks(){var r=problems(),ul=$('checks');ul.innerHTML='';
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate the file.';ul.appendChild(li);}
-  r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView();if(p[2]&&$(p[2]))$(p[2]).classList.add('invalid');});li.appendChild(a);ul.appendChild(li);});
+  r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){DQU.goTo(p[1],p[2],p[3]);});li.appendChild(a);ul.appendChild(li);});
   var bad={};r.P.forEach(function(p){bad[p[1]]=1;});
   [].forEach.call(document.querySelectorAll('#rail a'),function(a){var id=a.getAttribute('href').slice(1);if(id!=='sGen')a.classList.toggle('ok',!bad[id]);});return r;}
 function buildRail(){var ol=$('rail');[].forEach.call(document.querySelectorAll('#form > section'),function(s,i){var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;
@@ -238,7 +242,7 @@ function niceDate(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return 
 function generate(){
   var r=checks(); if(r.P.length){$('sGen').scrollIntoView();toast('Please complete the items marked in red first.');return;}
   var btn=$('genBtn'); btn.disabled=true; btn.textContent='Making the file…';
-  fetch('assets/templates/activities.docx').then(function(x){if(!x.ok)throw new Error('The template could not be downloaded.');return x.arrayBuffer();})
+  fetch('assets/templates/activities.docx',{cache:'no-cache'}).then(function(x){if(!x.ok)throw new Error('The template could not be downloaded.');return x.arrayBuffer();})
   .then(function(b){return JSZip.loadAsync(b);}).then(function(zip){
     var pkg=new DQU.Package(zip), sem=DQU.semesterNow(), sec=st.section;
     return Promise.all([zip.file('word/document.xml').async('string'),pkg.open(),zip.file('word/styles.xml').async('string')]).then(function(res){
@@ -292,7 +296,7 @@ function generate(){
     });
   }).then(function(blob){
     if(blob.size>DQU.SIZE.maxMB*1048576)toast('The file is '+(blob.size/1048576).toFixed(1)+' MB, more than the '+DQU.SIZE.maxMB+' MB the submission system can check. Remove some photos and generate again.');
-    var name=C.code+'_Activities.docx'; DQU.download(blob,name);
+    var name=DQU.fileName(C,'Activities',st.section,'.docx'); DQU.download(blob,name);
     var d=$('done'); d.innerHTML='<b style="color:var(--navy)">Your file is ready: '+DQU.esc(name)+' ('+(blob.size/1048576).toFixed(1)+' MB)</b><br>Check it in Word (choose Yes if Word asks to update the fields), then upload it as <b>Student Activities</b> when you submit your course files.';
     d.classList.add('on'); toast('Downloaded '+name);
   }).catch(function(e){toast('The file could not be made: '+e.message);console.error(e);})
@@ -300,10 +304,10 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071900"></script>
+<script src="assets/watch.js?v=202612091100"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071900"></script>
-<script src="assets/update.js?v=202612071900"></script>
+<script src="assets/a11y.js?v=202612091100"></script>
+<script src="assets/update.js?v=202612091100"></script>
 </body>
 </html>
 

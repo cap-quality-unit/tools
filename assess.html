@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071900">
+<link rel="stylesheet" href="assets/gen.css?v=202612091100">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -51,7 +51,7 @@
 .opt{font-size:13px;font-weight:600;color:var(--text-2)}
 .size{margin-top:10px;font-size:14px;color:var(--text-2)}.size b{color:var(--navy)}.size.warn b{color:var(--red)}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071900">
+<link rel="stylesheet" href="assets/header.css?v=202612091100">
 </head>
 <body>
 
@@ -163,13 +163,13 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612071900"></script>
-<script src="assets/docxfill.js?v=202612071900"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091100"></script>
+<script src="assets/docxfill.js?v=202612091100"></script>
 <script>
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var C=null, KEY='', IKEY='', st=null, imgs={}, planC=false, interior=false, kind='theo';
+var C=null, KEY='', IKEY='', SEC='', st=null, imgs={}, planC=false, interior=false, kind='theo';
 var LEVELS=[['h','High pass'],['m','Mid pass'],['l','Low pass']];
 var TYPES={
   theo:{list:['Midterm exam','Final exam','Quiz','Assignment','Report / Research','Presentation','Other'],must:['Midterm exam','Final exam'],
@@ -201,15 +201,18 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
   C=pick(d); if(!C){$('nocourse').hidden=false;return;}
   planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp);
   kind=C.fe?'fe':(C.type==='Theoretical'?'theo':'studio');
-  KEY='dqu_assess|'+C.pp+'|'+C.code; IKEY='dqu_img|'+C.pp+'|'+C.code+'|'; DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY});
-  init();
+  /* each section keeps its own entries in this browser (9 Dec 2026); the plan follows the FDM of the same section */
+  DQU.secMigrate('dqu_assess','dqu_img',C.pp,C.code).then(function(){SEC=DQU.secStart('dqu_assess',C.pp,C.code,false);if(!SEC&&planC)SEC=DQU.secStart('dqu_fdm',C.pp,C.code,false);
+    KEY=DQU.secKey('dqu_assess',C.pp,C.code,SEC);IKEY=DQU.secImgKey('dqu_img',C.pp,C.code,SEC);
+    DQU.prefill({kind:'dqu_assess',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_assess',C.pp,C.code,x);}});
+    init();});
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
 function cloCodes(){
   if(C.locked) return C.clos.map(function(c){return String(c.c);});
   if(st&&st.fdmClos&&st.fdmClos.length) return st.fdmClos.slice();
   // course without a specification: the CLOs the instructor entered in the FDM generator, if any
-  try{var f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');
+  try{var f=DQU.fdmGet(C.pp,C.code,(st&&st.section)||SEC||'Male');
     if(f&&f.clos){var out=[];[['K','1'],['S','2'],['V','3']].forEach(function(G){var n=0;f.clos.forEach(function(c){if(c.g===G[0]&&String(c.t||'').trim()){n++;out.push(G[1]+'.'+n);}});});return out;}}catch(e){}
   return [];
 }
@@ -231,7 +234,7 @@ function init(){
   $('planHelp').textContent='Table 1 of the Assessment Record; every work keeps its number in both files. Choose the type of each work and how it is marked.';
   $('typeLegend').textContent=TYPES[kind].label;
   var saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  var fNow=null; try{fNow=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
+  var fNow=DQU.fdmGet(C.pp,C.code,SEC||'Male');
   function fdmSig(f){return f&&f.tasks?JSON.stringify(f.tasks.map(function(t){return [cleanName(t.t),cleanWeek(t.wk),String(t.w||''),(t.c||[]).join(','),!!t.b,!!t.nc,!!t.nw];})):'';}
   var synced=0;
   if(saved){ st=saved;
@@ -246,17 +249,19 @@ function init(){
   else {
     st={section:'',works:[]};
     // RULE: the plan is entered once – take it from your FDM entries for this course, otherwise from the specification
-    var f=null; try{f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
+    var f=DQU.fdmGet(C.pp,C.code,SEC||'Male');
     if(f&&f.tasks&&f.tasks.length){ st.fdmSig=fdmSig(f); st.works=f.tasks.map(function(t){var ty=t.b?'':guessType(t.t);return {id:uid(),t:cleanName(t.t),type:ty,wk:t.nw?'Whole semester':cleanWeek(t.wk),w:t.w||'',c:t.b||t.nc?[]:(t.c||[]).slice(),b:!!t.b,nc:!!t.nc&&!t.b,mode:ty?(paperType(ty)?'paper':'form'):''};}); st.from='fdm'; }
     else { st.works=C.plan.map(function(p){var ty=guessType(p.w);return {id:uid(),t:cleanName(p.w),type:ty,wk:cleanWeek(p.wk),w:String(p.pct==null?'':p.pct),c:[],mode:ty?(paperType(ty)?'paper':'form'):''};}); st.from=C.plan.length?'spec':''; }
-    if(f&&f.section) st.section=f.section;
   }
+  if(planC&&SEC)st.section=SEC;
   if(st.from==='fdm'&&!saved) setTimeout(function(){toast('The plan was taken from your FDM entries for '+C.code+'.');},1400);
   // section
   (planC?[['','Choose…'],['Male','Male (M)'],['Female','Female (F)']]:[[interior?'Female':'Male',interior?'Female (F)':'Male (M)']]).forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];$('section').appendChild(e);});
   if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
   $('section').value=st.section||'';
-  $('section').addEventListener('change',function(){st.section=$('section').value;$('section').classList.remove('invalid');save();drawMarks();checks();});
+  $('section').addEventListener('change',function(){var nw=$('section').value;$('section').classList.remove('invalid');
+    if(DQU.secGo({kind:'dqu_assess',ikind:'dqu_img',pp:C.pp,code:C.code,st:st,key:KEY,ikey:IKEY,save:save,nw:nw}))return;
+    if(!nw){$('section').value=st.section||'';return;}st.section=nw;save();drawMarks();checks();});
   $('fdmBtn').addEventListener('click',function(){$('fdmPick').click();});
   $('fdmPick').addEventListener('change',function(){var f=$('fdmPick').files[0];$('fdmPick').value='';if(f)readFdm(f);});
   if(st.from==='fdmfile'&&st.fdmFile) $('fdmSrc').textContent='Plan loaded from '+st.fdmFile+'. You can load it again at any time.';
@@ -277,12 +282,12 @@ function readFdm(file){
   if(!/\.docx$/i.test(file.name)){msg('bad','Please choose the FDM Word file (.docx) that the generator made for '+C.code+'.');return;}
   JSZip.loadAsync(file).then(function(zip){
     var core=zip.file('docProps/core.xml'), docx=zip.file('word/document.xml');
-    if(!core||!docx) throw new Error('This file was not made by the FDM generator, so its plan cannot be read. Choose the file you downloaded from the FDM generator (named like '+C.code+'_FDM.docx).');
+    if(!core||!docx) throw new Error('This file was not made by the FDM generator, so its plan cannot be read. Choose the file you downloaded from the FDM generator (named like '+DQU.fileName(C,'FDM',st.section||'Male','.docx')+').');
     return Promise.all([core.async('string'),docx.async('string')]);
   }).then(function(r){
     var title=(DQU.parse(r[0]).getElementsByTagNameNS('http://purl.org/dc/elements/1.1/','title')[0]||{}).textContent||'';
     var p=title.split('|').map(function(s){return s.trim();});
-    if(p[0]!==DQU.STAMP||p[1]!=='FDM') throw new Error('This file was not made by the FDM generator, so its plan cannot be read. Choose the file you downloaded from the FDM generator (named like '+C.code+'_FDM.docx).');
+    if(p[0]!==DQU.STAMP||p[1]!=='FDM') throw new Error('This file was not made by the FDM generator, so its plan cannot be read. Choose the file you downloaded from the FDM generator (named like '+DQU.fileName(C,'FDM',st.section||'Male','.docx')+').');
     if(p[2]!==C.code) throw new Error('This FDM is for '+p[2]+', not '+C.code+'. Nothing was changed.');
     var T=tables(DQU.parse(r[1]).documentElement), cover={};
     var tc=T.filter(function(t){return (function(f){return f.indexOf('Course Code')>=0&&f.indexOf('Course Title')>=0;})([].concat.apply([],t));})[0];
@@ -507,7 +512,7 @@ function sizeNote(){var el=$('size');if(!el)return;var o=photoBytes();if(!o.r&&!
 function checks(){
   var r=problems(), ul=$('checks'); ul.innerHTML='';sizeNote();
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate the files.';ul.appendChild(li);}
-  r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView();if(p[2]){var el=$(p[2]);el.classList.add('invalid');}});li.appendChild(a);ul.appendChild(li);});
+  r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];a.addEventListener('click',function(){DQU.goTo(p[1],p[2],p[3]);});li.appendChild(a);ul.appendChild(li);});
   var bad={};r.P.forEach(function(p){bad[p[1]]=1;});
   [].forEach.call(document.querySelectorAll('#rail a'),function(a){var id=a.getAttribute('href').slice(1);if(id!=='sGen')a.classList.toggle('ok',!bad[id]);});
   return r;
@@ -531,7 +536,7 @@ function motion(){
 /* ---------- generate ---------- */
 var MAXW=6000000, MAXH=7400000;
 function build(tplUrl,fill,stampType,title){
-  return fetch(tplUrl).then(function(r){if(!r.ok)throw new Error('The template could not be downloaded.');return r.arrayBuffer();})
+  return fetch(tplUrl,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('The template could not be downloaded.');return r.arrayBuffer();})
   .then(function(b){return JSZip.loadAsync(b);}).then(function(zip){
     var pkg=new DQU.Package(zip), sem=DQU.semesterNow(), sec=st.section;
     return Promise.all([zip.file('word/document.xml').async('string'),pkg.open(),zip.file('word/styles.xml').async('string')]).then(function(r){
@@ -622,7 +627,7 @@ function generate(){
   build('assets/templates/assessment_record.docx',fillRecord,'AssessmentRecord','Assessment Record')
   .then(function(b1){blobs.r=b1;return build('assets/templates/student_work.docx',fillSamples,'StudentWork','Student Work Samples');})
   .then(function(b2){blobs.s=b2;
-    var n1=C.code+'_AssessmentRecord.docx', n2=C.code+'_StudentWork.docx', d=$('done');
+    var n1=DQU.fileName(C,'AssessmentRecord',st.section,'.docx'), n2=DQU.fileName(C,'StudentWork',st.section,'.docx'), d=$('done');
     d.innerHTML='<b style="color:var(--navy)">Your two files are ready.</b> Download both, check them in Word, then upload them as <b>Assessment Record</b> and <b>Student Work Samples</b> when you submit your course files.<div class="dl"><button class="btn btn-navy btn-sm" type="button" id="d1"></button><button class="btn btn-navy btn-sm" type="button" id="d2"></button></div>';
     $('d1').textContent='⬇ '+n1; $('d2').textContent='⬇ '+n2;
     $('d1').addEventListener('click',function(){DQU.download(blobs.r,n1);}); $('d2').addEventListener('click',function(){DQU.download(blobs.s,n2);});
@@ -632,9 +637,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071900"></script>
+<script src="assets/watch.js?v=202612091100"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071900"></script>
-<script src="assets/update.js?v=202612071900"></script>
+<script src="assets/a11y.js?v=202612091100"></script>
+<script src="assets/update.js?v=202612091100"></script>
 </body>
 </html>

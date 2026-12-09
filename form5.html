@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071900">
+<link rel="stylesheet" href="assets/gen.css?v=202612091100">
 <style>
 .part{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
 .part:first-of-type{border-top:0;padding-top:0;margin-top:0}
@@ -49,7 +49,7 @@
 #repBox[hidden],#mrgBox[hidden]{display:none!important}
 .sectag{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:12px;border-radius:4px;padding:1px 6px;margin-right:4px}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071900">
+<link rel="stylesheet" href="assets/header.css?v=202612091100">
 </head>
 <body>
 
@@ -99,7 +99,7 @@
 </div>
 <div class="fdmmsg" id="repMsg" hidden></div>
 <div class="fdmload" id="mrgBox" hidden>
-<div><b>The two section Forms 5</b><span id="mrgSrc">Combined Form 5: choose both files together – the Form 5 of the male section and of the female section (each named like CODE_Form5.docx). Their improvement actions (marked M and F), areas, good practices and recommendations fill this Form 5; you can then edit them.</span></div>
+<div><b>The two section Forms 5</b><span id="mrgSrc">Combined Form 5: choose both files together – the Form 5 of the male section and of the female section (named like CODE_Form5_M.docx and CODE_Form5_F.docx). Their improvement actions (marked M and F), areas, good practices and recommendations fill this Form 5; you can then edit them.</span></div>
 <button class="btn btn-navy btn-sm" type="button" id="mrgBtn">Load the male and female Forms 5</button>
 <input type="file" id="mrgPick" accept=".docx" multiple hidden>
 </div>
@@ -113,7 +113,8 @@
 <div class="subhead" style="margin-top:26px">Your details</div>
 <div class="grid3">
 <div class="f"><label for="section">Form 5 for <span class="req">*</span></label><select id="section"></select><div class="hint" id="secHint"></div></div>
-<div class="f"><label for="instructor">Course instructor <span class="req">*</span></label><input type="text" id="instructor" placeholder="e.g. Dr. Name Surname"><div class="hint">Also used for the declaration (part E).</div></div>
+<div class="f"><label for="instructor">Course instructor/s <span class="req">*</span></label><input type="text" id="instructor" placeholder="e.g. Dr. Name Surname, Dr. Name Surname"><div class="hint">More than one instructor: separate the names with commas. Also used for the declaration (part E).</div></div>
+<div class="f"><label for="coord">Course coordinator <span class="req">*</span></label><input type="text" id="coord" placeholder="One name, e.g. Dr. Name Surname"><div class="hint">One coordinator for the course (both sections).</div></div>
 <div class="f"><label for="fdate">Date <span class="req">*</span></label><input type="text" id="fdate"></div>
 </div>
 </section>
@@ -161,13 +162,13 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612071900"></script>
-<script src="assets/docxfill.js?v=202612071900"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091100"></script>
+<script src="assets/docxfill.js?v=202612091100"></script>
 <script>
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var C=null,KEY='',st=null,planC=false,interior=false;
+var C=null,KEY='',SEC='',st=null,planC=false,interior=false;
 var WN='http://schemas.openxmlformats.org/wordprocessingml/2006/main',W14='http://schemas.microsoft.com/office/word/2010/wordml';
 var AREAS=['Curriculum and content','Teaching and learning','Assessment and evaluation','Resources and facilities','Other'];
 var LVL=['Continue without major changes','Minor improvements recommended','Significant improvements required'];
@@ -189,7 +190,10 @@ function pick(d){var q=new URLSearchParams(location.search),want=null;
   if(!want)return null;return d.courses.filter(function(c){return (!want[0]||c.pp===want[0])&&(!want[1]||c.g===want[1])&&c.code===want[2];})[0]||null;}
 fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   C=pick(d);if(!C){$('nocourse').hidden=false;return;}
-  planC=/Plan C$/.test(C.pp);interior=/^Interior/.test(C.pp);KEY='dqu_f5v2|'+C.pp+'|'+C.code;DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY});init();
+  planC=/Plan C$/.test(C.pp);interior=/^Interior/.test(C.pp);
+  /* each section (and the combined Form 5) keeps its own entries in this browser (9 Dec 2026) */
+  DQU.secMigrate('dqu_f5v2','',C.pp,C.code).then(function(){SEC=DQU.secStart('dqu_f5v2',C.pp,C.code,true);KEY=DQU.secKey('dqu_f5v2',C.pp,C.code,SEC);
+    DQU.prefill({kind:'dqu_f5v2',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=['Male','Female','Combined'].indexOf(s.section)>=0?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_f5v2',C.pp,C.code,x);}});init();});
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
 /* ---------- section F of the Course Report ---------- */
@@ -225,6 +229,7 @@ function readForms5(files){$('repMsg').hidden=true;
     if((st.acts||[]).length&&!confirm('Part B, C and D will be filled again from the two Forms 5. Continue?'))return;
     var M=by.Male.st,F=by.Female.st,acts=[];
     [['M',M],['F',F]].forEach(function(x){if(x[1].none)return;(x[1].acts||[]).forEach(function(a){acts.push({r:a.r,a:a.a,s:a.s,area:a.area||'',sec:x[0]});});});
+    st.f5who={iM:M.instructor||'',iF:F.instructor||'',cM:M.coord||'',cF:F.coord||''};st.iT=false;st.cT=false;whoSync();$('instructor').value=st.instructor||'';$('coord').value=st.coord||'';
     st.acts=acts;st.none=!acts.length;st.loaded=true;st.from='Filled from '+by.Male.file+' and '+by.Female.file+'.';st.f5files=[by.Male.file,by.Female.file];
     var gm=lines(M.good),gf=lines(F.good),g=[];if(gm.length)g.push('Male section: '+gm.join(' '));if(gf.length)g.push('Female section: '+gf.join(' '));st.good=g.join('\n');$('t_GOOD').value=st.good;
     st.lvlM=M.lvl||'';st.lvlF=F.lvl||'';st.lvl=M.lvl&&M.lvl===F.lvl?M.lvl:'';
@@ -236,6 +241,16 @@ function readForms5(files){$('repMsg').hidden=true;
 function lvlNote(){var n=$('lvlNote');if(!n)return;n.hidden=!(st.section==='Combined'&&(st.lvlM||st.lvlF));
   n.textContent='Male section: '+(st.lvlM||'–')+' · Female section: '+(st.lvlF||'–')+(st.lvlM&&st.lvlM===st.lvlF?' (the same, chosen for you).':'. Choose the recommendation of the course as a whole.');}
 function showMode(){var comb=st.section==='Combined';$('repBox').hidden=comb;$('mrgBox').hidden=!comb;lvlNote();}
+/* instructor/s and coordinator of the section chosen (owner 9 Dec 2026): from the Course Report of the same section in this browser,
+   else its FDM; the combined Form 5 from the two section Forms 5 loaded (else the two section reports); until you type them here */
+function repWho(sec){var r=null;try{r=JSON.parse(localStorage.getItem('dqu_rep|'+C.pp+'|'+C.code)||'null');}catch(e){}
+  if(!r)return {};if(r.section===sec)return {i:r.instructor||'',c:r.coord||''};var d=(r.secData||{})[sec];return d?{i:d.instructor||'',c:d.coord||''}:{};}
+function whoSync(){var sec=st.section;if(!sec)return;var I='',K='';
+  if(sec==='Combined'){var w=st.f5who||{},rm=repWho('Male'),rf=repWho('Female'),fm=DQU.fdmGet(C.pp,C.code,'Male')||{},ff=DQU.fdmGet(C.pp,C.code,'Female')||{};
+    I=DQU.names(w.iM||rm.i||fm.instructor,w.iF||rf.i||ff.instructor).join(', ');K=w.cM||w.cF||repWho('Combined').c||rm.c||rf.c||fm.coord||ff.coord||'';}
+  else{var r=repWho(sec),f=DQU.fdmGet(C.pp,C.code,sec)||{};I=r.i||f.instructor||'';K=r.c||f.coord||'';}
+  if(!I&&!st.instructor){try{I=JSON.parse(localStorage.getItem('dqu_me')||'{}').instructor||'';}catch(e){}}
+  if(!st.iT&&I)st.instructor=I;if(!st.cT&&K)st.coord=K;}
 function init(){
   $('coursebar').hidden=false;$('app').hidden=false;
   $('cbTitle').textContent=C.code+' · '+C.title;
@@ -245,18 +260,23 @@ function init(){
   var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
   var me={};try{me=JSON.parse(localStorage.getItem('dqu_me')||'{}');}catch(e){}
   if(saved){st=saved;setTimeout(function(){toast('Your saved entries for '+C.code+' were restored.');},600);}
-  else{st={section:'',instructor:me.instructor||'',fdate:today(),acts:[],none:false,loaded:false,good:'',lvl:'',extra:[]};}
+  else{st={section:SEC,instructor:'',coord:'',fdate:today(),acts:[],none:false,loaded:false,good:'',lvl:'',extra:[]};}
+  if(planC&&SEC)st.section=SEC;
   if(st.from)$('repSrc').textContent=st.from+' You can load your Course Report file at any time.';
   var opts=planC?[['','Choose…'],['Male','Male section'],['Female','Female section'],['Combined','Combined Form 5 (M & F) – course coordinator']]:[[interior?'Female':'Male',interior?'Female section':'Male section']];
   opts.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];$('section').appendChild(e);});
   if(!planC){st.section=interior?'Female':'Male';$('section').disabled=true;}
   $('section').value=st.section||'';
   $('secHint').textContent=planC?'Each section instructor makes the Form 5 of the section; the course coordinator also makes the combined Form 5 of both sections.':'';
-  $('section').addEventListener('change',function(){st.section=$('section').value;$('section').classList.remove('invalid');showMode();fromSnap();save();renderActs();checks();});
+  $('section').addEventListener('change',function(){var nw=$('section').value;$('section').classList.remove('invalid');
+    if(DQU.secGo({kind:'dqu_f5v2',pp:C.pp,code:C.code,st:st,key:KEY,save:save,nw:nw}))return;
+    if(!nw){$('section').value=st.section||'';return;}
+    st.section=nw;whoSync();$('instructor').value=st.instructor||'';$('coord').value=st.coord||'';showMode();fromSnap();save();renderActs();checks();});
   $('mrgBtn').addEventListener('click',function(){$('mrgPick').click();});
   $('mrgPick').addEventListener('change',function(){var f=[].slice.call($('mrgPick').files);$('mrgPick').value='';readForms5(f);});
-  ['instructor','fdate'].forEach(function(id){var el=$(id);el.value=st[id]||'';el.addEventListener('input',function(){st[id]=el.value;el.classList.remove('invalid');
-    if(id==='instructor'){try{var m=JSON.parse(localStorage.getItem('dqu_me')||'{}');m.instructor=el.value;localStorage.setItem('dqu_me',JSON.stringify(m));}catch(e){}}saveSoon();checks();});});
+  whoSync();
+  ['instructor','coord','fdate'].forEach(function(id){var el=$(id);el.value=st[id]||'';el.addEventListener('input',function(){st[id]=el.value;if(id==='instructor')st.iT=true;if(id==='coord')st.cT=true;el.classList.remove('invalid');
+    if(id==='instructor'&&st.section!=='Combined'){try{var m=JSON.parse(localStorage.getItem('dqu_me')||'{}');m.instructor=el.value;localStorage.setItem('dqu_me',JSON.stringify(m));}catch(e){}}saveSoon();checks();});});
   var sbx=$('t_SUMB');sbx.value=st.sumB||'';sbx.addEventListener('input',function(){st.sumB=sbx.value;sbx.classList.remove('invalid');saveSoon();checks();});
   var g=$('t_GOOD');g.value=st.good||'';g.addEventListener('input',function(){st.good=g.value;g.classList.remove('invalid');saveSoon();checks();});
   boxes($('lvl'),LVL,true);boxes($('extra'),EXTRA,false);
@@ -290,7 +310,7 @@ function cellText(tc){return DQU.els(tc,'p').map(function(p){return DQU.els(p,'t
 function kids(n,l){return [].filter.call(n.childNodes,function(x){return x.localName===l;});}
 function tables(root){return DQU.els(root,'tbl').map(function(t){return kids(t,'tr').map(function(tr){return kids(tr,'tc').map(cellText);});});}
 function readReport(file){$('repMsg').hidden=true;
-  var bad='This file was not made by the Course Report generator, so it cannot be read. Choose the file you downloaded from the Course Report generator (named like '+C.code+'_CourseReport.docx).';
+  var bad='This file was not made by the Course Report generator, so it cannot be read. Choose the file you downloaded from the Course Report generator (named like '+DQU.fileName(C,'CourseReport',st.section||'Male','.docx')+').';
   if(!/\.docx$/i.test(file.name)){msg('bad',bad);return;}
   JSZip.loadAsync(file).then(function(zip){var core=zip.file('docProps/core.xml'),docx=zip.file('word/document.xml');if(!core||!docx)throw new Error(bad);return Promise.all([core.async('string'),docx.async('string')]);})
   .then(function(r){
@@ -321,7 +341,9 @@ function readReport(file){$('repMsg').hidden=true;
 /* ---------- checks ---------- */
 function problems(){var P=[],W=[];
   if(planC&&!st.section)P.push(['Choose who Form 5 is for (Male section, Female section or the combined Form 5).','s1','section']);
-  if(!String(st.instructor||'').trim())P.push(['Enter the course instructor.','s1','instructor']);
+  if(!String(st.instructor||'').trim())P.push(['Enter the course instructor/s.','s1','instructor']);
+  if(!String(st.coord||'').trim())P.push(['Enter the course coordinator.','s1','coord']);
+  else if(DQU.names(st.coord).length>1)P.push(['Write one name as course coordinator: a course has one coordinator.','s1','coord']);
   if(!String(st.fdate||'').trim())P.push(['Enter the date.','s1','fdate']);
   if(!st.loaded)P.push([st.section==='Combined'?'Load the male and female Forms 5 in part A: they fill parts B, C and D.':'Generate your Course Report on this computer, or load its file in part A: its improvement actions fill part B.','s1',null]);
   else if(!st.none&&st.acts.some(function(a){return !a.area;}))P.push(['B: choose the area of every improvement action.','s2',null]);
@@ -338,7 +360,7 @@ function checks(){if(!st)return {P:[],W:[]};var r=problems(),ul=$('checks');ul.i
   var nw=newerReport();if(nw)r.P.unshift(['A newer Course Report was generated on this computer after the one loaded here ('+new Date(nw).toLocaleString('en-GB')+'). Load the new Course Report file in part A, so part B shows its improvement actions.','s1',null]);
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate Form 5.';ul.appendChild(li);}
   r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];
-    a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView();if(p[2]&&$(p[2]))$(p[2]).classList.add('invalid');});li.appendChild(a);ul.appendChild(li);});
+    a.addEventListener('click',function(){DQU.goTo(p[1],p[2],p[3]);});li.appendChild(a);ul.appendChild(li);});
   var bad={};r.P.forEach(function(p){bad[p[1]]=1;});
   [].forEach.call(document.querySelectorAll('#rail a'),function(a){var id=a.getAttribute('href').slice(1);if(id!=='sGen')a.classList.toggle('ok',!bad[id]);});
   return r;}
@@ -366,7 +388,7 @@ function generate(){
       var doc=DQU.parse(res[0]),root=doc.documentElement,sem=DQU.semesterNow();
       function set(tok,val){if(!DQU.setToken(root,tok,val))throw new Error('Template field missing: '+tok);}
       var secTxt=st.section==='Combined'?'Male and female sections (combined)':(st.section+' section');
-      var cv={TITLE:C.title,CODE:C.code,STREAM:stream(),PROG:C.pp.replace(' / ',' – '),DEPT:dept(),SEM:semLabel(sem)+' · '+secTxt,AY:DQU.academicYear(sem),INSTR:st.instructor.trim(),DATE:st.fdate.trim()};
+      var cv={TITLE:C.title,CODE:C.code,STREAM:stream(),PROG:C.pp.replace(' / ',' – '),DEPT:dept(),SEM:semLabel(sem)+' · '+secTxt,AY:DQU.academicYear(sem),INSTR:DQU.names(st.instructor).join(', '),COORD:DQU.names(st.coord).join(', '),DATE:st.fdate.trim()};
       Object.keys(cv).forEach(function(k){set('{{CV:'+k+'}}',cv[k]);});
       var items=st.none?[[NONE_TXT,'','','']]:st.acts.map(function(a){return [(a.sec?'('+a.sec+') ':'')+a.r,a.a,a.s,a.area];});
       DQU.cloneRows(root,'{{R:ACT:0}}',items,function(row,it){it.forEach(function(v,j){DQU.setToken(row,'{{R:ACT:'+j+'}}',cleanCell(v));});});
@@ -378,7 +400,7 @@ function generate(){
       var t=DQU.tokenT(root,'{{T:GOOD}}'),p=DQU.closest(t,'p');
       DQU.replacePar(root,'{{T:GOOD}}',lines(st.good).map(function(line){var q=p.cloneNode(true),tt=DQU.tokenT(q,'{{T:GOOD}}');tt.textContent=line;tt.setAttribute('xml:space','preserve');return q;}));
       DQU.els(root,'sdt').forEach(function(s){var m=/^CB:OV:(.*)$/.exec(tagOf(s));if(m)setBox(s,m[1]===st.lvl||(st.extra||[]).indexOf(m[1])>=0);});
-      var nm=st.instructor.trim();[nm,nm,st.fdate.trim()].forEach(function(v,i){set('{{SG:'+i+'}}',v);});
+      var nm=DQU.names(st.instructor).join(', ');[nm,nm,st.fdate.trim()].forEach(function(v,i){set('{{SG:'+i+'}}',v);});
       var left=DQU.text(root).match(/\{\{[A-Z0-9:]+\}\}/g);if(left)throw new Error('Unfilled template fields: '+left.join(', '));
       DQU.justifyAll(doc,res[1]);zip.file('word/document.xml',DQU.serialize(doc));
       var sc=st.section==='Combined'?'MF':(st.section==='Female'?'F':'M');
@@ -386,7 +408,7 @@ function generate(){
       return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st});
     });
   }).then(function(blob){
-    var name=C.code+(st.section==='Combined'?'_Form5_MF.docx':'_Form5.docx');DQU.download(blob,name);var d=$('done');
+    var name=DQU.fileName(C,'Form5',st.section,'.docx');DQU.download(blob,name);var d=$('done');
     d.innerHTML='<b style="color:var(--navy)">Your Form 5 is ready: </b><span></span>. Check it in Word, then upload it as <b>'+(st.section==='Combined'?'Form 5 (M&amp;F)':'Form 5')+'</b> when you submit your course files.<div class="dl"><button class="btn btn-navy btn-sm" type="button" id="d1"></button></div>';
     d.querySelector('span').textContent=name;$('d1').textContent='⬇ Download '+name+' again';$('d1').addEventListener('click',function(){DQU.download(blob,name);});d.classList.add('on');toast('Downloaded '+name+'.');
   }).catch(function(e){toast('Form 5 could not be made: '+e.message);console.error(e);})
@@ -394,9 +416,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071900"></script>
+<script src="assets/watch.js?v=202612091100"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071900"></script>
-<script src="assets/update.js?v=202612071900"></script>
+<script src="assets/a11y.js?v=202612091100"></script>
+<script src="assets/update.js?v=202612091100"></script>
 </body>
 </html>

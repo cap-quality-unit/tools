@@ -333,7 +333,11 @@
         if (!x || !x.gen || ['CourseReport', 'FEReport', 'Form5'].indexOf(x.type) < 0) return;
         /* the semester of the folder (the file name the flow gave) wins over the semester inside the file: a trial submission keeps TEST */
         var nm = NAME_RE.exec(x.name);
-        var rec = { kind: x.type === 'Form5' ? 'Form5' : 'Report', code: x.stamp[2], sem: nm ? nm[2] : x.stamp[3], sec: x.stamp[4] || '', name: x.name, inst: x.creator || '' };
+        var rec = { kind: x.type === 'Form5' ? 'Form5' : 'Report', code: x.stamp[2], sem: nm ? nm[2] : x.stamp[3], sec: x.stamp[4] || '', name: x.name, inst: x.creator || '', coord: '' };
+        /* the course coordinator (9 Dec 2026): from the entries saved in the file, else the cover cell "Course Coordinator: …" */
+        rec.coord = String((x.data && x.data.st && x.data.st.coord) || '').trim();
+        if (!rec.coord) (x.tables || []).forEach(function (t) { t.forEach(function (row) { row.forEach(function (c, i) { if (rec.coord) return;
+          var m = /^\s*Course Coordinator\s*:?\s*(.*)$/.exec(String(c || '')); if (m) rec.coord = (m[1] || String(row[i + 1] === ':' ? row[i + 2] : row[i + 1] || '')).trim(); }); }); });
         if (rec.kind === 'Report') {
           rec.clo = []; rec.F = []; rec.D = [];
           x.tables.forEach(function (t) {

@@ -420,7 +420,7 @@
         if (d.code !== o.code) { say('bad', 'This file is for ' + esc(d.code) + '. Choose a file of ' + esc(o.code) + '.'); return; }
         if (!confirm('Replace what is entered on this page for ' + o.code + ' with the entries of this file (' + (d.sem || '') + ')?')) return;
         var st = o.adapt ? o.adapt(d.st, d) : d.st;
-        try { localStorage.setItem(o.key, JSON.stringify(st)); } catch (e) { say('bad', 'The entries could not be saved in this browser.'); return; }
+        try { localStorage.setItem(o.keyOf ? o.keyOf(st) : o.key, JSON.stringify(st)); } catch (e) { say('bad', 'The entries could not be saved in this browser.'); return; }
         location.reload();
       }, function () { say('bad', 'The file could not be read. Choose a Word file (.docx) made on this site.'); });
     });
@@ -556,8 +556,99 @@
         c.onsuccess = function () { var cur = c.result; if (cur) { if (String(cur.key).indexOf(prefix) === 0) cur.delete(); cur.continue(); } };
         tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); };
       }); }).catch(function () { return false; });
+    },
+    /* every key that starts with `from` (and with none of the prefixes in `skip`) is moved to the same key starting with `to` */
+    movePrefix: function (from, to, skip) {
+      skip = [].concat(skip || []);
+      return this.open().then(function (db) { return new Promise(function (res) {
+        var tx = db.transaction('images', 'readwrite'), st = tx.objectStore('images'), c = st.openCursor();
+        c.onsuccess = function () { var cur = c.result; if (cur) { var k = String(cur.key);
+          if (k.indexOf(from) === 0 && !skip.some(function (x) { return k.indexOf(x) === 0; })) { st.put(cur.value, to + k.slice(from.length)); cur.delete(); } cur.continue(); } };
+        tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); };
+      }); }).catch(function () { return false; });
     }
   };
+  /* Plan C (9 Dec 2026): each section keeps its own entries in the browser, on every page. The male section (and every course of
+     Plan B) keeps the key used before; the female section adds |F to it and the combined file (course coordinator) |MF.
+     The section chosen last for a course is remembered and every page opens it. */
+  function planC(pp) { return /Plan C$/.test(String(pp || '')); }
+  function sfx(pp, sec, a, b) { return planC(pp) ? (sec === 'Female' ? a : (sec === 'Combined' ? b : '')) : ''; }
+  function secKey(kind, pp, code, sec) { return kind + '|' + pp + '|' + code + sfx(pp, sec, '|F', '|MF'); }
+  function secImgKey(ikind, pp, code, sec) { return ikind + '|' + pp + '|' + code + '|' + sfx(pp, sec, 'F|', 'MF|'); }
+  function secPref(pp, code, sec) { var k = 'dqu_sec|' + pp + '|' + code;
+    try { if (sec !== undefined) { if (sec) localStorage.setItem(k, sec); return sec; } return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function getJ(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function imgSkip(ikind, pp, code) { return [secImgKey(ikind, pp, code, 'Female'), secImgKey(ikind, pp, code, 'Combined')]; }
+  /* entries saved before 9 Dec under the one key of the course: a female or combined record is moved to the key of its section */
+  function secMigrate(kind, ikind, pp, code) {
+    if (!planC(pp)) return Promise.resolve(false);
+    var bk = secKey(kind, pp, code, 'Male'), b = getJ(bk), sec = b && b.section;
+    if (sec !== 'Female' && sec !== 'Combined') return Promise.resolve(false);
+    var tk = secKey(kind, pp, code, sec); if (localStorage.getItem(tk)) return Promise.resolve(false);
+    try { localStorage.setItem(tk, JSON.stringify(b)); localStorage.removeItem(bk); } catch (e) { return Promise.resolve(false); }
+    if (!ikind) return Promise.resolve(true);
+    return IDB.movePrefix(secImgKey(ikind, pp, code, 'Male'), secImgKey(ikind, pp, code, sec), imgSkip(ikind, pp, code)).then(function () { return true; });
+  }
+  /* the section a page opens: the one chosen last (a page without a combined file opens the male section instead), else the only
+     section that has entries; '' = not chosen yet */
+  function secStart(kind, pp, code, withCombined) {
+    if (!planC(pp)) return /^Interior/.test(pp) ? 'Female' : 'Male';
+    var p = secPref(pp, code); if (p === 'Combined' && !withCombined) p = '';
+    if (p) return p;
+    var m = getJ(secKey(kind, pp, code, 'Male'));
+    if (m) return m.section === 'Male' ? 'Male' : '';
+    if (getJ(secKey(kind, pp, code, 'Female'))) return 'Female';
+    if (withCombined && getJ(secKey(kind, pp, code, 'Combined'))) return 'Combined';
+    return '';
+  }
+  /* choosing another section in the list: the entries of this section are saved and the page opens the entries of the other one.
+     Entries typed before any section was chosen go with the first section chosen. o = {kind, ikind, pp, code, st, key, ikey, save, nw} */
+  function secGo(o) {
+    var old = o.st.section || '', nw = o.nw; if (nw === old) return false;
+    var tk = secKey(o.kind, o.pp, o.code, nw);
+    if (!old) {
+      if (tk === o.key) { o.st.section = nw; o.save(); secPref(o.pp, o.code, nw); return false; }
+      if (!localStorage.getItem(tk)) {
+        o.st.section = nw; try { localStorage.setItem(tk, JSON.stringify(o.st)); localStorage.removeItem(o.key); } catch (e) {}
+        secPref(o.pp, o.code, nw);
+        (o.ikind ? IDB.movePrefix(o.ikey, secImgKey(o.ikind, o.pp, o.code, nw), imgSkip(o.ikind, o.pp, o.code)) : Promise.resolve()).then(function () { location.reload(); });
+        return true;
+      }
+    }
+    if (!nw) return false;
+    o.save(); secPref(o.pp, o.code, nw); location.reload(); return true;
+  }
+  /* names of the downloaded files (9 Dec 2026): in Plan C every file carries its section, _M, _F or _MF for the combined files
+     (e.g. ARC1102_CourseReport_F.docx); Plan B files keep their names (one section) */
+  function fileName(c, label, sec, ext) { return c.code + '_' + label + sfx(c.pp, sec, '_F', '_MF') + (planC(c.pp) && sec === 'Male' ? '_M' : '') + ext; }
+  /* a line of the checklist takes you to the exact place it is about (9 Dec 2026): the field when it is on the page, else the part
+     (4.4 …), else the section; the place is outlined for a moment so it is easy to find */
+  function goTo(sec, field, part) {
+    var byId = function (i) { return i ? document.getElementById(i) : null; };
+    var f = byId(field), vis = f && f.offsetParent !== null, t = vis ? f : (byId(part) || byId(sec));
+    if (!t) return;
+    t.scrollIntoView({ behavior: 'smooth', block: vis ? 'center' : 'start' });
+    var hl = vis ? (f.closest('.f') || f) : t; hl.classList.remove('dqu-flash'); void hl.offsetWidth; hl.classList.add('dqu-flash');
+    setTimeout(function () { hl.classList.remove('dqu-flash'); }, 2200);
+    if (f) { f.classList.add('invalid'); if (vis) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 500); }
+  }
+  function fdmKey(pp, code, sec) { return secKey('dqu_fdm', pp, code, sec); }
+  /* the FDM entries of a section (Combined: none) */
+  function fdmGet(pp, code, sec) { return sec === 'Combined' ? null : getJ(fdmKey(pp, code, sec || 'Male')); }
+  /* a list of names typed in one box: split at commas, semicolons, "and" or "&"; a name written twice is kept once (titles,
+     case, spaces and dots ignored; two spellings of a long name that differ by one or two letters count as the same name) */
+  function lev(a, b) { var m = a.length, n = b.length, d = [], i, j; for (i = 0; i <= m; i++) d[i] = [i]; for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+  function names() {
+    var out = [], seen = [];
+    [].slice.call(arguments).forEach(function (s) {
+      String(s || '').split(/\s*(?:[;,\n\/]|\s&\s|\sand\s)\s*/i).forEach(function (n) { n = n.replace(/\s+/g, ' ').trim(); if (!n) return;
+        var k = n.toLowerCase().replace(/^((prof|dr|eng|mr|mrs|ms|assoc|asst)\.?\s*)+/, '').replace(/[^a-z\u0600-\u06ff]/g, ''); if (!k) return;
+        if (seen.some(function (x) { return x === k || (Math.min(x.length, k.length) >= 8 && lev(x, k) <= 2); })) return;
+        seen.push(k); out.push(n); });
+    });
+    return out;
+  }
   /* Department rule: every body paragraph is justified (Paragraph → Alignment: Justify).
      Left as they are: headings, titles, table-of-contents lines, captions and paragraphs set to centre or right. */
   function justifyAll(doc, stylesXml) {
@@ -604,7 +695,7 @@
     W: W, STAMP: STAMP, parse: parse, serialize: serialize, fillToc: fillToc, SIZE: SIZE, sizeCheck: sizeCheck, els: els, text: text, closest: closest, esc: esc,
     tokenT: tokenT, setToken: setToken, replacePar: replacePar, textParagraphs: textParagraphs, cloneRows: cloneRows,
     Package: Package, table: table, noteBox: noteBox, rowFill: rowFill, coreXml: coreXml, lock: lock, fitImages: fitImages, finish: finish, readData: readData, attachData: attachData, prefill: prefill, readImage: readImage, download: download,
-    IDB: IDB, weekText: weekText, justifyAll: justifyAll,
+    IDB: IDB, weekText: weekText, justifyAll: justifyAll, secKey: secKey, secImgKey: secImgKey, secPref: secPref, secMigrate: secMigrate, secStart: secStart, secGo: secGo, fdmKey: fdmKey, fdmGet: fdmGet, names: names, fileName: fileName, goTo: goTo,
     semesterNow: semesterNow, nextSemester: nextSemester, academicYear: academicYear
   };
 })(window);

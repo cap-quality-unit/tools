@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612071900">
+<link rel="stylesheet" href="assets/gen.css?v=202612091100">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -121,7 +121,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612071900">
+<link rel="stylesheet" href="assets/header.css?v=202612091100">
 </head>
 <body>
 
@@ -178,8 +178,8 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <div class="grid3">
 <div class="f"><label for="section">Report for <span class="req">*</span></label><select id="section"></select><div class="hint" id="secHint"></div></div>
 <div id="mergeBox" hidden style="grid-column:1/-1"></div>
-<div class="f"><label for="instructor">Course instructor <span class="req">*</span></label><input type="text" id="instructor" placeholder="e.g. Dr. Name Surname"></div>
-<div class="f" id="fCoord"><label for="coord">Course coordinator <span class="req">*</span></label><input type="text" id="coord" placeholder="e.g. Dr. Name Surname"></div>
+<div class="f"><label for="instructor">Course instructor/s <span class="req">*</span></label><input type="text" id="instructor" placeholder="e.g. Dr. Name Surname, Dr. Name Surname"><div class="hint">More than one instructor: separate the names with commas.</div></div>
+<div class="f" id="fCoord"><label for="coord">Course coordinator <span class="req">*</span></label><input type="text" id="coord" placeholder="One name, e.g. Dr. Name Surname"><div class="hint">One coordinator for the course (both sections).</div></div>
 <div class="f" id="fSup" hidden><label for="fsup">Field supervisor <span class="req">*</span></label><input type="text" id="fsup" placeholder="e.g. Training organisations' supervisors"></div>
 <div class="f" id="fLoc" hidden><label for="floc">Field experience location <span class="req">*</span></label><input type="text" id="floc" placeholder="e.g. Inside and outside KSA"></div>
 <div class="f"><label for="nsec" id="nsecL">Number of sections <span class="req">*</span></label><input type="text" id="nsec" inputmode="numeric" placeholder="e.g. 1"></div>
@@ -235,7 +235,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <div class="part" id="pPrev"><h3>Improvement actions from last offering</h3><div data-rows="PREV"></div></div>
 <div class="part" id="pEval"><h3>Overall student evaluation and comments <span class="req" style="color:var(--red)">*</span></h3><p class="help2">The indirect assessment of every CLO from the student survey: the scores, the chart drawn from them and the link to the survey responses. Your overall comment under them is optional.</p><div id="indBox"></div><div class="f" style="margin-top:14px"><label>Overall comment (optional)</label><div data-box="EVAL"></div></div></div>
 <div class="part" id="pDiff" hidden><h3>Difficulties and challenges</h3><div data-rows="DIFF"></div></div>
-<div class="part"><h3 id="planH">Course improvement plan</h3><p class="help2">Every CLO below the 75% target needs an improvement action here.</p><div data-rows="PLAN"></div>
+<div class="part" id="pPlan"><h3 id="planH">Course improvement plan</h3><p class="help2">Every CLO below the 75% target needs an improvement action here.</p><div data-rows="PLAN"></div>
 <div id="sumF" hidden style="margin-top:14px"><div class="mini" style="color:var(--navy)">Course coordinator: summary and opinion of the improvement plan of both sections (M &amp; F) <span class="req">*</span></div><textarea id="box_SUMF" rows="4" placeholder="Summarise the improvement actions of the male (M) and female (F) sections and give your opinion as course coordinator."></textarea></div></div>
 <div class="part" id="pAppr" hidden><h3>Report approval</h3><p class="help2">Filled in as in the Department’s approved training report; change it to your council decision if it differs.</p>
 <div class="grid3"><div class="f"><label for="ap0">Council / Committee</label><input type="text" id="ap0"></div><div class="f"><label for="ap1">Reference No.</label><input type="text" id="ap1"></div><div class="f"><label for="ap2">Date</label><input type="text" id="ap2"></div></div></div>
@@ -278,9 +278,9 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612071900"></script>
-<script src="assets/docxfill.js?v=202612071900"></script>
-<script src="assets/cloengine.js?v=202612071900"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091100"></script>
+<script src="assets/docxfill.js?v=202612091100"></script>
+<script src="assets/cloengine.js?v=202612091100"></script>
 <script>
 (function(){
 'use strict';
@@ -306,6 +306,7 @@ function planRowsAll(){var A=autoPlan().map(function(x){return [x.rec,x.a,x.s];}
   var M=(st.rows.PLAN||[]).filter(function(r){return r.some(function(x){return String(x).trim();});});return A.concat(M);}
 var ROWDRAW={};
 function dept(){return /^Interior/.test(C.pp)?'Interior Design':'Architecture';}
+var PARTS={TOPICS:'pTopics',PREV:'pPrev',PLAN:'pPlan',CENTERS:'pCenters',DIFF:'pDiff'};
 var ROWS={
   TOPICS:{cols:['Topic','Reason for not covering / discrepancies','Extent of their impact on learning outcomes','Compensating action'],none:'All topics were covered.',noneText:['All topics in the course specification were covered.','','','']},
   PREV:{cols:['Action','Percentage of achievement','Comments'],none:'There were no improvement actions from the last offering.',noneText:['No improvement actions were planned in the last offering of the course.','','']},
@@ -350,7 +351,7 @@ function cloList(){
 function planInfo(){
   var a=null,f=null;
   try{a=JSON.parse(localStorage.getItem('dqu_assess|'+C.pp+'|'+C.code)||'null');}catch(e){}
-  try{f=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
+  f=st.section==='Combined'?(DQU.fdmGet(C.pp,C.code,'Male')||DQU.fdmGet(C.pp,C.code,'Female')):DQU.fdmGet(C.pp,C.code,st.section||'Male');
   if(st.fdmPlan&&st.fdmPlan.works&&st.fdmPlan.works.length) return {src:'Taken from the '+(st.fdmPlan.kind||'FDM')+' file you loaded ('+st.fdmPlan.file+').',works:st.fdmPlan.works,linked:true};
   if(a&&a.works&&a.works.length) return {src:'Taken from your Assessment Record entries for '+C.code+' in this browser.',works:a.works.map(function(w){return {t:cleanName(w.t),type:w.type||'',w:String(w.w||'').replace(/%/g,'').trim(),c:(w.c||[]).slice(),b:!!w.b,nc:!!w.nc&&!w.b};}),linked:true};
   if(f&&f.tasks&&f.tasks.length) return {src:'Taken from your FDM entries for '+C.code+' in this browser.',works:f.tasks.map(function(w){return {t:cleanName(w.t),w:String(w.w||'').replace(/%/g,'').trim(),c:(w.c||[]).slice(),b:!!w.b,nc:!!w.nc&&!w.b};}),linked:true};
@@ -383,6 +384,16 @@ function numberParts(){['s2','s4','s5'].forEach(function(id){var n=0,sn=$(id).qu
   function nm(id){var h=$(id)&&$(id).querySelector('h3');if(!h)return '';return [].filter.call(h.childNodes,function(c){return !(c.classList&&c.classList.contains('req'));}).map(function(c){return c.textContent;}).join('').replace(/\s+/g,' ').trim();}
   LB={matrix:nm('pMatrix'),ca:nm('pCA'),rubric:nm('pRubric'),comp:nm('pComp'),prev:nm('pPrev'),eval:FE?nm('pComp'):nm('pEval'),plan:(function(){var p=$('planH');return p.textContent.replace(/\s+/g,' ').trim();})(),diff:nm('pDiff')};
   [].forEach.call(document.querySelectorAll('[data-lb]'),function(e){e.textContent=LB[e.dataset.lb]||'';});}
+/* instructor/s and coordinator of the section of this report (owner 9 Dec 2026): taken from the FDM of the same section, or for the
+   combined report from the two section reports loaded (else the two FDMs), until you type them here yourself */
+function whoSync(){if(!st.section&&planC)return;
+  var I='',K='';
+  if(st.section==='Combined'){var m=(st.ca&&st.ca.merged)||{};
+    I=DQU.names(m.iM||(DQU.fdmGet(C.pp,C.code,'Male')||{}).instructor,m.iF||(DQU.fdmGet(C.pp,C.code,'Female')||{}).instructor).join(', ');
+    K=m.cM||m.cF||(DQU.fdmGet(C.pp,C.code,'Male')||{}).coord||(DQU.fdmGet(C.pp,C.code,'Female')||{}).coord||'';}
+  else{var f=DQU.fdmGet(C.pp,C.code,st.section)||{};I=f.instructor||'';K=f.coord||'';}
+  if(!I&&!st.instructor){try{I=JSON.parse(localStorage.getItem('dqu_me')||'{}').instructor||'';}catch(e){}}
+  if(!st.iT&&I)st.instructor=I; if(!st.cT&&K)st.coord=K;}
 function init(){
   $('coursebar').hidden=false; $('app').hidden=false;
   var form=FE?'TP-156 Field Experience Report':'TP-154 Course Report';
@@ -396,11 +407,12 @@ function init(){
   $('roDept').textContent=dept()+' · Architecture and Planning · Qassim University';
   var saved=null; try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
   var me={}; try{me=JSON.parse(localStorage.getItem('dqu_me')||'{}');}catch(e){}
-  var fd=null; try{fd=JSON.parse(localStorage.getItem('dqu_fdm|'+C.pp+'|'+C.code)||'null');}catch(e){}
+  var sec0=saved&&saved.section?saved.section:(planC?DQU.secPref(C.pp,C.code):(interior?'Female':'Male'));
+  var fd=sec0==='Combined'?(DQU.fdmGet(C.pp,C.code,'Male')||DQU.fdmGet(C.pp,C.code,'Female')):DQU.fdmGet(C.pp,C.code,sec0||'Male');
   if(saved){st=saved;setTimeout(function(){toast('Your saved entries for '+C.code+' were restored.');},600);}
   else{
     st={section:'',instructor:me.instructor||'',coord:(fd&&fd.coord)||'',fsup:'',floc:'',nsec:'',rdate:today(),g:{},act:{},com:{},meth:{},rows:{},none:{},box:{},ap:APPROVAL.slice(),cloRows:null};
-    if(fd&&fd.section) st.section=fd.section;
+    if(sec0) st.section=sec0;
   }
   if(!st.ap||!st.ap.some(function(x){return String(x||'').trim();}))st.ap=APPROVAL.slice();
   st.rows=st.rows||{}; st.none=st.none||{}; st.box=st.box||{}; st.g=st.g||{}; st.act=st.act||{}; st.com=st.com||{}; st.meth=st.meth||{};
@@ -429,17 +441,18 @@ function init(){
   /* each section (male, female, combined) keeps ALL its own entries: switching never mixes them (7 Dec 2026; before, only the
      CLO assessment and the indirect scores were kept apart) */
   $('section').addEventListener('change',function(){var old=st.section||'',nw=$('section').value;
-    var SEC=['g','act','com','comOwnText','why','meth','methAuto','rows','none','box','autoAct','nsec','mergeG','ca','ind','link'];
+    var SEC=['g','act','com','comOwnText','why','meth','methAuto','rows','none','box','autoAct','nsec','mergeG','ca','ind','link','instructor','coord','iT','cT'];
     st.secData=st.secData||{};st.caSaved=st.caSaved||{};st.indSaved=st.indSaved||{};
     if(old){var o={};SEC.forEach(function(k){o[k]=st[k];});st.secData[old]=JSON.parse(JSON.stringify(o));st.caSaved[old]=st.ca||null;st.indSaved[old]={ind:st.ind,link:st.link};}
     var d=st.secData[nw];
     if(d)SEC.forEach(function(k){st[k]=d[k];});
     else if(old){SEC.forEach(function(k){delete st[k];});st.g={};st.act={};st.com={};st.why={};st.meth={};st.rows={};st.none={};st.box={};st.autoAct={};st.nsec=nw==='Combined'?'2':'';
-      st.ca=st.caSaved[nw]||null;var sv=st.indSaved[nw]||{};st.ind=sv.ind||{};st.link=sv.link||'';}
-    st.section=nw;save();location.reload();});
-  ['instructor','coord','fsup','floc','nsec','rdate'].forEach(function(id){var el=$(id);el.value=st[id]||'';el.addEventListener('input',function(){st[id]=el.value;el.classList.remove('invalid');saveSoon();
-    if(id==='instructor'){try{var m=JSON.parse(localStorage.getItem('dqu_me')||'{}');m.instructor=el.value;localStorage.setItem('dqu_me',JSON.stringify(m));}catch(e){}}checks();});});
-  if(!st.coord&&!FE){st.coord=st.instructor;$('coord').value=st.coord;}
+      st.ca=st.caSaved[nw]||null;var sv=st.indSaved[nw]||{};st.ind=sv.ind||{};st.link=sv.link||'';st.instructor='';st.coord='';st.iT=false;st.cT=false;}
+    st.section=nw;DQU.secPref(C.pp,C.code,nw);save();location.reload();});
+  whoSync();
+  ['instructor','coord','fsup','floc','nsec','rdate'].forEach(function(id){var el=$(id);el.value=st[id]||'';el.addEventListener('input',function(){st[id]=el.value;if(id==='instructor')st.iT=true;if(id==='coord')st.cT=true;el.classList.remove('invalid');saveSoon();
+    if(id==='instructor'&&st.section!=='Combined'){try{var m=JSON.parse(localStorage.getItem('dqu_me')||'{}');m.instructor=el.value;localStorage.setItem('dqu_me',JSON.stringify(m));}catch(e){}}checks();});});
+  if(!st.coord&&!FE){st.coord=DQU.names(st.instructor)[0]||'';$('coord').value=st.coord;}
   [0,1,2].forEach(function(i){var el=$('ap'+i);el.value=st.ap[i]||'';el.addEventListener('input',function(){st.ap[i]=el.value;saveSoon();});});
   $('fdmBtn').addEventListener('click',function(){$('fdmPick').click();});
   $('fdmPick').addEventListener('change',function(){var f=$('fdmPick').files[0];$('fdmPick').value='';if(f)readFdm(f);});
@@ -852,7 +865,7 @@ function caMarksUI(box){var d=document.createElement('div');d.className='marksio
     if(a==='dl')caMarksDownload();if(a==='up')inp.click();});
   inp.addEventListener('change',function(){var f=inp.files[0];inp.value='';if(f)caMarksUpload(f);});
   box.appendChild(d);}
-function caMarksName(){return C.code+'_Marks'+(st.section==='Female'?'_F':'_M')+'.xlsx';}
+function caMarksName(){return DQU.fileName(C,'Marks',st.section,'.xlsx');}
 function caMarksDownload(){var z=CLOE.buildMarksXlsx(JSZip,{code:C.code,sem:DQU.semesterNow(),title:C.code+' '+(C.title||'')+' · Semester '+DQU.semesterNow()+' · '+(st.section==='Female'?'Female':'Male')+' · Marks sheet (Course Report generator)'},st.ca.items,caStudents());
   z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}).then(function(b){DQU.download(b,caMarksName());toast('Downloaded '+caMarksName()+'.');});}
 function caMarksMsg(kind,html){var m=$('caMarksMsg');if(m)m.innerHTML='<div class="fdmmsg '+kind+'" style="margin:10px 0 0">'+html+'</div>';}
@@ -871,7 +884,7 @@ function caPaste(tx,r0,c0){var it=st.ca.items,S=st.ca.students,rows=tx.replace(/
   save();caRender();checks();toast(rows.length+' row(s) pasted.');}
 function caCombinedUI(box){var m=st.ca&&st.ca.merged;box.innerHTML='';
   var d=document.createElement('div');d.className='fdmload';d.innerHTML='<div><b>The two section reports</b><span></span></div><button class="btn btn-navy btn-sm" type="button">Load the male and female section reports</button><input type="file" accept=".docx" multiple hidden>';
-  d.querySelector('span').textContent=m?('Loaded: '+m.M.file+' ('+m.M.n+' students) and '+m.F.file+' ('+m.F.n+' students), '+(m.M.n+m.F.n)+' students in all. Every part of this combined report was filled from them; check it and load them again if a section report changes.'):'Choose both files together: '+C.code+'_CourseReport.docx of the male section and of the female section. The whole combined report is filled from them: grades added up (curves of each section and of both), CLO levels as the mean of the two sections, tables and comments from both sections marked (M) and (F), indirect scores averaged.';
+  d.querySelector('span').textContent=m?('Loaded: '+m.M.file+' ('+m.M.n+' students) and '+m.F.file+' ('+m.F.n+' students), '+(m.M.n+m.F.n)+' students in all. Every part of this combined report was filled from them; check it and load them again if a section report changes.'):'Choose both files together: '+DQU.fileName(C,'CourseReport','Male','.docx')+' and '+DQU.fileName(C,'CourseReport','Female','.docx')+'. The whole combined report is filled from them: grades added up (curves of each section and of both), CLO levels as the mean of the two sections, tables and comments from both sections marked (M) and (F), indirect scores averaged.';
   var inp=d.querySelector('input');d.querySelector('button').addEventListener('click',function(){inp.click();});
   inp.addEventListener('change',function(){var f=[].slice.call(inp.files);inp.value='';caLoadSections(f);});
   // the condition of the combined report, in a red frame (owner 7 Dec 2026): shown only in the combined report
@@ -879,7 +892,17 @@ function caCombinedUI(box){var m=st.ca&&st.ca.merged;box.innerHTML='';
   box.appendChild(rb);
   box.appendChild(d);var mm=document.createElement('div');mm.className='fdmmsg';mm.id='caMsg';mm.hidden=true;box.appendChild(mm);}
 function caMsg(k,t){var m=$('caMsg');if(!m)return;m.hidden=false;m.className='fdmmsg '+k;m.textContent=t;}
-function caSame(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++){if(!!a[i].b!==!!b[i].b||!!a[i].nc!==!!b[i].nc||String(a[i].p?a[i].p.n:'')!==String(b[i].p?b[i].p.n:'')||String(a[i].n).trim()!==String(b[i].n).trim()||CLOE.num(a[i].max)!==CLOE.num(b[i].max)||a[i].c.slice().sort().join(',')!==b[i].c.slice().sort().join(','))return false;}return true;}
+/* the same item in both sections (owner 9 Dec 2026): case, spaces, dashes, quotes, dots and other marks do not count, so "Final EXAM"
+   and "Final Exam." are the same item; caDiff names the first real difference for the message */
+function normName(x){return String(x||'').normalize('NFKC').toLowerCase().replace(/[\u2026]/g,'...').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();}
+function caDiff(a,b){var n=Math.max(a.length,b.length);if(a.length!==b.length)return 'the male report has '+a.length+' items and the female report '+b.length+'.';
+  for(var i=0;i<n;i++){var x=a[i],y=b[i],why=[];
+    if(normName(x.n)!==normName(y.n))why.push('name');if(CLOE.num(x.max)!==CLOE.num(y.max))why.push('max mark');
+    if(x.c.slice().sort().join(',')!==y.c.slice().sort().join(','))why.push('CLOs');if(!!x.b!==!!y.b)why.push('bonus');if(!!x.nc!==!!y.nc)why.push('“Not in any CLO”');
+    if(normName(x.p?x.p.n:'')!==normName(y.p?y.p.n:''))why.push('stage');
+    if(why.length)return 'item '+(i+1)+' differs in its '+why.join(', ')+': male “'+x.n+'” ('+x.max+' marks, CLO '+(x.c.join(', ')||'–')+'), female “'+y.n+'” ('+y.max+' marks, CLO '+(y.c.join(', ')||'–')+').';}
+  return '';}
+function caSame(a,b){return !caDiff(a,b);}
 function caLoadSections(files){
   if(files.length!==2){caMsg('bad','Choose the two files together (hold Ctrl or Cmd while clicking): the male section report and the female section report.');return;}
   Promise.all(files.map(function(f){return DQU.readData(f).then(function(d){return {f:f,d:d};},function(){return {f:f,d:null};});})).then(function(L){
@@ -893,8 +916,8 @@ function caLoadSections(files){
       by[sec]={file:nm,sem:d.sem,ca:ca,ind:d.st.ind||null,link:d.st.link||'',st:d.st};});
     if(!err&&(!by.Male||!by.Female))err='Choose one male and one female report.';
     if(!err&&by.Male.sem!==by.Female.sem)err='The two reports are of different semesters ('+by.Male.sem+' and '+by.Female.sem+').';
-    if(!err&&!caSame(by.Male.ca.items,by.Female.ca.items))err='The assessment items of the two sections are not the same (name, max mark or CLOs). The combined table needs the same items in the same order; ask the instructors to make them identical.';
-    if(!err&&!C.locked){var ct=function(x){return JSON.stringify((x.st.cloRows||[]).filter(function(r){return String(r.t||'').trim();}).map(function(r){return [r.g,String(r.t).trim()];}));};
+    if(!err){var dif=caDiff(by.Male.ca.items,by.Female.ca.items);if(dif)err='The assessment items of the two sections are not the same: '+dif+' The combined table needs the same items in the same order (capital letters, spaces and punctuation do not matter); ask the instructors to make them identical.';}
+    if(!err&&!C.locked){var ct=function(x){return JSON.stringify((x.st.cloRows||[]).filter(function(r){return String(r.t||'').trim();}).map(function(r){return [r.g,normName(r.t)];}));};
       if(ct(by.Male)!==ct(by.Female))err='The CLOs written in the two section reports are not the same. The combined report needs the same CLOs; ask the instructors to make them identical.';}
     if(err){caMsg('bad',err+' Nothing was changed.');return;}
     var has=['TOPICS','PREV','PLAN','DIFF','CENTERS'].some(function(k){return (st.rows[k]||[]).length;})||Object.keys(st.box||{}).some(function(k){return String(st.box[k]||'').trim();});
@@ -902,6 +925,7 @@ function caLoadSections(files){
     var sm=by.Male.ca.students.filter(caFilled),sf=by.Female.ca.students.filter(caFilled);
     st.ca={items:JSON.parse(JSON.stringify(by.Male.ca.items)),students:JSON.parse(JSON.stringify(sm.concat(sf))),
       merged:{M:{file:by.Male.file,n:sm.length,sem:by.Male.sem,ind:by.Male.ind,link:by.Male.link},F:{file:by.Female.file,n:sf.length,sem:by.Female.sem,ind:by.Female.ind,link:by.Female.link}}};
+    st.ca.merged.iM=by.Male.st.instructor||'';st.ca.merged.iF=by.Female.st.instructor||'';st.ca.merged.cM=by.Male.st.coord||'';st.ca.merged.cF=by.Female.st.coord||'';st.iT=false;st.cT=false;
     st.ca.merged.actM=JSON.parse(JSON.stringify(by.Male.st.act||{}));st.ca.merged.actF=JSON.parse(JSON.stringify(by.Female.st.act||{}));
     mergeAll(by.Male.st,by.Female.st);caSync();
     save();try{sessionStorage.setItem('dqu_merged','Loaded: the male section report ('+sm.length+' students in the CLO table) and the female section report ('+sf.length+' students in the CLO table). The whole combined report was filled from the two section reports; check every part.');}catch(e){}
@@ -960,7 +984,7 @@ function caXlsxBlob(){var D=caCloData(),S=caStudents(),bx=[];st.ca.items.forEach
     D.items,D.students,caCodes(),caPlos());
   return z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
 function caDownload(){if(caProblems().length){toast('Complete the CLO assessment first.');return;}
-  caXlsxBlob().then(function(b){var name=C.code+(st.section==='Combined'?'_CLOs_MF.xlsx':'_CLOs.xlsx');DQU.download(b,name);toast('Downloaded '+name+'.');});}
+  caXlsxBlob().then(function(b){var name=DQU.fileName(C,'CLOs',st.section,'.xlsx');DQU.download(b,name);toast('Downloaded '+name+'.');});}
 /* the results table in Word (section G.2 / F.2) */
 function caWordTable(doc,cw){var R=caResult(),M=caTableModel(R),n=M.cols.length,avail=cw-300;
   var wNo=380,wId=1050,wC=Math.max(380,Math.min(620,Math.floor((avail-wNo-wId-1700)/n))),wNm=avail-wNo-wId-wC*n;if(wNm<1300){wNm=1300;}
@@ -1103,7 +1127,7 @@ function kids(n,local){return [].filter.call(n.childNodes,function(x){return x.l
 function tables(root){return DQU.els(root,'tbl').map(function(t){return kids(t,'tr').map(function(tr){return kids(tr,'tc').map(cellText);});});}
 function readFdm(file){
   $('fdmMsg').hidden=true;
-  var bad='This file was not made by our generators, so its plan cannot be read. Choose the file you downloaded from the FDM generator or the assessment generator (named like '+C.code+'_FDM.docx or '+C.code+'_AssessmentRecord.docx).';
+  var bad='This file was not made by our generators, so its plan cannot be read. Choose the file you downloaded from the FDM generator or the assessment generator (named like '+DQU.fileName(C,'FDM',st.section||'Male','.docx')+' or '+DQU.fileName(C,'AssessmentRecord',st.section||'Male','.docx')+').';
   if(!/\.docx$/i.test(file.name)){msg('bad',bad);return;}
   JSZip.loadAsync(file).then(function(zip){var core=zip.file('docProps/core.xml'),docx=zip.file('word/document.xml');if(!core||!docx)throw new Error(bad);return Promise.all([core.async('string'),docx.async('string')]);})
   .then(function(r){
@@ -1148,13 +1172,14 @@ function figN(k){return (imgs[k]||[]).length;}
 function problems(){
   var P=[],W=[];
   if(planC&&!st.section)P.push(['Choose who the report is for (Male section, Female section or the combined report).','s1','section']);
-  if(!String(st.instructor||'').trim())P.push(['Enter the course instructor.','s1','instructor']);
+  if(!String(st.instructor||'').trim())P.push(['Enter the course instructor/s.','s1','instructor']);
   if(!FE&&!String(st.coord||'').trim())P.push(['Enter the course coordinator.','s1','coord']);
+  if(!FE&&DQU.names(st.coord).length>1)P.push(['Write one name as course coordinator: a course has one coordinator.','s1','coord']);
   if(FE&&!String(st.fsup||'').trim())P.push(['Enter the field supervisor.','s1','fsup']);
   if(FE&&!String(st.floc||'').trim())P.push(['Enter the field experience location.','s1','floc']);
   if(!(int(st.nsec)>0))P.push(['Enter the number of sections.','s1','nsec']);
   if(!String(st.rdate||'').trim())P.push(['Enter the report date.','s1','rdate']);
-  var g=gcalc(); if(!g.entered||!g.done)P.push(['Enter the grade distribution (the number of students for each grade).','s2',null]);
+  var g=gcalc(); if(!g.entered||!g.done)P.push(['Enter the grade distribution (the number of students for each grade).','s2',null,'pGrades']);
   if(FE){ if(!st.rows.CENTERS||!st.rows.CENTERS.some(function(r){return String(r[0]).trim();}))P.push(['Add at least one training center with its evaluation.','s2',null]);
     if(!String(st.box.RECOA||'').trim())P.push(['Write the recommendations on the student results.','s2','box_RECOA']); }
   var L=cloList();
@@ -1163,22 +1188,22 @@ function problems(){
   var missA=[],missM=[],missC=[],below=[];
   L.forEach(function(c){var v=numv(st.act[c.c]);if(v==null||v<0||v>100)missA.push(c.c);if(!String(st.meth[c.c]||'').trim())missM.push(c.c);
     if(v!=null&&v<TARGET)below.push(c.c);if(!String(st.com[c.c]||'').trim())missC.push(c.c);});
-  caProblems().forEach(function(t){P.push([t,'s5',null]);});
-  if(missA.length&&!caProblems().length)P.push(['The actual level of CLO '+missA.join(', ')+' could not be taken from '+LB.ca+'.','s5',null]);
+  caProblems().forEach(function(t){P.push([t,'s5',null,'pCA']);});
+  if(missA.length&&!caProblems().length)P.push(['The actual level of CLO '+missA.join(', ')+' could not be taken from '+LB.ca+'.','s5',null,'pCA']);
   if(missM.length)P.push(['Enter the assessment methods of CLO '+missM.join(', ')+'.','s3',null]);
   if(missC.length)P.push(['Choose or write the comment of CLO '+missC.join(', ')+'.','s3',null]);
   if(!String(st.box.RECO||'').trim())P.push(['Write the recommendations on the CLO results.','s3','box_RECO']);
   var tabs=FE?['DIFF','PLAN']:['TOPICS','PREV','PLAN'];
   tabs.forEach(function(k){var has=(st.rows[k]||[]).some(function(r){return String(r[0]).trim();})||(k==='PLAN'&&autoPlan().length>0);
-    if(!has&&!st.none[k])P.push(['“'+ROWS[k].cols[0]+'”: add a row, or tick “'+ROWS[k].none+'”','s4',null]);
-    if(has&&(st.rows[k]||[]).some(function(r){return !String(r[0]).trim()&&r.some(function(x){return String(x).trim();});}))P.push(['“'+ROWS[k].cols[0]+'”: a row has no '+ROWS[k].cols[0].toLowerCase()+'.','s4',null]);});
-  if(st.section==='Combined'&&!String((st.box||{}).SUMF||'').trim())P.push([LB.plan+': as course coordinator, write the summary and your opinion of the improvement plan of both sections (M & F).','s4','box_SUMF']);
+    if(!has&&!st.none[k])P.push(['“'+ROWS[k].cols[0]+'”: add a row, or tick “'+ROWS[k].none+'”','s4',null,PARTS[k]]);
+    if(has&&(st.rows[k]||[]).some(function(r){return !String(r[0]).trim()&&r.some(function(x){return String(x).trim();});}))P.push(['“'+ROWS[k].cols[0]+'”: a row has no '+ROWS[k].cols[0].toLowerCase()+'.','s4',null,PARTS[k]]);});
+  if(st.section==='Combined'&&!String((st.box||{}).SUMF||'').trim())P.push([LB.plan+': as course coordinator, write the summary and your opinion of the improvement plan of both sections (M & F).','s4','box_SUMF','pPlan']);
   st.why=st.why||{};below.forEach(function(c){if(!String(st.why[c]||'').trim())P.push(['CLO '+c+' is below the 75% target: write the reason and the opportunities for improvement under it (section 3).','s3',null]);});
   autoPlan().forEach(function(x){var m=[];if(!String(x.a).trim())m.push('the actions');if(!String(x.s).trim())m.push('the needed support');
-    if(m.length)P.push([LB.plan+', row “'+(x.src==='clo'?'CLO '+x.code:'from '+LB.prev.replace(/^\S+\s/,''))+'”: write '+m.join(' and ')+'.','s4',null]);});
-  indProblems().forEach(function(t){P.push([t,FE?'s5':'s4',null]);});
+    if(m.length)P.push([LB.plan+', row “'+(x.src==='clo'?'CLO '+x.code:'from '+LB.prev.replace(/^\S+\s/,''))+'”: write '+m.join(' and ')+'.','s4',null,'pPlan']);});
+  indProblems().forEach(function(t){P.push([t,FE?'s5':'s4',null,FE?'pComp':'pEval']);});
   var GL=FE?'F':'G';
-  if(!matrixRows(planInfo())&&!figN('G1'))P.push([LB.matrix+': load your FDM file or Assessment Record (section 3) so the matrix can be made, or add an image of the matrix.','s5',null]);
+  if(!matrixRows(planInfo())&&!figN('G1'))P.push([LB.matrix+': load your FDM file or Assessment Record (section 3) so the matrix can be made, or add an image of the matrix.','s5',null,'pMatrix']);
   // warnings
   var ar=[];[['instructor','the instructor'],['coord','the coordinator'],['fsup','the field supervisor'],['floc','the location']].forEach(function(x){if(hasAr(st[x[0]]))ar.push(x[1]);});
   Object.keys(st.box).forEach(function(k){if(hasAr(st.box[k]))ar.push('a text box');});
@@ -1194,7 +1219,7 @@ function checks(){
   var r=problems(),ul=$('checks');ul.innerHTML='';
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can generate the report.';ul.appendChild(li);}
   r.P.concat(r.W).forEach(function(p,k){var li=document.createElement('li');li.className=k<r.P.length?'bad':'warn';var a=document.createElement('a');a.textContent=p[0];
-    a.addEventListener('click',function(){var s=$(p[1]);if(s)s.scrollIntoView();if(p[2]&&$(p[2]))$(p[2]).classList.add('invalid');});li.appendChild(a);ul.appendChild(li);});
+    a.addEventListener('click',function(){DQU.goTo(p[1],p[2],p[3]);});li.appendChild(a);ul.appendChild(li);});
   var bad={};r.P.forEach(function(p){bad[p[1]]=1;});
   [].forEach.call(document.querySelectorAll('#rail a'),function(a){var id=a.getAttribute('href').slice(1);if(id!=='sGen')a.classList.toggle('ok',!bad[id]);});
   return r;
@@ -1223,7 +1248,7 @@ function generate(){
   var indPng=null,g4Png=null,L0=cloList(),M0=g4Model();
   Promise.all([chartImage(),canvasPng(function(cv){barChart(cv,L0.map(function(c){return c.c;}),[{name:'Indirect Assessment',color:'#5B9BD5',vals:L0.map(function(c){return indVal(c.c);})}],'Indirect Assessment (out of 5)');},1400,700),
     canvasPng(function(cv){barChart(cv,M0.map(function(x){return x.c;}),[{name:'Direct Assessment',color:'#A5A5A5',vals:M0.map(function(x){return x.d;})},{name:'Indirect Assessment',color:'#5B9BD5',vals:M0.map(function(x){return x.i;})}],'Direct and Indirect Assessment (out of 5)');},1400,700)])
-  .then(function(c){chart=c[0];indPng=c[1];g4Png=c[2];return fetch(tpl);}).then(function(x){if(!x.ok)throw new Error('The template could not be downloaded.');return x.arrayBuffer();})
+  .then(function(c){chart=c[0];indPng=c[1];g4Png=c[2];return fetch(tpl,{cache:'no-cache'});}).then(function(x){if(!x.ok)throw new Error('The template could not be downloaded.');return x.arrayBuffer();})
   .then(function(b){return JSZip.loadAsync(b);}).then(function(zip){
     var pkg=new DQU.Package(zip);
     return Promise.all([zip.file('word/document.xml').async('string'),pkg.open(),zip.file('word/styles.xml').async('string')]).then(function(res){
@@ -1241,7 +1266,7 @@ function generate(){
       var MGX=MG(),gMx=MGX&&st.mergeG?gOf(st.mergeG.M):null,gFx=MGX&&st.mergeG?gOf(st.mergeG.F):null;
       var secTxt=st.section==='Combined'?'M & F':(st.section==='Female'?'F':'M');
       var cv={TITLE:C.title,CODE:C.code,DEPT:dept(),PROG:C.pp.replace(' / ',' – '),COLLEGE:'Architecture and Planning',INST:'Qassim University',
-        AY:DQU.academicYear(sem),SEM:semLabel(sem),INSTR:st.instructor.trim(),COORD:(st.coord||'').trim(),FSUP:(st.fsup||'').trim(),FLOC:(st.floc||'').trim(),
+        AY:DQU.academicYear(sem),SEM:semLabel(sem),SECTION:st.section==='Combined'?'Male & Female (combined report)':(st.section||''),INSTR:DQU.names(st.instructor).join(', '),COORD:DQU.names(st.coord).join(', '),FSUP:(st.fsup||'').trim(),FLOC:(st.floc||'').trim(),
         NSEC:String(int(st.nsec)),NSTART:gMx?'M '+gMx.start+' · F '+gFx.start+' · total '+g.start:String(g.start),NDONE:gMx?'M '+gMx.done+' · F '+gFx.done+' · total '+g.done:String(g.done),DATE:st.rdate.trim()};
       Object.keys(cv).forEach(function(k){if(DQU.tokenT(root,'{{CV:'+k+'}}'))set('{{CV:'+k+'}}',cv[k]);});
       g.counts.forEach(function(n,i){if(gMx){setLines(root,'{{G:'+i+'}}',['M '+gMx.counts[i],'F '+gFx.counts[i],String(n)],14);setLines(root,'{{GP:'+i+'}}',['M '+(gMx.pct[i]||'0'),'F '+(gFx.pct[i]||'0'),g.pct[i]],14);}else{set('{{G:'+i+'}}',String(n));set('{{GP:'+i+'}}',g.pct[i]);}});
@@ -1303,22 +1328,22 @@ function generate(){
       return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st});
     });
   }).then(function(blob){
-    var name=C.code+(st.section==='Combined'?'_CourseReport_MF.docx':'_CourseReport.docx');
+    var name=DQU.fileName(C,'CourseReport',st.section,'.docx');
     st.genAt=st.genAt||{};st.genAt[st.section||'Male']=new Date().toISOString();
     // what Form 5 takes from this report without loading the file (owner 7 Dec 2026): section F as generated, for this semester
     var PR=planRowsAll();st.snap=st.snap||{};st.snap[st.section||'Male']={sem:DQU.semesterNow(),at:st.genAt[st.section||'Male'],rows:PR,none:!PR.length&&!!st.none.PLAN,file:name};save(); // Form 5 warns if it holds an older report
     DQU.download(blob,name);var d=$('done');
     d.innerHTML='<b style="color:var(--navy)">Your report is ready: </b><span></span>. Check it in Word, then upload it as the <b>'+(st.section==='Combined'?'combined Course Report (M &amp; F)':'Course Report')+'</b> when you submit your course files. Do not add or remove any part of the form.<div class="dl"><button class="btn btn-navy btn-sm" type="button" id="d1"></button><button class="btn btn-line btn-sm" type="button" id="d2"></button></div><div class="hint">Upload the CLO Excel file in the CLO Excel box of the submission form; its numbers are the ones in '+LB.ca+'.</div>';
-    d.querySelector('span').textContent=name;$('d1').textContent='⬇ Download '+name+' again';$('d1').addEventListener('click',function(){DQU.download(blob,name);});var xn=C.code+(st.section==='Combined'?'_CLOs_MF.xlsx':'_CLOs.xlsx');$('d2').textContent='⬇ Download '+xn;$('d2').addEventListener('click',caDownload);
+    d.querySelector('span').textContent=name;$('d1').textContent='⬇ Download '+name+' again';$('d1').addEventListener('click',function(){DQU.download(blob,name);});var xn=DQU.fileName(C,'CLOs',st.section,'.xlsx');$('d2').textContent='⬇ Download '+xn;$('d2').addEventListener('click',caDownload);
     d.classList.add('on');toast('Downloaded '+name+'.');
   }).catch(function(e){toast('The report could not be made: '+e.message);console.error(e);})
   .then(function(){btn.disabled=false;btn.textContent='Generate the report';});
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612071900"></script>
+<script src="assets/watch.js?v=202612091100"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612071900"></script>
-<script src="assets/update.js?v=202612071900"></script>
+<script src="assets/a11y.js?v=202612091100"></script>
+<script src="assets/update.js?v=202612091100"></script>
 </body>
 </html>
