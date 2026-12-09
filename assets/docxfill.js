@@ -426,17 +426,25 @@
     var inp = box.querySelector('input'), msg = box.querySelector('.pf-msg');
     function say(cls, t) { msg.hidden = false; msg.className = 'pf-msg ' + cls; msg.innerHTML = t; }
     box.querySelector('button').addEventListener('click', function () { inp.click(); });
+    try { var ol = sessionStorage.getItem('dqu_older'); if (ol) { sessionStorage.removeItem('dqu_older');
+      say('ok', 'The fixed entries of the file of semester ' + esc(ol) + ' were loaded; left out: ' + esc(o.olderNote || 'the results of that semester') + '. Review them and complete this semester.'); } } catch (e) {}
     inp.addEventListener('change', function () {
       var f = inp.files[0]; inp.value = ''; if (!f) return;
       readData(f).then(function (d) {
         if (!d || !d.st) { say('bad', 'This file holds no saved entries. Only files made on this site from 3 December 2026 can be loaded.'); return; }
         if (d.kind !== o.kind) { say('bad', 'This file was made by another generator (' + esc(d.label || d.kind) + '). Choose a file made on this page.'); return; }
         if (d.code !== o.code) { say('bad', 'This file is for ' + esc(d.code) + '. Choose a file of ' + esc(o.code) + '.'); return; }
-        if (!confirm('Replace what is entered on this page for ' + o.code + ' with the entries of this file (' + (d.sem || '') + ')?')) return;
-        var st = o.adapt ? o.adapt(d.st, d) : d.st, key = o.keyOf ? o.keyOf(st) : o.key;
+        /* a file of an earlier semester (owner 9 Dec 2026): its fixed entries are kept and the entries of that semester cleared */
+        var now = semesterNow(), older = /^\d{3}$/.test(String(d.sem || '')) && String(d.sem) < now && !!o.older;
+        if (!confirm(older ? 'This file is of semester ' + d.sem + ', before the current semester (' + now + '). Its fixed entries are loaded for ' + o.code + ' and the entries of ' + d.sem + ' are left out: ' + (o.olderNote || 'the results of that semester') + '. Replace what is entered on this page?'
+          : 'Replace what is entered on this page for ' + o.code + ' with the entries of this file (' + (d.sem || '') + ')?')) return;
+        var st = o.adapt ? o.adapt(d.st, d) : d.st; if (older) st = o.older(st, d);
+        var key = o.keyOf ? o.keyOf(st) : o.key;
+        var imgs = (d.imgs || []).filter(function (x) { return !(older && (o.olderSkip || []).indexOf(x.k) >= 0); });
         try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { say('bad', 'The entries could not be saved in this browser.'); return; }
-        (o.images ? restoreImages(f, d.imgs || [], o.images(st)) : Promise.resolve(0)).then(function (n) {
+        (o.images ? restoreImages(f, imgs, o.images(st)) : Promise.resolve(0)).then(function (n) {
           try { if (n) sessionStorage.setItem('dqu_imgback', String(n)); } catch (e) {}
+          try { if (older) sessionStorage.setItem('dqu_older', String(d.sem)); } catch (e) {}
           location.reload(); });
       }, function () { say('bad', 'The file could not be read. Choose a Word file (.docx) made on this site.'); });
     });

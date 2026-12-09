@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612091700">
-<link rel="stylesheet" href="assets/header.css?v=202612091700">
+<link rel="stylesheet" href="assets/gen.css?v=202612091930">
+<link rel="stylesheet" href="assets/header.css?v=202612091930">
 </head>
 <body>
 
@@ -170,8 +170,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612091700"></script>
-<script src="assets/docxfill.js?v=202612091700"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091930"></script>
+<script src="assets/docxfill.js?v=202612091930"></script>
 <script>
 (function(){
 'use strict';
@@ -198,7 +198,9 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
   DQU.secMigrate('dqu_fdm','dqu_fimg',C.pp,C.code).then(function(){
     SEC=DQU.secStart('dqu_fdm',C.pp,C.code,false); KEY=DQU.secKey('dqu_fdm',C.pp,C.code,SEC); IKEY=DQU.secImgKey('dqu_fimg',C.pp,C.code,SEC);
     DQU.prefill({kind:'dqu_fdm',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_fdm',C.pp,C.code,x);},
-      images:function(s){return DQU.secImgKey('dqu_fimg',C.pp,C.code,planC?s.section:SEC);}});
+      images:function(s){return DQU.secImgKey('dqu_fimg',C.pp,C.code,planC?s.section:SEC);},
+      older:function(s){if(s.sch){s.sch.start='';s.sch.vac={};s.sch.hol={};s.sch.off={};}delete s.sem;return s;},olderSkip:['signs'],
+      olderNote:'the dates of the course timetable (enter the first day of this semester) and the photos of the first-day proof'});
     try{var nb=sessionStorage.getItem('dqu_imgback');if(nb){sessionStorage.removeItem('dqu_imgback');setTimeout(function(){toast(nb+' photo'+(nb==='1'?'':'s')+' of the file were put back in their places.');},900);}}catch(e){}
     init();
   });
@@ -731,9 +733,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612091700"></script>
+<script src="assets/watch.js?v=202612091930"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612091700"></script>
-<script src="assets/update.js?v=202612091700"></script>
+<script src="assets/a11y.js?v=202612091930"></script>
+<script src="assets/update.js?v=202612091930"></script>
 </body>
 </html>

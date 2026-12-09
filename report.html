@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612091700">
+<link rel="stylesheet" href="assets/gen.css?v=202612091930">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -41,6 +41,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 .autotag{display:inline-block;background:#B3261E;color:#fff;font-size:11px;font-weight:800;border-radius:4px;padding:2px 6px;margin-bottom:6px}
 .psrc{border:1px solid var(--line);background:#FAFBFD;padding:12px 14px;margin:0 0 14px}.psrc .q{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:8px}.psrc label.o{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px;cursor:pointer}.psrc .st{margin-top:10px;font-size:13.5px}.psrc .st.ok{color:#1E6B3A}.psrc .st.bad{color:#B3261E}.psrc .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.psrc input[type=text]{width:90px}
 .part button[hidden],.part label.none[hidden]{display:none!important}
+.ginfo{border:1px solid var(--line);border-left:5px solid #2E7D32;background:#F7FBF7;padding:12px 16px;margin:12px 0 16px;font-size:14.5px;line-height:1.65}.ginfo.warn{border-left-color:#C62828;background:#FDF6F6}.ginfo h4{margin:0 0 6px;font-size:15px;color:var(--navy)}.ginfo p{margin:0 0 6px}.ginfo .src{font-size:12.5px;color:#666;margin-top:8px}.ginfo label{display:block;font-weight:700;margin:10px 0 4px;color:#B3261E}.ginfo textarea{width:100%;min-height:70px}
 textarea.lockta{background:#F4F6FA;border-style:dashed}
 .lockedtxt{font-size:14px;color:var(--text);line-height:1.45;background:#F4F6FA;border:1px dashed var(--line);padding:6px 8px}
 .rowsed tr.lowpct td:nth-child(2) textarea{color:#B3261E;font-weight:700;border-color:#E7B4AE}
@@ -124,7 +125,7 @@ textarea.lockta{background:#F4F6FA;border-style:dashed}
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612091700">
+<link rel="stylesheet" href="assets/header.css?v=202612091930">
 </head>
 <body>
 
@@ -199,7 +200,8 @@ textarea.lockta{background:#F4F6FA;border-style:dashed}
 <div class="part" id="pGrades" style="margin-top:22px">
 <h3>Comment on student grades</h3>
 <p class="help2">The grade distribution curve is drawn from the numbers above and goes into the report first. Write your comment under it (including particular factors, if any, affecting the results).</p>
-<div class="chartbox"><canvas id="gchart" width="1400" height="760" aria-label="Grade distribution curve"></canvas></div>
+<div class="chartbox"><canvas id="gchart" width="1400" height="860" aria-label="Grade distribution curve"></canvas></div>
+<div id="ginfo" class="ginfo" hidden></div>
 <div data-box="GRADES"></div>
 </div>
 <div class="part" id="pCenters" hidden>
@@ -281,9 +283,9 @@ textarea.lockta{background:#F4F6FA;border-style:dashed}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612091700"></script>
-<script src="assets/docxfill.js?v=202612091700"></script>
-<script src="assets/cloengine.js?v=202612091700"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091930"></script>
+<script src="assets/docxfill.js?v=202612091930"></script>
+<script src="assets/cloengine.js?v=202612091930"></script>
 <script>
 (function(){
 'use strict';
@@ -301,6 +303,8 @@ function pctOf(v){var m=String(v==null?'':v).replace(',','.').match(/-?\d+(\.\d+
 function autoPlan(){var o=[];if(!st||st.section==='Combined')return o; /* the combined F comes from the two section reports */st.why=st.why||{};st.autoAct=st.autoAct||{};
   cloList().forEach(function(c){var v=numv(st.act[c.c]);if(v==null||v>=TARGET)return;var k='clo:'+c.c,a=st.autoAct[k]||{};
     o.push({k:k,rec:'CLO '+c.c+' (actual level '+fmt2(v)+'%, target '+TARGET+'%): '+String(st.why[c.c]||'').trim(),why:String(st.why[c.c]||'').trim(),a:a.a||'',s:a.s||'',src:'clo',code:c.c});});
+  var GA=gAnalyze(gcalc().counts);if(GA&&GA.flag&&String(st.gjust||'').trim()){var gk='grades',ga=st.autoAct[gk]||{};
+    o.push({k:gk,rec:'Grade distribution: '+(GA.infl?'grade inflation, A+ and A '+f1(GA.top)+'% (limit '+GA.lim.t+'%)':'grade deflation, D+, D and F '+f1(GA.low)+'% (limit '+GA.lim.l+'%)')+'. Justification: '+String(st.gjust).trim(),why:String(st.gjust).trim(),a:ga.a||'',s:ga.s||'',src:'grades'});}
   if(!FE)(st.rows.PREV||[]).forEach(function(r){var act=String(r[0]||'').trim(),pc=pctOf(r[1]);if(!act||pc==null||pc>=TARGET)return;
     var k='prev:'+act.toLowerCase().replace(/\s+/g,' ').slice(0,120),a=st.autoAct[k]||{};
     o.push({k:k,rec:'Carried over from the last offering (D), '+fmt2(pc)+'% achieved, below the '+TARGET+'% target: '+act,why:act,a:a.a||'',s:a.s||'',src:'prev'});});
@@ -340,7 +344,8 @@ function pick(d){
 fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   C=pick(d); if(!C){$('nocourse').hidden=false;return;}
   planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp); FE=!!C.fe;
-  KEY='dqu_rep|'+C.pp+'|'+C.code; IKEY='dqu_rimg|'+C.pp+'|'+C.code+'|'; DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY});
+  KEY='dqu_rep|'+C.pp+'|'+C.code; IKEY='dqu_rimg|'+C.pp+'|'+C.code+'|'; DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY,older:olderReport,
+    olderNote:'the students, marks, grades, CLO results, indirect scores, links and comments. The improvement plan (F) of '+'that report becomes the actions of the last offering (D), to evaluate'});
   init();
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
@@ -444,13 +449,13 @@ function init(){
   /* each section (male, female, combined) keeps ALL its own entries: switching never mixes them (7 Dec 2026; before, only the
      CLO assessment and the indirect scores were kept apart) */
   $('section').addEventListener('change',function(){var old=st.section||'',nw=$('section').value;
-    var SEC=['g','act','com','comOwnText','why','meth','methAuto','rows','none','box','autoAct','nsec','mergeG','ca','ind','link','instructor','coord','iT','cT','prevSrc'];
+    var SEC=['g','act','com','comOwnText','why','meth','methAuto','rows','none','box','autoAct','nsec','mergeG','ca','ind','link','instructor','coord','iT','cT','prevSrc','gjust'];
     st.secData=st.secData||{};st.caSaved=st.caSaved||{};st.indSaved=st.indSaved||{};
     if(old){var o={};SEC.forEach(function(k){o[k]=st[k];});st.secData[old]=JSON.parse(JSON.stringify(o));st.caSaved[old]=st.ca||null;st.indSaved[old]={ind:st.ind,link:st.link};}
     var d=st.secData[nw];
     if(d)SEC.forEach(function(k){st[k]=d[k];});
     else if(old){SEC.forEach(function(k){delete st[k];});st.g={};st.act={};st.com={};st.why={};st.meth={};st.rows={};st.none={};st.box={};st.autoAct={};st.nsec=nw==='Combined'?'2':'';
-      st.ca=st.caSaved[nw]||null;var sv=st.indSaved[nw]||{};st.ind=sv.ind||{};st.link=sv.link||'';st.instructor='';st.coord='';st.iT=false;st.cT=false;st.prevSrc={};}
+      st.ca=st.caSaved[nw]||null;var sv=st.indSaved[nw]||{};st.ind=sv.ind||{};st.link=sv.link||'';st.instructor='';st.coord='';st.iT=false;st.cT=false;st.prevSrc={};st.gjust='';}
     st.section=nw;DQU.secPref(C.pp,C.code,nw);save();location.reload();});
   whoSync();
   ['instructor','coord','fsup','floc','nsec','rdate'].forEach(function(id){var el=$(id);el.value=st[id]||'';el.addEventListener('input',function(){st[id]=el.value;if(id==='instructor')st.iT=true;if(id==='coord')st.cT=true;el.classList.remove('invalid');saveSoon();
@@ -494,12 +499,45 @@ function buildGrades(){
     inp.addEventListener('input',function(){inp.value=inp.value.replace(/[^\d]/g,'');st.g[k]=inp.value;saveSoon();gshow();checks();});});
   gshow();
 }
-function gshow(){var r=gcalc();drawChart($('gchart'),r.counts.slice(0,9));
+function gshow(){var r=gcalc();var cvs=$('gchart');cvs.height=gSeries()?760:860;drawChart(cvs,r.counts.slice(0,9));gInfo();
   $('gtab').querySelector('[data-c=P]').textContent=r.entered?r.pass:''; $('gtab').querySelector('[data-c=FL]').textContent=r.entered?r.fail:'';
   [].forEach.call($('gtab').querySelectorAll('[data-p]'),function(td){td.textContent=r.entered?r.pct[+td.dataset.p]+'%':'';});
   var mgG=st.section==='Combined'&&st.mergeG?st.mergeG:null,gm=mgG?gOf(mgG.M):null,gf=mgG?gOf(mgG.F):null;
   $('gsum').innerHTML=(mgG?'<span>Male (M): <b>'+gm.start+'</b> started · <b>'+gm.done+'</b> completed</span><span>Female (F): <b>'+gf.start+'</b> started · <b>'+gf.done+'</b> completed</span>':'')+'<span>Starting the course: <b>'+(r.entered?r.start:'–')+'</b></span><span>Completed the course: <b>'+(r.entered?r.done:'–')+'</b></span><span>Pass rate: <b>'+(r.done?fmt2(r.pass*100/r.done)+'%':'–')+'</b></span>';}
 
+/* ---------- grade distribution against the reference ranges (phase 9, owner 9 Dec 2026) ----------
+   Reference range of each grade (percent of the students who completed the course), approved by the owner on 9 Dec 2026 for the
+   Department Council. Inflation / deflation thresholds as in Dar Al-Uloom University policy DAU 3-25: more than 10 students: A+ and A
+   above 25% = inflation, D+, D and F above 35% = deflation; 5 to 10 students: 50%; fewer than 5 students: not judged. The bands keep
+   within those thresholds (A+ and A at most 25%, D+, D and F at most 23%). */
+var GBAND=[[3,10],[7,15],[10,20],[12,22],[10,20],[8,18],[3,10],[2,8],[0,5]],GPTS=[5,4.75,4.5,4,3.5,3,2.5,2,1];
+var GREF=(function(){var m=GBAND.map(function(b){return (b[0]+b[1])/2;}),t=m.reduce(function(a,b){return a+b;},0);return m.map(function(x){return x*100/t;});})();
+var GSRC='Reference ranges: Development and Quality Unit, College of Architecture and Planning, Qassim University. Inflation and deflation thresholds: Dar Al-Uloom University policy DAU 3-25; see also Prince Sultan University QA0010, Fahad Bin Sultan University QA-GID-F001 and the HKUST grade distribution guideline bands.';
+function gAnalyze(c){c=(c||[]).slice(0,9).map(function(x){return +x||0;});var n=c.reduce(function(a,b){return a+b;},0);if(!n)return null;
+  var P=c.map(function(x){return x*100/n;}),top=P[0]+P[1],low=P[6]+P[7]+P[8],lim=n>10?{t:25,l:35}:(n>=5?{t:50,l:50}:null);
+  var out=[];P.forEach(function(p,i){if(p<GBAND[i][0]-1e-9||p>GBAND[i][1]+1e-9)out.push({g:GR[i],p:p,hi:p>GBAND[i][1]});});
+  var mean=c.reduce(function(a,x,i){return a+x*GPTS[i];},0)/n,rmean=GREF.reduce(function(a,x,i){return a+x*GPTS[i];},0)/100;
+  var cum=0,med='';for(var i=0;i<9;i++){cum+=c[i];if(cum*2>=n){med=GR[i];break;}} // grades run from the highest, so the median is where half is reached
+  var infl=!!(lim&&top>lim.t+1e-9),defl=!!(lim&&low>lim.l+1e-9);
+  return {n:n,P:P,top:top,low:low,lim:lim,out:out,mean:mean,rmean:rmean,med:med,infl:infl,defl:defl,flag:infl||defl};}
+function f1(x){return (Math.round(x*10)/10).toFixed(1);}
+function gReading(A){if(!A)return [];var L=[],g=function(o){return o.map(function(x){return x.g+' '+f1(x.p)+'%';}).join(', ');};
+  L.push('Reading of the distribution: '+A.n+' students completed the course. The median grade is '+A.med+' and the mean grade point is '+fmt2(A.mean)+' of 5 (reference distribution: '+fmt2(A.rmean)+'). A+ and A together: '+f1(A.top)+'%; D+, D and F together: '+f1(A.low)+'%.');
+  if(!A.lim)L.push('With fewer than 5 students, the distribution is not judged for inflation or deflation.');
+  else if(A.infl)L.push('Grade inflation: A+ and A together ('+f1(A.top)+'%) exceed the '+A.lim.t+'% limit for '+(A.n>10?'more than 10':'5 to 10')+' students. The grades are higher than the reference distribution; the justification and an improvement action are required.');
+  else if(A.defl)L.push('Grade deflation: D+, D and F together ('+f1(A.low)+'%) exceed the '+A.lim.l+'% limit for '+(A.n>10?'more than 10':'5 to 10')+' students. The grades are lower than the reference distribution; the justification and an improvement action are required.');
+  else L.push('No grade inflation or deflation: A+ and A ('+f1(A.top)+'%) are within the '+A.lim.t+'% limit and D+, D and F ('+f1(A.low)+'%) within the '+A.lim.l+'% limit.');
+  var hi=A.out.filter(function(x){return x.hi;}),lo=A.out.filter(function(x){return !x.hi;});
+  if(A.out.length)L.push('Outside their reference ranges: '+(hi.length?'above, '+g(hi):'')+(hi.length&&lo.length?'; ':'')+(lo.length?'below, '+g(lo):'')+'.'+(A.flag?'':' Comment on them if there is a reason.'));
+  else L.push('Every grade is within its reference range.');
+  return L;}
+function gJustOk(){var A=gAnalyze(gcalc().counts);return !A||!A.flag||!!String(st.gjust||'').trim();}
+function gInfo(){var b=$('ginfo');if(!b)return;var A=gAnalyze(gcalc().counts);b.hidden=!A;if(!A){b.innerHTML='';return;}
+  b.className='ginfo'+(A.flag?' warn':'');var keep=document.activeElement&&document.activeElement.id==='gjust';if(keep&&b.querySelector('#gjust')){b.querySelector('.rd').innerHTML=gReading(A).map(function(t){return '<p>'+DQU.esc(t)+'</p>';}).join('');return;}
+  b.innerHTML='<h4>Reading of your grade distribution (written by the site; it goes into the report under the curve)</h4><div class="rd">'+gReading(A).map(function(t){return '<p>'+DQU.esc(t)+'</p>';}).join('')+'</div>'+
+    (A.flag?'<label for="gjust">Justification of the '+(A.infl?'grade inflation':'grade deflation')+' <span class="req">*</span></label><textarea id="gjust" placeholder="Why are the grades '+(A.infl?'higher':'lower')+' than the reference? (e.g. the nature of the course, a small or selected group, the assessment design). It goes into the report under the curve and, as the recommendation, into the improvement plan (F), where you write the action."></textarea>':'')+
+    '<div class="src">'+DQU.esc(GSRC)+'</div>';
+  var ta=b.querySelector('#gjust');if(ta){ta.value=st.gjust||'';ta.addEventListener('input',function(){st.gjust=ta.value;saveSoon();planSoon();checks();});}}
 /* ---------- grade distribution curve (drawn from section A.1; it goes into the report as an image) ---------- */
 /* combined report: three curves on one chart – male, female and both sections (owner 7 Dec 2026) */
 /* combined report: the value of each section beside the total or the mean (owner 7 Dec 2026) */
@@ -510,7 +548,29 @@ function gOf(g){var done=GR.reduce(function(a,k){return a+int((g||{})[k]);},0),p
 function gSeries(){var m=st&&st.section==='Combined'&&st.mergeG?st.mergeG:null;if(!m)return null;
   var cnt=function(g){return GR.map(function(k){return int(g[k]);});};
   return [{name:'Male section',color:'#4472C4',counts:cnt(m.M),dash:[]},{name:'Female section',color:'#ED7D31',counts:cnt(m.F),dash:[16,10]},{name:'Both sections',color:'#2E7D32',counts:gcalc().counts.slice(0,9),dash:[],labels:true}];}
-function drawChart(cv,counts){if(!cv)return;var SER=gSeries();if(SER){drawMulti(cv,SER);return;}var g=cv.getContext('2d'),W=cv.width,H=cv.height,L=150,R=50,T=90,B=130,max=Math.max(1,Math.max.apply(null,counts));
+function drawChart(cv,counts){if(!cv)return;var SER=gSeries();if(SER){drawMulti(cv,SER);return;}drawBands(cv,counts);}
+function drawBands(cv,counts){var c=counts.slice(0,9).map(function(x){return +x||0;}),n=c.reduce(function(a,b){return a+b;},0),P=c.map(function(x){return n?x*100/n:0;});
+  var g=cv.getContext('2d'),W=cv.width,H=cv.height,L=110,R=60,T=120,B=200,PW=W-L-R,PH=H-T-B,F='Calibri, Carlito, Arial, sans-serif';
+  var Y=Math.max(30,Math.ceil(Math.max.apply(null,P.concat(GBAND.map(function(b){return b[1];})))/10)*10);
+  function x(i){return L+PW*(i+0.5)/9;}function y(v){return T+PH*(1-v/Y);}var bw=PW/9;
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#262626';g.font='bold 34px '+F;g.textAlign='center';g.fillText('Grade Distribution Curve',W/2,52);
+  g.font='22px '+F;g.fillStyle='#595959';g.fillText((n?n+' students completed the course · ':'')+'percentage of students in each grade',W/2,86);
+  g.strokeStyle='#D9D9D9';g.lineWidth=1;g.textAlign='right';g.font='20px '+F;for(var v=0;v<=Y;v+=10){g.beginPath();g.moveTo(L,y(v));g.lineTo(W-R,y(v));g.stroke();g.fillStyle='#595959';g.fillText(v+'%',L-12,y(v)+7);}
+  GBAND.forEach(function(b,i){g.fillStyle='rgba(46,125,50,0.13)';g.fillRect(x(i)-bw*0.42,y(b[1]),bw*0.84,y(b[0])-y(b[1]));g.strokeStyle='rgba(46,125,50,0.55)';g.setLineDash([6,5]);g.strokeRect(x(i)-bw*0.42,y(b[1]),bw*0.84,y(b[0])-y(b[1]));g.setLineDash([]);});
+  if(n)P.forEach(function(p,i){var o=p<GBAND[i][0]-1e-9||p>GBAND[i][1]+1e-9;g.fillStyle=o?'#C62828':'#4472C4';g.fillRect(x(i)-bw*0.2,y(p),bw*0.4,y(0)-y(p));g.fillStyle=o?'#C62828':'#1F3864';g.font='bold 22px '+F;g.textAlign='center';g.fillText(f1(p)+'%',x(i),y(p)-12);});
+  function line(a,col,dash){g.strokeStyle=col;g.lineWidth=4;g.setLineDash(dash);g.beginPath();a.forEach(function(p,i){var px=x(i),py=y(p);if(!i)g.moveTo(px,py);else{var qx=x(i-1),qy=y(a[i-1]);g.bezierCurveTo((qx+px)/2,qy,(qx+px)/2,py,px,py);}});g.stroke();g.setLineDash([]);}
+  line(GREF,'#2E7D32',[14,9]);if(n)line(P,'#ED7D31',[]);
+  g.fillStyle='#262626';g.font='bold 24px '+F;g.textAlign='center';GR.forEach(function(l,i){g.fillText(l,x(i),y(0)+32);});
+  g.font='18px '+F;g.fillStyle='#595959';GR.forEach(function(l,i){g.fillText(GBAND[i][0]+'–'+GBAND[i][1]+'%',x(i),y(0)+56);});
+  var ly=H-104,lx=L;g.textAlign='left';g.font='21px '+F;
+  [['r','#4472C4','Actual % (within range)'],['r','#C62828','Actual % (outside range)'],['b','','Reference range'],['l','#ED7D31','Actual curve'],['d','#2E7D32','Reference curve']].forEach(function(it){
+    if(it[0]==='r'){g.fillStyle=it[1];g.fillRect(lx,ly-16,26,18);}else if(it[0]==='b'){g.fillStyle='rgba(46,125,50,0.13)';g.fillRect(lx,ly-18,26,22);g.strokeStyle='rgba(46,125,50,0.55)';g.setLineDash([5,4]);g.strokeRect(lx,ly-18,26,22);g.setLineDash([]);}
+    else{g.strokeStyle=it[1];g.lineWidth=4;g.setLineDash(it[0]==='d'?[10,6]:[]);g.beginPath();g.moveTo(lx,ly-7);g.lineTo(lx+32,ly-7);g.stroke();g.setLineDash([]);}
+    g.fillStyle='#262626';g.fillText(it[2],lx+40,ly);lx+=g.measureText(it[2]).width+90;});
+  g.font='italic 16.5px '+F;g.fillStyle='#595959';
+  g.fillText('Reference ranges: Development and Quality Unit, CAP, Qassim University. Thresholds: Dar Al-Uloom University DAU 3-25 (A+ and A over 25% = inflation;',L,H-58);
+  g.fillText('D+, D and F over 35% = deflation; more than 10 students). See also Prince Sultan University QA0010, Fahad Bin Sultan University QA-GID-F001, HKUST bands.',L,H-34);}
+function drawOld(cv,counts){var SER=null;var g=cv.getContext('2d'),W=cv.width,H=cv.height,L=150,R=50,T=90,B=130,max=Math.max(1,Math.max.apply(null,counts));
   var step=max<=5?1:(max<=10?2:(max<=25?5:10)),top=Math.ceil(max/step)*step+step;
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.fillStyle='#262626';g.font='bold 34px Calibri, Carlito, Arial, sans-serif';g.textAlign='center';g.fillText('Grade Distribution Curve',W/2,52);
@@ -535,7 +595,7 @@ function drawMulti(cv,SER){var g=cv.getContext('2d'),W=cv.width,H=cv.height,L=15
   SER.forEach(function(x){var pts=x.counts.map(function(c,i){return [L+dx*(i+.5),T+(H-T-B)*(1-c/top)];});
     g.strokeStyle=x.color;g.lineWidth=x.labels?7:5;g.lineJoin='round';g.setLineDash(x.dash||[]);g.beginPath();pts.forEach(function(p,i){if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1]);});g.stroke();g.setLineDash([]);
     pts.forEach(function(p,i){g.fillStyle=x.color;g.beginPath();g.arc(p[0],p[1],x.labels?10:8,0,Math.PI*2);g.fill();if(x.labels){g.fillStyle='#1B5E20';g.font='bold 26px Calibri, Carlito, Arial, sans-serif';g.fillText(String(x.counts[i]),p[0],p[1]-22);}});});}
-function chartImage(){var cv=document.createElement('canvas');cv.width=1400;cv.height=760;drawChart(cv,gcalc().counts.slice(0,9));
+function chartImage(){var cv=document.createElement('canvas');cv.width=1400;cv.height=gSeries()?760:860;drawChart(cv,gcalc().counts.slice(0,9));
   return new Promise(function(res){cv.toBlob(function(b){b.arrayBuffer().then(function(buf){res({w:cv.width,h:cv.height,bytes:new Uint8Array(buf)});});},'image/png');});}
 
 /* ---------- text boxes ---------- */
@@ -627,6 +687,18 @@ function loadPrev(f){var q=st.prevSrc;function bad(t){var s=$('prevMsg');if(s){s
     save();renderPrevSrc();if(ROWDRAW.PREV)ROWDRAW.PREV();planSoon();checks();toast(items.length?items.length+' action(s) of '+d.sem+' loaded.':'The report of '+d.sem+' had no improvement action.');
   },function(){bad('The file could not be read. Choose the Word file (.docx) of the Course Report.');});}
 
+/* a report of an earlier semester loaded with "Start from a file made before" (owner 9 Dec 2026): the fixed entries stay (names,
+   assessment methods, CLO rows of a course without a specification, the assessment items with their max marks and CLOs, approval);
+   the entries of that semester are left out, and its improvement plan (F), as printed, becomes part D of the new report */
+function olderReport(o,d){var keep=st,items=[];
+  try{st=o;['rows','none','box','g','act','com','meth','autoAct','why'].forEach(function(k){st[k]=st[k]||{};});
+    items=planRowsAll().map(function(r){var t=String(r[0]||'').trim(),a=String(r[1]||'').trim();return t?t+(a?' — Actions: '+a:''):'';}).filter(Boolean);}catch(e){items=[];}
+  st=keep;var comb=o.section==='Combined';
+  var n={section:o.section||'',instructor:o.instructor||'',coord:o.coord||'',iT:o.iT,cT:o.cT,fsup:o.fsup||'',floc:o.floc||'',nsec:'',rdate:today(),g:{},act:{},com:{},meth:o.meth||{},methAuto:o.methAuto,
+    rows:{},none:{},box:{},ap:o.ap,cloRows:o.cloRows||null,ca:{items:((o.ca||{}).items||[]).map(function(x){return JSON.parse(JSON.stringify(x));}),students:[]}};
+  if(!comb&&!FE){n.rows.PREV=items.map(function(t){return [t,'',''];});n.none.PREV=!items.length;n.prevSrc={mode:'file',sem:String(d.sem),file:'your report of '+d.sem,n:items.length};}
+  return n;}
+
 /* ---------- row tables ---------- */
 function prevNote(tr,r){var pc=pctOf(r[1]),low=String(r[0]||'').trim()&&pc!=null&&pc<TARGET;tr.classList.toggle('lowpct',!!low);tr.title=low?'Below the 75% target: this action is carried to '+LB.plan+' automatically.':'';}
 function planSoon(){clearTimeout(planSoon.h);planSoon.h=setTimeout(function(){if(ROWDRAW.PLAN)ROWDRAW.PLAN();checks();},350);}
@@ -648,7 +720,7 @@ function buildRows(el){var key=el.dataset.rows, R=ROWS[key];
       if(AU.length){var ta0=document.createElement('table');ta0.className='autoplan';ta0.innerHTML='<tr>'+R.cols.map(function(c){return '<th>'+DQU.esc(c)+'</th>';}).join('')+'</tr>';
         ta0.innerHTML='';
         AU.forEach(function(x){var tr=document.createElement('tr');tr.className='auto';
-          var td0=document.createElement('td');td0.innerHTML='<div class="autotag">'+(x.src==='clo'?'From CLO '+DQU.esc(x.code)+' · below 75%':'From D · below 75%')+'</div><div class="mini" style="margin-top:6px">'+DQU.esc(R.cols[0])+' · fixed</div>';var rt=document.createElement('div');rt.className='lockedtxt';rt.textContent=x.rec;td0.appendChild(rt);
+          var td0=document.createElement('td');td0.innerHTML='<div class="autotag">'+(x.src==='clo'?'From CLO '+DQU.esc(x.code)+' · below 75%':(x.src==='grades'?'From the grade distribution':'From D · below 75%'))+'</div><div class="mini" style="margin-top:6px">'+DQU.esc(R.cols[0])+' · fixed</div>';var rt=document.createElement('div');rt.className='lockedtxt';rt.textContent=x.rec;td0.appendChild(rt);
           // the two boxes the instructor writes sit under the recommendation, full width and tall, to write and review easily
           var g2=document.createElement('div');g2.className='autoboxes';
           ['a','s'].forEach(function(f,j){var bx=document.createElement('div'),lb=document.createElement('div'),ta=document.createElement('textarea');lb.className='mini';lb.innerHTML=DQU.esc(R.cols[j+1])+' <span class="req">*</span>';
@@ -1254,6 +1326,7 @@ function problems(){
   if(!(int(st.nsec)>0))P.push(['Enter the number of sections.','s1','nsec']);
   if(!String(st.rdate||'').trim())P.push(['Enter the report date.','s1','rdate']);
   var g=gcalc(); if(!g.entered||!g.done)P.push(['Enter the grade distribution (the number of students for each grade).','s2',null,'pGrades']);
+  else if(!gJustOk())P.push(['Comment on student grades: write the justification of the '+(gAnalyze(g.counts).infl?'grade inflation':'grade deflation')+' under the curve.','s2','gjust','pGrades']);
   if(FE){ if(!st.rows.CENTERS||!st.rows.CENTERS.some(function(r){return String(r[0]).trim();}))P.push(['Add at least one training center with its evaluation.','s2',null]);
     if(!String(st.box.RECOA||'').trim())P.push(['Write the recommendations on the student results.','s2','box_RECOA']); }
   var L=cloList();
@@ -1282,7 +1355,7 @@ function problems(){
   if(st.section==='Combined'&&!String((st.box||{}).SUMF||'').trim())P.push([LB.plan+': as course coordinator, write the summary and your opinion of the improvement plan of both sections (M & F).','s4','box_SUMF','pPlan']);
   st.why=st.why||{};below.forEach(function(c){if(!String(st.why[c]||'').trim())P.push(['CLO '+c+' is below the 75% target: write the reason and the opportunities for improvement under it (section 3).','s3',null]);});
   autoPlan().forEach(function(x){var m=[];if(!String(x.a).trim())m.push('the actions');if(!String(x.s).trim())m.push('the needed support');
-    if(m.length)P.push([LB.plan+', row “'+(x.src==='clo'?'CLO '+x.code:'from '+LB.prev.replace(/^\S+\s/,''))+'”: write '+m.join(' and ')+'.','s4',null,'pPlan']);});
+    if(m.length)P.push([LB.plan+', row “'+(x.src==='clo'?'CLO '+x.code:(x.src==='grades'?'grade distribution':'from '+LB.prev.replace(/^\S+\s/,'')))+'”: write '+m.join(' and ')+'.','s4',null,'pPlan']);});
   indProblems().forEach(function(t){P.push([t,FE?'s5':'s4',null,FE?'pComp':'pEval']);});
   lines(st.link).forEach(function(l){if(/ResponsePage\.aspx/i.test(l))P.push(['The questionnaire responses link is the link to answer the questionnaire. Paste the summary link of the results (View responses → ··· → Share a summary link).',FE?'s5':'s4','indLink']);
     else if(/forms\.(office\.com|cloud\.microsoft|microsoft\.com)/i.test(l)&&!/AnalysisPage|AnalyzerToken/i.test(l))W.push(['Check the questionnaire responses link: a summary link of the results contains “AnalysisPage”. If this link opens the empty questionnaire, replace it (View responses → ··· → Share a summary link).',FE?'s5':'s4','indLink']);});
@@ -1386,7 +1459,9 @@ function generate(){
         var maxW=(cw-300)*635,nodes=[];
         function para(text){var q=p.cloneNode(true),tt=DQU.tokenT(q,'{{BOX:'+k+'}}');tt.textContent=text;tt.setAttribute('xml:space','preserve');return q;}
         function keepNext(q){var ppr=DQU.els(q,'pPr')[0];if(ppr&&!DQU.els(ppr,'keepNext').length)ppr.insertBefore(doc.createElementNS(WN,'w:keepNext'),ppr.firstChild);return q;}
-        if(k==='GRADES') nodes.push(keepNext(pkg.imageParagraph(doc,p,chart.bytes,'png',chart.w,chart.h,Math.min(maxW,5600000),4000000)));
+        if(k==='GRADES'){nodes.push(keepNext(pkg.imageParagraph(doc,p,chart.bytes,'png',chart.w,chart.h,Math.min(maxW,5600000),4000000)));
+          var GA2=gAnalyze(gcalc().counts);gReading(GA2).forEach(function(l){nodes.push(para(l));});
+          if(GA2&&GA2.flag&&String(st.gjust||'').trim())nodes.push(para('Justification: '+String(st.gjust).trim()));}
         if(k==='G1'&&M){var codes=M[0].length-2,cwid=Math.max(560,Math.min(900,Math.floor((cw-300-900)/(codes+3)))),first=560,name=cw-300-first-codes*cwid;
           var tb=DQU.table(doc,[first,name].concat(M[0].slice(2).map(function(){return cwid;})),M,{leftCols:[1],tintCols:[0],boldCols:[0]});
           DQU.els(tb,'shd').forEach(function(s){var f=s.getAttributeNS(WN,'fill')||s.getAttribute('w:fill');if(f==='233A5E')s.setAttributeNS(WN,'w:fill','4C3D8E');if(f==='E9EEF5')s.setAttributeNS(WN,'w:fill','F2F2F2');});
@@ -1428,9 +1503,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612091700"></script>
+<script src="assets/watch.js?v=202612091930"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612091700"></script>
-<script src="assets/update.js?v=202612091700"></script>
+<script src="assets/a11y.js?v=202612091930"></script>
+<script src="assets/update.js?v=202612091930"></script>
 </body>
 </html>
