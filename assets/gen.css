@@ -222,3 +222,14 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:28px
 .rlink .rl-s li::before{content:counter(rl);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#C0392B;color:#fff;font-weight:800;font-size:11.5px}
 .rlink .rl-s img{max-width:100%;max-height:74px;object-fit:contain;object-position:left center;border:1px solid var(--line);border-radius:4px;background:#fff}
 @media(max-width:760px){.rlink .rl-s{grid-template-columns:1fr}}
+
+/* phase 10 prototype: page head in two columns, video and tips beside the title */
+.ghead{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:36px;align-items:start}
+.gside{display:flex;flex-direction:column;gap:12px;margin-top:44px}
+.wbig{display:flex;align-items:center;gap:14px;background:#233A5E;color:#fff;text-decoration:none;padding:14px 18px;border-radius:8px}
+.wbig i{flex:0 0 38px;height:38px;border-radius:50%;background:#C9A227;color:#233A5E;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+.wbig span{display:flex;flex-direction:column}.wbig b{font-size:16px}.wbig small{font-size:13px;color:#DDE6F0}
+.wbig:hover{background:#1B2E4B}
+.gtip{background:#FFF6DD;border:1px solid #E2CB8C;border-left:5px solid #C9A227;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:#2B2B2B}
+.gtip>b{color:#233A5E;font-size:15px}
+@media(max-width:900px){.ghead{grid-template-columns:1fr}.gside{margin-top:0}}
