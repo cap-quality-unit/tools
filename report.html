@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612091530">
+<link rel="stylesheet" href="assets/gen.css?v=202612091630">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -39,6 +39,9 @@ table.autoplan{width:100%;border-collapse:collapse;margin-bottom:6px}table.autop
 table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;background:#FFF8F6}table.autoplan textarea{width:100%;min-height:120px;font-size:15px;line-height:1.5;padding:10px}
 .autoboxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}@media(max-width:760px){.autoboxes{grid-template-columns:1fr}}
 .autotag{display:inline-block;background:#B3261E;color:#fff;font-size:11px;font-weight:800;border-radius:4px;padding:2px 6px;margin-bottom:6px}
+.psrc{border:1px solid var(--line);background:#FAFBFD;padding:12px 14px;margin:0 0 14px}.psrc .q{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:8px}.psrc label.o{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px;cursor:pointer}.psrc .st{margin-top:10px;font-size:13.5px}.psrc .st.ok{color:#1E6B3A}.psrc .st.bad{color:#B3261E}.psrc .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.psrc input[type=text]{width:90px}
+.part button[hidden],.part label.none[hidden]{display:none!important}
+textarea.lockta{background:#F4F6FA;border-style:dashed}
 .lockedtxt{font-size:14px;color:var(--text);line-height:1.45;background:#F4F6FA;border:1px dashed var(--line);padding:6px 8px}
 .rowsed tr.lowpct td:nth-child(2) textarea{color:#B3261E;font-weight:700;border-color:#E7B4AE}
 .clor.met{box-shadow:inset 4px 0 0 var(--teal)}
@@ -121,7 +124,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612091530">
+<link rel="stylesheet" href="assets/header.css?v=202612091630">
 </head>
 <body>
 
@@ -232,7 +235,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <header><span class="sn">4</span><h2 id="s4h">Topics, actions and improvement plan</h2></header>
 <p class="help" id="s4help"></p>
 <div class="part" id="pTopics"><h3>Topics not covered</h3><div data-rows="TOPICS"></div></div>
-<div class="part" id="pPrev"><h3>Improvement actions from last offering</h3><div data-rows="PREV"></div></div>
+<div class="part" id="pPrev"><h3 id="prevH">Improvement actions from last offering</h3><div id="prevSrc"></div><div data-rows="PREV"></div></div>
 <div class="part" id="pEval"><h3>Overall student evaluation and comments <span class="req" style="color:var(--red)">*</span></h3><p class="help2">The indirect assessment of every CLO from the student survey: the scores, the chart drawn from them and the link to the survey responses. Your overall comment under them is optional.</p><div id="indBox"></div><div class="f" style="margin-top:14px"><label>Overall comment (optional)</label><div data-box="EVAL"></div></div></div>
 <div class="part" id="pDiff" hidden><h3>Difficulties and challenges</h3><div data-rows="DIFF"></div></div>
 <div class="part" id="pPlan"><h3 id="planH">Course improvement plan</h3><p class="help2">Every CLO below the 75% target needs an improvement action here.</p><div data-rows="PLAN"></div>
@@ -278,9 +281,9 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612091530"></script>
-<script src="assets/docxfill.js?v=202612091530"></script>
-<script src="assets/cloengine.js?v=202612091530"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091630"></script>
+<script src="assets/docxfill.js?v=202612091630"></script>
+<script src="assets/cloengine.js?v=202612091630"></script>
 <script>
 (function(){
 'use strict';
@@ -441,13 +444,13 @@ function init(){
   /* each section (male, female, combined) keeps ALL its own entries: switching never mixes them (7 Dec 2026; before, only the
      CLO assessment and the indirect scores were kept apart) */
   $('section').addEventListener('change',function(){var old=st.section||'',nw=$('section').value;
-    var SEC=['g','act','com','comOwnText','why','meth','methAuto','rows','none','box','autoAct','nsec','mergeG','ca','ind','link','instructor','coord','iT','cT'];
+    var SEC=['g','act','com','comOwnText','why','meth','methAuto','rows','none','box','autoAct','nsec','mergeG','ca','ind','link','instructor','coord','iT','cT','prevSrc'];
     st.secData=st.secData||{};st.caSaved=st.caSaved||{};st.indSaved=st.indSaved||{};
     if(old){var o={};SEC.forEach(function(k){o[k]=st[k];});st.secData[old]=JSON.parse(JSON.stringify(o));st.caSaved[old]=st.ca||null;st.indSaved[old]={ind:st.ind,link:st.link};}
     var d=st.secData[nw];
     if(d)SEC.forEach(function(k){st[k]=d[k];});
     else if(old){SEC.forEach(function(k){delete st[k];});st.g={};st.act={};st.com={};st.why={};st.meth={};st.rows={};st.none={};st.box={};st.autoAct={};st.nsec=nw==='Combined'?'2':'';
-      st.ca=st.caSaved[nw]||null;var sv=st.indSaved[nw]||{};st.ind=sv.ind||{};st.link=sv.link||'';st.instructor='';st.coord='';st.iT=false;st.cT=false;}
+      st.ca=st.caSaved[nw]||null;var sv=st.indSaved[nw]||{};st.ind=sv.ind||{};st.link=sv.link||'';st.instructor='';st.coord='';st.iT=false;st.cT=false;st.prevSrc={};}
     st.section=nw;DQU.secPref(C.pp,C.code,nw);save();location.reload();});
   whoSync();
   ['instructor','coord','fsup','floc','nsec','rdate'].forEach(function(id){var el=$(id);el.value=st[id]||'';el.addEventListener('input',function(){st[id]=el.value;if(id==='instructor')st.iT=true;if(id==='coord')st.cT=true;el.classList.remove('invalid');saveSoon();
@@ -469,7 +472,7 @@ function init(){
   Promise.all(boxKeys.map(function(k){return DQU.IDB.get(IKEY+k).then(function(v){if(v)imgs[k]=v;});})).then(function(){
     [].forEach.call(document.querySelectorAll('[data-box]'),buildBox);
     [].forEach.call(document.querySelectorAll('[data-fig]'),buildFigs);
-    [].forEach.call(document.querySelectorAll('[data-rows]'),buildRows);
+    [].forEach.call(document.querySelectorAll('[data-rows]'),buildRows);renderPrevSrc();
     var sf=$('sumF');sf.hidden=st.section!=='Combined';var sft=$('box_SUMF');sft.value=(st.box||{}).SUMF||'';sft.addEventListener('input',function(){st.box.SUMF=sft.value;sft.classList.remove('invalid');saveSoon();checks();});
     renderClos(); buildRail(); motion(); checks();
   });
@@ -568,6 +571,62 @@ function drawFigs(el,key){el.innerHTML='';var L=imgs[key]||[];
   add.addEventListener('drop',function(e){addImages(key,e.dataTransfer.files,el);});
   el.appendChild(add);}
 
+/* ---------- D: improvement actions from the last offering (phase 8, owner 9 Dec 2026) ----------
+   The instructor loads the Course Report of the last offering made on this site: its improvement plan (F) becomes the rows of D,
+   the action fixed; he writes the percentage of achievement of each (a number) and a comment when it is below 100%. An action below
+   the 75% target is carried to F. Until semester 482 a report of the last offering may not exist on the site: the second choice
+   lets him write the actions by hand with the semester; set ALT_SOURCE to false at the start of 482 to remove it. */
+var ALT_SOURCE=true;
+function prevActive(){return !!st&&!FE&&st.section!=='Combined';}
+function prevLocked(){var q=st.prevSrc||{};return q.mode==='file'&&q.sem?(q.n||0):0;}
+function prevSem(){var q=st&&st.prevSrc||{};return (q.mode==='file'||q.mode==='manual')&&/^\d{3}$/.test(String(q.sem||''))?String(q.sem):'';}
+function prevHead(){var h=$('prevH');if(h)h.textContent='Improvement actions from last offering'+(prevSem()?' ('+prevSem()+')':'');}
+function renderPrevSrc(){var box=$('prevSrc');if(!box)return;box.innerHTML='';box.hidden=!prevActive();if(box.hidden)return;
+  st.prevSrc=st.prevSrc||{};var q=st.prevSrc;
+  if(!q.mode&&(st.rows.PREV||[]).some(function(r){return String(r[0]||'').trim();}))q.mode='manual'; // a report started before this choice existed
+  var O=[['file','The Course Report of the last offering, made on this site'],['manual','The report of the last offering was not made on this site: I write its actions'],['new','The course was not offered before']];
+  if(!ALT_SOURCE)O=O.filter(function(o){return o[0]!=='manual'||q.mode==='manual';});
+  var d=document.createElement('div');d.className='psrc';d.innerHTML='<div class="q">Where do the actions of the last offering come from? <span class="req">*</span></div>';
+  O.forEach(function(o){var l=document.createElement('label');l.className='o';l.innerHTML='<input type="radio" name="psrc"><span></span>';l.querySelector('span').textContent=o[1];var i=l.querySelector('input');i.checked=q.mode===o[0];
+    i.addEventListener('change',function(){setSrc(o[0]);});d.appendChild(l);});
+  if(q.mode==='file'){var r=document.createElement('div');r.className='row';r.innerHTML='<button type="button" class="btn btn-line btn-sm">'+(q.sem?'Load another Course Report':'Load the Course Report of the last offering')+'</button><input type="file" accept=".docx" hidden>';
+    var inp=r.querySelector('input');r.querySelector('button').addEventListener('click',function(){inp.click();});inp.addEventListener('change',function(){var f=inp.files[0];inp.value='';if(f)loadPrev(f);});d.appendChild(r);
+    var s=document.createElement('div');s.className='st ok';s.id='prevMsg';
+    if(q.sem)s.innerHTML='<b>Loaded:</b> '+DQU.esc(q.file||'')+' · semester '+DQU.esc(q.sem)+' · '+(q.n?q.n+' improvement action'+(q.n>1?'s':'')+' below, the action fixed. Write the percentage of achievement of each, and a comment when it is below 100%.':'the report had no improvement action, so there is nothing to evaluate.');
+    else{s.className='st';s.textContent='The Word file of the Course Report you made on this site in the last offering of '+C.code+' (your file, or that of the colleague who taught it).';}
+    d.appendChild(s);}
+  if(q.mode==='manual'){var m=document.createElement('div');m.className='row';m.innerHTML='<label for="prevSemIn" style="font-weight:600;font-size:14px">Semester of the last offering <span class="req">*</span></label><input type="text" id="prevSemIn" inputmode="numeric" maxlength="3" placeholder="e.g. 472">';
+    var si=m.querySelector('input');si.value=q.sem||'';si.addEventListener('input',function(){q.sem=si.value.replace(/\D/g,'').slice(0,3);if(si.value!==q.sem)si.value=q.sem;prevHead();saveSoon();checks();});d.appendChild(m);
+    var n2=document.createElement('div');n2.className='st';n2.textContent='Write each action of its improvement plan, its percentage of achievement and a comment when it is below 100%. If that plan had no action, tick the box under the table.';d.appendChild(n2);}
+  box.appendChild(d);prevHead();}
+function setSrc(m){var q=st.prevSrc=st.prevSrc||{};if(q.mode===m)return;
+  var has=(st.rows.PREV||[]).some(function(r){return r.some(function(x){return String(x||'').trim();});});
+  if(has&&m!=='manual'&&!confirm('The rows written in this part will be removed. Continue?')){renderPrevSrc();return;}
+  if(m==='manual'&&q.mode==='file'){q.n=0;} else if(m!=='manual'){st.rows.PREV=[];q.n=0;}
+  q.mode=m;if(m!=='manual'){q.sem='';q.file='';}
+  st.none.PREV=m==='new';save();renderPrevSrc();if(ROWDRAW.PREV)ROWDRAW.PREV();planSoon();checks();}
+function loadPrev(f){var q=st.prevSrc;function bad(t){var s=$('prevMsg');if(s){s.className='st bad';s.innerHTML=t;}}
+  /* the actions are read from table F of the Word file itself (what was printed, the automatic rows included) */
+  JSZip.loadAsync(f).then(function(z){var dx=z.file('word/document.xml');return Promise.all([DQU.readData(z),dx?dx.async('string'):'']);}).then(function(res){var d=res[0],xml=res[1];
+    if(!d||!d.st){bad('This file holds no saved entries: it was not made on this site. If the report of the last offering was not made here, choose the second answer above.');return;}
+    if(d.kind!=='dqu_rep'){bad('This file was made by another generator ('+DQU.esc(d.label||d.kind)+'). Choose the Course Report.');return;}
+    if(d.code!==C.code){bad('This report is for '+DQU.esc(d.code)+'. Choose the Course Report of '+DQU.esc(C.code)+'.');return;}
+    var now=DQU.semesterNow();
+    if(String(d.sem)>now){bad('This report is marked semester '+DQU.esc(d.sem)+', after the current semester. Choose the report of the last offering.');return;}
+    if(String(d.sem)===now&&!confirm('This report was made in the current semester ('+now+'). Use it only if it is the report of the last offering. Continue?'))return;
+    var items=[],tF=null,doc=xml?DQU.parse(xml.replace(/<w:br\b[^>]*\/>/g,'<w:t xml:space="preserve"> </w:t>')):null;
+    if(doc)DQU.els(doc.documentElement,'tbl').forEach(function(t){var tr=DQU.els(t,'tr');if(tF||!tr.length)return;var h=DQU.els(tr[0],'tc').map(function(c){return DQU.text(c).trim();});
+      if(/^Recommendations?$/i.test(h[0]||'')&&/^Actions?$/i.test(h[1]||''))tF=tr;});
+    if(tF)tF.slice(1).forEach(function(tr){var c=DQU.els(tr,'tc').map(function(x){return DQU.els(x,'p').map(function(q){return DQU.text(q).trim();}).filter(Boolean).join(' ').replace(/\s+/g,' ').trim();}),t=c[0]||'',a=c[1]||'';
+      if(!t||/^No improvement actions are needed/i.test(t))return;items.push(t+(a?' — Actions: '+a:''));});
+    if(!tF){bad('Part F (the improvement plan) was not found in this file. Choose the Course Report.');return;}
+    if(d.st.section&&st.section&&d.st.section!==st.section&&!confirm('This is the report of the '+String(d.st.section).toLowerCase()+' section ('+d.sem+'), and you are writing the report of the '+String(st.section).toLowerCase()+' section. Use it?'))return;
+    var has=(st.rows.PREV||[]).some(function(r){return r.some(function(x){return String(x||'').trim();});});
+    if(has&&!confirm('Replace the rows of this part with the '+items.length+' improvement action(s) of this report ('+d.sem+')?'))return;
+    st.rows.PREV=items.map(function(t){return [t,'',''];});q.sem=String(d.sem);q.file=f.name;q.n=items.length;q.at=d.at||'';st.none.PREV=!items.length;
+    save();renderPrevSrc();if(ROWDRAW.PREV)ROWDRAW.PREV();planSoon();checks();toast(items.length?items.length+' action(s) of '+d.sem+' loaded.':'The report of '+d.sem+' had no improvement action.');
+  },function(){bad('The file could not be read. Choose the Word file (.docx) of the Course Report.');});}
+
 /* ---------- row tables ---------- */
 function prevNote(tr,r){var pc=pctOf(r[1]),low=String(r[0]||'').trim()&&pc!=null&&pc<TARGET;tr.classList.toggle('lowpct',!!low);tr.title=low?'Below the 75% target: this action is carried to '+LB.plan+' automatically.':'';}
 function planSoon(){clearTimeout(planSoon.h);planSoon.h=setTimeout(function(){if(ROWDRAW.PLAN)ROWDRAW.PLAN();checks();},350);}
@@ -579,6 +638,10 @@ function buildRows(el){var key=el.dataset.rows, R=ROWS[key];
   if(R.none){nb=document.createElement('label');nb.className='none';nb.innerHTML='<input type="checkbox"><span></span>';nb.querySelector('span').textContent=R.none;nb.querySelector('input').checked=!!st.none[key];el.appendChild(nb);
     nb.querySelector('input').addEventListener('change',function(e){st.none[key]=e.target.checked;if(st.none[key])st.rows[key]=st.rows[key].filter(function(r){return r.some(function(c){return String(c).trim();});});draw();save();checks();});}
   function draw(){var rows=st.rows[key];wrap.innerHTML='';add.hidden=!!st.none[key];
+    if(key==='PREV'&&prevActive()){var md=(st.prevSrc||{}).mode||'';if(nb)nb.hidden=md!=='manual';add.hidden=md===''||md==='new'||(md==='manual'&&!!st.none[key]);el.classList.toggle('pnone',md==='new');
+      if(md===''){wrap.innerHTML='<div class="hint" style="margin:0">Choose above where the actions of the last offering come from.</div>';return;}
+      if(md==='new'){wrap.innerHTML='<div class="hint" style="margin:0">Nothing to evaluate: the course was not offered before.</div>';return;}
+      if(md==='file'&&!(st.prevSrc||{}).sem){wrap.innerHTML='<div class="hint" style="margin:0">Load the Course Report of the last offering above: its improvement actions appear here.</div>';return;}}
     if(key==='PREV'&&!el.querySelector('.prevnote')){var pn=document.createElement('div');pn.className='hint prevnote';pn.style.margin='0 0 10px';pn.innerHTML='<b>Write the percentage of achievement of every action as a number.</b> An action achieved below the 75% target is not closed: it is carried automatically to '+LB.plan+' as a required row, so that it is completed in the next offering; write there the actions and the support it needs.';el.insertBefore(pn,el.firstChild);}
     if(key==='PLAN'){var AU=autoPlan();if(AU.length&&st.none.PLAN){st.none.PLAN=false;if(nb)nb.querySelector('input').checked=false;add.hidden=false;}
       if(nb)nb.hidden=AU.length>0;
@@ -597,11 +660,14 @@ function buildRows(el){var key=el.dataset.rows, R=ROWS[key];
       if(!rows.length){if(!AU.length&&!st.none[key])wrap.insertAdjacentHTML('beforeend','<div class="hint" style="margin:0">No rows yet.</div>');return;}}
     if(st.none[key]||!rows.length){if(!st.none[key])wrap.innerHTML='<div class="hint" style="margin:0">No rows yet.</div>';return;}
     var t=document.createElement('table');t.innerHTML='<tr>'+R.cols.map(function(c){return '<th>'+DQU.esc(c)+'</th>';}).join('')+'<th></th></tr>';
+    var LK=key==='PREV'&&prevLocked();
     rows.forEach(function(r,i){var tr=document.createElement('tr');
       R.cols.forEach(function(c,j){var td=document.createElement('td'),ta=document.createElement('textarea');ta.value=r[j]||'';ta.setAttribute('aria-label',c);
+        if(LK&&i<LK&&j===0){var lt=document.createElement('div');lt.className='lockedtxt';lt.title='From the Course Report of the last offering: fixed.';lt.textContent=r[0]||'';td.appendChild(lt);tr.appendChild(td);return;}
+        if(key==='PREV'&&j===1)ta.placeholder='e.g. 80';if(key==='PREV'&&j===2)ta.placeholder='Required below 100%: what was done, and why it was not completed.';
         ta.addEventListener('input',function(){r[j]=ta.value;saveSoon();checks();if(key==='PREV'){prevNote(tr,r);planSoon();}});td.appendChild(ta);tr.appendChild(td);});
       if(key==='PREV')prevNote(tr,r);
-      var x=document.createElement('td');x.className='x';x.innerHTML='<button type="button" class="ib del" aria-label="Remove row">✕</button>';
+      var x=document.createElement('td');x.className='x';x.innerHTML=LK&&i<LK?'':'<button type="button" class="ib del" aria-label="Remove row">✕</button>';if(LK&&i<LK){tr.appendChild(x);t.appendChild(tr);return;}
       x.querySelector('button').addEventListener('click',function(){rows.splice(i,1);draw();save();checks();});tr.appendChild(x);t.appendChild(tr);});
     wrap.appendChild(t);}
   add.addEventListener('click',function(){st.rows[key].push(R.cols.map(function(){return '';}));if(nb){nb.querySelector('input').checked=false;st.none[key]=false;}draw();save();checks();var l=wrap.querySelectorAll('tr');if(l.length)l[l.length-1].querySelector('textarea').focus();});
@@ -1202,8 +1268,16 @@ function problems(){
   if(!String(st.box.RECO||'').trim())P.push(['Write the recommendations on the CLO results.','s3','box_RECO']);
   var tabs=FE?['DIFF','PLAN']:['TOPICS','PREV','PLAN'];
   tabs.forEach(function(k){var has=(st.rows[k]||[]).some(function(r){return String(r[0]).trim();})||(k==='PLAN'&&autoPlan().length>0);
+    if(k==='PREV'&&prevActive()&&(st.prevSrc||{}).mode!=='manual')return;
     if(!has&&!st.none[k])P.push(['“'+ROWS[k].cols[0]+'”: add a row, or tick “'+ROWS[k].none+'”','s4',null,PARTS[k]]);
     if(has&&(st.rows[k]||[]).some(function(r){return !String(r[0]).trim()&&r.some(function(x){return String(x).trim();});}))P.push(['“'+ROWS[k].cols[0]+'”: a row has no '+ROWS[k].cols[0].toLowerCase()+'.','s4',null,PARTS[k]]);});
+  if(prevActive()){var PS=st.prevSrc||{},pn=0;
+    if(!PS.mode)P.push([LB.prev+': choose where the actions of the last offering come from.','s4',null,'pPrev']);
+    else if(PS.mode==='file'&&!PS.sem)P.push([LB.prev+': load the Course Report of the last offering.','s4',null,'pPrev']);
+    else if(PS.mode==='manual'&&!/^\d{3}$/.test(String(PS.sem||'')))P.push([LB.prev+': write the semester of the last offering (three digits, e.g. 472).','s4','prevSemIn','pPrev']);
+    if(PS.mode!=='new')(st.rows.PREV||[]).forEach(function(r){if(!String(r[0]||'').trim())return;pn++;var pc=pctOf(r[1]),raw=String(r[1]||'').trim();
+      if(pc==null||pc<0||pc>100||!/^\d+(\.\d+)?\s*%?$/.test(raw))P.push([LB.prev+', row '+pn+': write the percentage of achievement as a number from 0 to 100.','s4',null,'pPrev']);
+      else if(pc<100&&!String(r[2]||'').trim())P.push([LB.prev+', row '+pn+': achieved '+fmt2(pc)+'%, below 100%: write the comment (what was done, and why it was not completed).','s4',null,'pPrev']);});}
   if(st.section==='Combined'&&!String((st.box||{}).SUMF||'').trim())P.push([LB.plan+': as course coordinator, write the summary and your opinion of the improvement plan of both sections (M & F).','s4','box_SUMF','pPlan']);
   st.why=st.why||{};below.forEach(function(c){if(!String(st.why[c]||'').trim())P.push(['CLO '+c+' is below the 75% target: write the reason and the opportunities for improvement under it (section 3).','s3',null]);});
   autoPlan().forEach(function(x){var m=[];if(!String(x.a).trim())m.push('the actions');if(!String(x.s).trim())m.push('the needed support');
@@ -1292,8 +1366,11 @@ function generate(){
           Object.keys(vals).forEach(function(k){DQU.setToken(row,pre+k+'}}',vals[k]);});
           tbl.insertBefore(row,after.nextSibling);after=row;});});
       // row tables
+      if(prevActive()&&prevSem())DQU.els(root,'t').forEach(function(t){if(t.textContent==='D. Improvement Actions from Last Offering')t.textContent='D. Improvement Actions from Last Offering ('+prevSem()+')';});
       Object.keys(ROWS).forEach(function(k){var t0=DQU.tokenT(root,'{{R:'+k+':0}}');if(!t0)return;var R=ROWS[k];
         var items=k==='PLAN'?planRowsAll():(st.rows[k]||[]).filter(function(r){return r.some(function(x){return String(x).trim();});});
+        if(k==='PREV'&&prevActive()&&!items.length){var PS2=st.prevSrc||{};if(PS2.mode==='new')items=[['The course was not offered before: there were no improvement actions from a last offering.','','']];
+          else if(PS2.mode==='file'&&PS2.sem)items=[['The Course Report of the last offering ('+PS2.sem+') had no improvement actions.','','']];}
         if(!items.length)items=[st.none[k]&&R.noneText?R.noneText:R.cols.map(function(){return '';})];
         DQU.cloneRows(root,'{{R:'+k+':0}}',items,function(row,it){R.cols.forEach(function(c,j){DQU.setToken(row,'{{R:'+k+':'+j+'}}',cleanCell(it[j],j===0));});});});
       if(st.section==='Combined'&&String((st.box||{}).SUMF||'').trim()){var tF=null;DQU.els(root,'tbl').forEach(function(t){if(!tF&&/^\s*Recommendations?/i.test(DQU.text(DQU.els(t,'tr')[0]||t)))tF=t;});
@@ -1350,9 +1427,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612091530"></script>
+<script src="assets/watch.js?v=202612091630"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612091530"></script>
-<script src="assets/update.js?v=202612091530"></script>
+<script src="assets/a11y.js?v=202612091630"></script>
+<script src="assets/update.js?v=202612091630"></script>
 </body>
 </html>

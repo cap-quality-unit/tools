@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612091530">
-<link rel="stylesheet" href="assets/streams.css?v=202612091530">
-<link rel="stylesheet" href="assets/header.css?v=202612091530">
+<link rel="stylesheet" href="assets/gen.css?v=202612091630">
+<link rel="stylesheet" href="assets/streams.css?v=202612091630">
+<link rel="stylesheet" href="assets/header.css?v=202612091630">
 </head>
 <body>
 <header id="top">
@@ -106,9 +106,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612091530"></script>
-<script src="assets/docxfill.js?v=202612091530"></script>
-<script src="assets/streams.js?v=202612091530"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091630"></script>
+<script src="assets/docxfill.js?v=202612091630"></script>
+<script src="assets/streams.js?v=202612091630"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -117,7 +117,7 @@
 var $=function(id){return document.getElementById(id);};
 var TITLES={},FORMS=[];fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){(d.courses||[]).forEach(function(c){TITLES[c.pp+'|'+c.code]=c.title;});},function(){});
 var D=null,CUR=null,KEY='',st=null,PKG=null,DOCS=null,FACL=[],WHO='',RDATE='';
-var LAMPS=[['spec','Course specification'],['fdm','First Day Materials'],['report','Course Report'],['assess','Assessment files'],['act','Student Activities'],['form5','Form 5']];
+var LAMPS=[['spec','Course specification'],['fdm','First Day Materials'],['report','Course Report'],['prev','Course Report: every improvement action of the last offering evaluated (D)'],['assess','Assessment files'],['act','Student Activities'],['form5','Form 5']];
 /* Plan C course taught in both sections (owner 9 Dec 2026): three more answers for the combined files of the course coordinator */
 var LAMPS_MF=[['cReport','Course Report (M&F combined)'],['cClo','CLO Excel (M&F combined)'],['cForm5','Form 5 (M&F combined)']];
 function lampsOf(c){var x=comp(c.code);return x&&x.both?LAMPS.concat(LAMPS_MF):LAMPS;}
@@ -253,6 +253,11 @@ function useSem(sem){open(sem);
   Object.keys(st.rows).forEach(function(k){delete st.rows[k].f2Folder;});
   var restored=restore(sem);var pkg=PKG,docs=DOCS,map={};
   CUR.courses.forEach(function(c){map[c.code]=SR.pkgStatus(pkg,CUR.pp,c,CUR.sem);});
+  /* D of the section reports (owner 9 Dec 2026): Yes when every section report evaluated the actions of the last offering, No when one
+     did not, empty (the reviewer answers) when a report was made before this part existed */
+  CUR.courses.forEach(function(c){var R=docs.recs.filter(function(x){return x.kind==='Report'&&x.code===c.code&&x.sem===CUR.sem&&x.sec!=='MF';}),m=map[c.code];
+    if(!R.length){m.prev=false;return;}var v=R.map(function(x){return x.prev;});
+    m.prev=v.indexOf(false)>=0?false:(v.indexOf(null)>=0?null:true);if(m.prev===false&&m.miss[0]!=='No file submitted'&&m.report)m.miss.push('Evaluation of the last offering\'s improvement actions (Course Report, D)');});
   Object.keys(st.rows).forEach(function(k){st.rows[k].man={};});
   st.comp=map;st.compAt=iso(new Date());
   st.recs=docs.recs.filter(function(x){return x.sem===CUR.sem&&CUR.courses.some(function(c){return c.code===x.code;});});
@@ -480,7 +485,7 @@ function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();to
 })();
 
 </script>
-<script src="assets/a11y.js?v=202612091530"></script>
-<script src="assets/update.js?v=202612091530"></script>
+<script src="assets/a11y.js?v=202612091630"></script>
+<script src="assets/update.js?v=202612091630"></script>
 </body>
 </html>
