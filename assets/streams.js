@@ -403,16 +403,23 @@
   function pkgMails(pkg, code, sem) { var out = []; ((pkg && pkg.items[code]) || []).forEach(function (x) { if (x.sem === sem && x.mail && out.indexOf(x.mail) < 0) out.push(x.mail); }); return out; }
   function pkgStatus(pkg, pp, course, sem) {
     var items = (pkg.items[course.code] || []).filter(function (x) { return x.sem === sem; });
-    var secs = /Plan C$/.test(pp) ? (course.secs === 'MF' ? ['M', 'F'] : [course.secs]) : [/^Interior/.test(pp) ? 'F' : 'M'];
+    /* the sections expected (9 Dec 2026): those of the streams file and those that sent files to the review folder; a combined (MF)
+       file means that both sections teach the course */
+    var plc = /Plan C$/.test(pp), seen = {}; items.forEach(function (x) { if (x.sec === 'MF') { seen.M = seen.F = 1; } else if (x.sec) seen[x.sec] = 1; });
+    var secs = plc ? ['M', 'F'].filter(function (s) { return seen[s] || course.secs === s || course.secs === 'MF'; }) : [/^Interior/.test(pp) ? 'F' : 'M'];
+    if (plc && !secs.length) secs = [course.secs || 'M'];
     function has(sec, labels) { return items.some(function (x) { return x.sec === sec && labels.indexOf(x.label) >= 0; }); }
     var r = { spec: items.some(function (x) { return x.label === 'Spec'; }), miss: [], last: '' }, NAMES = { fdm: 'First Day Materials', assess: 'Assessment files', act: 'Student Activities', clo: 'CLO Excel', report: 'Course Report', form5: 'Form 5' };
     var need = { fdm: [['FDM']], assess: [['AssessmentRecord'], ['StudentWork']], act: [['Activities']], clo: [['CLO']], report: [['CourseReport', 'FEReport']], form5: [['Form5']] };
     Object.keys(need).forEach(function (k) {
       var ok = true;
-      secs.forEach(function (sec) { var all = need[k].every(function (L) { return has(sec, L); }); if (!all) { ok = false; r.miss.push(NAMES[k] + (secs.length > 1 || /Plan C$/.test(pp) ? ' (' + sec + ')' : '')); } });
-      if (course.secs === 'MF' && (k === 'report' || k === 'form5') && !has('MF', need[k][0])) { ok = false; r.miss.push(NAMES[k] + ' (M&F combined)'); }
+      secs.forEach(function (sec) { var all = need[k].every(function (L) { return has(sec, L); }); if (!all) { ok = false; r.miss.push(NAMES[k] + (secs.length > 1 || plc ? ' (' + sec + ')' : '')); } });
       r[k] = ok;
     });
+    /* the three combined files, each with its own answer */
+    r.both = plc && secs.length === 2;
+    if (r.both) [['cReport', ['CourseReport', 'FEReport'], 'Course Report'], ['cClo', ['CLO'], 'CLO Excel'], ['cForm5', ['Form5'], 'Form 5']].forEach(function (x) {
+      r[x[0]] = has('MF', x[1]); if (!r[x[0]]) r.miss.push(x[2] + ' (M&F combined)'); });
     if (!r.spec) r.miss.unshift('Course specification');
     items.forEach(function (x) { if (x.date > r.last) r.last = x.date; });
     if (!items.length) r.miss = ['No file submitted'];

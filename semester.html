@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612091230">
-<link rel="stylesheet" href="assets/streams.css?v=202612091230">
-<link rel="stylesheet" href="assets/header.css?v=202612091230">
+<link rel="stylesheet" href="assets/gen.css?v=202612091400">
+<link rel="stylesheet" href="assets/streams.css?v=202612091400">
+<link rel="stylesheet" href="assets/header.css?v=202612091400">
 </head>
 <body>
 <header id="top">
@@ -106,9 +106,9 @@
 <div style="margin-top:6px;font-size:14px;color:#AFC0D6">Contact: <a href="mailto:cap_quality@qu.edu.sa" style="color:var(--gold-light)">cap_quality@qu.edu.sa</a></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612091230"></script>
-<script src="assets/docxfill.js?v=202612091230"></script>
-<script src="assets/streams.js?v=202612091230"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091400"></script>
+<script src="assets/docxfill.js?v=202612091400"></script>
+<script src="assets/streams.js?v=202612091400"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -118,6 +118,9 @@ var $=function(id){return document.getElementById(id);};
 var TITLES={},FORMS=[];fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){(d.courses||[]).forEach(function(c){TITLES[c.pp+'|'+c.code]=c.title;});},function(){});
 var D=null,CUR=null,KEY='',st=null,PKG=null,DOCS=null,FACL=[],WHO='',RDATE='';
 var LAMPS=[['spec','Course specification'],['fdm','First Day Materials'],['report','Course Report'],['assess','Assessment files'],['act','Student Activities'],['form5','Form 5']];
+/* Plan C course taught in both sections (owner 9 Dec 2026): three more answers for the combined files of the course coordinator */
+var LAMPS_MF=[['cReport','Course Report (M&F combined)'],['cClo','CLO Excel (M&F combined)'],['cForm5','Form 5 (M&F combined)']];
+function lampsOf(c){var x=comp(c.code);return x&&x.both?LAMPS.concat(LAMPS_MF):LAMPS;}
 var COMPS=['Course specification','First Day Materials (FDM)','Course Report','Assessment Record','Student Work Samples','Course CLO Assessment (Excel)','Form 5','Extra files','Other'];
 var VERD=[['ok','No remarks'],['minor','Minor correction'],['major','Major correction']];
 var QU=['Standardized CLO assessment and analysis templates','Centralized digital repository and evidence taxonomy','Faculty workshops on course reports, CLO assessment, and KPIs','Unified rubrics for comparable studio/theory courses','National and international benchmarking support','Periodic dashboards for CLOs, KPIs, and action-plan status','Peer review and good-practice sharing within the stream','Resource, software, laboratory, studio, or external-review support'];
@@ -275,7 +278,7 @@ function render(){var box=$('courses');box.innerHTML='';
     if(r.nt){box.appendChild(d);return;}
     if(needsF2(r))d.querySelector('.cl').outerHTML=r.ok2?'<span class="closed">Form 2 · closed</span>':(r.arrived?'<span class="closed">Files resubmitted on '+nice(r.arrived)+'</span>':'<span class="open">Form 2 · open</span>');
     d.querySelector('.qs').textContent=st.comp?'From the review folder. Change an answer only if you know better.':'Load the review folder in step 1 to fill these in.';
-    var L=d.querySelector('.files');LAMPS.forEach(function(k){var v=val(c.code,k[0]),row=document.createElement('div');row.className='fi'+(v===null?' unk':'');row.innerHTML='<span class="fn"></span>';row.querySelector('.fn').textContent=k[1];
+    var L=d.querySelector('.files');lampsOf(c).forEach(function(k){var v=val(c.code,k[0]),row=document.createElement('div');row.className='fi'+(v===null?' unk':'');row.innerHTML='<span class="fn"></span>';row.querySelector('.fn').textContent=k[1];
       [['Yes',true],['No',false]].forEach(function(o){var l=document.createElement('label');l.className=o[1]?'yes':'no';l.innerHTML='<input type="radio"><span></span>';var inp=l.querySelector('input');inp.name='f_'+c.code+'_'+k[0];inp.checked=v===o[1];l.querySelector('span').textContent=o[0];
         inp.addEventListener('change',function(){r.man[k[0]]=o[1];save();render();checks();});row.appendChild(l);});L.appendChild(row);});
     var cc=comp(c.code);if(cc&&cc.miss.length){var m=d.querySelector('.miss');m.hidden=false;m.textContent='Not in the review folder: '+cc.miss.join(', ')+'.';}
@@ -334,7 +337,7 @@ function renderSend(){var box=$('send'),f2=CUR.courses.filter(function(c){return
 /* ---------- step 3: the stream report (Form 3) ---------- */
 function recsOf(kind,code){return (st.recs||[]).filter(function(x){return x.kind===kind&&x.code===code;}).sort(function(a,b){return (b.sec==='MF')-(a.sec==='MF');});}
 function counts(){var T=taughtCourses(),rev=T.filter(function(c){return st.rows[c.code].v;}),
-  miss=function(c){return LAMPS.some(function(k){return val(c.code,k[0])===false;});},
+  miss=function(c){return lampsOf(c).some(function(k){return val(c.code,k[0])===false;});},
   compl=rev.filter(function(c){return st.rows[c.code].v==='ok'&&!miss(c);}),imp=rev.filter(function(c){return st.rows[c.code].v!=='ok'||miss(c);}),
   f5=T.filter(function(c){return recsOf('Form5',c.code).length||val(c.code,'form5')===true;});
   return {codes:rev.map(function(c){return c.code;}),comp:compl.map(function(c){return c.code;}),imp:imp.map(function(c){return c.code;}),f5:f5.length,all:T.length};}
@@ -348,8 +351,11 @@ function buildPlan(){var own=st.plan.filter(function(p){return p.own;}),keep={};
     rows.forEach(function(r){var old=keep[c.code+'|'+r.act];out.push(old&&!old.own?old:{on:true,course:c.code,area:r.area,obs:r.obs,act:r.act,resp:instOf(c)+' (course instructor)',ind:'Action implemented and reported in section D of the next Course Report',tgt:CUR.sem==='TEST'?'Next offering':'Next offering (from '+nextSem(CUR.sem)+')'});});});
   st.plan=out.concat(own);}
 function autoText(force){var S=[],Wk=[],O={};
-  taughtCourses().forEach(function(c){recsOf('Form5',c.code).forEach(function(x){if(x.good)S.push(c.code+': '+x.good);if(x.ov.indexOf('Significant improvements required')>=0)Wk.push(c.code+': the instructor recommends significant improvements (Form 5).');});
-    var low=[],all=[],reps=recsOf('Report',c.code);reps.forEach(function(x){x.clo.forEach(function(k){all.push(k);if(k[1]<SR.TARGET)low.push('CLO '+k[0]+' at '+k[1]+'%'+(reps.length>1?' ('+x.sec+')':''));});});
+  /* a Plan C course with the combined (M&F) files: the texts come from the combined Course Report and Form 5 only (they hold both sections);
+     else from the files of each section */
+  function one(L){return L.length&&L[0].sec==='MF'?[L[0]]:L;}
+  taughtCourses().forEach(function(c){one(recsOf('Form5',c.code)).forEach(function(x){if(x.good)S.push(c.code+': '+x.good);if(x.ov.indexOf('Significant improvements required')>=0)Wk.push(c.code+': the instructor recommends significant improvements (Form 5).');});
+    var low=[],all=[],reps=one(recsOf('Report',c.code));reps.forEach(function(x){x.clo.forEach(function(k){all.push(k);if(k[1]<SR.TARGET)low.push('CLO '+k[0]+' at '+k[1]+'%'+(reps.length>1?' ('+x.sec+')':''));});});
     if(low.length)Wk.push(c.code+': '+low.join(', ')+' (target '+SR.TARGET+'%).');else if(all.length)S.push(c.code+': all CLOs met the '+SR.TARGET+'% target.');
     if(st.rows[c.code].v==='major')Wk.push(c.code+': major correction of the course file (Form 2).');});
   /* each course, then its points: the observations (weaknesses) and the actions (opportunities) of its Course Report and Form 5 */
@@ -372,7 +378,7 @@ function renderPlan(){var box=$('plan');box.innerHTML='';
 
 /* ---------- checks ---------- */
 function courseProblems(c,P){var r=st.rows[c.code];if(r.nt)return;
-  var unk=LAMPS.filter(function(k){return val(c.code,k[0])===null;});
+  var unk=lampsOf(c).filter(function(k){return val(c.code,k[0])===null;});
   if(unk.length)P.push([c.code+': the submitted files are not known yet. Load the review folder in step 1.','s1']);
   if(!instOf(c))P.push([c.code+': enter the instructor.','c_'+c.code]);
   if(!r.v)P.push([c.code+': choose the result of your review (or switch on “Not taught this semester”).','c_'+c.code]);
@@ -387,7 +393,7 @@ function problems(){var P1=[],P2=[],P3=[],W=[];
   if(!st.rdate)P2.push(['Enter the review date.','s0']);
   if(!CUR.courses.length)P2.push(['There is no course to review in this stream and semester.','s2']);
   CUR.courses.forEach(function(c){courseProblems(c,P2);var r=st.rows[c.code];
-    var miss=LAMPS.filter(function(k){return val(c.code,k[0])===false;});
+    var miss=lampsOf(c).filter(function(k){return val(c.code,k[0])===false;});
     if(!r.nt&&r.v==='ok'&&miss.length)W.push([c.code+' has no remarks, but files are missing ('+miss.map(function(k){return k[1];}).join(', ')+').','c_'+c.code]);
     if(needsF2(r)&&!r.ok2)W.push([c.code+': Form 2 is open. This is normal: it is made with the forms and sent to the instructor. Later, when the corrected files arrive, tick “Corrections received and checked”.','c_'+c.code]);});
   [['t_STR','Strengths'],['t_WEAK','Weaknesses and areas for improvement'],['t_OPP','Opportunities for improvement']].forEach(function(x){if(!String(st.t[x[0]]||'').trim())P3.push(['Write the '+x[1].toLowerCase()+'.','s3']);});
@@ -418,7 +424,7 @@ function snap(){var o=JSON.parse(JSON.stringify(st));delete o.recs;delete o.comp
 function fname(kind,code){return kind+'_S'+SR.two(CUR.stream.no)+'_'+SR.PLAN[CUR.pp]+'_'+CUR.sem+(code?'_'+code:'')+'.docx';}
 function form1(){var b=base(),revs=[];taughtCourses().forEach(function(c){var r=st.rows[c.code];if(r.rev&&revs.indexOf(r.rev)<0)revs.push(r.rev);});
   var anyMajor=false,anyMinor=false,allOk=true,f2=false;
-  taughtCourses().forEach(function(c){var r=st.rows[c.code],miss=LAMPS.some(function(k){return val(c.code,k[0])===false;});
+  taughtCourses().forEach(function(c){var r=st.rows[c.code],miss=lampsOf(c).some(function(k){return val(c.code,k[0])===false;});
     if(r.v!=='ok'||miss)allOk=false;if(r.v==='major')anyMajor=true;if(r.v==='minor'||(r.v==='ok'&&miss))anyMinor=true;if(needsF2(r))f2=true;});
   return SR.make('stream_form1.docx',function(root){
     [b.label,b.sup,b.dept,b.prog,b.ay,b.sem,'Reviewers: '+revs.join(', ')+' · Review date: '+nice(st.rdate)].forEach(function(v,i){DQU.setToken(root,'{{CV:'+i+'}}',v);});
@@ -474,7 +480,7 @@ function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();to
 })();
 
 </script>
-<script src="assets/a11y.js?v=202612091230"></script>
-<script src="assets/update.js?v=202612091230"></script>
+<script src="assets/a11y.js?v=202612091400"></script>
+<script src="assets/update.js?v=202612091400"></script>
 </body>
 </html>
