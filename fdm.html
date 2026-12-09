@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612091400">
-<link rel="stylesheet" href="assets/header.css?v=202612091400">
+<link rel="stylesheet" href="assets/gen.css?v=202612091500">
+<link rel="stylesheet" href="assets/header.css?v=202612091500">
 </head>
 <body>
 
@@ -131,14 +131,14 @@
 <button type="button" class="btn btn-line btn-sm" id="addExtra" style="margin-top:10px">+ Add an item</button>
 </section>
 
-<section class="card rv" id="s8" data-title="Signed samples">
-<header><span class="sn" id="sn8">8</span><h2>Samples of signed student acknowledgements</h2></header>
+<section class="card rv" id="s8" data-title="First-day proof">
+<header><span class="sn" id="sn8">8</span><h2>Proof of the first day: Blackboard announcement or signed pages</h2></header>
 <p class="help" id="signsHelp">Three photos of pages signed by students on the first day.</p>
 <div class="f" style="margin:8px 0 6px"><label>What do you attach as the proof of the first day? <span class="req">*</span></label>
 <div class="seg" id="ackSeg"><label><input type="radio" name="ack" value="sign"><span>Signed pages</span></label><label><input type="radio" name="ack" value="bb"><span>Blackboard announcement</span></label><label><input type="radio" name="ack" value="both"><span>Both</span></label></div>
 <div class="hint" id="ackHint"></div></div>
 <p style="margin:6px 0 14px"><a class="btn btn-line btn-sm" id="printLink" href="assets/print/Student_Acknowledgement_Theory.pdf" target="_blank" rel="noopener">⬇ Download the page to print for the first day (PDF)</a> <a class="btn btn-line btn-sm" id="printWord" href="assets/print/Student_Acknowledgement_Theory.docx" download>⬇ Word</a></p>
-<div class="drop" id="dropSigns" tabindex="0" role="button" aria-label="Add the photos of the signed pledge pages"><b>Add the photos</b> – click here or drop files<br><small>JPG or PNG · one signed page per photo · at least three · iPhone photos (HEIC) and PDF pages: save them as JPG or PNG first</small></div>
+<div class="drop" id="dropSigns" tabindex="0" role="button" aria-label="Add the photos of the signed pledge pages"><b>Add the photos</b> – click here or drop files<br><small>JPG or PNG · the Blackboard screenshot, or one signed page per photo · iPhone photos (HEIC) and PDF pages: save them as JPG or PNG first</small></div>
 <input type="file" id="fileSigns" accept="image/*" multiple hidden>
 <div class="thumbs" id="thumbSigns"></div>
 </section>
@@ -170,8 +170,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612091400"></script>
-<script src="assets/docxfill.js?v=202612091400"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091500"></script>
+<script src="assets/docxfill.js?v=202612091500"></script>
 <script>
 (function(){
 'use strict';
@@ -247,13 +247,13 @@ function init(){
   $('printLink').href=studio?'assets/print/Studio_Rules_Pledge.pdf':'assets/print/Student_Acknowledgement_Theory.pdf';
   $('printWord').href=studio?'assets/print/Studio_Rules_Pledge.docx':'assets/print/Student_Acknowledgement_Theory.docx';
   $('printLink').textContent=studio?'⬇ Download the pledge pages to print for the first day (PDF)':'⬇ Download the acknowledgement page to print for the first day (PDF)';
-  $('signsHelp').innerHTML=studio?'Required: at least three photos of the pledge of the <b>Studio Executive Rules</b> (Appendix B of the FDM), signed by students; the pledge has two pages, so add both pages of each student. <b>How it works:</b> on the first day, present your course with your own presentation, print the pledge pages, and have every student sign them; keep the signed pledges of all students. Make this file at the end of the semester, with the other course files, and add the photos of the signed pledges of at least three students here. They appear at the end of the FDM as Appendix C, one photo per page width, so take each photo straight, close and sharp (the whole page, readable).':'Required: at least three photos of the <b>student acknowledgement</b> in the Student AI Guide (Appendix A of the FDM), each signed by a student. <b>How it works:</b> on the first day, present your course with your own presentation, print the acknowledgement page, and have every student sign it; keep the signed pages of all students. Make this file at the end of the semester, with the other course files, and add photos of at least three signed pages here. They appear at the end of the FDM as Appendix B, one photo per page width, so take each photo straight, close and sharp (the whole page, readable).';
+  $('signsHelp').innerHTML=studio?'Proof that students received the FDM, the Student AI Guide and the Studio Executive Rules on the first day: <b>a screenshot of the Blackboard announcement is enough</b>, or photos of the signed pledge (Appendix B; both pages of each student, at least three students), or both. They appear at the end of the FDM (Appendix C), one per page: take each photo straight, close and sharp.':'Proof that students received the FDM and the Student AI Guide on the first day: <b>a screenshot of the Blackboard announcement is enough</b>, or photos of the signed acknowledgement (Appendix A; at least three students), or both. They appear at the end of the FDM (Appendix B), one per page: take each photo straight, close and sharp.';
   /* proof of the first day (owner 9 Dec 2026): the Blackboard announcement is an official notice that binds the students; signing is optional */
   st.ack=st.ack||'sign';
   [].forEach.call(document.querySelectorAll('input[name=ack]'),function(r){r.checked=r.value===st.ack;r.addEventListener('change',function(){st.ack=r.value;ackHint();saveSoon();checks();});});
   function ackHint(){var doc=studio?'the FDM, the Student AI Guide and the Studio Executive Rules':'the FDM and the Student AI Guide';
-    $('ackHint').innerHTML='Publishing '+doc+' on Blackboard is an official notice that binds the students from the date of publication; signing is optional. '+
-      (st.ack==='bb'?'Attach a screenshot of the Blackboard announcement that shows '+doc+' (at least one).':st.ack==='both'?'Attach the screenshot of the Blackboard announcement and photos of signed pages (at least three photos in all).':'Attach photos of pages signed by students (at least three).');}
+    $('ackHint').innerHTML='The Blackboard announcement binds the students; signing is optional. '+
+      (st.ack==='bb'?'Add one screenshot of the announcement showing '+doc+'.':st.ack==='both'?'Add the announcement screenshot and the signed pages (three photos or more).':'Add photos of the signed pages of at least three students.');}
   ackHint();
   buildRail(); motion(); checks();
   $('addTask').addEventListener('click',function(){st.tasks.push({t:'',wk:'',w:'',c:[],ai:'',dec:''});renderTasks();save();var l=$('tasks').lastElementChild;if(l)l.querySelector('input').focus();});
@@ -731,9 +731,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612091400"></script>
+<script src="assets/watch.js?v=202612091500"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612091400"></script>
-<script src="assets/update.js?v=202612091400"></script>
+<script src="assets/a11y.js?v=202612091500"></script>
+<script src="assets/update.js?v=202612091500"></script>
 </body>
 </html>
