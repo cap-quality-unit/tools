@@ -134,7 +134,10 @@
 <section class="card rv" id="s8" data-title="Signed samples">
 <header><span class="sn" id="sn8">8</span><h2>Samples of signed student acknowledgements</h2></header>
 <p class="help" id="signsHelp">Three photos of pages signed by students on the first day.</p>
-<p style="margin:6px 0 14px"><a class="btn btn-line btn-sm" id="printLink" href="assets/print/Student_Acknowledgement_Theory.pdf" target="_blank" rel="noopener">⬇ Download the page to print for the first day (PDF)</a></p>
+<div class="f" style="margin:8px 0 6px"><label>What do you attach as the proof of the first day? <span class="req">*</span></label>
+<div class="seg" id="ackSeg"><label><input type="radio" name="ack" value="sign"><span>Signed pages</span></label><label><input type="radio" name="ack" value="bb"><span>Blackboard announcement</span></label><label><input type="radio" name="ack" value="both"><span>Both</span></label></div>
+<div class="hint" id="ackHint"></div></div>
+<p style="margin:6px 0 14px"><a class="btn btn-line btn-sm" id="printLink" href="assets/print/Student_Acknowledgement_Theory.pdf" target="_blank" rel="noopener">⬇ Download the page to print for the first day (PDF)</a> <a class="btn btn-line btn-sm" id="printWord" href="assets/print/Student_Acknowledgement_Theory.docx" download>⬇ Word</a></p>
 <div class="drop" id="dropSigns" tabindex="0" role="button" aria-label="Add the photos of the signed pledge pages"><b>Add the photos</b> – click here or drop files<br><small>JPG or PNG · one signed page per photo · at least three · iPhone photos (HEIC) and PDF pages: save them as JPG or PNG first</small></div>
 <input type="file" id="fileSigns" accept="image/*" multiple hidden>
 <div class="thumbs" id="thumbSigns"></div>
@@ -242,8 +245,16 @@ function init(){
   $('sn7x').textContent=studio?'8':'7';$('sn8').textContent=studio?'9':'8';$('exAfterProj').hidden=!studio;$('exFirst').textContent=studio?'J':'I';
   renderExtra(); $('addExtra').addEventListener('click',function(){st.extra=st.extra||[];st.extra.push({id:'x'+Date.now().toString(36),t:'',x:''});renderExtra();save();var l=$('extraBox').lastElementChild;if(l)l.querySelector('input').focus();});
   $('printLink').href=studio?'assets/print/Studio_Rules_Pledge.pdf':'assets/print/Student_Acknowledgement_Theory.pdf';
+  $('printWord').href=studio?'assets/print/Studio_Rules_Pledge.docx':'assets/print/Student_Acknowledgement_Theory.docx';
   $('printLink').textContent=studio?'⬇ Download the pledge pages to print for the first day (PDF)':'⬇ Download the acknowledgement page to print for the first day (PDF)';
   $('signsHelp').innerHTML=studio?'Required: at least three photos of the pledge of the <b>Studio Executive Rules</b> (Appendix B of the FDM), signed by students; the pledge has two pages, so add both pages of each student. <b>How it works:</b> on the first day, present your course with your own presentation, print the pledge pages, and have every student sign them; keep the signed pledges of all students. Make this file at the end of the semester, with the other course files, and add the photos of the signed pledges of at least three students here. They appear at the end of the FDM as Appendix C, one photo per page width, so take each photo straight, close and sharp (the whole page, readable).':'Required: at least three photos of the <b>student acknowledgement</b> in the Student AI Guide (Appendix A of the FDM), each signed by a student. <b>How it works:</b> on the first day, present your course with your own presentation, print the acknowledgement page, and have every student sign it; keep the signed pages of all students. Make this file at the end of the semester, with the other course files, and add photos of at least three signed pages here. They appear at the end of the FDM as Appendix B, one photo per page width, so take each photo straight, close and sharp (the whole page, readable).';
+  /* proof of the first day (owner 9 Dec 2026): the Blackboard announcement is an official notice that binds the students; signing is optional */
+  st.ack=st.ack||'sign';
+  [].forEach.call(document.querySelectorAll('input[name=ack]'),function(r){r.checked=r.value===st.ack;r.addEventListener('change',function(){st.ack=r.value;ackHint();saveSoon();checks();});});
+  function ackHint(){var doc=studio?'the FDM, the Student AI Guide and the Studio Executive Rules':'the FDM and the Student AI Guide';
+    $('ackHint').innerHTML='Publishing '+doc+' on Blackboard is an official notice that binds the students from the date of publication; signing is optional. '+
+      (st.ack==='bb'?'Attach a screenshot of the Blackboard announcement that shows '+doc+' (at least one).':st.ack==='both'?'Attach the screenshot of the Blackboard announcement and photos of signed pages (at least three photos in all).':'Attach photos of pages signed by students (at least three).');}
+  ackHint();
   buildRail(); motion(); checks();
   $('addTask').addEventListener('click',function(){st.tasks.push({t:'',wk:'',w:'',c:[],ai:'',dec:''});renderTasks();save();var l=$('tasks').lastElementChild;if(l)l.querySelector('input').focus();});
   $('genBtn').addEventListener('click',generate);
@@ -446,7 +457,8 @@ function problems(){
   schProblems().forEach(function(t){P.push([t,'s6',null]);});
   if(studio&&!imgs.proj.length&&!String($('projText').value).trim())P.push(['Add the project program (images or text).','s7',null]);
   exUsed().forEach(function(e){if(!String(e.t||'').trim())P.push(['Additional item '+exLetter(st.extra.indexOf(e))+': write its title (or remove the item).','s7x',null]);});
-  if(imgs.signs.length<3)P.push(['Add at least 3 photos of signed student pages (now '+imgs.signs.length+').','s8',null]);
+  var ackMin=st.ack==='bb'?1:3;
+  if(imgs.signs.length<ackMin)P.push([st.ack==='bb'?'Add a screenshot of the Blackboard announcement of the FDM and its attachments.':(st.ack==='both'?'Add the screenshot of the Blackboard announcement and photos of signed pages: at least 3 photos (now '+imgs.signs.length+').':'Add at least 3 photos of signed student pages (now '+imgs.signs.length+').'),'s8',null]);
   else if(imgs.signs.length>12)P.push(['Add no more than 12 photos of signed student pages (now '+imgs.signs.length+'), to keep the file small.','s8',null]);
   return {P:P,W:W};
 }
@@ -687,6 +699,17 @@ function generate(){
         var ps=imgs.signs.map(function(im,i){pkg.slot='signs';pkg.slotName=im.name;return pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6200000,H(i));});pkg.slot='';
         ps.forEach(function(p,i){if(i===ps.length-1)return;DQU.els(p,'keepNext').forEach(function(k){k.parentNode.removeChild(k);});});
         DQU.replacePar(root,'{{P:SIGNS}}',ps);})();
+      /* the texts of the appendix follow the proof chosen: signed pages, the Blackboard announcement, or both (9 Dec 2026) */
+      (function(){if(!st.ack||st.ack==='sign')return;var bb=st.ack==='bb',A=studio?'B':'A',F=studio?'3':'2',
+        D=studio?'the Student AI Guide and the Studio Executive Rules':'the Student AI Guide',
+        W=studio?'Studio Executive Rules pledges':'student acknowledgements',
+        H=bb?'Blackboard announcement of the FDM and '+(studio?'the Studio Executive Rules':'the Student AI Guide'):'Blackboard announcement and signed '+W,
+        M={};M['Samples of signed '+W]=H;M['Appendix '+(studio?'C':'B')+': Samples of signed '+W]='Appendix '+(studio?'C':'B')+': '+H;
+        M[studio?'Samples of the Studio Executive Rules pledge in Appendix B, signed by students on the first day, are shown in Figure 3. The course instructor keeps the signed pledges of all the students.':'Samples of the student acknowledgement in Appendix A, signed by students on the first day, are shown in Figure 2. The course instructor keeps the signed acknowledgements of all the students.']=
+          bb?'The course FDM, with '+D+', was published to the students on Blackboard on the first day; this official announcement binds the students from its date of publication (Figure '+F+'). Signing the '+(studio?'pledge':'acknowledgement')+' in Appendix '+A+' is optional.'
+            :'The course FDM, with '+D+', was published to the students on Blackboard on the first day, and students signed the '+(studio?'pledge':'acknowledgement')+' in Appendix '+A+'; the announcement and samples of the signed pages are shown in Figure '+F+'. The course instructor keeps the signed pages.';
+        M['Figure '+F+': Samples of signed '+W+' (Appendix '+A+')']='Figure '+F+': '+H+(bb?'':' (Appendix '+A+')');
+        [].forEach.call(root.getElementsByTagName('w:t'),function(t){if(M[t.textContent])t.textContent=M[t.textContent];});})();
       var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
       DQU.justifyAll(doc,r[2]); zip.file('word/document.xml',DQU.serialize(doc)); pkg.close();
       // running header
