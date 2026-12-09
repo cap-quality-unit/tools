@@ -16,6 +16,11 @@
   else root.CLOE = factory();
 }(this, function () {
   'use strict';
+  /* the CLO Excel file (section and combined) is protected as the Word files are (owner 9 Dec 2026): the sheet cannot be edited and
+     the workbook structure is locked, with the Unit's password (only its salted SHA-512 form is here, taken from a sample file the
+     Unit protected in Excel) */
+  var PROT_SHEET = '<sheetProtection algorithmName="SHA-512" hashValue="F2olXeBNShZD1Kb/F4P7tAACDIJCqJ7tbeJoeMq66VG8ZX2jKPbVEI6+38w3tdnpJ0Ij3arn4Mo8yJp/tWEATw==" saltValue="FW1Eg7Vqg37kA/IfWn6XGA==" spinCount="100000" sheet="1" objects="1" scenarios="1"/>';
+  var PROT_BOOK = '<workbookProtection workbookAlgorithmName="SHA-512" workbookHashValue="b1X42dCjFz0FahuD+cHb2TYh/Ula7F27Kk5D96u7u1VC6GgBOW/acYp+Y2fXu6T/uE2SPqkR6332PsS8YT7k3A==" workbookSaltValue="+1eZplxIMN1OL32ka3OiNw==" workbookSpinCount="100000" lockStructure="1"/>';
   var CRIT = 0.6;
   function num(v) {
     if (v === null || v === undefined) return null;
@@ -226,7 +231,7 @@
       (bonusA ? '<col min="' + (bnCol + 1) + '" max="' + (bnCol + 1) + '" width="3" customWidth="1"/><col min="' + bonusA + '" max="' + bonusB + '" width="11" customWidth="1"/>' : '') + '</cols>';
     var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
       '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" zoomScale="85"><pane xSplit="4" ySplit="6" topLeftCell="E7" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>' + cw +
-      '<sheetData>' + sd + '</sheetData><mergeCells count="' + merges.length + '">' + merges.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join('') + '</mergeCells>' +
+      '<sheetData>' + sd + '</sheetData>' + PROT_SHEET + '<mergeCells count="' + merges.length + '">' + merges.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join('') + '</mergeCells>' +
       // as in the approved sheet: TOTAL of every student red below the criterion, green from it
       '<conditionalFormatting sqref="' + colL(totCol) + rS + ':' + colL(totCol) + rE + '"><cfRule type="cellIs" dxfId="0" priority="1" operator="lessThan"><formula>$' + colL(totCol) + '$' + rCrit + '</formula></cfRule><cfRule type="cellIs" dxfId="1" priority="2" operator="greaterThanOrEqual"><formula>$' + colL(totCol) + '$' + rCrit + '</formula></cfRule></conditionalFormatting>' +
       '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
@@ -251,7 +256,7 @@
     var z = new JSZip();
     z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>');
     z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>');
-    z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="' + sheetName + '" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">\'' + sheetName.replace(/'/g, "''") + '\'!$B$3:$' + colL(totCol) + '$' + (meta.ind ? rPlo + (meta.levels ? 6 : 4) : rPlo) + '</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>');
+    z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' + PROT_BOOK + '<bookViews><workbookView/></bookViews><sheets><sheet name="' + sheetName + '" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">\'' + sheetName.replace(/'/g, "''") + '\'!$B$3:$' + colL(totCol) + '$' + (meta.ind ? rPlo + (meta.levels ? 6 : 4) : rPlo) + '</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>');
     z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
     z.file('xl/worksheets/sheet1.xml', sheet);
     z.file('xl/styles.xml', styles);
