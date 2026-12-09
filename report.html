@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612091630">
+<link rel="stylesheet" href="assets/gen.css?v=202612091700">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -124,7 +124,7 @@ textarea.lockta{background:#F4F6FA;border-style:dashed}
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612091630">
+<link rel="stylesheet" href="assets/header.css?v=202612091700">
 </head>
 <body>
 
@@ -281,9 +281,9 @@ textarea.lockta{background:#F4F6FA;border-style:dashed}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612091630"></script>
-<script src="assets/docxfill.js?v=202612091630"></script>
-<script src="assets/cloengine.js?v=202612091630"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091700"></script>
+<script src="assets/docxfill.js?v=202612091700"></script>
+<script src="assets/cloengine.js?v=202612091700"></script>
 <script>
 (function(){
 'use strict';
@@ -957,6 +957,7 @@ function caCombinedUI(box){var m=st.ca&&st.ca.merged;box.innerHTML='';
   // the condition of the combined report, in a red frame (owner 7 Dec 2026): shown only in the combined report
   var rb=document.createElement('div');rb.className='mfrule';rb.innerHTML='<b>Important:</b> the combined report accepts the two section reports only when the assessment items in <b>'+LB.ca+'</b> are the same in both sections: the same names, max marks and CLOs, and the same items marked as a bonus or “Not in any CLO”. Agree on them with the instructors of both sections before they make their reports.';
   box.appendChild(rb);
+  var up=document.createElement('div');up.className='hint';up.style.margin='0 0 12px';up.innerHTML='<b>What you upload as course coordinator:</b> on the page <b>Combined Files (M&amp;F)</b> of the submission form, three files: this combined report, its combined CLO Excel file (download it after generating the report) and the combined Form 5. Answer <b>No</b> to the coordinator question if the report of the other section is not ready yet, and submit again with <b>Yes</b> when it is.';box.appendChild(up);
   box.appendChild(d);var mm=document.createElement('div');mm.className='fdmmsg';mm.id='caMsg';mm.hidden=true;box.appendChild(mm);}
 function caMsg(k,t){var m=$('caMsg');if(!m)return;m.hidden=false;m.className='fdmmsg '+k;m.textContent=t;}
 /* the same item in both sections (owner 9 Dec 2026): case, spaces, dashes, quotes, dots and other marks do not count, so "Final EXAM"
@@ -1419,7 +1420,7 @@ function generate(){
     // what Form 5 takes from this report without loading the file (owner 7 Dec 2026): section F as generated, for this semester
     var PR=planRowsAll();st.snap=st.snap||{};st.snap[st.section||'Male']={sem:DQU.semesterNow(),at:st.genAt[st.section||'Male'],rows:PR,none:!PR.length&&!!st.none.PLAN,file:name};save(); // Form 5 warns if it holds an older report
     DQU.download(blob,name);var d=$('done');
-    d.innerHTML='<b style="color:var(--navy)">Your report is ready: </b><span></span>. Check it in Word, then upload it as the <b>'+(st.section==='Combined'?'combined Course Report (M &amp; F)':'Course Report')+'</b> when you submit your course files. Do not add or remove any part of the form.<div class="dl"><button class="btn btn-navy btn-sm" type="button" id="d1"></button><button class="btn btn-line btn-sm" type="button" id="d2"></button></div><div class="hint">Upload the CLO Excel file in the CLO Excel box of the submission form; its numbers are the ones in '+LB.ca+'.</div>';
+    d.innerHTML='<b style="color:var(--navy)">Your report is ready: </b><span></span>. Check it in Word, then upload it as the <b>'+(st.section==='Combined'?'combined Course Report (M &amp; F)':'Course Report')+'</b> when you submit your course files. Do not add or remove any part of the form.<div class="dl"><button class="btn btn-navy btn-sm" type="button" id="d1"></button><button class="btn btn-line btn-sm" type="button" id="d2"></button></div><div class="hint">'+(st.section==='Combined'?'As course coordinator, upload the three combined files on the page <b>Combined Files (M&amp;F)</b> of the submission form: this report, the combined CLO Excel file (below) and the combined Form 5. The numbers of the Excel file are the ones in '+LB.ca+'.':'Upload the CLO Excel file in the CLO Excel box of the submission form; its numbers are the ones in '+LB.ca+'.')+'</div>';
     d.querySelector('span').textContent=name;$('d1').textContent='⬇ Download '+name+' again';$('d1').addEventListener('click',function(){DQU.download(blob,name);});var xn=DQU.fileName(C,'CLOs',st.section,'.xlsx');$('d2').textContent='⬇ Download '+xn;$('d2').addEventListener('click',caDownload);
     d.classList.add('on');toast('Downloaded '+name+'.');
   }).catch(function(e){toast('The report could not be made: '+e.message);console.error(e);})
@@ -1427,9 +1428,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612091630"></script>
+<script src="assets/watch.js?v=202612091700"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612091630"></script>
-<script src="assets/update.js?v=202612091630"></script>
+<script src="assets/a11y.js?v=202612091700"></script>
+<script src="assets/update.js?v=202612091700"></script>
 </body>
 </html>
