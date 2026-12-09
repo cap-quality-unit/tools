@@ -77,6 +77,8 @@
     this.n++;
     var id = 'rIdDqu' + this.n, name = 'dqu_image' + this.n + '.' + ext;
     this.zip.file('word/media/' + name, bytes);
+    /* which box of the page each picture came from (9 Dec 2026), saved with the entries so a file loaded again gets its pictures back */
+    if (this.slot) { this.slots = this.slots || []; this.slots.push({ f: name, k: this.slot, w: w, h: h, n: this.slotName || '' }); }
     var rel = this.rels.createElementNS('http://schemas.openxmlformats.org/package/2006/relationships', 'Relationship');
     rel.setAttribute('Id', id);
     rel.setAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image');
@@ -402,11 +404,23 @@
       });
     });
   }
+  /* the pictures of a file made on this site: each one back in its box (prefix: the browser key of the images of the page) */
+  function restoreImages(file, list, prefix) {
+    if (!list.length || !global.JSZip) return Promise.resolve(0);
+    return JSZip.loadAsync(file).then(function (z) {
+      var by = {};
+      return Promise.all(list.map(function (x) { var e = z.file('word/media/' + x.f); if (!e) return null;
+        return e.async('uint8array').then(function (b) { var bin = ''; for (var i = 0; i < b.length; i += 8192) bin += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+          (by[x.k] = by[x.k] || []).push({ name: x.n || x.f, w: x.w, h: x.h, ext: 'jpeg', bytes: b, preview: 'data:image/jpeg;base64,' + btoa(bin) }); }); }))
+        .then(function () { var keys = Object.keys(by), n = 0; keys.forEach(function (k) { n += by[k].length; });
+          return Promise.all(keys.map(function (k) { return IDB.set(prefix + k, by[k]); })).then(function () { return n; }); });
+    }).catch(function () { return 0; });
+  }
   /* the card "Start from a file made before": kind is the page (dqu_fdm, dqu_rep…), key the browser key of this course */
   function prefill(o) {
     var at = document.querySelector(o.before || '#s1'); if (!at) return;
     var box = document.createElement('div'); box.className = 'prefill';
-    box.innerHTML = '<div class="pf-ic" aria-hidden="true">&#8634;</div><div class="pf-tx"><b>Start from a file made before</b><span>Load the entries of a Word file made on this site for <b>' + esc(o.code) + '</b>: your file of a previous semester, a file from another device, or the file of a colleague who taught the course. You then review and update them. Photos are not carried; add them again.</span><div class="pf-msg" hidden></div></div>' +
+    box.innerHTML = '<div class="pf-ic" aria-hidden="true">&#8634;</div><div class="pf-tx"><b>Start from a file made before</b><span>Load the entries of a Word file made on this site for <b>' + esc(o.code) + '</b>: your file of a previous semester, a file from another device, or the file of a colleague who taught the course. You then review and update them. Photos are carried with files made from 9 December 2026; for an older file, add them again.</span><div class="pf-msg" hidden></div></div>' +
       '<div class="pf-bt"><button type="button" class="btn btn-line">Load entries from a file</button><input type="file" accept=".docx" hidden></div>';
     at.parentNode.insertBefore(box, at);
     var inp = box.querySelector('input'), msg = box.querySelector('.pf-msg');
@@ -419,9 +433,11 @@
         if (d.kind !== o.kind) { say('bad', 'This file was made by another generator (' + esc(d.label || d.kind) + '). Choose a file made on this page.'); return; }
         if (d.code !== o.code) { say('bad', 'This file is for ' + esc(d.code) + '. Choose a file of ' + esc(o.code) + '.'); return; }
         if (!confirm('Replace what is entered on this page for ' + o.code + ' with the entries of this file (' + (d.sem || '') + ')?')) return;
-        var st = o.adapt ? o.adapt(d.st, d) : d.st;
-        try { localStorage.setItem(o.keyOf ? o.keyOf(st) : o.key, JSON.stringify(st)); } catch (e) { say('bad', 'The entries could not be saved in this browser.'); return; }
-        location.reload();
+        var st = o.adapt ? o.adapt(d.st, d) : d.st, key = o.keyOf ? o.keyOf(st) : o.key;
+        try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { say('bad', 'The entries could not be saved in this browser.'); return; }
+        (o.images ? restoreImages(f, d.imgs || [], o.images(st)) : Promise.resolve(0)).then(function (n) {
+          try { if (n) sessionStorage.setItem('dqu_imgback', String(n)); } catch (e) {}
+          location.reload(); });
       }, function () { say('bad', 'The file could not be read. Choose a Word file (.docx) made on this site.'); });
     });
   }

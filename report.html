@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612091130">
+<link rel="stylesheet" href="assets/gen.css?v=202612091230">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -121,7 +121,7 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612091130">
+<link rel="stylesheet" href="assets/header.css?v=202612091230">
 </head>
 <body>
 
@@ -278,9 +278,9 @@ table.autoplan td{border:1px solid var(--line);padding:12px;vertical-align:top;b
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612091130"></script>
-<script src="assets/docxfill.js?v=202612091130"></script>
-<script src="assets/cloengine.js?v=202612091130"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091230"></script>
+<script src="assets/docxfill.js?v=202612091230"></script>
+<script src="assets/cloengine.js?v=202612091230"></script>
 <script>
 (function(){
 'use strict';
@@ -1031,7 +1031,12 @@ function indRender(){var box=$('indBox');if(!box||!st)return;st.ind=st.ind||{};v
     '<tr class="w"><td class="lb">Percentage</td>'+L.map(function(c){return '<td data-p="'+c.c+'"></td>';}).join('')+'</tr></table></div>'+
     (comb?'<div class="hint">Combined report: the average of the scores in the two section reports (locked).</div>':'<div class="hint">The CLOs come from section 3. Enter the score of each CLO from the student survey (out of 5); the percentage is the score × 20.</div>')+
     '<div class="chartbox" style="margin-top:12px"><canvas id="indChart" width="1400" height="700" aria-label="Indirect assessment chart"></canvas></div>'+
-    '<div class="f" style="margin-top:6px"><label for="indLink">In-direct assessment questionnaire responses link <span class="req">*</span></label><textarea id="indLink" rows="2" placeholder="https://forms.cloud.microsoft/… (one link per line)"></textarea></div>';
+    '<div class="f" style="margin-top:6px"><label for="indLink">In-direct assessment questionnaire responses link <span class="req">*</span></label><textarea id="indLink" rows="2" placeholder="https://forms.office.com/Pages/AnalysisPage.aspx?… (one link per line)"></textarea>'+
+    /* owner 9 Dec 2026: the RESULTS link, not the questionnaire link – a short guide with the two screens of Microsoft Forms */
+    '<div class="rlink"><div class="rl-h"><b>Paste the link to the results, not the link to the questionnaire.</b> The reviewer must open the answers of your students; the questionnaire link only opens an empty form.</div>'+
+    '<ol class="rl-s"><li><span>In Microsoft Forms, open your questionnaire and click <b>View responses</b>.</span><img src="assets/help/forms_results_1.png" alt="The View responses button in Microsoft Forms" loading="lazy"></li>'+
+    '<li><span>Click <b>···</b> (More actions), then <b>Share a summary link</b>, and copy the link.</span><img src="assets/help/forms_results_2.png" alt="Share a summary link in the More actions menu" loading="lazy"></li>'+
+    '<li><span>Paste it here. It contains <b>AnalysisPage</b>.</span></li></ol></div></div>';
   box.innerHTML=h;
   [].forEach.call(box.querySelectorAll('input[data-c]'),function(inp){var c=inp.dataset.c;inp.value=st.ind[c]==null?'':(comb?fmt2x(numv(st.ind[c])):st.ind[c]);
     inp.addEventListener('input',function(){inp.value=inp.value.replace(/[^\d.,]/g,'');st.ind[c]=inp.value.replace(',','.');indShow();saveSoon();checks();});});
@@ -1202,6 +1207,8 @@ function problems(){
   autoPlan().forEach(function(x){var m=[];if(!String(x.a).trim())m.push('the actions');if(!String(x.s).trim())m.push('the needed support');
     if(m.length)P.push([LB.plan+', row “'+(x.src==='clo'?'CLO '+x.code:'from '+LB.prev.replace(/^\S+\s/,''))+'”: write '+m.join(' and ')+'.','s4',null,'pPlan']);});
   indProblems().forEach(function(t){P.push([t,FE?'s5':'s4',null,FE?'pComp':'pEval']);});
+  lines(st.link).forEach(function(l){if(/ResponsePage\.aspx/i.test(l))P.push(['The questionnaire responses link is the link to answer the questionnaire. Paste the summary link of the results (View responses → ··· → Share a summary link).',FE?'s5':'s4','indLink']);
+    else if(/forms\.(office\.com|cloud\.microsoft|microsoft\.com)/i.test(l)&&!/AnalysisPage|AnalyzerToken/i.test(l))W.push(['Check the questionnaire responses link: a summary link of the results contains “AnalysisPage”. If this link opens the empty questionnaire, replace it (View responses → ··· → Share a summary link).',FE?'s5':'s4','indLink']);});
   var GL=FE?'F':'G';
   if(!matrixRows(planInfo())&&!figN('G1'))P.push([LB.matrix+': load your FDM file or Assessment Record (section 3) so the matrix can be made, or add an image of the matrix.','s5',null,'pMatrix']);
   // warnings
@@ -1341,9 +1348,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612091130"></script>
+<script src="assets/watch.js?v=202612091230"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612091130"></script>
-<script src="assets/update.js?v=202612091130"></script>
+<script src="assets/a11y.js?v=202612091230"></script>
+<script src="assets/update.js?v=202612091230"></script>
 </body>
 </html>

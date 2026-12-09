@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612091130">
-<link rel="stylesheet" href="assets/header.css?v=202612091130">
+<link rel="stylesheet" href="assets/gen.css?v=202612091230">
+<link rel="stylesheet" href="assets/header.css?v=202612091230">
 </head>
 <body>
 
@@ -167,8 +167,8 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/jszip.min.js?v=202612091130"></script>
-<script src="assets/docxfill.js?v=202612091130"></script>
+<script src="assets/vendor/jszip.min.js?v=202612091230"></script>
+<script src="assets/docxfill.js?v=202612091230"></script>
 <script>
 (function(){
 'use strict';
@@ -194,7 +194,9 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
   /* Plan C (9 Dec 2026): the male and the female section each keep their own entries; the page opens the section chosen last */
   DQU.secMigrate('dqu_fdm','dqu_fimg',C.pp,C.code).then(function(){
     SEC=DQU.secStart('dqu_fdm',C.pp,C.code,false); KEY=DQU.secKey('dqu_fdm',C.pp,C.code,SEC); IKEY=DQU.secImgKey('dqu_fimg',C.pp,C.code,SEC);
-    DQU.prefill({kind:'dqu_fdm',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_fdm',C.pp,C.code,x);}});
+    DQU.prefill({kind:'dqu_fdm',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_fdm',C.pp,C.code,x);},
+      images:function(s){return DQU.secImgKey('dqu_fimg',C.pp,C.code,planC?s.section:SEC);}});
+    try{var nb=sessionStorage.getItem('dqu_imgback');if(nb){sessionStorage.removeItem('dqu_imgback');setTimeout(function(){toast(nb+' photo'+(nb==='1'?'':'s')+' of the file were put back in their places.');},900);}}catch(e){}
     init();
   });
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
@@ -542,20 +544,23 @@ function schRender(){var box=$('schBox');if(!box)return;schInit();var S=st.sch;
 function schStartHint(){var d=parseDay(st.sch.start),el=$('schStartHint');if(!el)return;el.textContent=d?DAYS.concat([['Fri','Friday'],['Sat','Saturday']]).filter(function(x){return x[0]===['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()];})[0][1]+' · '+gDate(d)+' · '+hDate(d):'';}
 function schTable(){var el=$('schTab');if(!el)return;var S=st.sch,R=schRows();
   if(!R.length){el.innerHTML='<div class="hint">Choose the first day of the semester and the meeting days; the weeks, days and dates (Gregorian and Hijri) are made for you.</div>';return;}
-  var sub=schSubs(R),h='<div class="cagrid"><table class="sch"><tr><th>Week</th><th>Day</th><th>Date</th><th>Course Plan</th><th>Activities</th><th>Submissions <span class="lock">🔒</span></th></tr>',prevW=0;
+  var sub=schSubs(R),h='<div class="cagrid"><table class="sch"><colgroup><col class="c-wk"><col class="c-dt"><col class="c-p"><col class="c-a"><col class="c-s"></colgroup><tr><th>Week</th><th>Day and date</th><th>Course Plan</th><th>Activities</th><th>Submissions <span class="lock">🔒</span></th></tr>',prevW=0;
   R.forEach(function(r){var first=r.w!==prevW,span=R.filter(function(x){return x.w===r.w;}).length;prevW=r.w;
     h+='<tr'+(r.vac?' class="vac"':(r.hol!==null?' class="hol"':''))+'>'+(first?'<td rowspan="'+span+'" class="wk">W'+r.w+'<label class="vk"><input type="checkbox" data-vac="'+r.w+'"'+(r.vac?' checked':'')+'> Vacation week</label></td>':'')+
-      '<td>'+r.day+'</td><td class="dt">'+gDate(r.d)+'<small>'+hDate(r.d)+'</small>'+(r.vac?'':'<label class="vk"><input type="checkbox" data-hol="'+r.key+'"'+(r.hol!==null?' checked':'')+'> Holiday</label>')+'</td>';
+      '<td class="dt"><span class="dn">'+r.day+'</span>'+gDate(r.d)+'<small>'+hDate(r.d)+'</small>'+(r.vac?'':'<label class="vk"><input type="checkbox" data-hol="'+r.key+'"'+(r.hol!==null?' checked':'')+'> Holiday</label>')+'</td>';
     if(r.vac)h+=first?'<td colspan="3" rowspan="'+span+'"><input type="text" data-vn="'+r.w+'" placeholder="Name of the vacation (e.g. Eid Al-Fitr holiday)"></td>':'';
     else if(r.hol!==null)h+='<td colspan="3"><input type="text" data-hn="'+r.key+'" placeholder="Name of the holiday"></td>';
-    else h+='<td><textarea rows="2" data-k="p" data-r="'+r.key+'"></textarea></td><td><textarea rows="2" data-k="a" data-r="'+r.key+'"></textarea></td><td class="sub">'+(sub.items[r.key]||[]).map(function(it){return '<div class="si">'+DQU.esc(it.txt)+(it.days.length>1?'<label class="sday">Day <select data-sd="'+it.i+'">'+it.days.map(function(d){return '<option'+(d===it.day?' selected':'')+'>'+d+'</option>';}).join('')+'</select></label>':'')+'</div>';}).join('')+'</td>';
+    else h+='<td><textarea rows="2" data-k="p" data-r="'+r.key+'" placeholder="Topics of this class"></textarea></td><td><textarea rows="2" data-k="a" data-r="'+r.key+'" placeholder="What students do"></textarea></td><td class="sub">'+(sub.items[r.key]||[]).map(function(it){return '<div class="si">'+DQU.esc(it.txt)+(it.days.length>1?'<label class="sday">Day <select data-sd="'+it.i+'">'+it.days.map(function(d){return '<option'+(d===it.day?' selected':'')+'>'+d+'</option>';}).join('')+'</select></label>':'')+'</div>';}).join('')+'</td>';
     h+='</tr>';});
   h+='</table></div>';
   if(sub.miss.length)h+='<div class="fdmmsg bad" style="margin-top:10px">Not placed in the timetable (check its week in Table 2, or the week has no teaching day): '+DQU.esc(sub.miss.join('; '))+'.</div>';
   h+='<div class="hint">Saudi official days (Founding Day, National Day, Arafat Day and the Eid days, by the Umm al-Qura calendar) are marked as holidays for you; untick any of them, or tick Holiday for another day, or Vacation week for a whole week. Submissions come from Table 2 (task, week and weight) and are changed there only; each one is placed on the first teaching day of its week – choose another day of that week in its Day list. You can paste the Course Plan and Activities columns from Excel: click the first Course Plan box and paste.</div>';
   el.innerHTML=h;
+  /* every cell grows with its text, so all that is typed stays in view (owner 9 Dec 2026) */
+  function fit(ta){ta.style.height='auto';ta.style.height=(ta.scrollHeight+2)+'px';}
   [].forEach.call(el.querySelectorAll('textarea[data-r]'),function(ta){var k=ta.dataset.r,f=ta.dataset.k,v=S.rows[k]||{};ta.value=v[f]||'';
-    ta.addEventListener('input',function(){S.rows[k]=S.rows[k]||{};S.rows[k][f]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});
+    ta.addEventListener('input',function(){fit(ta);S.rows[k]=S.rows[k]||{};S.rows[k][f]=ta.value;ta.classList.remove('invalid');saveSoon();checks();});
+    requestAnimationFrame(function(){fit(ta);});
     ta.addEventListener('paste',function(e){var rows=clipRows(e.clipboardData||window.clipboardData);if(!rows)return;e.preventDefault();
       var keys=R.filter(teaching).map(function(r){return r.key;}),i0=keys.indexOf(k);
       rows.forEach(function(c,j){var kk=keys[i0+j];if(!kk)return;var o=S.rows[kk]=S.rows[kk]||{};if(f==='p'){o.p=(c[0]||'').trim();if(c.length>1)o.a=(c[1]||'').trim();}else o.a=(c[0]||'').trim();});
@@ -642,7 +647,7 @@ function generate(){
       // images + notes
       function block(token,list,note){
         var model=DQU.closest(DQU.tokenT(root,token),'p'), nodes=[];
-        list.forEach(function(im){nodes.push(pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6200000,8200000));});
+        list.forEach(function(im){pkg.slot=list===imgs.proj?'proj':(list===imgs.sched?'sched':'');pkg.slotName=im.name;nodes.push(pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6200000,8200000));});pkg.slot='';
         nodes=nodes.concat(DQU.textParagraphs(root,token,note||''));
         DQU.replacePar(root,token,nodes);
       }
@@ -663,7 +668,7 @@ function generate(){
           var ts=DQU.els(h,'t');ts[0].textContent=title;ts[0].setAttribute('xml:space','preserve');ts.slice(1).forEach(function(t){var r=DQU.closest(t,'r');if(r&&r.parentNode)r.parentNode.removeChild(r);});
           var bs=doc.createElementNS(DQU.W,'w:bookmarkStart');bs.setAttributeNS(DQU.W,'w:id',bid);bs.setAttributeNS(DQU.W,'w:name',bm);
           var be=doc.createElementNS(DQU.W,'w:bookmarkEnd');be.setAttributeNS(DQU.W,'w:id',bid);var hp=DQU.els(h,'pPr')[0];h.insertBefore(bs,hp?hp.nextSibling:h.firstChild);h.appendChild(be);
-          var nodes=[h];(imgs['ex_'+e.id]||[]).forEach(function(im){nodes.push(pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6200000,7800000));});
+          var nodes=[h];(imgs['ex_'+e.id]||[]).forEach(function(im){pkg.slot='ex_'+e.id;pkg.slotName=im.name;nodes.push(pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6200000,7800000));});pkg.slot='';
           if(String(e.x||'').trim())nodes=nodes.concat(DQU.textParagraphs(root,'{{P:SCHEDULE}}',e.x));
           nodes.forEach(function(x){anchor.parentNode.insertBefore(x,anchor);});
           if(tocApp){var te=tocApp.cloneNode(true),tt=DQU.els(te,'t');tt[0].textContent=title;
@@ -679,7 +684,7 @@ function generate(){
       (function(){var model=DQU.closest(DQU.tokenT(root,'{{P:SIGNS}}'),'p');
         // heights fill the page (6 Dec 2026, owner): the first photo shares its page with the heading and the paragraph, the last one with the caption
         var N=imgs.signs.length, H=function(i){var h=i===0?7500000:8300000;if(i===N-1)h=Math.min(h,i===0?7250000:8000000);return h;};
-        var ps=imgs.signs.map(function(im,i){return pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6200000,H(i));});
+        var ps=imgs.signs.map(function(im,i){pkg.slot='signs';pkg.slotName=im.name;return pkg.imageParagraph(doc,model,im.bytes,'jpeg',im.w,im.h,6200000,H(i));});pkg.slot='';
         ps.forEach(function(p,i){if(i===ps.length-1)return;DQU.els(p,'keepNext').forEach(function(k){k.parentNode.removeChild(k);});});
         DQU.replacePar(root,'{{P:SIGNS}}',ps);})();
       var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
@@ -691,7 +696,7 @@ function generate(){
         zip.file(f,x);});})).then(function(){
         var tag=[DQU.STAMP,'FDM',C.code,sem,sec==='Female'?'F':'M'].join(' | ');
         zip.file('docProps/core.xml',DQU.coreXml(tag,'First Day Materials – '+C.code+' '+C.title,[DQU.STAMP,'FDM',C.code,sem,sec==='Female'?'F':'M'].join(';'),st.instructor.trim()));
-        return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st});
+        return DQU.finish(zip,{kind:'dqu_fdm',label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st,imgs:pkg.slots||[]});
       });
     });
   }).then(function(blob){
@@ -703,9 +708,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612091130"></script>
+<script src="assets/watch.js?v=202612091230"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612091130"></script>
-<script src="assets/update.js?v=202612091130"></script>
+<script src="assets/a11y.js?v=202612091230"></script>
+<script src="assets/update.js?v=202612091230"></script>
 </body>
 </html>
