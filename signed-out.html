@@ -62,5 +62,10 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:18px 20px 2
   </section>
 </main>
 <footer>© 2026 Development and Quality Unit, College of Architecture and Planning, Qassim University. All rights reserved.</footer>
+<script>
+/* end the session of this site as well (the team sign-in has already ended) */
+try{sessionStorage.removeItem('dqu_id');}catch(e){}
+try{fetch('/cdn-cgi/access/logout',{credentials:'same-origin',redirect:'manual',cache:'no-store'}).catch(function(){});}catch(e){}
+</script>
 </body>
 </html>
