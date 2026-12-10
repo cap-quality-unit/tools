@@ -37,7 +37,7 @@
 .size.warn b{color:var(--red)}
 @media (max-width:760px){.act .g2{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612101330"><link rel="stylesheet" href="assets/polish.css?v=202612101330">
+<link rel="stylesheet" href="assets/header.css?v=202612101330"><script src="assets/net.js?v=202612101330"></script><link rel="stylesheet" href="assets/polish.css?v=202612101330">
 </head>
 <body>
 
@@ -151,7 +151,7 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
   planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp);
   /* each section keeps its own entries in this browser (9 Dec 2026) */
   DQU.secMigrate('dqu_act','dqu_aimg',C.pp,C.code).then(function(){SEC=DQU.secStart('dqu_act',C.pp,C.code,false);KEY=DQU.secKey('dqu_act',C.pp,C.code,SEC);IKEY=DQU.secImgKey('dqu_aimg',C.pp,C.code,SEC);
-    DQU.prefill({kind:'dqu_act',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_act',C.pp,C.code,x);},older:function(s){(s.acts||[]).forEach(function(a){a.date='';});return s;},olderNote:'the dates of the activities'});
+    DQU.prefill({kind:'dqu_act',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_act',C.pp,C.code,x);},olderSkip:'*',images:function(s){return DQU.secImgKey('dqu_aimg',C.pp,C.code,planC?s.section:SEC);},older:function(s){(s.acts||[]).forEach(function(a){a.date='';});return s;},olderNote:'the dates of the activities'});
     init();});
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
@@ -266,7 +266,7 @@ function generate(){
         lines(a.desc).forEach(function(l){out.push(par('BODY',l,true));});
         var f1=fig+1,f2=fig+list.length;
         out.push(par('BODY',list.length>1?'The photos of the activity are shown in Figures '+f1+' to '+f2+'.':'The photo of the activity is shown in Figure '+f1+'.',true));
-        list.forEach(function(im,k){fig++;var p=pkg.imageParagraph(doc,M.BODY,im.bytes,'jpeg',im.w,im.h,MAXW,MAXH);setKeep(p,true);center(p);out.push(p);
+        list.forEach(function(im,k){fig++;pkg.slot=a.id;pkg.slotName=im.name;var p=pkg.imageParagraph(doc,M.BODY,im.bytes,'jpeg',im.w,im.h,MAXW,MAXH);setKeep(p,true);center(p);out.push(p);
           out.push(par('CAP','Figure '+fig+': Activity '+n+' – '+String(a.name).trim()+(list.length>1?' ('+(k+1)+' of '+list.length+')':''),false));});});
       DQU.replacePar(root,'{{P:WORKS}}',out);
       // the contents: one entry per activity with its bookmark, so Word only has to update the page numbers
@@ -296,7 +296,7 @@ function generate(){
         zip.file(f,x.split('[Course Code]').join(DQU.esc(C.code)).split('[Course Title]').join(DQU.esc(C.title)).split('[Semester]').join(DQU.esc(sem)).split('[Male / Female]').join(DQU.esc(sec)));});}))
       .then(function(){var s=sec==='Female'?'F':'M';
         zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,'Activities',C.code,sem,s].join(' | '),'Student Activities – '+C.code+' '+C.title,[DQU.STAMP,'Activities',C.code,sem,s].join(';'),'Course instructor'));
-        return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:sem,at:new Date().toISOString(),st:st});});
+        return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:sem,at:new Date().toISOString(),st:st,imgs:pkg.slots||[]});});
     });
   }).then(function(blob){
     if(blob.size>DQU.SIZE.maxMB*1048576)toast('The file is '+(blob.size/1048576).toFixed(1)+' MB, more than the '+DQU.SIZE.maxMB+' MB the submission system can check. Remove some photos and generate again.');

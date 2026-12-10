@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/gen.css?v=202612101330">
-<link rel="stylesheet" href="assets/header.css?v=202612101330"><link rel="stylesheet" href="assets/polish.css?v=202612101330">
+<link rel="stylesheet" href="assets/header.css?v=202612101330"><script src="assets/net.js?v=202612101330"></script><link rel="stylesheet" href="assets/polish.css?v=202612101330">
 </head>
 <body>
 
@@ -203,7 +203,6 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
       images:function(s){return DQU.secImgKey('dqu_fimg',C.pp,C.code,planC?s.section:SEC);},
       older:function(s){if(s.sch){s.sch.start='';s.sch.vac={};s.sch.hol={};s.sch.off={};}delete s.sem;return s;},olderSkip:['signs'],
       olderNote:'the dates of the course timetable (enter the first day of this semester) and the photos of the first-day proof'});
-    try{var nb=sessionStorage.getItem('dqu_imgback');if(nb){sessionStorage.removeItem('dqu_imgback');setTimeout(function(){toast(nb+' photo'+(nb==='1'?'':'s')+' of the file were put back in their places.');},900);}}catch(e){}
     init();
   });
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});

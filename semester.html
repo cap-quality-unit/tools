@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/gen.css?v=202612101330">
 <link rel="stylesheet" href="assets/streams.css?v=202612101330">
-<link rel="stylesheet" href="assets/header.css?v=202612101330"><link rel="stylesheet" href="assets/polish.css?v=202612101330">
+<link rel="stylesheet" href="assets/header.css?v=202612101330"><script src="assets/net.js?v=202612101330"></script><link rel="stylesheet" href="assets/polish.css?v=202612101330">
 </head>
 <body>
 <header id="top">
@@ -407,6 +407,9 @@ function problems(){var P1=[],P2=[],P3=[],W=[];
   if(on.some(function(p){return !String(p.act||'').trim()||!String(p.resp||'').trim();}))P3.push(['Every improvement action used needs the action and the responsible.','plan']);
   if(!String(st.t.major||'').trim())P3.push(['Write the major observations.','major']);
   if(!st.t.overall)P3.push(['Choose the overall stream evaluation.','overall']);
+  /* the overall evaluation and the course results should agree (10 Dec 2026): a warning, the reviewer decides */
+  else{var maj=CUR.courses.filter(function(c){var r=st.rows[c.code];return r&&!r.nt&&r.v==='major';}).map(function(c){return c.code;});
+    if(st.t.overall==='Satisfactory'&&maj.length)W.push(['The overall evaluation is “Satisfactory”, but '+maj.join(', ')+(maj.length>1?' need':' needs')+' a major correction. Check the overall evaluation.','overall']);}
   if(!st.qu.length&&!String(st.t.quOther||'').trim())P3.push(['Tick at least one recommendation to the Development and Quality Unit, or write one under Other.','qu']);
   return {P1:P1,P2:P2,P3:P3,P:P1.concat(P2,P3),W:W};}
 function checks(){if(!st||!CUR)return;var r=problems(),ul=$('checks');ul.innerHTML='';

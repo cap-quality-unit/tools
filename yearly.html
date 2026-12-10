@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/gen.css?v=202612101330">
 <link rel="stylesheet" href="assets/streams.css?v=202612101330">
-<link rel="stylesheet" href="assets/header.css?v=202612101330"><link rel="stylesheet" href="assets/polish.css?v=202612101330">
+<link rel="stylesheet" href="assets/header.css?v=202612101330"><script src="assets/net.js?v=202612101330"></script><link rel="stylesheet" href="assets/polish.css?v=202612101330">
 </head>
 <body>
 <header id="top">
@@ -281,6 +281,10 @@ function problems(){var P=[],W=[];
   if(!String(st.t.next||'').trim())P.push(['Write the lessons learned and recommendations for the next cycle.','next']);
   if(!st.sr.length&&!String(st.t.srOther||'').trim())P.push(['Tick at least one stream supervisor recommendation, or write one under Other.','sr']);
   if(!st.cd)P.push(['Choose the overall closing-the-loop decision.','cd']);
+  /* the overall decision must agree with the decisions of the actions (10 Dec 2026) */
+  else if(st.acts.length&&!st.acts.some(function(a){return !a.dec;})){var open=st.acts.filter(function(a){return a.dec!=='Close';}).length;
+    if(st.cd===CD[0]&&open)P.push(['The overall decision says all actions are closed, but '+open+' action'+(open>1?'s are':' is')+' not closed (Continue or Revise). Choose “'+CD[1]+'” or change those decisions.','cd']);
+    if(st.cd!==CD[0]&&!open)P.push(['Every action is closed: choose “'+CD[0]+'” as the overall decision.','cd']);}
   return {P:P,W:W};}
 function checks(){if(!st||!CUR)return;var r=problems(),ul=$('checks');ul.innerHTML='';
   if(!r.P.length){var li=document.createElement('li');li.textContent='Everything required is complete. You can make Form 4.';ul.appendChild(li);}
