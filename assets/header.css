@@ -1,6 +1,6 @@
 /* Site header (option A, 2 Dec 2026): the three logos of the presentations, then the navigation bar. */
-header#top{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 4px 18px rgba(27,46,75,.10);backdrop-filter:none}
-.hA1{background:#fff;overflow:hidden;max-height:112px;transition:max-height .35s ease}
+header#top{--hA1h:112px;position:sticky;top:calc(-1 * var(--hA1h));z-index:50;background:#fff;box-shadow:0 4px 18px rgba(27,46,75,.10);backdrop-filter:none}
+.hA1{background:#fff;overflow:hidden;height:var(--hA1h)}
 .hA1 .in{display:flex;align-items:center;justify-content:space-between;height:112px;gap:20px}
 .hA1 a{display:block;line-height:0}
 .hA1 img{display:block;width:auto}
@@ -15,9 +15,9 @@ header#top{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 4px 18p
 .hA2 .menu a::after{content:"";position:absolute;left:14px;right:14px;bottom:-3px;height:3px;background:#E2CB8C;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .hA2 .menu a:hover::after,.hA2 .menu a.on::after{transform:scaleX(1)}
 .hA2 .menu a.on{color:#E2CB8C}
-header.scrolled .hA1{max-height:0}
+/* 10 Dec 2026: the logo band scrolls away with the page; only the menu bar and the stripe stay at the top */
 @media (max-width:900px){
- .hA1 .in{height:84px}.hA1{max-height:84px}.hA1 .l1{height:62px}.hA1 .l3{height:54px}.hA1 .l2,.hA1 .sep.s2{display:none}
+ header#top{--hA1h:84px}.hA1 .in{height:84px}.hA1 .l1{height:62px}.hA1 .l3{height:54px}.hA1 .l2,.hA1 .sep.s2{display:none}
  .hA2 .unit span{display:none}
  .hA2 .menu a{padding:0 10px;font-size:14px}
 }
