@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612101330">
-<link rel="stylesheet" href="assets/streams.css?v=202612101330">
-<link rel="stylesheet" href="assets/header.css?v=202612101330">
+<link rel="stylesheet" href="assets/gen.css?v=202612101815">
+<link rel="stylesheet" href="assets/streams.css?v=202612101815">
+<link rel="stylesheet" href="assets/header.css?v=202612101815"><script src="assets/net.js?v=202612101815"></script><link rel="stylesheet" href="assets/polish.css?v=202612101815">
 </head>
 <body>
 <header id="top">
@@ -107,9 +107,9 @@
 <div style="margin-top:10px;font-size:13px;color:#AFC0D6">© 2026 Development and Quality Unit, College of Architecture and Planning, Qassim University. All rights reserved.</div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/vendor/jszip.min.js?v=202612101330"></script>
-<script src="assets/docxfill.js?v=202612101330"></script>
-<script src="assets/streams.js?v=202612101330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612101815"></script>
+<script src="assets/docxfill.js?v=202612101815"></script>
+<script src="assets/streams.js?v=202612101815"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
 <script>
 (function(){
@@ -407,6 +407,9 @@ function problems(){var P1=[],P2=[],P3=[],W=[];
   if(on.some(function(p){return !String(p.act||'').trim()||!String(p.resp||'').trim();}))P3.push(['Every improvement action used needs the action and the responsible.','plan']);
   if(!String(st.t.major||'').trim())P3.push(['Write the major observations.','major']);
   if(!st.t.overall)P3.push(['Choose the overall stream evaluation.','overall']);
+  /* the overall evaluation and the course results should agree (10 Dec 2026): a warning, the reviewer decides */
+  else{var maj=CUR.courses.filter(function(c){var r=st.rows[c.code];return r&&!r.nt&&r.v==='major';}).map(function(c){return c.code;});
+    if(st.t.overall==='Satisfactory'&&maj.length)W.push(['The overall evaluation is “Satisfactory”, but '+maj.join(', ')+(maj.length>1?' need':' needs')+' a major correction. Check the overall evaluation.','overall']);}
   if(!st.qu.length&&!String(st.t.quOther||'').trim())P3.push(['Tick at least one recommendation to the Development and Quality Unit, or write one under Other.','qu']);
   return {P1:P1,P2:P2,P3:P3,P:P1.concat(P2,P3),W:W};}
 function checks(){if(!st||!CUR)return;var r=problems(),ul=$('checks');ul.innerHTML='';
@@ -486,7 +489,7 @@ function makeFinal(){var pr=checks();if(pr.P.length){$('s4').scrollIntoView();to
 })();
 
 </script>
-<script src="assets/a11y.js?v=202612101330"></script>
-<script src="assets/update.js?v=202612101330"></script>
+<script src="assets/a11y.js?v=202612101815"></script>
+<script src="assets/update.js?v=202612101815"></script><script src="assets/polish.js?v=202612101815"></script><script src="assets/account.js?v=202612101815"></script>
 </body>
 </html>

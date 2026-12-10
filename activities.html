@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612101330">
+<link rel="stylesheet" href="assets/gen.css?v=202612101815">
 <style>
 .slot{background:#fff;border:1px solid var(--line);padding:10px 12px;margin-bottom:10px}
 .slot.need{border-color:#E7B4AE;box-shadow:inset 4px 0 0 var(--red)}
@@ -37,7 +37,7 @@
 .size.warn b{color:var(--red)}
 @media (max-width:760px){.act .g2{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612101330">
+<link rel="stylesheet" href="assets/header.css?v=202612101815"><script src="assets/net.js?v=202612101815"></script><link rel="stylesheet" href="assets/polish.css?v=202612101815">
 </head>
 <body>
 
@@ -130,8 +130,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612101330"></script>
-<script src="assets/docxfill.js?v=202612101330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612101815"></script>
+<script src="assets/docxfill.js?v=202612101815"></script>
 <script>
 (function(){
 'use strict';
@@ -151,7 +151,7 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
   planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp);
   /* each section keeps its own entries in this browser (9 Dec 2026) */
   DQU.secMigrate('dqu_act','dqu_aimg',C.pp,C.code).then(function(){SEC=DQU.secStart('dqu_act',C.pp,C.code,false);KEY=DQU.secKey('dqu_act',C.pp,C.code,SEC);IKEY=DQU.secImgKey('dqu_aimg',C.pp,C.code,SEC);
-    DQU.prefill({kind:'dqu_act',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_act',C.pp,C.code,x);},older:function(s){(s.acts||[]).forEach(function(a){a.date='';});return s;},olderNote:'the dates of the activities'});
+    DQU.prefill({kind:'dqu_act',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_act',C.pp,C.code,x);},olderSkip:'*',images:function(s){return DQU.secImgKey('dqu_aimg',C.pp,C.code,planC?s.section:SEC);},older:function(s){(s.acts||[]).forEach(function(a){a.date='';});return s;},olderNote:'the dates of the activities'});
     init();});
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
@@ -266,7 +266,7 @@ function generate(){
         lines(a.desc).forEach(function(l){out.push(par('BODY',l,true));});
         var f1=fig+1,f2=fig+list.length;
         out.push(par('BODY',list.length>1?'The photos of the activity are shown in Figures '+f1+' to '+f2+'.':'The photo of the activity is shown in Figure '+f1+'.',true));
-        list.forEach(function(im,k){fig++;var p=pkg.imageParagraph(doc,M.BODY,im.bytes,'jpeg',im.w,im.h,MAXW,MAXH);setKeep(p,true);center(p);out.push(p);
+        list.forEach(function(im,k){fig++;pkg.slot=a.id;pkg.slotName=im.name;var p=pkg.imageParagraph(doc,M.BODY,im.bytes,'jpeg',im.w,im.h,MAXW,MAXH);setKeep(p,true);center(p);out.push(p);
           out.push(par('CAP','Figure '+fig+': Activity '+n+' – '+String(a.name).trim()+(list.length>1?' ('+(k+1)+' of '+list.length+')':''),false));});});
       DQU.replacePar(root,'{{P:WORKS}}',out);
       // the contents: one entry per activity with its bookmark, so Word only has to update the page numbers
@@ -296,7 +296,7 @@ function generate(){
         zip.file(f,x.split('[Course Code]').join(DQU.esc(C.code)).split('[Course Title]').join(DQU.esc(C.title)).split('[Semester]').join(DQU.esc(sem)).split('[Male / Female]').join(DQU.esc(sec)));});}))
       .then(function(){var s=sec==='Female'?'F':'M';
         zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,'Activities',C.code,sem,s].join(' | '),'Student Activities – '+C.code+' '+C.title,[DQU.STAMP,'Activities',C.code,sem,s].join(';'),'Course instructor'));
-        return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:sem,at:new Date().toISOString(),st:st});});
+        return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:sem,at:new Date().toISOString(),st:st,imgs:pkg.slots||[]});});
     });
   }).then(function(blob){
     if(blob.size>DQU.SIZE.maxMB*1048576)toast('The file is '+(blob.size/1048576).toFixed(1)+' MB, more than the '+DQU.SIZE.maxMB+' MB the submission system can check. Remove some photos and generate again.');
@@ -308,10 +308,10 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612101330"></script>
+<script src="assets/watch.js?v=202612101815"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612101330"></script>
-<script src="assets/update.js?v=202612101330"></script>
+<script src="assets/a11y.js?v=202612101815"></script>
+<script src="assets/update.js?v=202612101815"></script><script src="assets/polish.js?v=202612101815"></script><script src="assets/account.js?v=202612101815"></script>
 </body>
 </html>
 

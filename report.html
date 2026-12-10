@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612101330">
+<link rel="stylesheet" href="assets/gen.css?v=202612101815">
 <style>
 .gtab{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
 .gtab th{background:var(--navy);color:#fff;padding:8px 4px;font-size:12.5px;text-align:center}
@@ -125,7 +125,7 @@ textarea.lockta{background:#F4F6FA;border-style:dashed}
 .clor input[readonly]{background:#F5F7FA;color:var(--navy);font-weight:800}
 @media (max-width:760px){.clor .bot{grid-template-columns:1fr 1fr}.clor .top{grid-template-columns:54px 1fr}.clor .pl{text-align:left}}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612101330">
+<link rel="stylesheet" href="assets/header.css?v=202612101815"><script src="assets/net.js?v=202612101815"></script><link rel="stylesheet" href="assets/polish.css?v=202612101815">
 </head>
 <body>
 
@@ -149,7 +149,7 @@ textarea.lockta{background:#F4F6FA;border-style:dashed}
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead" id="lead">The official form of the Education and Training Evaluation Commission, filled for you and not changed in any way. The course data and the CLOs with their related PLO codes come from the approved specification and are fixed; you add the results and comments. Everything stays in your browser, so you can come back and continue at any time.</p>
 </div>
-<aside class="gside"><a class="wbig" id="watchBtn" href="#" data-video="report" data-title="Course Report (TP-154)"><i>▶</i><span><b>Watch how</b><small>Short video, step by step</small></span></a><div class="gtip"><b>Your entries travel with your file</b><span>Kept in this browser and inside every Word file. On another device or in a later semester: <b>Load entries from a file</b>, below.</span><span>Site updated? Press <b>Update now</b> in the bar at the bottom.</span></div></aside>
+<aside class="gside"><a class="wbig" id="watchBtn" href="#" data-video="report" data-title="Course Report (TP-154)"><i><svg viewBox="0 0 10 11" aria-hidden="true"><path d="M1 1.2v8.6a.6.6 0 0 0 .9.5l7.2-4.3a.6.6 0 0 0 0-1L1.9.7A.6.6 0 0 0 1 1.2z"/></svg></i><span><b>Watch how</b><small>Short video, step by step</small></span></a><div class="gtip"><b>Your entries travel with your file</b><span>Kept in this browser and inside every Word file. On another device or in a later semester: <b>Load entries from a file</b>, below.</span><span>Site updated? Press <b>Update now</b> in the bar at the bottom.</span></div></aside>
 </div>
 <div class="coursebar" id="coursebar" hidden>
 <span class="ct" id="cbTitle"></span>
@@ -286,9 +286,9 @@ textarea.lockta{background:#F4F6FA;border-style:dashed}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612101330"></script>
-<script src="assets/docxfill.js?v=202612101330"></script>
-<script src="assets/cloengine.js?v=202612101330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612101815"></script>
+<script src="assets/docxfill.js?v=202612101815"></script>
+<script src="assets/cloengine.js?v=202612101815"></script>
 <script>
 (function(){
 'use strict';
@@ -347,7 +347,7 @@ function pick(d){
 fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   C=pick(d); if(!C){$('nocourse').hidden=false;return;}
   planC=/Plan C$/.test(C.pp); interior=/^Interior/.test(C.pp); FE=!!C.fe;
-  KEY='dqu_rep|'+C.pp+'|'+C.code; IKEY='dqu_rimg|'+C.pp+'|'+C.code+'|'; DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY,older:olderReport,
+  KEY='dqu_rep|'+C.pp+'|'+C.code; IKEY='dqu_rimg|'+C.pp+'|'+C.code+'|'; DQU.prefill({kind:KEY.split('|')[0],code:C.code,key:KEY,older:olderReport,images:function(){return IKEY;},olderSkip:'*',
     olderNote:'the students, marks, grades, CLO results, indirect scores, links and comments. The improvement plan (F) of '+'that report becomes the actions of the last offering (D), to evaluate'});
   init();
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
@@ -1475,7 +1475,7 @@ function generate(){
         if(k==='EVAL'){nodes.push(indWordTable(doc,cw));nodes.push(img(indPng));linkPars();}
         if(k==='G3'){nodes.push(legendPar(doc,p));nodes.push(g3WordTable(doc,cw));}
         if(k==='G4'){nodes.push(g4WordTable(doc,cw));nodes.push(img(g4Png));if(FE)linkPars();}
-        (['G2','EVAL','G3','G4'].indexOf(k)>=0?[]:(imgs[k]||[])).forEach(function(im){var ip=pkg.imageParagraph(doc,p,im.bytes,'jpeg',im.w,im.h,maxW,7000000),cl=lines(im.cap);
+        (['G2','EVAL','G3','G4'].indexOf(k)>=0?[]:(imgs[k]||[])).forEach(function(im){pkg.slot=k;pkg.slotName=im.name;pkg.slotCap=im.cap||'';var ip=pkg.imageParagraph(doc,p,im.bytes,'jpeg',im.w,im.h,maxW,7000000),cl=lines(im.cap);pkg.slot='';pkg.slotCap='';
           nodes.push(cl.length?keepNext(ip):ip);cl.forEach(function(line){nodes.push(para(line));});});
         lines(st.box[k]).forEach(function(line){nodes.push(para(line));});
         // a cell must end with a paragraph: after a table or an image it is made 1 pt high so the frame leaves no empty space (owner 7 Dec)
@@ -1490,7 +1490,7 @@ function generate(){
       DQU.justifyAll(doc,res[2]); zip.file('word/document.xml',DQU.serialize(doc));pkg.close();
       var sc=st.section==='Combined'?'MF':(st.section==='Female'?'F':'M'),type=FE?'FEReport':'CourseReport';
       zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,type,C.code,sem,sc].join(' | '),(FE?'Field Experience Report – ':'Course Report – ')+C.code+' '+C.title+' – '+(st.section==='Combined'?'Combined (M & F)':st.section+' section'),[DQU.STAMP,type,C.code,sem,sc].join(';'),st.instructor.trim()));
-      return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st});
+      return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st,imgs:pkg.slots||[]});
     });
   }).then(function(blob){
     var name=DQU.fileName(C,'CourseReport',st.section,'.docx');
@@ -1506,9 +1506,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612101330"></script>
+<script src="assets/watch.js?v=202612101815"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612101330"></script>
-<script src="assets/update.js?v=202612101330"></script>
+<script src="assets/a11y.js?v=202612101815"></script>
+<script src="assets/update.js?v=202612101815"></script><script src="assets/polish.js?v=202612101815"></script><script src="assets/account.js?v=202612101815"></script>
 </body>
 </html>

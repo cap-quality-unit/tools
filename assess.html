@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/gen.css?v=202612101330">
+<link rel="stylesheet" href="assets/gen.css?v=202612101815">
 <style>
 .wplan .task .row1{grid-template-columns:minmax(0,1fr) 190px 110px 100px}
 .mode{display:inline-flex;border:1px solid #B8C2D1}
@@ -51,7 +51,7 @@
 .opt{font-size:13px;font-weight:600;color:var(--text-2)}
 .size{margin-top:10px;font-size:14px;color:var(--text-2)}.size b{color:var(--navy)}.size.warn b{color:var(--red)}
 </style>
-<link rel="stylesheet" href="assets/header.css?v=202612101330">
+<link rel="stylesheet" href="assets/header.css?v=202612101815"><script src="assets/net.js?v=202612101815"></script><link rel="stylesheet" href="assets/polish.css?v=202612101815">
 </head>
 <body>
 
@@ -75,7 +75,7 @@
 <div class="goldrule" aria-hidden="true"></div>
 <p class="lead">One page makes both files. Enter the assessment plan once, then add the images for every work: the Assessment Record takes the evaluation forms or model answers, and Student Work Samples takes the students' work. Everything stays in your browser, images included, so you can come back and continue at any time.</p>
 </div>
-<aside class="gside"><a class="wbig" id="watchBtn" href="#" data-video="assess" data-title="Assessment Record · Student Work Samples"><i>▶</i><span><b>Watch how</b><small>Short video, step by step</small></span></a><div class="gtip"><b>Your entries travel with your file</b><span>Kept in this browser and inside every Word file. On another device or in a later semester: <b>Load entries from a file</b>, below.</span><span>Site updated? Press <b>Update now</b> in the bar at the bottom.</span></div></aside>
+<aside class="gside"><a class="wbig" id="watchBtn" href="#" data-video="assess" data-title="Assessment Record · Student Work Samples"><i><svg viewBox="0 0 10 11" aria-hidden="true"><path d="M1 1.2v8.6a.6.6 0 0 0 .9.5l7.2-4.3a.6.6 0 0 0 0-1L1.9.7A.6.6 0 0 0 1 1.2z"/></svg></i><span><b>Watch how</b><small>Short video, step by step</small></span></a><div class="gtip"><b>Your entries travel with your file</b><span>Kept in this browser and inside every Word file. On another device or in a later semester: <b>Load entries from a file</b>, below.</span><span>Site updated? Press <b>Update now</b> in the bar at the bottom.</span></div></aside>
 </div>
 <div class="coursebar" id="coursebar" hidden>
 <span class="ct" id="cbTitle"></span>
@@ -166,8 +166,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="assets/vendor/jszip.min.js?v=202612101330"></script>
-<script src="assets/docxfill.js?v=202612101330"></script>
+<script src="assets/vendor/jszip.min.js?v=202612101815"></script>
+<script src="assets/docxfill.js?v=202612101815"></script>
 <script>
 (function(){
 'use strict';
@@ -207,7 +207,7 @@ fetch('courses.json',{cache:'no-cache'}).then(function(r){return r.json();}).the
   /* each section keeps its own entries in this browser (9 Dec 2026); the plan follows the FDM of the same section */
   DQU.secMigrate('dqu_assess','dqu_img',C.pp,C.code).then(function(){SEC=DQU.secStart('dqu_assess',C.pp,C.code,false);if(!SEC&&planC)SEC=DQU.secStart('dqu_fdm',C.pp,C.code,false);
     KEY=DQU.secKey('dqu_assess',C.pp,C.code,SEC);IKEY=DQU.secImgKey('dqu_img',C.pp,C.code,SEC);
-    DQU.prefill({kind:'dqu_assess',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_assess',C.pp,C.code,x);},older:function(s){return s;},olderNote:'nothing of the work list itself; add the samples of this semester'});
+    DQU.prefill({kind:'dqu_assess',code:C.code,key:KEY,keyOf:function(s){if(!planC)return KEY;var x=s.section==='Female'||s.section==='Male'?s.section:SEC;s.section=x;DQU.secPref(C.pp,C.code,x);return DQU.secKey('dqu_assess',C.pp,C.code,x);},olderSkip:'*',images:function(s){return DQU.secImgKey('dqu_img',C.pp,C.code,planC?s.section:SEC);},older:function(s){return s;},olderNote:'nothing of the work list itself; add the samples of this semester'});
     init();});
 }).catch(function(){$('nocourse').hidden=false;$('nocourse').textContent='The course list could not be loaded. Please refresh the page.';});
 
@@ -556,7 +556,7 @@ function build(tplUrl,fill,stampType,title){
         if(model===M.CAP)setKeep(p,false); else setKeep(p,true); return p;}
       // only the LAST image of a figure is kept with its caption: several tall images all kept together could not fit on one page,
       // and Word then left a nearly empty page before them (7 Dec 2026, owner's review)
-      function images(list){list=list||[];return list.map(function(im,i){var p=pkg.imageParagraph(doc,M.BODY,im.bytes,'jpeg',im.w,im.h,MAXW,MAXH);setKeep(p,i===list.length-1);center(p);return p;});}
+      function images(list){list=list||[];var sk=Object.keys(imgs).filter(function(x){return imgs[x]===list;})[0]||'';return list.map(function(im,i){pkg.slot=sk;pkg.slotName=im.name;var p=pkg.imageParagraph(doc,M.BODY,im.bytes,'jpeg',im.w,im.h,MAXW,MAXH);setKeep(p,i===list.length-1);center(p);pkg.slot='';return p;});}
       var nodes=fill(doc,root,M,par,images);
       Object.keys(M).forEach(function(k){M[k].parentNode.removeChild(M[k]);});
       var left=DQU.text(root).match(/\{\{[A-Z:]+\}\}/g); if(left)throw new Error('Unfilled template fields: '+left.join(', '));
@@ -567,7 +567,7 @@ function build(tplUrl,fill,stampType,title){
         zip.file(f,x.split('[Course Code]').join(DQU.esc(C.code)).split('[Course Title]').join(DQU.esc(C.title)).split('[Semester]').join(DQU.esc(sem)).split('[Male / Female]').join(DQU.esc(sec)));});}))
       .then(function(){var s=sec==='Female'?'F':'M';
         zip.file('docProps/core.xml',DQU.coreXml([DQU.STAMP,stampType,C.code,sem,s].join(' | '),title+' – '+C.code+' '+C.title,[DQU.STAMP,stampType,C.code,sem,s].join(';'),'Course instructor'));
-        return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st});});
+        return DQU.finish(zip,{kind:KEY.split('|')[0],label:document.title,pp:C.pp,code:C.code,sem:DQU.semesterNow(),at:new Date().toISOString(),st:st,imgs:pkg.slots||[]});});
     });
   });
 }
@@ -640,9 +640,9 @@ function generate(){
 }
 })();
 </script>
-<script src="assets/watch.js?v=202612101330"></script>
+<script src="assets/watch.js?v=202612101815"></script>
 <script>(function(){var h=document.getElementById('top'),on=false;function f(){var y=window.scrollY,room=document.documentElement.scrollHeight-window.innerHeight;if(!on&&y>160&&room>320){on=true;h.classList.add('scrolled');}else if(on&&y<4){on=false;h.classList.remove('scrolled');}}window.addEventListener('scroll',f,{passive:true});f();})();</script>
-<script src="assets/a11y.js?v=202612101330"></script>
-<script src="assets/update.js?v=202612101330"></script>
+<script src="assets/a11y.js?v=202612101815"></script>
+<script src="assets/update.js?v=202612101815"></script><script src="assets/polish.js?v=202612101815"></script><script src="assets/account.js?v=202612101815"></script>
 </body>
 </html>

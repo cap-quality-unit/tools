@@ -78,7 +78,7 @@
     var id = 'rIdDqu' + this.n, name = 'dqu_image' + this.n + '.' + ext;
     this.zip.file('word/media/' + name, bytes);
     /* which box of the page each picture came from (9 Dec 2026), saved with the entries so a file loaded again gets its pictures back */
-    if (this.slot) { this.slots = this.slots || []; this.slots.push({ f: name, k: this.slot, w: w, h: h, n: this.slotName || '' }); }
+    if (this.slot) { this.slots = this.slots || []; this.slots.push({ f: name, k: this.slot, w: w, h: h, n: this.slotName || '', c: this.slotCap || '' }); }
     var rel = this.rels.createElementNS('http://schemas.openxmlformats.org/package/2006/relationships', 'Relationship');
     rel.setAttribute('Id', id);
     rel.setAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image');
@@ -411,7 +411,7 @@
       var by = {};
       return Promise.all(list.map(function (x) { var e = z.file('word/media/' + x.f); if (!e) return null;
         return e.async('uint8array').then(function (b) { var bin = ''; for (var i = 0; i < b.length; i += 8192) bin += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
-          (by[x.k] = by[x.k] || []).push({ name: x.n || x.f, w: x.w, h: x.h, ext: 'jpeg', bytes: b, preview: 'data:image/jpeg;base64,' + btoa(bin) }); }); }))
+          (by[x.k] = by[x.k] || []).push({ name: x.n || x.f, w: x.w, h: x.h, ext: 'jpeg', bytes: b, cap: x.c || '', preview: 'data:image/jpeg;base64,' + btoa(bin) }); }); }))
         .then(function () { var keys = Object.keys(by), n = 0; keys.forEach(function (k) { n += by[k].length; });
           return Promise.all(keys.map(function (k) { return IDB.set(prefix + k, by[k]); })).then(function () { return n; }); });
     }).catch(function () { return 0; });
@@ -428,6 +428,8 @@
     box.querySelector('button').addEventListener('click', function () { inp.click(); });
     try { var ol = sessionStorage.getItem('dqu_older'); if (ol) { sessionStorage.removeItem('dqu_older');
       say('ok', 'The fixed entries of the file of semester ' + esc(ol) + ' were loaded; left out: ' + esc(o.olderNote || 'the results of that semester') + '. Review them and complete this semester.'); } } catch (e) {}
+    try { var nb = sessionStorage.getItem('dqu_imgback'); if (nb) { sessionStorage.removeItem('dqu_imgback');
+      say('ok', (msg.hidden ? '' : msg.innerHTML + ' ') + esc(nb) + (nb === '1' ? ' picture of the file was' : ' pictures of the file were') + ' put back in their places. Check them below.'); } } catch (e) {}
     inp.addEventListener('change', function () {
       var f = inp.files[0]; inp.value = ''; if (!f) return;
       readData(f).then(function (d) {
@@ -440,7 +442,7 @@
           : 'Replace what is entered on this page for ' + o.code + ' with the entries of this file (' + (d.sem || '') + ')?')) return;
         var st = o.adapt ? o.adapt(d.st, d) : d.st; if (older) st = o.older(st, d);
         var key = o.keyOf ? o.keyOf(st) : o.key;
-        var imgs = (d.imgs || []).filter(function (x) { return !(older && (o.olderSkip || []).indexOf(x.k) >= 0); });
+        var imgs = (d.imgs || []).filter(function (x) { return !(older && (o.olderSkip === '*' || (o.olderSkip || []).indexOf(x.k) >= 0)); });
         try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { say('bad', 'The entries could not be saved in this browser.'); return; }
         (o.images ? restoreImages(f, imgs, o.images(st)) : Promise.resolve(0)).then(function (n) {
           try { if (n) sessionStorage.setItem('dqu_imgback', String(n)); } catch (e) {}

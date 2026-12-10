@@ -1,0 +1,89 @@
+/* Site-wide interaction layer (10 Dec 2026). Same colours, fonts and layout;
+   adds the motion feedback of current top product sites. Desktop pointer only
+   for cursor effects; all motion off under prefers-reduced-motion. */
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+
+/* 1. cursor spotlight on clickable cards */
+.spot-host{position:relative;isolation:isolate}
+.spot{position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s var(--ease-out);
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(201,162,39,.16),rgba(14,124,123,.06) 45%,transparent 70%)}
+.spot-host:hover>.spot{opacity:1}
+.jsteps a.final>.spot{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(226,203,140,.22),transparent 65%)}
+
+/* 2. gentle 3D tilt toward the cursor (generator and journey cards) */
+@media (hover:hover) and (pointer:fine){
+  .tilt{transform-style:preserve-3d;will-change:transform}
+  .tool.tilt:hover{transform:perspective(900px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .jsteps a.tilt:hover{transform:perspective(900px) translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+}
+
+/* 3. light sweep across the gold and teal call-to-action buttons */
+.btn.btn-gold,.btn.btn-teal,.srbtn{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%);background-size:260% 100%;background-position:130% 0;background-repeat:no-repeat}
+.btn.btn-gold:hover,.btn.btn-teal:hover,.srbtn:hover{background-position:-30% 0;transition:background-position .7s var(--ease-out),transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+
+/* 4. video buttons: the play disc grows and turns teal */
+.wbtn i,.wbig i{transition:transform .3s var(--ease-out),background .3s}
+.wbtn:hover i{transform:scale(1.15)}
+.wbig:hover i{transform:scale(1.1) rotate(-8deg)}
+.wbtn i svg,.wbig i svg{width:9px;height:10px;margin-left:2px;fill:currentColor}
+.wbig i svg{width:13px;height:14px}
+
+/* 5. text links: underline that grows */
+main p a:not(.btn):not(.wbtn),.hint a,.note a,.srcnote a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat,linear-gradient(rgba(14,124,123,.35),rgba(14,124,123,.35)) 0 100%/100% 1px no-repeat;transition:background-size .35s var(--ease-out),color .2s}
+main p a:not(.btn):not(.wbtn):hover,.hint a:hover,.note a:hover,.srcnote a:hover{background-size:100% 1.5px,100% 1px}
+
+/* 6. form fields: hover and focus */
+input[type=text]:not(:disabled):hover,input[type=email]:not(:disabled):hover,input[type=tel]:not(:disabled):hover,input[type=number]:not(:disabled):hover,input[type=search]:not(:disabled):hover,textarea:not(:disabled):hover,select:not(:disabled):hover{border-color:#7C8BA3}
+input,select,textarea{transition:border-color .2s,box-shadow .2s,background .2s}
+
+/* 7. drop zones breathe when a file is dragged over */
+.drop.over{animation:dqu-pulse 1.2s var(--ease-out) infinite}
+@keyframes dqu-pulse{0%,100%{box-shadow:0 0 0 0 rgba(14,124,123,.25)}50%{box-shadow:0 0 0 8px rgba(14,124,123,0)}}
+
+/* 8. arrows inside links move with the hover */
+.next a .arr,.jsteps a .ja{transition:transform .3s var(--ease-out),opacity .3s}
+.next a:hover .arr{transform:translateX(4px)}
+
+@media (prefers-reduced-motion:reduce){
+  .spot,.wbtn i,.wbig i,.btn.btn-gold,.btn.btn-teal,.srbtn,main p a,.drop.over{transition:none!important;animation:none!important}
+  .tool.tilt:hover,.jsteps a.tilt:hover{transform:none}
+}
+
+/* 9. journey: the connecting line stays behind the number when a card is hovered (it crossed it before) */
+.jsteps::before{z-index:2}
+.jsteps a:hover,.jsteps a:focus-visible{z-index:2}
+
+/* 10. stream review pages (streams, semester Forms 1–3, yearly Form 4) */
+.go{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%);background-size:260% 100%;background-position:130% 0;background-repeat:no-repeat;transition:background-position .7s var(--ease-out),box-shadow .25s,filter .2s,transform .2s}
+.go:hover{background-position:-30% 0}
+.go:active{transform:scale(.97)}
+.crs{transition:border-color .25s,box-shadow .3s var(--ease-out)}
+.crs:hover{border-color:#B8C2D1;box-shadow:0 10px 24px -12px rgba(27,46,75,.22)}
+.fi{transition:border-color .2s,box-shadow .2s}
+.fi:hover{border-color:#B8C2D1;box-shadow:0 4px 12px -6px rgba(27,46,75,.18)}
+.fi label{transition:background .2s,border-color .2s,color .2s,transform .15s}
+.fi label:hover{border-color:#233A5E}
+.fi label:active{transform:scale(.95)}
+.boxes label{transition:background .2s,border-color .2s,transform .2s var(--ease-out),box-shadow .2s}
+.boxes label:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(27,46,75,.25)}
+.stepper a{transition:background .2s}
+.stepper a:hover{background:#F4F7FB}
+.stepper i{transition:border-color .2s,color .2s,transform .25s var(--ease-out)}
+.stepper a:hover i{border-color:#0E7C7B;color:#0E7C7B;transform:scale(1.08)}
+.clr{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .3s var(--ease-out)}
+.clr:hover{background-size:0 1px;background-position:100% 100%}
+.loadbox{transition:border-color .25s,box-shadow .3s var(--ease-out)}
+.loadbox:hover{border-color:#B8C2D1;box-shadow:0 10px 24px -14px rgba(27,46,75,.25)}
+
+/* 11. generator side rail and choice buttons */
+.rail li a{transition:color .2s,transform .25s var(--ease-out)}
+.rail li a:hover{color:#233A5E;transform:translateX(3px)}
+.rail .rn{transition:border-color .2s,color .2s,transform .25s var(--ease-out),background .2s}
+.rail li a:hover .rn{border-color:#0E7C7B;color:#0E7C7B}
+.seg span,.chips span{transition:background .2s,border-color .2s,color .2s,transform .15s}
+.seg label:hover span,.chips label:hover span{border-color:#233A5E}
+.seg label:active span,.chips label:active span{transform:scale(.96)}
+.btn.btn-navy{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);background-size:260% 100%;background-position:130% 0;background-repeat:no-repeat}
+.btn.btn-navy:hover{background-position:-30% 0;transition:background-position .7s var(--ease-out),transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.go,.crs,.fi,.boxes label,.stepper a,.stepper i,.rail li a,.rail .rn,.clr,.loadbox{transition:none!important;transform:none!important}}
+@media (hover:hover) and (pointer:fine){ .paths>.path.tilt:hover{transform:perspective(1000px) translateY(-3px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))} }
