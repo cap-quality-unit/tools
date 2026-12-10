@@ -28,20 +28,11 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 12px)}
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);transition:box-shadow .3s var(--ease)}
 header.scrolled{box-shadow:0 6px 24px rgba(27,46,75,.12)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--hdr);transition:height .3s var(--ease)}
-header.scrolled .bar{height:64px}
-.logo{height:64px;width:auto;display:block;transition:height .3s var(--ease)}
-header.scrolled .logo{height:46px}
 .menu{display:flex;align-items:center;gap:2px;font-weight:600;font-size:15px}
 .menu a{position:relative;color:var(--navy);text-decoration:none;padding:10px 14px}
 .menu a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .menu a:hover::after,.menu a[aria-current=true]::after{transform:scaleX(1)}
 .menu a[aria-current=true]{color:var(--teal)}
-.menu .go{border:2px solid var(--navy);margin-left:8px;padding:8px 16px}
-.menu .go::after{display:none}
-.menu .go:hover,.menu .go[aria-current=true]{background:var(--navy);color:#fff}
-.capicon{width:52px;height:52px;margin-left:12px;transition:width .3s,height .3s}
-header.scrolled .capicon{width:40px;height:40px}
 .burger{display:none;background:none;border:0;padding:10px;cursor:pointer}
 .burger span{display:block;width:26px;height:3px;background:var(--navy);margin:5px 0;transition:transform .3s var(--ease),opacity .2s}
 .burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
@@ -205,6 +196,7 @@ h3{margin:0 0 8px;font-weight:700;font-size:19px;color:var(--navy)}
 footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px 24px;text-align:center}
 .totop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border:0;background:var(--navy);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(27,46,75,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease),background .2s;z-index:40}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
+body:has(.upd) .totop{bottom:96px}
 .totop:hover{background:var(--teal)}
 
 /* ---------- reveal motion ---------- */
@@ -227,13 +219,10 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
  .menu.open{clip-path:inset(0 0 0 0);visibility:visible}
  .menu a{padding:14px 8px;border-bottom:1px solid var(--line)}
  .menu a::after{left:8px;right:auto;width:40px}
- .menu .go{margin:12px 0 0;text-align:center}
- .capicon{display:none}
 }
 @media (max-width:600px){
  section{padding:60px 0}
  .jsteps,.steps{grid-template-columns:1fr}
- .logo{height:50px}
  p{text-align:left}
  .facts{grid-template-columns:1fr}
 }
@@ -382,11 +371,11 @@ footer{background:var(--navy-deep);border-top:3px solid var(--gold);padding:34px
 <p class="intro rv" style="margin-top:-6px"><b style="color:var(--navy)">Read-only files:</b> Generated files open read-only. To change a file, go back to its generator, edit your entries and generate the file again.</p>
 <div class="forcourse rv" id="forCourse"></div>
 <div class="tools">
-<div class="tool rv" style="--d:0s" data-gen="fdm.html"><span class="badge live">Available now</span><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification. Make it at the end of the semester, with your other course files and the photos of the signed pledge pages.</p><a class="btn"></a><div><a class="wbtn" href="#" data-video="fdm" data-title="First Day Materials (FDM)"><i>▶</i>Watch how</a></div></div>
-<div class="tool rv" style="--d:.1s;border-top-color:var(--navy)" data-gen="report.html"><span class="badge live">Available now</span><h3>Course Report · TP-154 / TP-156</h3><p>The official form, unchanged; training courses get TP-156. The CLOs and related PLO codes come from the specification, the methods from your plan; you add the results.</p><a class="btn"></a><div><a class="wbtn" href="#" data-video="report" data-title="Course Report (TP-154)"><i>▶</i>Watch how: TP-154</a> <a class="wbtn" href="#" data-video="fe" data-title="Field Experience Report (TP-156)"><i>▶</i>Watch how: TP-156</a></div></div>
-<div class="tool rv" style="--d:.2s" data-gen="assess.html"><span class="badge live">Available now</span><h3>Assessment Record · Student Work Samples</h3><p>One page makes both files. Make it after the Course Report: the plan comes from your FDM or the specification and the marks of all students from your Course Report; add the evaluation forms or model answers and the work of three students for every assessment.</p><a class="btn"></a><div><a class="wbtn" href="#" data-video="assess" data-title="Assessment Record · Student Work Samples"><i>▶</i>Watch how</a></div></div>
-<div class="tool rv" style="--d:.3s;border-top-color:var(--green)" data-gen="activities.html"><span class="badge live">Available now</span><h3>Student Activities</h3><p>The student activities of the course: the name, date, description and photos of each activity. Required for every course; if there was none, tick the box and generate the file.</p><a class="btn"></a></div>
-<div class="tool rv" style="--d:.4s;border-top-color:var(--clay)" data-gen="form5.html"><span class="badge live">Available now</span><h3>Form 5 · Course Improvement Reflection</h3><p>One short page, made after the Course Report: its improvement actions are taken from the report, so you only choose the area of each action, write one good practice and choose the overall recommendation.</p><a class="btn"></a><div><a class="wbtn" href="#" data-video="form5" data-title="Form 5"><i>▶</i>Watch how</a></div></div>
+<div class="tool rv" style="--d:0s" data-gen="fdm.html"><span class="badge live">Available now</span><h3>First Day Materials (FDM)</h3><p>The right template is chosen from your course: theoretical, or studio and working drawings. The CLO table comes from the specification. Make it at the end of the semester, with your other course files and the photos of the signed pledge pages.</p><a class="btn btn-line" href="#course">Choose your course first</a><div><a class="wbtn" href="#" data-video="fdm" data-title="First Day Materials (FDM)"><i>▶</i>Watch how</a></div></div>
+<div class="tool rv" style="--d:.1s;border-top-color:var(--navy)" data-gen="report.html"><span class="badge live">Available now</span><h3>Course Report · TP-154 / TP-156</h3><p>The official form, unchanged; training courses get TP-156. The CLOs and related PLO codes come from the specification, the methods from your plan; you add the results.</p><a class="btn btn-line" href="#course">Choose your course first</a><div><a class="wbtn" href="#" data-video="report" data-title="Course Report (TP-154)"><i>▶</i>Watch how: TP-154</a> <a class="wbtn" href="#" data-video="fe" data-title="Field Experience Report (TP-156)"><i>▶</i>Watch how: TP-156</a></div></div>
+<div class="tool rv" style="--d:.2s" data-gen="assess.html"><span class="badge live">Available now</span><h3>Assessment Record · Student Work Samples</h3><p>One page makes both files. Make it after the Course Report: the plan comes from your FDM or the specification and the marks of all students from your Course Report; add the evaluation forms or model answers and the work of three students for every assessment.</p><a class="btn btn-line" href="#course">Choose your course first</a><div><a class="wbtn" href="#" data-video="assess" data-title="Assessment Record · Student Work Samples"><i>▶</i>Watch how</a></div></div>
+<div class="tool rv" style="--d:.3s;border-top-color:var(--green)" data-gen="activities.html"><span class="badge live">Available now</span><h3>Student Activities</h3><p>The student activities of the course: the name, date, description and photos of each activity. Required for every course; if there was none, tick the box and generate the file.</p><a class="btn btn-line" href="#course">Choose your course first</a></div>
+<div class="tool rv" style="--d:.4s;border-top-color:var(--clay)" data-gen="form5.html"><span class="badge live">Available now</span><h3>Form 5 · Course Improvement Reflection</h3><p>One short page, made after the Course Report: its improvement actions are taken from the report, so you only choose the area of each action, write one good practice and choose the overall recommendation.</p><a class="btn btn-line" href="#course">Choose your course first</a><div><a class="wbtn" href="#" data-video="form5" data-title="Form 5"><i>▶</i>Watch how</a></div></div>
 </div>
 <div class="next rv"><a href="#submit" class="last"><span class="sn">5</span><span><small>Next stage</small><b>Submit your files</b></span><span class="arr" aria-hidden="true">→</span></a></div>
 </div>
