@@ -111,6 +111,9 @@
       if (!me.email) { me.email = id.email; ch = true; }
       if (ch) localStorage.setItem('dqu_me', JSON.stringify(me));
     } catch (x) {}
+    /* the boxes are filled on the FDM page only: on the Course Report and Form 5 the names come from the FDM of the same
+       section (a name typed there counts as written by hand and would stop that), so they are never filled from the sign-in */
+    if (!/(^|\/)fdm(\.html)?$/.test(location.pathname)) return;
     [['instructor', id.name], ['email', id.email]].forEach(function (p) {
       var f = document.getElementById(p[0]);
       if (!f || f.tagName !== 'INPUT' || f.value || f.disabled || f.readOnly || !f.offsetParent) return;
