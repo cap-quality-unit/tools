@@ -3,8 +3,8 @@
   'use strict';
   if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SPOT='.tool,.next a,.vcard,.subbox,.card.pick,.go,.drop,.prefill';
-  var TILT='.tool';
+  var SPOT='.tool,.next a,.vcard,.subbox,.paths>.path,.loadbox,.drop,.prefill';
+  var TILT='.tool,.paths>.path';
   function setup(root){
     [].forEach.call((root||document).querySelectorAll(SPOT),function(el){
       if(el.__spot) return; el.__spot=1;
