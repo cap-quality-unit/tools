@@ -97,8 +97,14 @@
       else if (e.key === 'Tab') { close(false); }
     });
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target) && !menu.hidden) close(false); });
-    menu.querySelector('.acct-out').addEventListener('click', function () {
+    /* sign out: end the team sign-in, then come back to our own page, which ends the session of this site */
+    menu.querySelector('.acct-out').addEventListener('click', function (e) {
       try { sessionStorage.removeItem(KEY); } catch (x) {}
+      e.preventDefault();
+      if (wrap.dataset.out) return;
+      wrap.dataset.out = '1';
+      location.href = 'https://cap-quality.cloudflareaccess.com/cdn-cgi/access/logout?returnTo=' +
+        encodeURIComponent(location.origin + '/signed-out');
     });
   }
 
