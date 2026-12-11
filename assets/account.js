@@ -103,7 +103,7 @@
       e.preventDefault();
       if (wrap.dataset.out) return;
       wrap.dataset.out = '1';
-      location.href = 'https://cap-quality.cloudflareaccess.com/cdn-cgi/access/logout?returnTo=' +
+      location.href = 'https://capqa.cloudflareaccess.com/cdn-cgi/access/logout?returnTo=' +
         encodeURIComponent(location.origin + '/signed-out');
     });
   }
